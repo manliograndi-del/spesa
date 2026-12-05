@@ -432,7 +432,7 @@ body:not(.radio-scelta) #player{display:none!important}
 var $ = function(id){ return document.getElementById(id); };
 var IMG = 'https://cdn.jsdelivr.net/npm/three-globe@2.45.3/example/img/';
 var paesi = (function(){ try { return new Intl.DisplayNames(['it'], {type:'region'}); } catch(e){ return null; } })();
-function nomePaese(cc){ if(!cc) return ''; try { return (paesi && paesi.of(cc)) || cc; } catch(e){ return cc; } }
+function nomePaese(cc){ if(!cc) return ''; if (cc === 'UK') cc = 'GB'; try { return (paesi && paesi.of(cc)) || cc; } catch(e){ return cc; } }
 
 var radio = [], radioGeo = [], luoghi = [], perUuid = {}, perPaese = {}, centri = {};
 var attuale = null, luogoAttuale = null, paeseAttuale = null, scheda = 'qui', hls = null;
