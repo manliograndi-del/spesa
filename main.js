@@ -71,6 +71,7 @@ function crea() {
       { label: 'Sito', accelerator: 'F1', click: () => finestra.loadURL(SITO) },
       { label: 'Versione televisore', accelerator: 'F2', click: () => finestra.loadURL(SITO_TV) },
       { label: 'Ricarica', accelerator: 'F5', click: () => finestra.webContents.reloadIgnoringCache() },
+      { label: 'Ricarica tutto', accelerator: 'CommandOrControl+F5', click: () => session.defaultSession.clearCache().finally(() => finestra.webContents.reloadIgnoringCache()) },
       { label: 'Schermo intero', accelerator: 'F11', click: () => finestra.setFullScreen(!finestra.isFullScreen()) },
       { label: 'Indietro', accelerator: 'Alt+Left', click: () => finestra.webContents.navigationHistory.canGoBack() && finestra.webContents.navigationHistory.goBack() },
       { type: 'separator' }, { role: 'quit', label: 'Esci' },
@@ -86,7 +87,8 @@ function crea() {
       '<div><h2>Etere non riesce a collegarsi</h2><p>Controlla che internet funzioni.</p>' +
       '<button style="font-size:20px;padding:12px 28px;border-radius:28px;border:0;background:#e9c46a" onclick="location.href=\'' + SITO + '\'">Riprova</button></div></body>'));
   });
-  finestra.loadURL(SITO);
+  // ogni volta che si apre, si dimentica la copia vecchia delle pagine: si vede sempre l'ultima versione
+  session.defaultSession.clearCache().finally(() => finestra.loadURL(SITO));
 }
 
 app.on('second-instance', () => { if (finestra) { if (finestra.isMinimized()) finestra.restore(); finestra.focus(); } });
