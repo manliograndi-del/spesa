@@ -159,7 +159,7 @@ body.ascolto .aiuto.radio{display:flex}
     <div class="messaggio" id="msg"><div><b></b><span></span></div></div>
     <div class="lato" id="lato"><h4 id="lato-t"></h4><div class="lista" id="lato-l"></div></div>
     <div class="banner" id="banner"><div class="num" id="b-num"></div><div class="sig" id="b-sig"></div><div><h3 id="b-nome"></h3><p id="b-info"></p></div>
-      <div class="dx"><span><span class="tasto">▲</span><span class="tasto">▼</span>canale precedente / successivo</span><span><span class="tasto tondo">OK</span>elenco dei canali</span><span><span class="tasto">↩</span>torna al globo</span></div></div>
+      <div class="dx"><span><span class="tasto">▲</span><span class="tasto">▼</span>canale precedente / successivo</span><span><span class="tasto tondo">OK</span>elenco dei canali e «Torna al globo»</span><span><span class="tasto">↩</span>torna al globo</span></div></div>
   </div>
 </div>
 <audio id="audio" preload="none"></audio>
@@ -239,8 +239,8 @@ function segno(el, nome, logo){
   el.textContent = iniziali(nome); el.style.background = tinta(nome); el.classList.remove('img');
   if (!logo) return;
   var im = new Image(); im.referrerPolicy = 'no-referrer';
-  im.onload = function(){ if (im.naturalWidth < 8) return; el.textContent = ''; el.style.background = ''; el.classList.add('img'); el.style.backgroundImage = 'url("' + logo.replace(/"/g, '%22') + '")'; };
-  im.src = logo;
+  im.onload = function(){ if (im.naturalWidth < 8) return; el.textContent = ''; el.style.background = ''; el.classList.add('img'); el.style.backgroundImage = 'url("' + im.src.replace(/"/g, '%22') + '")'; };
+  im.src = 'https://wsrv.nl/?url=' + encodeURIComponent(logo) + '&w=240&h=200&fit=inside&we';
 }
 var tAvviso;
 function avviso(t){ var a = $('avviso'); a.textContent = t; a.classList.add('si'); clearTimeout(tAvviso); tAvviso = setTimeout(function(){ a.classList.remove('si'); }, 3500); }
@@ -408,8 +408,9 @@ function guarda(i){
 function disegnaLista(){
   $('lato-t').textContent = dati[cc].n + ' · Televisioni';
   var l = $('lato-l'); l.innerHTML = '';
+  var torna = document.createElement('div'); torna.className = 'voce' + (listaAperta && listaIdx === -1 ? ' fuoco' : ''); torna.innerHTML = '<i>↩</i>Torna al globo'; l.appendChild(torna);
   tvs.forEach(function(t, i){ var d = document.createElement('div'); d.className = 'voce' + (i === tvOra ? ' ora-in-onda' : '') + (listaAperta && i === listaIdx ? ' fuoco' : ''); d.innerHTML = '<i>' + (i + 1) + '</i>'; d.appendChild(document.createTextNode(t.nome)); l.appendChild(d); });
-  var alto = 62, vis = 9, inizio = Math.max(0, Math.min(listaIdx - 4, tvs.length - vis));
+  var alto = 62, vis = 9, inizio = Math.max(0, Math.min(listaIdx + 1 - 4, tvs.length + 1 - vis));
   l.style.transform = 'translateY(' + (-inizio * alto) + 'px)';
 }
 
@@ -437,9 +438,15 @@ audio.addEventListener('error', function(){ if (audio.getAttribute('src')) guast
 (function(){ var h = ''; for (var i = 0; i < 14; i++) h += '<span style="height:' + (14 + (i * 37 % 26)) + 'px;animation-delay:' + (i * 0.13 % 0.9).toFixed(2) + 's"></span>'; $('eq').innerHTML = h; })();
 
 /* ---------- telecomando ---------- */
-var INDIETRO = {Backspace:1, Escape:1, GoBack:1, BrowserBack:1, Back:1};
-var CODICI = {37:'ArrowLeft', 38:'ArrowUp', 39:'ArrowRight', 40:'ArrowDown', 13:'Enter', 461:'Back', 10009:'Back', 8:'Backspace', 27:'Escape', 179:'MediaPlayPause', 415:'MediaPlay', 19:'MediaPause'};
-var schermoIntero = false;
+var INDIETRO = {Backspace:1, Escape:1, GoBack:1, BrowserBack:1, Back:1, XF86Back:1};
+var CODICI = {4:'Back', 166:'Back', 37:'ArrowLeft', 38:'ArrowUp', 39:'ArrowRight', 40:'ArrowDown', 13:'Enter', 461:'Back', 10009:'Back', 8:'Backspace', 27:'Escape', 179:'MediaPlayPause', 415:'MediaPlay', 19:'MediaPause'};
+var schermoIntero = false, ultimoIndietro = 0;
+// su alcuni televisori il tasto Indietro fa solo uscire dal tutto schermo del browser: lo si tratta come Indietro
+['fullscreenchange', 'webkitfullscreenchange'].forEach(function(ev){ document.addEventListener(ev, function(){
+  if (document.fullscreenElement || document.webkitFullscreenElement) return;
+  schermoIntero = false;
+  if ((livello === 'schermo' || livello === 'lista') && Date.now() - ultimoIndietro > 400) indietro();
+}); });
 document.addEventListener('keydown', function(e){
   if (!dati) return;
   var k = e.key && e.key !== 'Unidentified' ? e.key : CODICI[e.keyCode];
@@ -448,7 +455,7 @@ document.addEventListener('keydown', function(e){
   // al primo tasto si prova il tutto schermo, per nascondere le barre del browser del televisore
   if (!schermoIntero) { schermoIntero = true; try { var de = document.documentElement; (de.requestFullscreen || de.webkitRequestFullscreen || function(){}).call(de); } catch(err){} }
   var fatto = true;
-  if (INDIETRO[k]) indietro();
+  if (INDIETRO[k]) { ultimoIndietro = Date.now(); indietro(); }
   else if (k === 'MediaPlayPause' || k === 'MediaPlay' || k === 'MediaPause') { if (radioOra) { if (audio.paused) audio.play().catch(function(){}); else audio.pause(); } }
   else if (livello === 'schermo') {
     mostraBanner();
@@ -458,9 +465,9 @@ document.addEventListener('keydown', function(e){
     else fatto = false;
   }
   else if (livello === 'lista') {
-    if (k === 'ArrowUp') listaIdx = Math.max(0, listaIdx - 1);
+    if (k === 'ArrowUp') listaIdx = Math.max(-1, listaIdx - 1);
     else if (k === 'ArrowDown') listaIdx = Math.min(tvs.length - 1, listaIdx + 1);
-    else if (k === 'Enter') { history.back(); var j = listaIdx; setTimeout(function(){ guarda(j); }, 60); }
+    else if (k === 'Enter') { if (listaIdx < 0) { history.go(-2); } else { history.back(); var j = listaIdx; setTimeout(function(){ guarda(j); }, 60); } }
     else fatto = false;
     disegnaLista(); mostraBanner();
   }
