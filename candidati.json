@@ -1,0 +1,821 @@
+{
+ "nota": "Candidati per tv_app.json (canali principali che oggi sul sito non si vedono). A = https ufficiali che chiedono Referer/User-Agent. B = http (non cifrati) ma dei server delle emittenti: da decidere con Manlio. Esclusi = ripetitori o http di terzi. NON ANCORA PROVATI.",
+ "A_https_con_permesso": [
+  {
+   "id": "A24.ar",
+   "paese": "AR",
+   "nome": "A24",
+   "dove": "https://g1.proy-hor.transport.edge-access.net/a15/ngrp:a24-100056_all/Playlist.m3u8",
+   "referer": "https://vmf.edge-apps.net/",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0 Win64 x64) AppleWebKit/537.36 (KHTML like Gecko) Chrome/109.0.0.0 Safari/537.36"
+  },
+  {
+   "id": "AmericaTV.ar",
+   "paese": "AR",
+   "nome": "America TV",
+   "dove": "https://prepublish.f.qaotic.net/a07/americahls-100056/playlist_720p.m3u8",
+   "referer": "",
+   "user_agent": "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, como Gecko) Chrome/112.0.0.0 Mobile Safari/537.36"
+  },
+  {
+   "id": "ElTrece.ar",
+   "paese": "AR",
+   "nome": "El Trece",
+   "dove": "https://livetrx01.vodgc.net/eltrecetv/index.m3u8",
+   "referer": "https://vodgc.net",
+   "user_agent": ""
+  },
+  {
+   "id": "BHT1.ba",
+   "paese": "BA",
+   "nome": "BHT 1",
+   "dove": "https://webtvstream.bhtelecom.ba/hls13/bhrtportal_hd_1200.m3u8",
+   "referer": "",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.10 Safari/605.1.1"
+  },
+  {
+   "id": "ORTBTV.bj",
+   "paese": "BJ",
+   "nome": "ORTB TV",
+   "dove": "https://strhls.streamakaci.tv/ortb/ortb1-multi/playlist.m3u8",
+   "referer": "",
+   "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36"
+  },
+  {
+   "id": "CanalTRO.co",
+   "paese": "CO",
+   "nome": "Canal TRO",
+   "dove": "https://liveingesta118.cdnmedia.tv/canaltro2live/smil:live.smil/playlist.m3u8",
+   "referer": "",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.97 Safari/537.36 CrKey/1.44.191160"
+  },
+  {
+   "id": "Teleantioquia.co",
+   "paese": "CO",
+   "nome": "Teleantioquia",
+   "dove": "https://liveingesta118.cdnmedia.tv/teleantioquialive/smil:dvrlive.smil/playlist.m3u8",
+   "referer": "",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.97 Safari/537.36 CrKey/1.44.191160"
+  },
+  {
+   "id": "Telecafe.co",
+   "paese": "CO",
+   "nome": "Telecafe",
+   "dove": "https://liveingesta318.cdnmedia.tv/telecafelive/smil:rtmp01.smil/playlist.m3u8",
+   "referer": "",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.97 Safari/537.36 CrKey/1.44.191160"
+  },
+  {
+   "id": "Telecaribe.co",
+   "paese": "CO",
+   "nome": "Telecaribe",
+   "dove": "https://liveingesta118.cdnmedia.tv/telecaribetvlive/smil:rtmp01.smil/playlist.m3u8",
+   "referer": "",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.97 Safari/537.36 CrKey/1.44.191160"
+  },
+  {
+   "id": "CanalCaribe.cu",
+   "paese": "CU",
+   "nome": "Canal Caribe",
+   "dove": "https://cdn.teveo.cu/live/video/A36pWmuWvZBQskuZ/ngrp:CKZ3s6Wuv4gDjndG.stream/playlist.m3u8",
+   "referer": "https://teveo.cu/",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+  },
+  {
+   "id": "Cubavision.cu",
+   "paese": "CU",
+   "nome": "Cubavision",
+   "dove": "https://cdn.teveo.cu/live/video/A36pWmuWvZBQskuZ/ngrp:9KJTMRBAm2BbnsYK.stream/playlist.m3u8",
+   "referer": "https://teveo.cu/",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+  },
+  {
+   "id": "CubavisionInternacional.cu",
+   "paese": "CU",
+   "nome": "Cubavision Internacional",
+   "dove": "https://cdn.teveo.cu/live/video/A36pWmuWvZBQskuZ/ngrp:gppfydfzpSUn9Udy.stream/playlist.m3u8",
+   "referer": "https://teveo.cu/",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+  },
+  {
+   "id": "Telecentro.do",
+   "paese": "DO",
+   "nome": "Telecentro",
+   "dove": "https://live2.telemicro.com.do/live/telecentrocast_1080p/playlist.m3u8",
+   "referer": "https://telemicro.com.do/players/13tv/index_pc.php",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:152.0) Gecko/20100101 Firefox/152.0"
+  },
+  {
+   "id": "LEquipe.fr",
+   "paese": "FR",
+   "nome": "L'Equipe",
+   "dove": "https://dq37unyetkpcz.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-m04j89j7k5gtp/LEquipe_FR.m3u8",
+   "referer": "",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36"
+  },
+  {
+   "id": "BeritaSatu.id",
+   "paese": "ID",
+   "nome": "BeritaSatu",
+   "dove": "https://xtdslboppkkv-pull.bpmedialive.com/live/beritasatu/abr.m3u8",
+   "referer": "https://www.beritasatu.com/beritasatu-live-streaming",
+   "user_agent": ""
+  },
+  {
+   "id": "CNBCIndonesia.id",
+   "paese": "ID",
+   "nome": "CNBC Indonesia",
+   "dove": "https://video.detik.com/livecnbc/smil:cnbctv/chunklist_w1279679883_b384000_sleng.m3u8",
+   "referer": "",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+  },
+  {
+   "id": "CNNIndonesia.id",
+   "paese": "ID",
+   "nome": "CNN Indonesia",
+   "dove": "https://video.detik.com/livecnn/smil:cnntv/chunklist_w268557525_b384000_sleng.m3u8",
+   "referer": "",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+  },
+  {
+   "id": "GTV.id",
+   "paese": "ID",
+   "nome": "GTV",
+   "dove": "https://linier-gtv.rctiplus.id/gtv-sdi-avc1_1000000=7-mp4a_96000=1.m3u8",
+   "referer": "https://www.rctiplus.com/",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+  },
+  {
+   "id": "BeritaRTM.my",
+   "paese": "MY",
+   "nome": "Berita RTM",
+   "dove": "https://d25tgymtnqzu8s.cloudfront.net/smil:berita/playlist.m3u8?id=5",
+   "referer": "https://rtm-player.glueapi.io/",
+   "user_agent": ""
+  },
+  {
+   "id": "Okey.my",
+   "paese": "MY",
+   "nome": "Okey",
+   "dove": "https://d25tgymtnqzu8s.cloudfront.net/smil:okey/playlist.m3u8?id=3",
+   "referer": "https://rtm-player.glueapi.io/",
+   "user_agent": ""
+  },
+  {
+   "id": "TV1.my",
+   "paese": "MY",
+   "nome": "TV1",
+   "dove": "https://d25tgymtnqzu8s.cloudfront.net/smil:tv1/playlist.m3u8?id=1",
+   "referer": "https://rtm-player.glueapi.io/",
+   "user_agent": ""
+  },
+  {
+   "id": "TV2.my",
+   "paese": "MY",
+   "nome": "TV2",
+   "dove": "https://d25tgymtnqzu8s.cloudfront.net/smil:tv2/playlist.m3u8?id=2",
+   "referer": "https://rtm-player.glueapi.io/",
+   "user_agent": ""
+  },
+  {
+   "id": "ATV.pe",
+   "paese": "PE",
+   "nome": "ATV",
+   "dove": "https://alba-pe-atv-atv.stream.mediatiquestream.com/index.m3u8",
+   "referer": "https://www.atv.pe/",
+   "user_agent": ""
+  },
+  {
+   "id": "RTP1.pt",
+   "paese": "PT",
+   "nome": "RTP 1",
+   "dove": "https://streaming-live.rtp.pt/liverepeater/rtp1HD.smil/playlist.m3u8",
+   "referer": "",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:93.0) Gecko/20100101 Firefox/93.0"
+  },
+  {
+   "id": "RTP2.pt",
+   "paese": "PT",
+   "nome": "RTP 2",
+   "dove": "https://streaming-live.rtp.pt/liverepeater/rtp2HD.smil/playlist.m3u8",
+   "referer": "",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:93.0) Gecko/20100101 Firefox/93.0"
+  },
+  {
+   "id": "RTPAcores.pt",
+   "paese": "PT",
+   "nome": "RTP Acores",
+   "dove": "https://streaming-live.rtp.pt/liverepeater/smil:rtpacoresHD.smil/playlist.m3u8",
+   "referer": "",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:93.0) Gecko/20100101 Firefox/93.0"
+  },
+  {
+   "id": "RTPAfrica.pt",
+   "paese": "PT",
+   "nome": "RTP Africa",
+   "dove": "https://streaming-live.rtp.pt/liverepeater/smil:rtpafrica.smil/playlist.m3u8",
+   "referer": "",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:93.0) Gecko/20100101 Firefox/93.0"
+  },
+  {
+   "id": "RTPMadeira.pt",
+   "paese": "PT",
+   "nome": "RTP Madeira",
+   "dove": "https://streaming-live.rtp.pt/liverepeater/smil:rtpmadeira.smil/playlist.m3u8",
+   "referer": "",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:93.0) Gecko/20100101 Firefox/93.0"
+  },
+  {
+   "id": "Latele.py",
+   "paese": "PY",
+   "nome": "Latele",
+   "dove": "https://copacotf.desdeparaguay.net/latele/latele_py_alta/playlist.m3u8?admin=tvaccion",
+   "referer": "https://www.latele.com.py/en-vivo",
+   "user_agent": ""
+  },
+  {
+   "id": "Univision.us",
+   "paese": "US",
+   "nome": "Univision",
+   "dove": "https://unidfp-nlds154.global.ssl.fastly.net/nlds/univisionnow/univision_chi2/as/live/univision_chi2_hd_pc.m3u8?t1=null",
+   "referer": "http://tv.univision.com/player/channel/univision-chicago",
+   "user_agent": ""
+  }
+ ],
+ "B_http_ufficiali": [
+  {
+   "id": "LemanBleu.ch",
+   "paese": "CH",
+   "nome": "Leman Bleu",
+   "dove": "http://livevideo.infomaniak.com/streaming/livecast/naxoo/playlist.m3u8"
+  },
+  {
+   "id": "HunanTV.cn",
+   "paese": "CN",
+   "nome": "Hunan TV",
+   "dove": "http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/dWlwPTEyNy4wLjAuMSZ1aWQ9cWluZy1jbXMmbm5fdGltZXpvbmU9OCZjZG5leF9pZD1hbF9obHNfbGR2dCZ1dWlkPTliODY4NmU5ZTM2YzYwMmMmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8"
+  },
+  {
+   "id": "TVChosun.kr",
+   "paese": "KR",
+   "nome": "TV Chosun",
+   "dove": "http://onair.cdn.tvchosun.com/origin1/_definst_/tvchosun_s1/playlist.m3u8"
+  },
+  {
+   "id": "TVMInternacional.mz",
+   "paese": "MZ",
+   "nome": "TVM Internacional",
+   "dove": "http://online.tvm.co.mz:1935/live/smil:Channel2.smil/playlist.m3u8"
+  },
+  {
+   "id": "TA3.sk",
+   "paese": "SK",
+   "nome": "TA3",
+   "dove": "http://rpprod.hbbtv.cdn.cra.cz:8080/hbbTV/cme-sk-ta3/live_fullhd?offsetSeconds=0"
+  }
+ ],
+ "esclusi": [
+  {
+   "id": "CCTV10.cn",
+   "paese": "CN",
+   "nome": "CCTV-10",
+   "dove": "https://cdn4.skygo.mn/live/disk1/CCTV-10/HLSv3-FTA/CCTV-10.m3u8",
+   "referer": "",
+   "user_agent": "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36"
+  },
+  {
+   "id": "GTV.gh",
+   "paese": "GH",
+   "nome": "GTV",
+   "dove": "https://g2qd3exjy7an-hls-live.5centscdn.com/gtvghana/ghanaweb.stream/playlist.m3u8",
+   "referer": "https://liveghanatv.com/",
+   "user_agent": ""
+  },
+  {
+   "id": "HRT1.hr",
+   "paese": "HR",
+   "nome": "HRT 1",
+   "dove": "https://webtvstream.bhtelecom.ba/hrt1.m3u8",
+   "referer": "",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/81.0.4044.138 Safari/537.36"
+  },
+  {
+   "id": "HRT2.hr",
+   "paese": "HR",
+   "nome": "HRT 2",
+   "dove": "https://webtvstream.bhtelecom.ba/hrt2.m3u8",
+   "referer": "",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/81.0.4044.138 Safari/537.36"
+  },
+  {
+   "id": "HRT3.hr",
+   "paese": "HR",
+   "nome": "HRT 3",
+   "dove": "https://webtvstream.bhtelecom.ba/hrt3.m3u8",
+   "referer": "",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/81.0.4044.138 Safari/537.36"
+  },
+  {
+   "id": "RCTI.id",
+   "paese": "ID",
+   "nome": "RCTI",
+   "dove": "https://rplus.inisemar.my.id/rcti.m3u8",
+   "referer": "https://www.rctiplus.com/",
+   "user_agent": "android-R+"
+  },
+  {
+   "id": "tvOne.id",
+   "paese": "ID",
+   "nome": "tvOne",
+   "dove": "https://op-group1-densxvisionhd-1.dens.tv/h/h40/01.m3u8",
+   "referer": "https://www.dens.tv/",
+   "user_agent": "DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1"
+  },
+  {
+   "id": "FujiTV.jp",
+   "paese": "JP",
+   "nome": "Fuji TV",
+   "dove": "https://fujitv4.mov3.co/hls/fujitv.m3u8",
+   "referer": "https://mov3.co/",
+   "user_agent": ""
+  },
+  {
+   "id": "NipponTV.jp",
+   "paese": "JP",
+   "nome": "Nippon TV",
+   "dove": "https://ntv5.mov3.co/hls/ntv.m3u8",
+   "referer": "https://mov3.co/",
+   "user_agent": ""
+  },
+  {
+   "id": "TVAsahi.jp",
+   "paese": "JP",
+   "nome": "TV Asahi",
+   "dove": "https://tvasahi.mov3.co/hls/tvasahi.m3u8",
+   "referer": "https://mov3.co/",
+   "user_agent": ""
+  },
+  {
+   "id": "TVTokyo.jp",
+   "paese": "JP",
+   "nome": "TV Tokyo",
+   "dove": "https://tvtokyo.mov3.co/hls/tvtokyo.m3u8",
+   "referer": "https://mov3.co/",
+   "user_agent": ""
+  },
+  {
+   "id": "TV1.lt",
+   "paese": "LT",
+   "nome": "TV1",
+   "dove": "https://lnk5511.bstrm.net/live/687e3fa8679c8d4d68fab5dd/hd/manifest.mpd",
+   "referer": "",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+  },
+  {
+   "id": "Gen.py",
+   "paese": "PY",
+   "nome": "Gen",
+   "dove": "https://tv.mitvparaguay.com/hls?origin=https%3A//www.gen.com.py&referer=https%3A//gentv.desdepylabs.com/External/gentv&type=hls&url=https%3A%2F%2Fcopacogen.desdeparaguay.net%2Fgentv%2Fgentv_py_baja%2Fchunklist_w2016222336.m3u8%3Fk%3D6de8e821fe4afa30bafdeab37d3d09300b830f37e1c3a1499ce23c9220df2ba8%26exp%3D1794402945",
+   "referer": "https%3A//gentv.desdepylabs.com/External/gentv",
+   "user_agent": ""
+  },
+  {
+   "id": "InformerTV.rs",
+   "paese": "RS",
+   "nome": "Informer TV",
+   "dove": "https://edge-rs-01.maksnet.tv/informertv-secure/web/playlist.m3u8",
+   "referer": "https://informer.rs/",
+   "user_agent": ""
+  },
+  {
+   "id": "Channel5.ru",
+   "paese": "RU",
+   "nome": "Channel 5",
+   "dove": "https://streaming.televizor-24-tochka.ru/live/8.m3u8",
+   "referer": "https://televizor24tochka.ru/",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36"
+  },
+  {
+   "id": "Domashniy.ru",
+   "paese": "RU",
+   "nome": "Domashniy",
+   "dove": "https://streaming.televizor-24-tochka.ru/live/17.m3u8",
+   "referer": "https://televizor24tochka.ru/",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36"
+  },
+  {
+   "id": "MuzTV.ru",
+   "paese": "RU",
+   "nome": "Muz-TV",
+   "dove": "https://streaming.televizor-24-tochka.ru/live/20.m3u8",
+   "referer": "https://televizor24tochka.ru/",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36"
+  },
+  {
+   "id": "NTV.ru",
+   "paese": "RU",
+   "nome": "NTV",
+   "dove": "https://streaming.televizor-24-tochka.ru/live/7.m3u8",
+   "referer": "https://televizor24tochka.ru/",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36"
+  },
+  {
+   "id": "STS.ru",
+   "paese": "RU",
+   "nome": "STS",
+   "dove": "https://streaming.televizor-24-tochka.ru/live/16.m3u8",
+   "referer": "https://televizor24tochka.ru/",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36"
+  },
+  {
+   "id": "TV3.ru",
+   "paese": "RU",
+   "nome": "TV-3",
+   "dove": "https://streaming.televizor-24-tochka.ru/live/18.m3u8",
+   "referer": "https://televizor24tochka.ru/",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36"
+  },
+  {
+   "id": "TNT.ru",
+   "paese": "RU",
+   "nome": "TNT",
+   "dove": "https://streaming.televizor-24-tochka.ru/live/23.m3u8",
+   "referer": "https://televizor24tochka.ru/",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36"
+  },
+  {
+   "id": "CNN.us",
+   "paese": "US",
+   "nome": "CNN",
+   "dove": "https://p13.usnlive.com/stream/cnn.m3u8",
+   "referer": "https://usnewson.com",
+   "user_agent": ""
+  },
+  {
+   "id": "FoxNewsChannel.us",
+   "paese": "US",
+   "nome": "Fox News Channel",
+   "dove": "https://p14.usnlive.com/stream/foxnews.m3u8",
+   "referer": "https://usnewson.com",
+   "user_agent": ""
+  },
+  {
+   "id": "MSNOW.us",
+   "paese": "US",
+   "nome": "MS NOW",
+   "dove": "https://p13.usnlive.com/stream/msnbc.m3u8",
+   "referer": "https://usnewson.com/",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:158.0) Gecko/20100101 Firefox/158.0"
+  },
+  {
+   "id": "Nickelodeon.us",
+   "paese": "US",
+   "nome": "Nickelodeon",
+   "dove": "https://cache0.wonvt.st/live/1ewxgzu023dos60vlh62k/master.m3u8",
+   "referer": "https://tvnow.st/",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+  },
+  {
+   "id": "ATV.am",
+   "paese": "AM",
+   "nome": "ATV",
+   "dove": "http://stream.mcquack.net/36/index.m3u8"
+  },
+  {
+   "id": "KentronTV.am",
+   "paese": "AM",
+   "nome": "Kentron TV",
+   "dove": "http://stream.mcquack.net/39/index.m3u8"
+  },
+  {
+   "id": "ShantTV.am",
+   "paese": "AM",
+   "nome": "Shant TV",
+   "dove": "http://stream.mcquack.net/37/index.m3u8"
+  },
+  {
+   "id": "ATNBangla.bd",
+   "paese": "BD",
+   "nome": "ATN Bangla",
+   "dove": "http://tvsen5.aynascope.net/atnbangla/index.m3u8"
+  },
+  {
+   "id": "DBCNews.bd",
+   "paese": "BD",
+   "nome": "DBC News",
+   "dove": "http://tvn3.chowdhury-shaheb.com/dbc/index.m3u8"
+  },
+  {
+   "id": "MaasrangaTV.bd",
+   "paese": "BD",
+   "nome": "Maasranga TV",
+   "dove": "http://tvsen5.aynascope.net/maasrangatv/index.m3u8"
+  },
+  {
+   "id": "CTV.ca",
+   "paese": "CA",
+   "nome": "CTV",
+   "dove": "http://stream.cammonitorplus.net/1712/index.m3u8"
+  },
+  {
+   "id": "BeijingSatelliteTV.cn",
+   "paese": "CN",
+   "nome": "Beijing Satellite TV",
+   "dove": "http://go.bkpcp.top/mg/bjws"
+  },
+  {
+   "id": "CCTV13.cn",
+   "paese": "CN",
+   "nome": "CCTV-13",
+   "dove": "http://go.bkpcp.top/mg/cctv13"
+  },
+  {
+   "id": "Boing.es",
+   "paese": "ES",
+   "nome": "Boing",
+   "dove": "http://digisat.ddns.net:4022/udp/239.0.5.177:8208"
+  },
+  {
+   "id": "Rustavi2.ge",
+   "paese": "GE",
+   "nome": "Rustavi 2",
+   "dove": "http://nue01-edge01.itdc.ge/rustavi2hqnew/mpegts"
+  },
+  {
+   "id": "TVPirveli.ge",
+   "paese": "GE",
+   "nome": "TV Pirveli",
+   "dove": "http://nue01-edge01.itdc.ge/pirvelitv/mpegts"
+  },
+  {
+   "id": "ViuTV.hk",
+   "paese": "HK",
+   "nome": "ViuTV",
+   "dove": "http://php.jdshipin.com/TVOD/iptv.php?id=viutv"
+  },
+  {
+   "id": "Hop.il",
+   "paese": "IL",
+   "nome": "Hop!",
+   "dove": "http://stream.mcquack.net/44/index.m3u8"
+  },
+  {
+   "id": "KanEducational.il",
+   "paese": "IL",
+   "nome": "Kan Educational",
+   "dove": "http://stream.mcquack.net/378/index.m3u8"
+  },
+  {
+   "id": "Keshet12.il",
+   "paese": "IL",
+   "nome": "Keshet 12",
+   "dove": "http://stream.mcquack.net/294/index.m3u8"
+  },
+  {
+   "id": "KnessetChannel.il",
+   "paese": "IL",
+   "nome": "Knesset Channel",
+   "dove": "http://stream.mcquack.net/48/index.m3u8"
+  },
+  {
+   "id": "ElTR.kg",
+   "paese": "KG",
+   "nome": "ElTR",
+   "dove": "http://gohoski.fvds.ru:3000/mediabay/162/index.m3u8"
+  },
+  {
+   "id": "AstanaTV.kz",
+   "paese": "KZ",
+   "nome": "Astana TV",
+   "dove": "http://stream.mcquack.net/28/index.m3u8"
+  },
+  {
+   "id": "KTK.kz",
+   "paese": "KZ",
+   "nome": "KTK",
+   "dove": "http://stream.mcquack.net/26/index.m3u8"
+  },
+  {
+   "id": "NTK.kz",
+   "paese": "KZ",
+   "nome": "NTK",
+   "dove": "http://stream.mcquack.net/389/index.m3u8"
+  },
+  {
+   "id": "BTV.lt",
+   "paese": "LT",
+   "nome": "BTV",
+   "dove": "http://stream.mcquack.net/35/index.m3u8"
+  },
+  {
+   "id": "LNK.lt",
+   "paese": "LT",
+   "nome": "LNK",
+   "dove": "http://stream.mcquack.net/30/index.m3u8"
+  },
+  {
+   "id": "LRTPlius.lt",
+   "paese": "LT",
+   "nome": "LRT Plius",
+   "dove": "http://stream.mcquack.net/353/index.m3u8"
+  },
+  {
+   "id": "LRTTV.lt",
+   "paese": "LT",
+   "nome": "LRT TV",
+   "dove": "http://stream.mcquack.net/31/index.m3u8"
+  },
+  {
+   "id": "TV3.lt",
+   "paese": "LT",
+   "nome": "TV3",
+   "dove": "http://stream.mcquack.net/29/index.m3u8"
+  },
+  {
+   "id": "TV6.lt",
+   "paese": "LT",
+   "nome": "TV6",
+   "dove": "http://stream.mcquack.net/375/index.m3u8"
+  },
+  {
+   "id": "TV8.lt",
+   "paese": "LT",
+   "nome": "TV8",
+   "dove": "http://stream.mcquack.net/374/index.m3u8"
+  },
+  {
+   "id": "VosTV.ni",
+   "paese": "NI",
+   "nome": "Vos TV",
+   "dove": "http://ott.streann.com:8080/loadbalancer/services/public/channels/59e60c4997381ef50d15c041/playlist.m3u8"
+  },
+  {
+   "id": "AmericaTelevision.pe",
+   "paese": "PE",
+   "nome": "America Television",
+   "dove": "http://bantel-cdn1.iptvperu.tv:1935/btnscrtn/america.stream/playlist.m3u8"
+  },
+  {
+   "id": "GlobalTV.pe",
+   "paese": "PE",
+   "nome": "Global TV",
+   "dove": "http://bantel-cdn1.iptvperu.tv:1935/btnscrtn/global.stream/playlist.m3u8"
+  },
+  {
+   "id": "PanamericanaTV.pe",
+   "paese": "PE",
+   "nome": "Panamericana TV",
+   "dove": "http://bantel-cdn1.iptvperu.tv:1935/btnscrtn/panamericana.stream/playlist.m3u8"
+  },
+  {
+   "id": "TVPeruNoticias.pe",
+   "paese": "PE",
+   "nome": "TV Peru Noticias",
+   "dove": "http://bantel-cdn1.iptvperu.tv:1935/btnscrtn/tvperunoticias.stream/playlist.m3u8"
+  },
+  {
+   "id": "92NewsHD.pk",
+   "paese": "PK",
+   "nome": "92 News HD",
+   "dove": "http://92news.vdn.dstreamone.net/92newshd/92hd/playlist.m3u8"
+  },
+  {
+   "id": "TVI.pt",
+   "paese": "PT",
+   "nome": "TVI",
+   "dove": "http://zntx.dyndns.org:8085/hls/tvi.m3u8"
+  },
+  {
+   "id": "Domashniy.ru",
+   "paese": "RU",
+   "nome": "Domashniy",
+   "dove": "http://stream.mcquack.net/227/index.m3u8"
+  },
+  {
+   "id": "MuzTV.ru",
+   "paese": "RU",
+   "nome": "Muz-TV",
+   "dove": "http://s7.merlive.am/muztv/index.m3u8"
+  },
+  {
+   "id": "NTV.ru",
+   "paese": "RU",
+   "nome": "NTV",
+   "dove": "http://flussonic.linkintel.ru/ntv/index.m3u8"
+  },
+  {
+   "id": "OTR.ru",
+   "paese": "RU",
+   "nome": "OTR",
+   "dove": "http://flussonic.linkintel.ru/otr/index.m3u8"
+  },
+  {
+   "id": "RENTV.ru",
+   "paese": "RU",
+   "nome": "REN TV",
+   "dove": "http://flussonic.linkintel.ru/ren_tv/index.m3u8"
+  },
+  {
+   "id": "STS.ru",
+   "paese": "RU",
+   "nome": "STS",
+   "dove": "http://flussonic.linkintel.ru/sts/index.m3u8"
+  },
+  {
+   "id": "TNT.ru",
+   "paese": "RU",
+   "nome": "TNT",
+   "dove": "http://flussonic.linkintel.ru/tnt/index.m3u8"
+  },
+  {
+   "id": "TV3.ru",
+   "paese": "RU",
+   "nome": "TV-3",
+   "dove": "http://flussonic.linkintel.ru/tv-3/index.m3u8"
+  },
+  {
+   "id": "PuntlandTV.so",
+   "paese": "SO",
+   "nome": "Puntland TV",
+   "dove": "http://cdn.mediavisionuae.com:1935/live/putlandtv2.stream/playlist.m3u8"
+  },
+  {
+   "id": "Channel8.th",
+   "paese": "TH",
+   "nome": "Channel 8",
+   "dove": "http://usa.login.in.th:1935/ch8/ch8/playlist.m3u8"
+  },
+  {
+   "id": "EBCNews.tw",
+   "paese": "TW",
+   "nome": "EBC News",
+   "dove": "http://seb.sason.top/sc/dsxw_fhd.m3u8"
+  },
+  {
+   "id": "FTV.tw",
+   "paese": "TW",
+   "nome": "FTV",
+   "dove": "http://seb.sason.top/ptv/ftv.php?id=ms"
+  },
+  {
+   "id": "2Plus2.ua",
+   "paese": "UA",
+   "nome": "2+2",
+   "dove": "http://stream.mcquack.net/173/index.m3u8"
+  },
+  {
+   "id": "ICTV.ua",
+   "paese": "UA",
+   "nome": "ICTV",
+   "dove": "http://stream.mcquack.net/158/index.m3u8"
+  },
+  {
+   "id": "STB.ua",
+   "paese": "UA",
+   "nome": "STB",
+   "dove": "http://stream.mcquack.net/156/index.m3u8"
+  },
+  {
+   "id": "SuspilneKultura.ua",
+   "paese": "UA",
+   "nome": "Suspilne. Kultura",
+   "dove": "http://stream.mcquack.net/435/index.m3u8"
+  },
+  {
+   "id": "SuspilneSport.ua",
+   "paese": "UA",
+   "nome": "Suspilne. Sport",
+   "dove": "http://stream.mcquack.net/444/index.m3u8"
+  },
+  {
+   "id": "TET.ua",
+   "paese": "UA",
+   "nome": "TET",
+   "dove": "http://stream.mcquack.net/338/index.m3u8"
+  },
+  {
+   "id": "ESPN.us",
+   "paese": "US",
+   "nome": "ESPN",
+   "dove": "http://tvsen7.aynascope.net/espn/index.m3u8"
+  },
+  {
+   "id": "HGTV.us",
+   "paese": "US",
+   "nome": "HGTV",
+   "dove": "http://tvsen7.aynascope.net/hgtv/index.m3u8"
+  },
+  {
+   "id": "VTV2.vn",
+   "paese": "VN",
+   "nome": "VTV2",
+   "dove": "http://125hvt.ddns.net:21585/vtv2/playlist.m3u8"
+  },
+  {
+   "id": "VTV3.vn",
+   "paese": "VN",
+   "nome": "VTV3",
+   "dove": "http://125hvt.ddns.net:21585/vtv3/playlist.m3u8"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+name: Prova flussi per l'app
+on: { push: { branches: [prove-flussi] } }
+permissions: { contents: write }
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 prova.py
+      - run: |
+          git -c user.name=etere -c user.email=etere@users.noreply.github.com add esito.json
+          git -c user.name=etere -c user.email=etere@users.noreply.github.com commit -qm esito
+          git push -q origin HEAD:prove-flussi
