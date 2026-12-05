@@ -539,15 +539,11 @@ fetch('stazioni.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).
   else {
     // ogni volta un paese a caso (tra quelli con almeno 5 radio sul globo)
     var paesi = Object.keys(perPaese).filter(function(cc){ return perPaese[cc].filter(function(s){ return s.lat != null; }).length >= 5; });
-    // e parte subito, senza audio, la TV principale di quel paese che si guarda dentro Etere
-    var migliore = function(cc){ return (tvTutte || []).map(function(p){ return p.tv; }).filter(function(t){ return t.paese === cc && t.p >= 0 && t.caso === 'diretta' && !t.a_tratti && !t.geo; }).sort(function(a,b){ return (a.p || 999) - (b.p || 999); })[0]; };
-    caricaTV().then(function(){
+    (function(){
       if (location.hash.match(/tv=/)) return;
       var cc = paesi.length && paesi[Math.floor(Math.random() * paesi.length)], c = cc && centroPaese(cc);
       globo.pointOfView(c ? {lat: c.lat, lng: c.lng, altitude: 1.9} : {lat: 43.5, lng: 11.5, altitude: 1.9}, 1600);
-      var t = cc && migliore(cc);
-      if (t) { guardaTV(t, true); return; }
-      // nessuna TV in diretta: si prepara la radio più ascoltata del paese, che parte al primo tocco
+      // si prepara la radio più ascoltata del paese, che parte al primo tocco (le TV le apre chi guarda)
       var r = cc && (radioNazionali(cc)[0] || (perPaese[cc] || []).slice().sort(function(a,b){ return (b.k || 0) - (a.k || 0); })[0]);
       if (!r) return;
       preparaRadio(r); stato('Tocca per ascoltare', 'fermo'); history.replaceState(null, '', location.pathname);
@@ -557,7 +553,7 @@ fetch('stazioni.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).
         if (e.target.closest('#gioca, .riga, #tvf, a')) return;
         $('gioca').click();
       }, true);
-    });
+    })();
   }
 
   // poi, con calma, le radio senza posizione esatta
