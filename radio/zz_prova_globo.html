@@ -1548,7 +1548,7 @@ function rigaTV(t, conPaese){
   if (tvAttuale === t) b.classList.add('in-onda');
   var ico = document.createElement('div'); ico.className = 'ico'; ico.style.background = '#fff';
   ico.textContent = (t.nome.replace(/[^\p{L}\p{N}]/gu, '')[0] || 'T').toUpperCase(); ico.style.color = '#1a1f33';
-  if (t.logo) { var im = new Image(); im.loading = 'lazy'; im.alt = ''; im.referrerPolicy = 'no-referrer'; im.style.objectFit = 'contain';
+  if (t.logo) { var im = new Image(); im.alt = ''; im.referrerPolicy = 'no-referrer'; im.style.objectFit = 'contain';
     im.onload = function(){ ico.textContent = ''; ico.appendChild(im); }; im.src = t.logo; }
   b.appendChild(ico);
   var x = document.createElement('div'); x.className = 'testi';
