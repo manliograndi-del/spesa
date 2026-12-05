@@ -59,6 +59,8 @@ public class MainActivity extends Activity {
     String agente;
     /** server -> Referer da mandare (lo può dire anche la pagina con EtereApp.referer) */
     final Map<String, String> referer = new ConcurrentHashMap<>();
+    /** server -> User-Agent da mandare (alcune TV vogliono quello di un browser preciso) */
+    final Map<String, String> agenti = new ConcurrentHashMap<>();
 
     static final Pattern MEDIA = Pattern.compile("\\.(m3u8|m3u|ts|m4s|aac|mp3|mp4|m4a|key|vtt|webvtt|mpd)(\\?|$)", Pattern.CASE_INSENSITIVE);
     static final Pattern NON_TOCCARE = Pattern.compile("(^|\\.)(jsdelivr\\.net|unpkg\\.com|wsrv\\.nl|flagcdn\\.com|googleapis\\.com|gstatic\\.com|wikimedia\\.org|wikipedia\\.org|youtube\\.com|youtube-nocookie\\.com|ytimg\\.com|github\\.io|githubusercontent\\.com)$");
@@ -160,7 +162,10 @@ public class MainActivity extends Activity {
     /** Quello che la pagina può chiedere all'app */
     class Ponte {
         @JavascriptInterface public boolean tv() { return televisore; }
-        @JavascriptInterface public int versione() { return 1; }
+        @JavascriptInterface public int versione() { return 2; }
+        @JavascriptInterface public void agente(String server, String ua) {
+            if (server != null && ua != null && !ua.isEmpty()) agenti.put(server.toLowerCase(), ua);
+        }
         /** per i canali che vogliono sapere "da dove" si guarda */
         @JavascriptInterface public void referer(String server, String da) {
             if (server != null && da != null) referer.put(server.toLowerCase(), da);
@@ -229,15 +234,17 @@ public class MainActivity extends Activity {
             if (h.equals(CASA) || h.endsWith("." + CASA) || NON_TOCCARE.matcher(h).find()) return null;
             String url = u.toString();
             boolean media = MEDIA.matcher(u.getPath() == null ? "" : u.getPath()).find()
-                    || h.contains("mediapolis") || url.contains("m3u8") || "http".equals(s) || refererPer(h) != null;
+                    || h.contains("mediapolis") || url.contains("m3u8") || "http".equals(s) || refererPer(h) != null || per(agenti, h) != null;
             if (!media) return null;
             try { return chiedi(url, r.getRequestHeaders()); }
             catch (Exception e) { return risposta(502, "Bad Gateway", "text/plain", new ByteArrayInputStream(new byte[0]), null); }
         }
     }
 
-    String refererPer(String host) {
-        for (Map.Entry<String, String> e : referer.entrySet())
+    String refererPer(String host) { return per(referer, host); }
+
+    static String per(Map<String, String> mappa, String host) {
+        for (Map.Entry<String, String> e : mappa.entrySet())
             if (host.equals(e.getKey()) || host.endsWith("." + e.getKey())) return e.getValue();
         return null;
     }
@@ -253,7 +260,8 @@ public class MainActivity extends Activity {
             c.setInstanceFollowRedirects(false);
             c.setConnectTimeout(10000);
             c.setReadTimeout(20000);
-            c.setRequestProperty("User-Agent", agente);
+            String ua = per(agenti, u.getHost().toLowerCase());
+            c.setRequestProperty("User-Agent", ua != null ? ua : agente);
             String ref = refererPer(u.getHost().toLowerCase());
             if (ref != null) {
                 c.setRequestProperty("Referer", ref);
@@ -266,6 +274,9 @@ public class MainActivity extends Activity {
             int codice = c.getResponseCode();
             if (codice >= 300 && codice < 400 && c.getHeaderField("Location") != null) {
                 url = new URL(u, c.getHeaderField("Location")).toString();
+                String nh = new URL(url).getHost().toLowerCase(), vh = u.getHost().toLowerCase();
+                if (refererPer(vh) != null && refererPer(nh) == null) referer.put(nh, refererPer(vh));
+                if (per(agenti, vh) != null && per(agenti, nh) == null) agenti.put(nh, per(agenti, vh));
                 c.disconnect();
                 continue;
             }
@@ -291,6 +302,17 @@ public class MainActivity extends Activity {
             }
             if (testo.startsWith("#EXTM3U")) {
                 testo = assoluti(testo, url);
+                // i pezzi del video possono stare su altri server: hanno bisogno degli stessi permessi
+                String h0 = new URL(url).getHost().toLowerCase();
+                String r0 = refererPer(h0), a0 = per(agenti, h0);
+                if (r0 != null || a0 != null) {
+                    Matcher m = Pattern.compile("https?://([^/:\"\\s]+)").matcher(testo);
+                    while (m.find()) {
+                        String hh = m.group(1).toLowerCase();
+                        if (r0 != null && refererPer(hh) == null) referer.put(hh, r0);
+                        if (a0 != null && per(agenti, hh) == null) agenti.put(hh, a0);
+                    }
+                }
                 return risposta(codice, "OK", "application/vnd.apple.mpegurl",
                         new ByteArrayInputStream(testo.getBytes(StandardCharsets.UTF_8)), extra);
             }
