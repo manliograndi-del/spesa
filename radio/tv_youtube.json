@@ -1,0 +1,223 @@
+{
+ "nota": "TV che trasmettono la diretta sul loro canale YouTube ufficiale (controllato il 2026-12-05 dal browser di Manlio: canale in diretta). canale = id del canale YouTube. Le voci con 'nome' non sono nell'archivio iptv-org (o sono segnate chiuse per errore) e vengono aggiunte così. embed=false: la TV vieta il player fuori da YouTube (Sky TG24), quindi resta col link al sito.",
+ "canali": {
+  "SkyTG24.it": {
+   "canale": "UCz6E3lF72mb6uoJ-mOlNo2A",
+   "embed": false,
+   "nome": "Sky TG24",
+   "sito": "https://tg24.sky.it/diretta",
+   "cat": [
+    "Notizie"
+   ],
+   "gruppo": "Sky Italia"
+  },
+  "EuronewsItaliano": {
+   "canale": "UC1mX9vuLOYf8fhaXS_KcDRg",
+   "nome": "Euronews Italiano",
+   "sito": "https://it.euronews.com/live",
+   "cat": [
+    "Notizie"
+   ],
+   "gruppo": "Euronews"
+  },
+  "VaticanNewsItaliano.va": {
+   "canale": "UCkwbN2a1L1H6P9rcA7FhAqg",
+   "nome": "Vatican News Italiano",
+   "sito": "https://www.vaticannews.va/it.html",
+   "cat": [
+    "Religiose",
+    "Notizie"
+   ],
+   "gruppo": "Vatican Media"
+  },
+  "CanaleItalia.it": {
+   "canale": "UCC9UQUh73ptVsYf-7sYmOtw"
+  },
+  "CronicaTV.ar": {
+   "canale": "UCT7KFGv6s2a-rh2Jq8ZdM1g"
+  },
+  "Argentina12.ar": {
+   "canale": "UC1bBjOZieJWHbsFA0LwjjJA"
+  },
+  "C5N.ar": {
+   "canale": "UCFgk2Q2mVO1BklRQhSv6p0w"
+  },
+  "LaNacionPlus.ar": {
+   "canale": "UCba3hpU7EFBSk817y9qZkiA"
+  },
+  "A24.ar": {
+   "canale": "UCR9120YBAqMfntqgRTKmkjQ"
+  },
+  "HRT4.hr": {
+   "canale": "UCSI1vb6CELskEFQpRceUj0g"
+  },
+  "SundomTV.fi": {
+   "canale": "UCyDiTtktwmrc20Bvs_G4pow"
+  },
+  "WorTV.fi": {
+   "canale": "UCQ36NJ8-XNhBDvSSsh8gS2Q"
+  },
+  "Franceinfo.fr": {
+   "canale": "UCO6K_kkdP-lnSCiO3tPx7WA"
+  },
+  "EuronewsFrench.fr": {
+   "canale": "UCW2QcKZiU8aUGg4yxCIditg"
+  },
+  "FranceInter.fr": {
+   "canale": "UCJldRgT_D7Am-ErRHQZ90uw"
+  },
+  "EuronewsGerman.fr": {
+   "canale": "UCACdxU3VrJIJc7ujxtHWs1w"
+  },
+  "EuronewsGreek.fr": {
+   "canale": "UC8HJZNfDPoySgW9DN3YGNaA"
+  },
+  "KNR1.gl": {
+   "canale": "UCIjOAtv53RHerlfl98fZmcQ"
+  },
+  "DDIndia.in": {
+   "canale": "UCGDQNvybfDDeGTf4GtigXaw"
+  },
+  "DDBharati.in": {
+   "canale": "UCIAnlTV3O9NYWMI-DwYZaWg"
+  },
+  "DDKisan.in": {
+   "canale": "UCnDfmcUyhgJp6xC1LmBLfUg"
+  },
+  "DDUrdu.in": {
+   "canale": "UCu9Fj9QRAg26ZY9DhF8HSrQ"
+  },
+  "TRMh24.it": {
+   "canale": "UCWxP-YJ_4OVmcKuwzmhW42Q"
+  },
+  "EuronewsItalian.fr": {
+   "canale": "UC1mX9vuLOYf8fhaXS_KcDRg"
+  },
+  "KBSWorld.kr": {
+   "canale": "UC5BMQOsAB8hKUyHu9KI6yig"
+  },
+  "AlltheKPop.kr": {
+   "canale": "UCPde4guD9yFBRzkxk2PatoA"
+  },
+  "EuronewsPortuguese.fr": {
+   "canale": "UCUmEPYxmnyQDeRUcFkslmQw"
+  },
+  "EuronewsRomania.ro": {
+   "canale": "UCbATDExtWstHnwWELZnXNZA"
+  },
+  "EuronewsRussian.fr": {
+   "canale": "UCFzJjgVicCtFxJ5B0P_ei8A"
+  },
+  "IB3.es": {
+   "canale": "UCff_CBVJDTHP4wOHPjP5BMg"
+  },
+  "CTV.tw": {
+   "canale": "UCmH4q-YjeazayYCVHHkGAMA"
+  },
+  "CNBC.us": {
+   "canale": "UCvJJ_dzjViJCoLf5uKUTwoA"
+  },
+  "EuronewsEnglish.fr": {
+   "canale": "UCSrZ3UV4jOidv8ppoVuvW9Q"
+  },
+  "ABCNews.au": {
+   "canale": "UCVgO39Bk5sMo66-6o6Spn6Q"
+  },
+  "EuronewsSpanish.fr": {
+   "canale": "UCyoGb3SMlTlB8CLGVH4c8Rw"
+  },
+  "AlMashhad.ae": {
+   "canale": "UCWnBTuzUUDpKhJPGuDQMynA"
+  },
+  "EuronewsAlbania.al": {
+   "canale": "UChR-A__NS_C5kHDWj3PeAhw"
+  },
+  "PlusPerfil.ar": {
+   "canale": "UCl6L85YuyK4rVn5NI--dHUw"
+  },
+  "ElOnce.ar": {
+   "canale": "UCWzsoIEZLGLinhYrm66VD4Q"
+  },
+  "oe24TV.at": {
+   "canale": "UCyQpfuhftLvrmjxgEzVH78Q"
+  },
+  "ATNNews.bd": {
+   "canale": "UCKlhfq1ILoAFav7iw5iCnfA"
+  },
+  "Channel24.bd": {
+   "canale": "UCHLqIOMPk20w-6cFgkA90jw"
+  },
+  "DBCNews.bd": {
+   "canale": "UCUvXoiDEKI8VZJrr58g4VAw"
+  },
+  "EkattorTV.bd": {
+   "canale": "UCtqvtAVmad5zywaziN6CbfA"
+  },
+  "JamunaTV.bd": {
+   "canale": "UCN6sm8iHiPd0cnoUardDAnw"
+  },
+  "TheWeatherNetwork.ca": {
+   "canale": "UClQK9j4uUAnrZamq1_FhtcQ"
+  },
+  "CanalCHVNoticias.cl": {
+   "canale": "UCRsUoZYC1ULUspipMRnMhwg"
+  },
+  "ElTiempoTV.co": {
+   "canale": "UCe5-b0fCK3eQCpwS6MT0aNw"
+  },
+  "NoticiasRCN.co": {
+   "canale": "UCnr6pbeXJmkNQJ9PSYle7QQ"
+  },
+  "VouliTV.cy": {
+   "canale": "UCTavd0nZXGqRDQztITQtmKA"
+  },
+  "DDNews.in": {
+   "canale": "UCKwucPzHZ7zCUIf7If-Wo1g"
+  },
+  "RepublicBharat.in": {
+   "canale": "UC7wXt18f2iA3EDXeqAVuKng"
+  },
+  "ChannelsTV.ng": {
+   "canale": "UCEXGDNclvmg6RW0vipJYsTQ"
+  },
+  "TVCNews.ng": {
+   "canale": "UCgp4A6I8LCWrhUzn-5SbKvA"
+  },
+  "TTVNews.tw": {
+   "canale": "UC8ROUUjHzEQm-ndb69CX8Ww"
+  },
+  "Channels24.ng": {
+   "canale": "UCEXGDNclvmg6RW0vipJYsTQ"
+  },
+  "TN.ar": {
+   "canale": "UCj6PcyLvpnIRT_2W_mwa9Aw"
+  },
+  "AsianetNews.in": {
+   "canale": "UCf8w5m0YsRa8MHQ5bwSGmbw"
+  },
+  "ZeeNews.in": {
+   "canale": "UCIvaYmXn910QMdemBG3v1pQ"
+  },
+  "News24.in": {
+   "canale": "UCuzS3rPQAYqHcLWqOFuY0pw"
+  },
+  "WION.in": {
+   "canale": "UC_gUM8rL-Lrg6O3adPW9K1g"
+  },
+  "NTVKenya.ke": {
+   "canale": "UCqBJ47FjJcl61fmSbcadAVg"
+  },
+  "AfricanewsEnglish.fr": {
+   "canale": "UC1_E8NeF5QHY2dtdLRBCCLA"
+  },
+  "France24.fr": {
+   "canale": "UCCCPCZNChQdGa9EkATeye4g"
+  },
+  "ABCTVParaguay.py": {
+   "canale": "UCEklbFbPoMaV1ciEb-0mAxg"
+  },
+  "TelevisionPublica.ar": {
+   "canale": "UCs231K71Bnu5295_x0MB5Pg"
+  }
+ }
+}
