@@ -1,7 +1,7 @@
 # I canali nazionali principali di ogni paese, quelli che la gente guarda ogni giorno.
 # Una riga per paese: codice: canale; canale; ...  (in ordine di importanza; "a|b" = nomi alternativi)
 # Scritto a mano da Claude per Etere (2026-12-05), da rivedere paese per paese.
-IT: Rai 1; Rai 2; Rai 3; Rete 4; Canale 5; Italia 1; LA7; TV8; Nove; 20|Venti; Rai 4; Iris; Rai 5; Rai Movie; Rai Premium; Cielo; Twentyseven|27 Twentyseven; TV2000; LA7 Cinema|LA7d; Real Time; Cine34; Focus; Rai Storia; Giallo; Top Crime; Rai News 24; TGCom24; Sky TG24; Rai Sport; Rai Yoyo; Rai Gulp; Boing; DMAX; Italia 2; K2; Frisbee; Super!; Mediaset Extra; La5; Food Network; HGTV; Motor Trend; Rai Scuola; Rai Italia
+IT: Rai 1; Rai 2; Rai 3; Rete 4; Canale 5; Italia 1; LA7; TV8; Nove; 20|Venti; Rai 4; Iris; Rai 5; Rai Movie; Rai Premium; Cielo; Twentyseven|27 Twentyseven; TV2000; LA7 Cinema|LA7d; Real Time; Cine34; Focus; Rai Storia; Giallo; Top Crime; Rai News 24; TGCom24; Sky TG24; Rai Sport; Rai Yoyo; Rai Gulp; Boing; DMAX; Italia 2; K2; Frisbee; Super!; La5; Food Network; HGTV; Motor Trend; Rai Scuola; Rai Italia
 SM: San Marino RTV|San Marino TV; San Marino RTV Sport
 VA: Vatican Media|Vatican News
 CH: SRF 1; SRF zwei; SRF info; RTS 1|RTS Un; RTS 2|RTS Deux; RSI LA 1|RSI La 1; RSI LA 2|RSI La 2; 3+; 4+; 5+; TeleZüri; Blue News|blue Zoom; Léman Bleu
