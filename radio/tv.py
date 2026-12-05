@@ -183,6 +183,10 @@ def main():
             if u not in [f[0] for f in flussi.get(cid, [])]:
                 flussi.setdefault(cid, []).append((u, False, False, ""))
 
+    # flussi ufficiali trovati a mano (tv_mano.json), prima di quelli degli elenchi
+    for cid, urls in carica("tv_mano.json").get("flussi", {}).items():
+        flussi[cid] = [(u, False, False, "") for u in urls] + [f for f in flussi.get(cid, []) if f[0] not in urls]
+
     if "--prove" in sys.argv:
         cand = sorted({f[0] for c in canali for f in flussi.get(c["id"], [])})
         json.dump(cand, open(os.path.join(CACHE, "candidati.json"), "w"))

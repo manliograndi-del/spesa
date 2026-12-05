@@ -1,0 +1,26 @@
+{
+ "nota": "Flussi ufficiali trovati a mano (sito dell'emittente), provati dal browser di Manlio su spesato.it. Si aggiungono a quelli degli elenchi pubblici.",
+ "flussi": {
+  "Rete4.it": [
+   "https://live02-seg.msf.cdn.mediaset.net/live/ch-r4/r4-clr.isml/index.m3u8"
+  ],
+  "Italia1.it": [
+   "https://live02-seg.msf.cdn.mediaset.net/live/ch-i1/i1-clr.isml/index.m3u8"
+  ],
+  "TGCom24.it": [
+   "https://live02-seg.msf.cdn.mediaset.net/live/ch-kf/kf-clr.isml/index.m3u8"
+  ],
+  "TopCrime.it": [
+   "https://live02-seg.msf.cdn.mediaset.net/live/ch-lt/lt-clr.isml/index.m3u8"
+  ],
+  "La5.it": [
+   "https://live02-seg.msf.cdn.mediaset.net/live/ch-ka/ka-clr.isml/index.m3u8"
+  ],
+  "Twentyseven.it": [
+   "https://live02-seg.msf.cdn.mediaset.net/live/ch-ts/ts-clr.isml/index.m3u8"
+  ],
+  "Cartoonito.it": [
+   "https://live02-seg.msf.cdn.mediaset.net/live/ch-la/la-clr.isml/index.m3u8"
+  ]
+ }
+}
