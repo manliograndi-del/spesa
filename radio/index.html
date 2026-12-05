@@ -292,7 +292,7 @@ a.gettone:hover{background:rgba(255,181,71,.16);color:var(--testo)}
 .tvf-video .msg a{color:var(--ambra);font-weight:700}
 .tvf.piccola{width:min(380px,calc(100vw - 24px))}
 @media (max-width:720px){.tvf{top:70px}
-  body:not(.radio-scelta) #player, .strumenti, .piede.corto, .brano, .brano-piu, .schede{display:none!important}
+  .strumenti, .piede.corto, .brano, .brano-piu, .schede{display:none!important}
   #globo{top:calc(54px + env(safe-area-inset-top));bottom:62dvh;height:auto}
   .mirino{top:calc(27px + env(safe-area-inset-top)/2 + 19dvh)}
   .pannello{height:62dvh}
@@ -320,6 +320,10 @@ a.gettone:hover{background:rgba(255,181,71,.16);color:var(--testo)}
 .piede.corto{padding-top:6px;padding-bottom:6px}.piede.corto details{display:inline}.piede.corto summary{display:inline;cursor:pointer;text-decoration:underline}.piede.corto details[open]{display:block;margin-top:4px}
 .salti{display:flex;gap:8px;margin:0 0 6px;padding:4px 6px 6px;position:sticky;top:0;z-index:2;background:rgb(14,19,33);box-shadow:0 6px 10px -6px rgba(0,0,0,.6)}.salto{height:32px;padding:0 14px;border-radius:999px;border:1px solid var(--bordo-forte);font-size:13px;font-weight:700;color:var(--testo)}
 .tocca-audio{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 20px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font-weight:800;font-size:16px;border:1px solid rgba(255,255,255,.35);z-index:3}
+body:not(.radio-scelta) #player{display:none!important}
+.sintonia{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#05070d;color:var(--tenue);font-weight:700;z-index:2;pointer-events:none}
+.sintonia .tvf-logo.grande{width:84px;height:84px;border-radius:18px;font-size:26px;animation:respiro 1.6s ease-in-out infinite}
+@keyframes respiro{50%{opacity:.55;transform:scale(.94)}}
 .gruppo-tv .freccia{margin-left:auto;opacity:.7;font-size:14px}.gruppo-dentro{margin-left:10px;border-left:2px solid rgba(255,255,255,.08)}
 .sezione.piccola-sez{font-size:10px;letter-spacing:.06em;opacity:.8}
 .sezione{margin:10px 6px 4px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--tenue)}
@@ -837,7 +841,7 @@ function ascolta(s){
   preparaRadio(s);
   if (hls) { hls.destroy(); hls = null; }
   audio.dataset.attesa = '1';
-  stato('Mi sintonizzo…');
+  stato('Sintonizzando…');
   // hls.js anche dove il browser saprebbe fare da sé: solo così leggiamo i titoli (tag ID3)
   if ((s.hls || /\.m3u8(\?|$)/i.test(s.url)) && window.Hls && Hls.isSupported()) {
     hls = new Hls({enableWorker: true});
@@ -869,7 +873,7 @@ $('gioca').onclick = function(){
   if (audio.paused) {
     if (!audio.getAttribute('src') && !hls) { ascolta(attuale); return; }
     if (!hls) { audio.src = attuale.url; } // riprende la diretta, non il buffer vecchio
-    stato('Mi sintonizzo…'); audio.dataset.attesa = '1';
+    stato('Sintonizzando…'); audio.dataset.attesa = '1';
     audio.play().catch(function(){ guasto(); });
   } else audio.pause();
 };
@@ -1540,6 +1544,13 @@ function disegnaTV(){
   el.appendChild(frag); el.scrollTop = 0;
 }
 var tvMuta = null;
+function sintonia(t, el){
+  var d = document.createElement('div'); d.className = 'sintonia';
+  d.innerHTML = '<div class="tvf-logo grande"></div><span>Sintonizzando…</span>';
+  logoTV(d.firstChild, t); $('tvf-video').appendChild(d);
+  var via = function(){ if (d.parentNode) d.remove(); };
+  if (el.tagName === 'IFRAME') el.addEventListener('load', function(){ setTimeout(via, 1500); }); else el.addEventListener('playing', via);
+}
 function daiAudio(){ var v = tvMuta; if (!v) return; tvMuta = null; v.muted = false; var p = v.play(); if (p && p.catch) p.catch(function(){}); var bm = document.querySelector('.tocca-audio'); if (bm) bm.remove(); }
 function spegniTV(){
   tvMuta = null;
@@ -1568,11 +1579,11 @@ function guardaTV(t, muta){
     var f = document.createElement('iframe');
     f.src = 'https://www.youtube.com/embed/live_stream?channel=' + encodeURIComponent(t.dove) + '&autoplay=1&rel=0';
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = t.nome;
-    $('tvf-video').appendChild(f); return;
+    $('tvf-video').appendChild(f); sintonia(t, f); return;
   }
   var v = document.createElement('video');
   v.controls = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', '');
-  $('tvf-video').appendChild(v);
+  $('tvf-video').appendChild(v); sintonia(t, v);
   if (muta) {
     // i browser non lasciano partire l'audio da solo: si parte muti e al primo tocco si sente
     v.muted = true; tvMuta = v;
