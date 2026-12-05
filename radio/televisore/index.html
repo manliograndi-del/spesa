@@ -231,6 +231,12 @@ function mostraPaese(){
     fetch('../tv/' + (cc === 'GB' ? 'UK' : cc) + '.json').then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(lista){
       if (n !== richiesta) return;
       tvs = lista.filter(function(t){ return t.caso === 'diretta'; });
+      // nell'app Etere per Android si vedono anche i canali che un sito non può mostrare (Rai, Cuba...)
+      var extra = (perApp && perApp[cc]) || [];
+      if (extra.length) {
+        var nomi = extra.map(function(t){ return t.nome.toLowerCase(); });
+        tvs = extra.concat(tvs.filter(function(t){ return nomi.indexOf(t.nome.toLowerCase()) < 0; }));
+      }
       disegnaTV(); fuoco();
     }).catch(function(){ if (n === richiesta) { tvs = []; disegnaTV(); fuoco(); } });
   }, 200);
@@ -273,6 +279,7 @@ function guarda(i){
   $('video').appendChild(v);
   messaggio('Sintonizzando…', t.nome);
   v.addEventListener('playing', function(){ $('msg').classList.remove('si'); });
+  if (t.referer && window.EtereApp) try { EtereApp.referer(new URL(t.dove).hostname, t.referer); } catch (e) {}
   var guasto = function(){ if (tvOra === i) { if (hlsT) { hlsT.destroy(); hlsT = null; } messaggio('Questo canale ora non risponde', 'Prova il canale successivo con ▼, oppure premi Indietro per tornare all\'elenco.'); } };
   if (window.Hls && Hls.isSupported()) {
     hlsT = new Hls({enableWorker: true}); hlsT.on(Hls.Events.ERROR, function(e, d){ if (d.fatal) guasto(); });
@@ -326,8 +333,13 @@ document.addEventListener('keydown', function(e){
 }, true);
 
 /* ---------- avvio ---------- */
-fetch('dati.json').then(function(r){ return r.json(); }).then(function(d){
+var perApp = null;
+var datiPronti = fetch('dati.json').then(function(r){ return r.json(); });
+if (window.EtereApp) datiPronti = Promise.all([datiPronti, fetch('../tv_app.json').then(function(r){ return r.json(); }).catch(function(){ return null; })])
+  .then(function(x){ perApp = x[1]; return x[0]; });
+datiPronti.then(function(d){
   dati = d.paesi;
+  if (perApp) Object.keys(perApp).forEach(function(c){ if (dati[c] && Array.isArray(perApp[c])) dati[c].tv += perApp[c].length; });
   // solo i paesi con canali che si vedono direttamente; prima il paese di chi guarda, poi i più conosciuti
   var mio = (navigator.language || 'it-IT').split('-')[1] || 'IT';
   if (!dati[mio] || !dati[mio].tv) mio = 'IT';
@@ -338,7 +350,7 @@ fetch('dati.json').then(function(r){ return r.json(); }).then(function(d){
   if (globo) globo.pointOfView({lat: dati[paesi[iPaese]].lat, lng: dati[paesi[iPaese]].lng, altitude: 1.6}, 0);
   $('carica').classList.add('via');
 }).catch(function(){ $('carica').querySelector('span').textContent = 'Non riesco a caricare i dati. Riprova tra poco.'; });
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js').catch(function(){});
+if ('serviceWorker' in navigator && !window.EtereApp) navigator.serviceWorker.register('../sw.js').catch(function(){});
 </script>
 </body>
 </html>

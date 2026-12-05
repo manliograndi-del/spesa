@@ -1,0 +1,142 @@
+{
+ "nota": "Canali che si vedono solo dentro l'app Etere (Android): server che non permettono altri siti, vogliono un Referer o sono http. Le pagine li mostrano solo se c'è window.EtereApp.",
+ "IT": [
+  {
+   "id": "Rai1.it",
+   "nome": "Rai 1",
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Rai_1_-_Logo_2016.svg/960px-Rai_1_-_Logo_2016.svg.png",
+   "cat": [],
+   "sito": "https://www.rai.it/rai1/",
+   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803"
+  },
+  {
+   "id": "Rai2.it",
+   "nome": "Rai 2",
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Rai_2_-_Logo_2016.svg/960px-Rai_2_-_Logo_2016.svg.png",
+   "cat": [],
+   "sito": "https://www.rai.it/rai2/",
+   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718"
+  },
+  {
+   "id": "Rai3.it",
+   "nome": "Rai 3",
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Rai_3_-_Logo_2016.svg/960px-Rai_3_-_Logo_2016.svg.png",
+   "cat": [],
+   "sito": "https://www.rai.it/rai3/",
+   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308709"
+  },
+  {
+   "id": "RaiNews24.it",
+   "nome": "Rai News 24",
+   "logo": "https://i.imgur.com/n2u57y3.png",
+   "cat": [
+    "Notizie"
+   ],
+   "sito": "https://www.rainews.it/",
+   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=1"
+  },
+  {
+   "id": "Rai4.it",
+   "nome": "Rai 4",
+   "logo": "https://i.imgur.com/sEY21rg.png",
+   "cat": [],
+   "sito": "https://www.rai.it/rai4/",
+   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746966"
+  },
+  {
+   "id": "Rai5.it",
+   "nome": "Rai 5",
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Rai_5_-_Logo_2017.svg/960px-Rai_5_-_Logo_2017.svg.png",
+   "cat": [],
+   "sito": "http://www.rai.it/rai5/",
+   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=395276"
+  },
+  {
+   "id": "RaiMovie.it",
+   "nome": "Rai Movie",
+   "logo": "https://i.imgur.com/0FjxXU9.png",
+   "cat": [
+    "Cinema e serie"
+   ],
+   "sito": "http://www.rai.it/raimovie/",
+   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=747002"
+  },
+  {
+   "id": "RaiPremium.it",
+   "nome": "Rai Premium",
+   "logo": "https://i.imgur.com/40g5Urz.png",
+   "cat": [],
+   "sito": "http://www.rai.it/raipremium/",
+   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746992"
+  },
+  {
+   "id": "RaiStoria.it",
+   "nome": "Rai Storia",
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Rai_Storia_-_Logo_2017.svg/960px-Rai_Storia_-_Logo_2017.svg.png",
+   "cat": [],
+   "sito": "http://www.rai.it/raistoria/",
+   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746990"
+  },
+  {
+   "id": "RaiYoyo.it",
+   "nome": "Rai Yoyo",
+   "logo": "https://i.imgur.com/9gCxiDy.png",
+   "cat": [
+    "Bambini"
+   ],
+   "sito": "http://www.raiyoyo.rai.it/",
+   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746899"
+  },
+  {
+   "id": "RaiGulp.it",
+   "nome": "Rai Gulp",
+   "logo": "https://i.imgur.com/irAhPJM.png",
+   "cat": [],
+   "sito": "http://www.raigulp.rai.it/",
+   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746953"
+  },
+  {
+   "id": "Rai Scuola",
+   "nome": "Rai Scuola",
+   "logo": null,
+   "cat": [],
+   "sito": null,
+   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=747011"
+  }
+ ],
+ "CU": [
+  {
+   "id": "Cubavision.cu",
+   "nome": "Cubavision",
+   "logo": "https://i.imgur.com/ki9ipMU.png",
+   "cat": [
+    "Generaliste"
+   ],
+   "sito": "https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/cubavision",
+   "dove": "https://cdn.teveo.cu/live/video/A36pWmuWvZBQskuZ/ngrp:9KJTMRBAm2BbnsYK.stream/playlist.m3u8",
+   "referer": "https://teveo.cu/"
+  },
+  {
+   "id": "CanalCaribe.cu",
+   "nome": "Canal Caribe",
+   "logo": "https://i.imgur.com/CV5Rz35.png",
+   "cat": [
+    "Notizie"
+   ],
+   "sito": "https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/caribe",
+   "dove": "https://cdn.teveo.cu/live/video/A36pWmuWvZBQskuZ/ngrp:CKZ3s6Wuv4gDjndG.stream/playlist.m3u8",
+   "referer": "https://teveo.cu/"
+  },
+  {
+   "id": "CubavisionInternacional.cu",
+   "nome": "Cubavision Internacional",
+   "logo": "https://i.imgur.com/0ZHm9f6.png",
+   "cat": [
+    "Generaliste"
+   ],
+   "sito": "https://www.cvi.icrt.cu/",
+   "dove": "https://cdn.teveo.cu/live/video/A36pWmuWvZBQskuZ/ngrp:gppfydfzpSUn9Udy.stream/playlist.m3u8",
+   "referer": "https://teveo.cu/"
+  }
+ ]
+}
