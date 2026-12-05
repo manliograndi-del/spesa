@@ -9,7 +9,7 @@ def vedi(h):
         return {"canale": g(r'"externalId":"(UC[\w-]{22})"') or g(r'"channelId":"(UC[\w-]{22})"'),
                 "nome": g(r'"ownerChannelName":"([^"]+)"') or g(r'<meta property="og:title" content="([^"]+)"'),
                 "live": '"isLiveNow":true' in s or '"isLive":true' in s, "titolo": g(r'"title":"([^"]{3,120})"'),
-                "video": g(r'"videoId":"([\w-]{11})"'), "verificato": "BADGE_STYLE_TYPE_VERIFIED" in s or "CHECK_CIRCLE_THICK" in s}
+                "video": g(r'"videoId":"([\w-]{11})"'), "embed": '"playableInEmbed":true' in s, "lingua": g(r'"defaultAudioLanguage":"([^"]+)"') or g(r'<html[^>]* lang="([^"]+)"'), "verificato": "BADGE_STYLE_TYPE_VERIFIED" in s or "CHECK_CIRCLE_THICK" in s}
     except Exception as e:
         return {"errore": str(e)[:100]}
 H = json.load(open("handles.json"))
