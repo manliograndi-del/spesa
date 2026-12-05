@@ -7,7 +7,7 @@
    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Rai_1_-_Logo_2016.svg/960px-Rai_1_-_Logo_2016.svg.png",
    "cat": [],
    "sito": "https://www.rai.it/rai1/",
-   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803"
+   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7&forceUserAgent=rainet/4.0.5"
   },
   {
    "id": "Rai2.it",
@@ -15,7 +15,7 @@
    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Rai_2_-_Logo_2016.svg/960px-Rai_2_-_Logo_2016.svg.png",
    "cat": [],
    "sito": "https://www.rai.it/rai2/",
-   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718"
+   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7&forceUserAgent=rainet/4.0.5"
   },
   {
    "id": "Rai3.it",
@@ -23,7 +23,7 @@
    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Rai_3_-_Logo_2016.svg/960px-Rai_3_-_Logo_2016.svg.png",
    "cat": [],
    "sito": "https://www.rai.it/rai3/",
-   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308709"
+   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308709&output=7&forceUserAgent=rainet/4.0.5"
   },
   {
    "id": "RaiNews24.it",
@@ -33,7 +33,7 @@
     "Notizie"
    ],
    "sito": "https://www.rainews.it/",
-   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=1"
+   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=1&output=7&forceUserAgent=rainet/4.0.5"
   },
   {
    "id": "Rai4.it",
@@ -41,7 +41,7 @@
    "logo": "https://i.imgur.com/sEY21rg.png",
    "cat": [],
    "sito": "https://www.rai.it/rai4/",
-   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746966"
+   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746966&output=7&forceUserAgent=rainet/4.0.5"
   },
   {
    "id": "Rai5.it",
@@ -49,7 +49,7 @@
    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Rai_5_-_Logo_2017.svg/960px-Rai_5_-_Logo_2017.svg.png",
    "cat": [],
    "sito": "http://www.rai.it/rai5/",
-   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=395276"
+   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=395276&output=7&forceUserAgent=rainet/4.0.5"
   },
   {
    "id": "RaiMovie.it",
@@ -59,7 +59,7 @@
     "Cinema e serie"
    ],
    "sito": "http://www.rai.it/raimovie/",
-   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=747002"
+   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=747002&output=7&forceUserAgent=rainet/4.0.5"
   },
   {
    "id": "RaiPremium.it",
@@ -67,7 +67,7 @@
    "logo": "https://i.imgur.com/40g5Urz.png",
    "cat": [],
    "sito": "http://www.rai.it/raipremium/",
-   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746992"
+   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746992&output=7&forceUserAgent=rainet/4.0.5"
   },
   {
    "id": "RaiStoria.it",
@@ -75,7 +75,7 @@
    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Rai_Storia_-_Logo_2017.svg/960px-Rai_Storia_-_Logo_2017.svg.png",
    "cat": [],
    "sito": "http://www.rai.it/raistoria/",
-   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746990"
+   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746990&output=7&forceUserAgent=rainet/4.0.5"
   },
   {
    "id": "RaiYoyo.it",
@@ -85,7 +85,7 @@
     "Bambini"
    ],
    "sito": "http://www.raiyoyo.rai.it/",
-   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746899"
+   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746899&output=7&forceUserAgent=rainet/4.0.5"
   },
   {
    "id": "RaiGulp.it",
@@ -93,7 +93,7 @@
    "logo": "https://i.imgur.com/irAhPJM.png",
    "cat": [],
    "sito": "http://www.raigulp.rai.it/",
-   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746953"
+   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746953&output=7&forceUserAgent=rainet/4.0.5"
   },
   {
    "id": "Rai Scuola",
@@ -101,7 +101,7 @@
    "logo": null,
    "cat": [],
    "sito": null,
-   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=747011"
+   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=747011&output=7&forceUserAgent=rainet/4.0.5"
   }
  ],
  "CU": [
