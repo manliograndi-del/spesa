@@ -61,6 +61,11 @@ public class MainActivity extends Activity {
     final Map<String, String> referer = new ConcurrentHashMap<>();
     /** server -> User-Agent da mandare (alcune TV vogliono quello di un browser preciso) */
     final Map<String, String> agenti = new ConcurrentHashMap<>();
+    /** le ultime richieste di flussi, per capire perché un canale non parte */
+    final java.util.ArrayDeque<String> diario = new java.util.ArrayDeque<>();
+    void annota(String riga) {
+        synchronized (diario) { diario.addLast(riga); while (diario.size() > 12) diario.removeFirst(); }
+    }
 
     static final Pattern MEDIA = Pattern.compile("\\.(m3u8|m3u|ts|m4s|aac|mp3|mp4|m4a|key|vtt|webvtt|mpd)(\\?|$)", Pattern.CASE_INSENSITIVE);
     static final Pattern NON_TOCCARE = Pattern.compile("(^|\\.)(jsdelivr\\.net|unpkg\\.com|wsrv\\.nl|flagcdn\\.com|googleapis\\.com|gstatic\\.com|wikimedia\\.org|wikipedia\\.org|youtube\\.com|youtube-nocookie\\.com|ytimg\\.com|github\\.io|githubusercontent\\.com)$");
@@ -162,7 +167,10 @@ public class MainActivity extends Activity {
     /** Quello che la pagina può chiedere all'app */
     class Ponte {
         @JavascriptInterface public boolean tv() { return televisore; }
-        @JavascriptInterface public int versione() { return 2; }
+        @JavascriptInterface public int versione() { return 3; }
+        @JavascriptInterface public String diario() {
+            synchronized (diario) { return String.join("\n", diario); }
+        }
         @JavascriptInterface public void agente(String server, String ua) {
             if (server != null && ua != null && !ua.isEmpty()) agenti.put(server.toLowerCase(), ua);
         }
@@ -237,7 +245,7 @@ public class MainActivity extends Activity {
                     || h.contains("mediapolis") || url.contains("m3u8") || "http".equals(s) || refererPer(h) != null || per(agenti, h) != null;
             if (!media) return null;
             try { return chiedi(url, r.getRequestHeaders()); }
-            catch (Exception e) { return risposta(502, "Bad Gateway", "text/plain", new ByteArrayInputStream(new byte[0]), null); }
+            catch (Exception e) { annota("ERRORE " + e.getClass().getSimpleName() + ": " + e.getMessage() + " " + url); return risposta(502, "Bad Gateway", "text/plain", new ByteArrayInputStream(new byte[0]), null); }
         }
     }
 
@@ -284,6 +292,7 @@ public class MainActivity extends Activity {
         }
         int codice = c.getResponseCode();
         String tipo = c.getContentType() == null ? "application/octet-stream" : c.getContentType();
+        annota(codice + " " + tipo.split(";")[0] + " " + (url.length() > 110 ? url.substring(0, 110) + "…" : url));
         InputStream in = codice >= 400 ? c.getErrorStream() : c.getInputStream();
         if (in == null) in = new ByteArrayInputStream(new byte[0]);
         Map<String, String> extra = new HashMap<>();
@@ -316,6 +325,7 @@ public class MainActivity extends Activity {
                 return risposta(codice, "OK", "application/vnd.apple.mpegurl",
                         new ByteArrayInputStream(testo.getBytes(StandardCharsets.UTF_8)), extra);
             }
+            annota("testo: " + testo.substring(0, Math.min(160, testo.length())).replace("\n", " "));
             in = new ByteArrayInputStream(testo.getBytes(StandardCharsets.UTF_8));
         } else if (cl != null) extra.put("Content-Length", cl);
         final HttpURLConnection fine = c;
