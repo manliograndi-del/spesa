@@ -12,5 +12,14 @@ def vedi(h):
                 "video": g(r'"videoId":"([\w-]{11})"'), "embed": '"playableInEmbed":true' in s, "lingua": g(r'"defaultAudioLanguage":"([^"]+)"') or g(r'<html[^>]* lang="([^"]+)"'), "verificato": "BADGE_STYLE_TYPE_VERIFIED" in s or "CHECK_CIRCLE_THICK" in s}
     except Exception as e:
         return {"errore": str(e)[:100]}
+def oembed(v):
+    try:
+        urllib.request.urlopen(urllib.request.Request("https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=" + v, headers={"User-Agent": UA}), timeout=15).read()
+        return True
+    except Exception as e:
+        return str(e)[:40]
 H = json.load(open("handles.json"))
-json.dump({h: vedi(h) for h in H}, open("esito_yt.json", "w"), indent=1, ensure_ascii=False)
+R = {h: vedi(h) for h in H}
+for r in R.values():
+    if r.get("video"): r["oembed"] = oembed(r["video"])
+json.dump(R, open("esito_yt.json", "w"), indent=1, ensure_ascii=False)
