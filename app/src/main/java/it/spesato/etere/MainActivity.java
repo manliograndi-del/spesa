@@ -1,0 +1,333 @@
+package it.spesato.etere;
+
+import android.app.Activity;
+import android.app.UiModeManager;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.res.Configuration;
+import android.graphics.Color;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
+
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.FilterInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+/**
+ * Etere per Android (telefono e televisore).
+ * Apre il sito spesato.it/radio dentro l'app. In più:
+ *  - il tasto Indietro torna davvero indietro nelle pagine di Etere;
+ *  - i flussi video e audio passano dall'app, che li chiede lei ai server:
+ *    così si vedono anche i canali che un sito non può mostrare
+ *    (server che non permettono altri siti, flussi http, server che vogliono un "Referer").
+ */
+public class MainActivity extends Activity {
+    static final String SITO = "https://spesato.it/radio/";
+    static final String SITO_TV = "https://spesato.it/radio/televisore/";
+    static final String CASA = "spesato.it";
+
+    WebView web;
+    FrameLayout radice;
+    View schermoIntero;
+    WebChromeClient.CustomViewCallback chiudiSchermo;
+    boolean televisore;
+    String agente;
+    /** server -> Referer da mandare (lo può dire anche la pagina con EtereApp.referer) */
+    final Map<String, String> referer = new ConcurrentHashMap<>();
+
+    static final Pattern MEDIA = Pattern.compile("\\.(m3u8|m3u|ts|m4s|aac|mp3|mp4|m4a|key|vtt|webvtt|mpd)(\\?|$)", Pattern.CASE_INSENSITIVE);
+    static final Pattern NON_TOCCARE = Pattern.compile("(^|\\.)(jsdelivr\\.net|unpkg\\.com|wsrv\\.nl|flagcdn\\.com|googleapis\\.com|gstatic\\.com|wikimedia\\.org|wikipedia\\.org|youtube\\.com|youtube-nocookie\\.com|ytimg\\.com|github\\.io|githubusercontent\\.com)$");
+
+    @Override
+    protected void onCreate(Bundle stato) {
+        super.onCreate(stato);
+        UiModeManager ui = (UiModeManager) getSystemService(UI_MODE_SERVICE);
+        televisore = (ui != null && ui.getCurrentModeType() == Configuration.UI_MODE_TYPE_TELEVISION)
+                || !getPackageManager().hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN);
+        referer.put("teveo.cu", "https://teveo.cu/");
+
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        radice = new FrameLayout(this);
+        radice.setBackgroundColor(Color.BLACK);
+        web = new WebView(this);
+        radice.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        setContentView(radice);
+        if (televisore) nascondiBarre(true);
+
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setDatabaseEnabled(true);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
+        s.setLoadWithOverviewMode(true);
+        s.setUseWideViewPort(true);
+        s.setSupportZoom(false);
+        s.setUserAgentString(s.getUserAgentString() + " EtereApp/1" + (televisore ? " EtereTV" : ""));
+        agente = s.getUserAgentString().replace(" EtereApp/1", "").replace(" EtereTV", "");
+        web.setBackgroundColor(Color.parseColor("#0b0e17"));
+        web.addJavascriptInterface(new Ponte(), "EtereApp");
+        web.setWebViewClient(new Cliente());
+        web.setWebChromeClient(new Cromo());
+        if (televisore) web.requestFocus();
+
+        if (stato != null) web.restoreState(stato);
+        else web.loadUrl(indirizzoIniziale(getIntent()));
+    }
+
+    String indirizzoIniziale(Intent i) {
+        Uri u = i != null ? i.getData() : null;
+        if (u != null && CASA.equals(u.getHost())) return u.toString();
+        return televisore ? SITO_TV : SITO;
+    }
+
+    @Override
+    protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        if (i.getData() != null) web.loadUrl(indirizzoIniziale(i));
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle b) {
+        super.onSaveInstanceState(b);
+        web.saveState(b);
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (schermoIntero != null) { esciSchermoIntero(); return; }
+        if (web.canGoBack()) { web.goBack(); return; }
+        moveTaskToBack(true);
+    }
+
+    @Override
+    protected void onPause() { super.onPause(); web.onPause(); }
+
+    @Override
+    protected void onResume() { super.onResume(); web.onResume(); if (televisore || schermoIntero != null) nascondiBarre(true); }
+
+    void nascondiBarre(boolean via) {
+        Window w = getWindow();
+        if (Build.VERSION.SDK_INT >= 30) {
+            w.setDecorFitsSystemWindows(!via);
+            WindowInsetsController c = w.getInsetsController();
+            if (c == null) return;
+            if (via) {
+                c.hide(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
+                c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+            } else c.show(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
+        } else {
+            w.getDecorView().setSystemUiVisibility(via
+                    ? View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                      | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                    : 0);
+        }
+    }
+
+    void esciSchermoIntero() {
+        if (chiudiSchermo != null) chiudiSchermo.onCustomViewHidden();
+    }
+
+    /** Quello che la pagina può chiedere all'app */
+    class Ponte {
+        @JavascriptInterface public boolean tv() { return televisore; }
+        @JavascriptInterface public int versione() { return 1; }
+        /** per i canali che vogliono sapere "da dove" si guarda */
+        @JavascriptInterface public void referer(String server, String da) {
+            if (server != null && da != null) referer.put(server.toLowerCase(), da);
+        }
+    }
+
+    class Cromo extends WebChromeClient {
+        @Override
+        public void onShowCustomView(View v, CustomViewCallback cb) {
+            if (schermoIntero != null) { cb.onCustomViewHidden(); return; }
+            schermoIntero = v;
+            chiudiSchermo = cb;
+            radice.addView(v, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            web.setVisibility(View.INVISIBLE);
+            nascondiBarre(true);
+            v.requestFocus();
+        }
+
+        @Override
+        public void onHideCustomView() {
+            if (schermoIntero == null) return;
+            radice.removeView(schermoIntero);
+            schermoIntero = null;
+            chiudiSchermo = null;
+            web.setVisibility(View.VISIBLE);
+            if (!televisore) nascondiBarre(false);
+            web.requestFocus();
+        }
+
+        @Override
+        public android.graphics.Bitmap getDefaultVideoPoster() {
+            // niente icona grigia "play" prima che il video parta
+            return android.graphics.Bitmap.createBitmap(1, 1, android.graphics.Bitmap.Config.ARGB_8888);
+        }
+    }
+
+    class Cliente extends WebViewClient {
+        @Override
+        public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+            Uri u = r.getUrl();
+            String h = u.getHost() == null ? "" : u.getHost();
+            if (h.equals(CASA) || h.endsWith("." + CASA)) return false;
+            // gli altri siti (il sito della TV, YouTube...) si aprono fuori da Etere
+            try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception e) { /* nessuna app adatta */ }
+            return true;
+        }
+
+        @Override
+        public void onReceivedError(WebView v, WebResourceRequest r, android.webkit.WebResourceError e) {
+            if (!r.isForMainFrame()) return;
+            String torna = r.getUrl().toString().replace("'", "");
+            v.loadDataWithBaseURL(null,
+                    "<html><body style='background:#0b0e17;color:#eee;font-family:sans-serif;display:grid;place-items:center;height:90vh;text-align:center'>"
+                    + "<div><h2>Etere non riesce a collegarsi</h2><p>Controlla che internet funzioni.</p>"
+                    + "<button autofocus style='font-size:22px;padding:14px 30px;border-radius:30px;border:0;background:#e9c46a' "
+                    + "onclick=\"location.href='" + torna + "'\">Riprova</button></div></body></html>",
+                    "text/html", "utf-8", null);
+        }
+
+        @Override
+        public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+            if (!"GET".equalsIgnoreCase(r.getMethod()) || r.isForMainFrame()) return null;
+            Uri u = r.getUrl();
+            String h = u.getHost() == null ? "" : u.getHost().toLowerCase();
+            String s = u.getScheme() == null ? "" : u.getScheme();
+            if (h.equals(CASA) || h.endsWith("." + CASA) || NON_TOCCARE.matcher(h).find()) return null;
+            String url = u.toString();
+            boolean media = MEDIA.matcher(u.getPath() == null ? "" : u.getPath()).find()
+                    || h.contains("mediapolis") || url.contains("m3u8") || "http".equals(s) || refererPer(h) != null;
+            if (!media) return null;
+            try { return chiedi(url, r.getRequestHeaders()); }
+            catch (Exception e) { return risposta(502, "Bad Gateway", "text/plain", new ByteArrayInputStream(new byte[0]), null); }
+        }
+    }
+
+    String refererPer(String host) {
+        for (Map.Entry<String, String> e : referer.entrySet())
+            if (host.equals(e.getKey()) || host.endsWith("." + e.getKey())) return e.getValue();
+        return null;
+    }
+
+    /** chiede un flusso al server come farebbe un'app, e lo passa alla pagina */
+    WebResourceResponse chiedi(String url, Map<String, String> richiesta) throws IOException {
+        HttpURLConnection c = null;
+        for (int salti = 0; salti < 8; salti++) {
+            URL u = new URL(url);
+            c = (HttpURLConnection) u.openConnection();
+            c.setInstanceFollowRedirects(false);
+            c.setConnectTimeout(10000);
+            c.setReadTimeout(20000);
+            c.setRequestProperty("User-Agent", agente);
+            String ref = refererPer(u.getHost().toLowerCase());
+            if (ref != null) {
+                c.setRequestProperty("Referer", ref);
+                c.setRequestProperty("Origin", ref.replaceAll("/+$", ""));
+            }
+            if (richiesta != null) {
+                for (Map.Entry<String, String> e : richiesta.entrySet())
+                    if (e.getKey().equalsIgnoreCase("Range")) c.setRequestProperty("Range", e.getValue());
+            }
+            int codice = c.getResponseCode();
+            if (codice >= 300 && codice < 400 && c.getHeaderField("Location") != null) {
+                url = new URL(u, c.getHeaderField("Location")).toString();
+                c.disconnect();
+                continue;
+            }
+            break;
+        }
+        int codice = c.getResponseCode();
+        String tipo = c.getContentType() == null ? "application/octet-stream" : c.getContentType();
+        InputStream in = codice >= 400 ? c.getErrorStream() : c.getInputStream();
+        if (in == null) in = new ByteArrayInputStream(new byte[0]);
+        Map<String, String> extra = new HashMap<>();
+        String cr = c.getHeaderField("Content-Range");
+        if (cr != null) extra.put("Content-Range", cr);
+        String cl = c.getHeaderField("Content-Length");
+
+        boolean lista = tipo.toLowerCase().contains("mpegurl") || url.toLowerCase().contains(".m3u8");
+        if (lista && codice < 400) {
+            String testo = leggi(in);
+            if (testo.startsWith("#EXTM3U")) {
+                testo = assoluti(testo, url);
+                return risposta(codice, "OK", "application/vnd.apple.mpegurl",
+                        new ByteArrayInputStream(testo.getBytes(StandardCharsets.UTF_8)), extra);
+            }
+            in = new ByteArrayInputStream(testo.getBytes(StandardCharsets.UTF_8));
+        } else if (cl != null) extra.put("Content-Length", cl);
+        final HttpURLConnection fine = c;
+        InputStream corpo = new FilterInputStream(in) {
+            @Override public void close() throws IOException { super.close(); fine.disconnect(); }
+        };
+        String motivo = c.getResponseMessage();
+        return risposta(codice, motivo == null || motivo.isEmpty() ? "OK" : motivo, tipo.split(";")[0].trim(), corpo, extra);
+    }
+
+    static WebResourceResponse risposta(int codice, String motivo, String tipo, InputStream corpo, Map<String, String> extra) {
+        Map<String, String> t = new HashMap<>();
+        t.put("Access-Control-Allow-Origin", "*");
+        t.put("Access-Control-Expose-Headers", "*");
+        t.put("Cache-Control", "no-cache");
+        if (extra != null) t.putAll(extra);
+        if (codice < 100 || codice > 599 || (codice >= 300 && codice < 400)) codice = 502;
+        return new WebResourceResponse(tipo, null, codice, motivo, t, corpo);
+    }
+
+    static String leggi(InputStream in) throws IOException {
+        ByteArrayOutputStream b = new ByteArrayOutputStream();
+        byte[] buf = new byte[16384];
+        int n;
+        while ((n = in.read(buf)) > 0) b.write(buf, 0, n);
+        in.close();
+        return b.toString("UTF-8");
+    }
+
+    static final Pattern URI_ATTR = Pattern.compile("URI=\"([^\"]+)\"");
+
+    /** dopo un rinvio (per esempio quello della Rai) gli indirizzi relativi della lista vanno resi completi */
+    static String assoluti(String testo, String base) throws IOException {
+        URL b = new URL(base);
+        StringBuilder out = new StringBuilder();
+        for (String riga : testo.split("\r?\n")) {
+            String t = riga.trim();
+            if (t.isEmpty()) { out.append('\n'); continue; }
+            if (t.startsWith("#")) {
+                Matcher m = URI_ATTR.matcher(t);
+                StringBuffer sb = new StringBuffer();
+                while (m.find()) m.appendReplacement(sb, Matcher.quoteReplacement("URI=\"" + new URL(b, m.group(1)) + "\""));
+                m.appendTail(sb);
+                out.append(sb).append('\n');
+            } else out.append(new URL(b, t)).append('\n');
+        }
+        return out.toString();
+    }
+}

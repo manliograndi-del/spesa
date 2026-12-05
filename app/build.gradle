@@ -1,0 +1,24 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'it.spesato.etere'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'it.spesato.etere'
+        minSdk 24
+        targetSdk 35
+        versionCode (System.getenv('VERSIONE') ? System.getenv('VERSIONE').toInteger() : 1)
+        versionName "1." + (System.getenv('VERSIONE') ?: '0')
+    }
+    signingConfigs {
+        firma {
+            storeFile file(System.getenv('CHIAVE_FILE') ?: 'etere.jks')
+            storePassword System.getenv('CHIAVE_PASSWORD')
+            keyAlias 'etere'
+            keyPassword System.getenv('CHIAVE_PASSWORD')
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false; if (System.getenv('CHIAVE_PASSWORD')) signingConfig signingConfigs.firma }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
