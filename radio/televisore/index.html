@@ -144,7 +144,8 @@ function vola(p){ if (!globo || !p) return; clearTimeout(tVola); tVola = setTime
 var dati = null, paesi = [], iPaese = 0, cc = null, tvs = [], iTv = 0, tvOra = -1, hlsT = null;
 var livello = 'paesi';   // paesi, tv, schermo
 
-function bandiera(c){ return 'https://flagcdn.com/w80/' + c.toLowerCase() + '.png'; }
+function paeseDi(t){ return t.paese || cc; }
+function bandiera(c){ if (c === 'BAMBINI') return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 34"><text x="24" y="27" font-size="26" text-anchor="middle">🧸</text></svg>'); return 'https://flagcdn.com/w80/' + c.toLowerCase() + '.png'; }
 function iniziali(n){ return (n.replace(/[^\p{L}\p{N} ]/gu, '').split(' ').filter(Boolean).slice(0, 2).map(function(p){ return p[0]; }).join('') || '·').toUpperCase(); }
 function tinta(t){ var h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 360; return 'linear-gradient(135deg,hsl(' + h + ',55%,42%),hsl(' + ((h + 40) % 360) + ',60%,28%))'; }
 // logo del canale; passa da un servizio di immagini con certificato valido, perché alcuni siti delle TV
@@ -192,7 +193,8 @@ function disegnaTV(){
     d.children[2].textContent = t.nome;
     var o = inOnda(t.id);
     if (o) { var q = document.createElement('small'); q.className = 'prog'; q.textContent = '▶ ' + o.titolo; d.children[2].appendChild(q); d.children[2].style.lineHeight = '1.15'; }
-    d.children[3].textContent = t.geo && cc !== paeseMio ? 'solo in ' + p.n : ((t.cat || [])[0] || '');
+    var pt = paeseDi(t);
+    d.children[3].textContent = t.geo && pt !== paeseMio ? 'solo in ' + dati[pt].n : cc === 'BAMBINI' ? dati[pt].n : ((t.cat || [])[0] || '');
     d.onfocus = function(){ if (sposto) return; iTv = i; if (livello === 'paesi') entra('tv'); else if (livello === 'tv') fuoco(); };
     d.onmouseenter = function(){ if (livello !== "schermo" && document.activeElement !== d) d.focus(); };
     d.onclick = function(){ iTv = i; guarda(i); };
@@ -228,6 +230,13 @@ function mostraPaese(){
   if (c === cc) { fuoco(); return; }
   cc = c; scrivi('etere.tv.paese', cc); iTv = 0;
   tvs = []; tvs.caricando = true; disegnaTV(); fuoco();
+  if (cc === 'BAMBINI') {
+    // tutti i canali per bambini del mondo: prima quelli che si vedono da qui, poi quelli "solo nel loro paese"
+    var k = bambiniApp().concat(bambini);
+    k = k.filter(function(t){ return t.paese === paeseMio; }).concat(k.filter(function(t){ return t.paese !== paeseMio; }));
+    tvs = k.filter(function(t){ return !t.geo || t.paese === paeseMio; }).concat(k.filter(function(t){ return t.geo && t.paese !== paeseMio; }));
+    disegnaTV(); fuoco(); return;
+  }
   vola(dati[cc]);
   var n = ++richiesta;
   // si aspetta un attimo: scorrendo veloce non si scaricano tutti i paesi di passaggio
@@ -309,7 +318,7 @@ function guarda(i){
   spegniTV(); tvOra = i; iTv = i;
   $('b-num').textContent = i + 1; segno($('b-sig'), t.nome, t.logo);
   $('b-nome').textContent = t.nome;
-  $('b-info').textContent = [dati[cc].n, 'in diretta', t.a_tratti ? 'non sempre in onda' : ''].filter(Boolean).join(' · ');
+  $('b-info').textContent = [dati[paeseDi(t)].n, 'in diretta', t.a_tratti ? 'non sempre in onda' : ''].filter(Boolean).join(' · ');
   var o = inOnda(t.id); $('b-ora').hidden = !o;
   if (o) $('b-ora').textContent = 'Ora: ' + o.titolo + ' (fino alle ' + ora2(o.fine) + ')' + (o.dopo ? ' · Poi: ' + o.dopo : '');
   mostraBanner();
@@ -319,7 +328,7 @@ function guarda(i){
   v.addEventListener('playing', function(){ $('msg').classList.remove('si'); });
   if (t.referer && window.EtereApp) try { EtereApp.referer(new URL(t.dove).hostname, t.referer); } catch (e) {}
   if (t.user_agent && window.EtereApp && EtereApp.agente) try { EtereApp.agente(new URL(t.dove).hostname, t.user_agent); } catch (e) {}
-  var guasto = function(){ if (tvOra === i) { if (hlsT) { hlsT.destroy(); hlsT = null; } if (t.geo && cc !== paeseMio) messaggio('Questa diretta si vede solo in ' + dati[cc].n, 'Prova il canale successivo con ▼, oppure premi Indietro per tornare all\'elenco.'); else messaggio('Questo canale ora non risponde', 'Prova il canale successivo con ▼, oppure premi Indietro per tornare all\'elenco.'); dettagli(); } };
+  var guasto = function(){ if (tvOra === i) { if (hlsT) { hlsT.destroy(); hlsT = null; } if (t.geo && paeseDi(t) !== paeseMio) messaggio('Questa diretta si vede solo in ' + dati[paeseDi(t)].n, 'Prova il canale successivo con ▼, oppure premi Indietro per tornare all\'elenco.'); else messaggio('Questo canale ora non risponde', 'Prova il canale successivo con ▼, oppure premi Indietro per tornare all\'elenco.'); dettagli(); } };
   if (window.Hls && Hls.isSupported()) {
     hlsT = new Hls({enableWorker: true}); hlsT.on(Hls.Events.ERROR, function(e, d){ if (d.fatal) { ultimoErrore = d.details + (d.response && d.response.code ? ' ' + d.response.code : ''); guasto(); } });
     hlsT.loadSource(t.dove); hlsT.attachMedia(v);
@@ -372,7 +381,15 @@ document.addEventListener('keydown', function(e){
 }, true);
 
 /* ---------- avvio ---------- */
-var perApp = null, paeseMio = 'IT';
+var perApp = null, paeseMio = 'IT', bambini = [];
+function bambiniApp(){
+  var a = [];
+  if (perApp) Object.keys(perApp).forEach(function(c){ if (Array.isArray(perApp[c])) perApp[c].forEach(function(t){ if ((t.cat || []).indexOf('Bambini') >= 0) a.push(Object.assign({paese: c}, t)); }); });
+  var nomi = a.map(function(t){ return t.nome.toLowerCase(); });
+  bambini = bambini.filter(function(t){ return nomi.indexOf(t.nome.toLowerCase()) < 0; });
+  return a;
+}
+fetch('bambini.json').then(function(r){ return r.json(); }).then(function(d){ bambini = d.canali || []; if (dati && dati.BAMBINI) { dati.BAMBINI.tv = bambini.length; disegnaPaesi(); fuoco(); } }).catch(function(){});
 var datiPronti = fetch('dati.json').then(function(r){ return r.json(); });
 if (window.EtereApp) datiPronti = Promise.all([datiPronti, fetch('../tv_app.json?v=' + Date.now()).then(function(r){ return r.json(); }).catch(function(){ return null; })])
   .then(function(x){ perApp = x[1]; return x[0]; });
@@ -387,7 +404,10 @@ datiPronti.then(function(d){
     .sort(function(a, b){ return dati[a].n.localeCompare(dati[b].n, 'it'); });
   // il paese di chi guarda sta in cima e anche al suo posto in ordine alfabetico
   paesi.unshift(mio);
-  iPaese = 0; // si parte sempre dal paese di chi guarda (l'Italia, se non si capisce)
+  // in cima a tutto, i canali per bambini di tutto il mondo
+  dati.BAMBINI = {n: 'Bambini', tv: bambini.length || '', lat: dati[mio].lat, lng: dati[mio].lng};
+  paesi.unshift('BAMBINI');
+  iPaese = 1; // si parte sempre dal paese di chi guarda (l'Italia, se non si capisce)
   disegnaPaesi(); mostraPaese();
   if (globo) globo.pointOfView({lat: dati[paesi[iPaese]].lat, lng: dati[paesi[iPaese]].lng, altitude: 1.6}, 0);
   $('carica').classList.add('via');
