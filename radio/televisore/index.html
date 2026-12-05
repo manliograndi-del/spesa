@@ -36,6 +36,9 @@ button.voce{width:100%;background:none;color:inherit;font-family:inherit;text-al
 .voce{display:flex;align-items:center;gap:18px;height:76px;padding:0 18px;border-radius:16px;font-size:30px;font-weight:600;white-space:nowrap;border:3px solid transparent}
 .voce .bandiera{width:48px;height:34px;border-radius:5px;object-fit:cover;flex:none;background:rgba(255,255,255,.08)}
 .voce .n{flex:1;overflow:hidden;text-overflow:ellipsis}
+.voce .n .prog{display:block;line-height:1.2;font-size:21px;font-weight:500;color:#ffd479;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.voce:focus .n .prog,.voce.fuoco .n .prog{color:#9a5b00}
+.banner p.prog{color:#ffd479;font-size:28px}
 .voce .quante{font-size:22px;color:var(--fioco);font-weight:600}
 .voce.scelto{background:rgba(255,192,97,.14);border-color:rgba(255,192,97,.45)}
 .voce.fuoco,.voce:focus{background:#fff6e4;color:#1b1206;border-color:var(--oro);box-shadow:0 0 0 5px rgba(255,192,97,.3)}
@@ -93,7 +96,7 @@ body.schermo #globo, body.schermo #ui{visibility:hidden}
   <div id="video"></div>
   <div id="sopra">
     <div class="messaggio" id="msg"><div><b></b><span></span></div></div>
-    <div class="banner" id="banner"><div class="num" id="b-num"></div><div class="sig" id="b-sig"></div><div><h3 id="b-nome"></h3><p id="b-info"></p></div>
+    <div class="banner" id="banner"><div class="num" id="b-num"></div><div class="sig" id="b-sig"></div><div><h3 id="b-nome"></h3><p id="b-info"></p><p id="b-ora" class="prog" hidden></p></div>
       <div class="dx"><span><span class="tasto">▲</span><span class="tasto">▼</span>canale precedente / successivo</span><span><span class="tasto">◀</span><span class="tasto tondo">OK</span>torna all'elenco dei canali</span></div></div>
   </div>
 </div>
@@ -184,9 +187,11 @@ function disegnaTV(){
   if (!tvs.length) { l.innerHTML = '<div class="vuota">' + (tvs.caricando ? 'Carico i canali…' : 'Nessun canale da vedere qui') + '</div>'; return; }
   tvs.forEach(function(t, i){
     var d = document.createElement('button'); d.type = 'button'; d.className = 'voce'; d.style.marginBottom = (ALTO_T - 96) + 'px';
-    d.innerHTML = '<span class="num">' + (i + 1) + '</span><div class="sig"></div><span class="n"></span><span class="cat"></span>';
+    d.innerHTML = '<span class="num">' + (i + 1) + '</span><div class="sig"></div><div class="n"></div><span class="cat"></span>';
     segno(d.children[1], t.nome, t.logo);
     d.children[2].textContent = t.nome;
+    var o = inOnda(t.id);
+    if (o) { var q = document.createElement('small'); q.className = 'prog'; q.textContent = '▶ ' + o.titolo; d.children[2].appendChild(q); d.children[2].style.lineHeight = '1.15'; }
     d.children[3].textContent = t.geo && cc !== paeseMio ? 'solo in ' + p.n : ((t.cat || [])[0] || '');
     d.onfocus = function(){ if (sposto) return; iTv = i; if (livello === 'paesi') entra('tv'); else if (livello === 'tv') fuoco(); };
     d.onmouseenter = function(){ if (livello !== "schermo" && document.activeElement !== d) d.focus(); };
@@ -275,6 +280,20 @@ function spegniTV(){
   $('video').innerHTML = ''; $('msg').classList.remove('si'); tvOra = -1;
 }
 function messaggio(t, s){ var m = $('msg'); m.querySelectorAll('pre').forEach(function(x){ x.remove(); }); m.querySelector('b').textContent = t; m.querySelector('span').textContent = s; m.classList.add('si'); }
+/* guida dei programmi: GitHub la prepara due volte al giorno (ramo epg) */
+var programmi = null;
+function caricaProgrammi(){
+  fetch('https://raw.githubusercontent.com/manliograndi-del/spesa/epg/programmi.json?o=' + Math.floor(Date.now() / 1800000))
+    .then(function(r){ return r.json(); }).then(function(d){ programmi = d.canali || {}; if (dati && cc && livello !== 'schermo') { disegnaTV(); fuoco(); } }).catch(function(){});
+}
+function inOnda(id){
+  var l = programmi && programmi[id]; if (!l) return null;
+  var s = Date.now() / 1000;
+  for (var i = 0; i < l.length; i++) if (l[i][0] <= s && s < l[i][1]) return {titolo: l[i][2], fine: l[i][1], dopo: l[i + 1] && l[i + 1][0] - l[i][1] < 600 ? l[i + 1][2] : ''};
+  return null;
+}
+function ora2(sec){ var d = new Date(sec * 1000); return d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2); }
+caricaProgrammi(); setInterval(caricaProgrammi, 3 * 3600000);
 var ultimoErrore = '';
 // nell'app: sotto il messaggio, i dettagli tecnici per capire perché il canale non parte
 function dettagli(){
@@ -291,6 +310,8 @@ function guarda(i){
   $('b-num').textContent = i + 1; segno($('b-sig'), t.nome, t.logo);
   $('b-nome').textContent = t.nome;
   $('b-info').textContent = [dati[cc].n, 'in diretta', t.a_tratti ? 'non sempre in onda' : ''].filter(Boolean).join(' · ');
+  var o = inOnda(t.id); $('b-ora').hidden = !o;
+  if (o) $('b-ora').textContent = 'Ora: ' + o.titolo + ' (fino alle ' + ora2(o.fine) + ')' + (o.dopo ? ' · Poi: ' + o.dopo : '');
   mostraBanner();
   var v = document.createElement('video'); v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.disablePictureInPicture = true;
   $('video').appendChild(v);
