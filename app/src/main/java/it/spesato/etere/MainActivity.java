@@ -167,7 +167,7 @@ public class MainActivity extends Activity {
     /** Quello che la pagina può chiedere all'app */
     class Ponte {
         @JavascriptInterface public boolean tv() { return televisore; }
-        @JavascriptInterface public int versione() { return 3; }
+        @JavascriptInterface public int versione() { return 4; }
         @JavascriptInterface public String diario() {
             synchronized (diario) { return String.join("\n", diario); }
         }
@@ -301,13 +301,17 @@ public class MainActivity extends Activity {
         String cl = c.getHeaderField("Content-Length");
 
         boolean lista = tipo.toLowerCase().contains("mpegurl") || url.toLowerCase().contains(".m3u8");
-        boolean rinvio = url.contains("relinkerServlet") && codice < 400;
+        // "rinvio": un indirizzo che non è il video ma porta al video (il rinviatore Rai, la pagina del lettore di TeVeo...)
+        boolean rinvio = (url.contains("relinkerServlet") || tipo.toLowerCase().contains("html") || url.contains("/embed")) && codice < 400;
         if ((lista || rinvio) && codice < 400) {
             String testo = leggi(in);
             if (!testo.startsWith("#EXTM3U") && rinvio && salto < 3) {
                 // il rinviatore della Rai a volte risponde con l'indirizzo vero scritto nel testo (o in un XML)
-                Matcher m = Pattern.compile("(https?://[^\\s\"<>\\]]+)").matcher(testo);
-                if (m.find()) return chiedi(m.group(1).replace("&amp;", "&"), richiesta, salto + 1);
+                // prima un indirizzo .m3u8 scritto nella pagina; per il rinviatore Rai anche un indirizzo qualsiasi
+                Matcher m = Pattern.compile("(https?:(?:\\\\?/){2}[^\\s\"'<>\\]]+?\\.m3u8[^\\s\"'<>\\]]*)").matcher(testo);
+                if (m.find()) return chiedi(m.group(1).replace("\\/", "/").replace("&amp;", "&"), richiesta, salto + 1);
+                m = Pattern.compile("(https?://[^\\s\"<>\\]]+)").matcher(testo);
+                if (url.contains("relinkerServlet") && m.find()) return chiedi(m.group(1).replace("&amp;", "&"), richiesta, salto + 1);
             }
             if (testo.startsWith("#EXTM3U")) {
                 testo = assoluti(testo, url);
