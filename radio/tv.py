@@ -199,10 +199,47 @@ def main():
         with open(os.path.join(USCITA, paese + ".json"), "w", encoding="utf-8") as f:
             json.dump(tv, f, ensure_ascii=False, separators=(",", ":"))
         indice[paese] = [len(tv)] + [sum(1 for t in tv if t["caso"] == k) for k in ("diretta", "youtube")]
+    scrivi_globo(per_paese)
     with open(os.path.join(USCITA, "paesi.json"), "w", encoding="utf-8") as f:
         json.dump({"nota": "Generato da tv.py dall'archivio aperto iptv-org. paese: [TV, in diretta qui, su YouTube]",
                    "paesi": indice}, f, ensure_ascii=False, separators=(",", ":"))
     print(sum(map(len, per_paese.values())), "TV in", len(per_paese), "paesi:", conta)
+
+
+def scrivi_globo(per_paese):
+    """tv/globo.json: le TV che si guardano dentro Etere, come luci sul globo.
+    Le TV non hanno una posizione: stanno raccolte a spirale attorno al centro delle radio del loro paese
+    (le principali al centro), larghe quanto è sparso il paese."""
+    import math, statistics
+    pos = {}
+    for r in json.load(open(os.path.join(QUI, "stazioni.json"), encoding="utf-8"))["radio"]:
+        if r[1] is not None:
+            pos.setdefault(r[4], []).append((r[1], r[2]))
+    out, senza = [], 0
+    for paese, tv in per_paese.items():
+        qui = [t for t in tv if t["caso"] != "sito"]
+        if not qui:
+            continue
+        p = pos.get("GB" if paese == "UK" else paese)
+        if not p:
+            senza += len(qui)
+            continue
+        lat0, lng0 = statistics.median(a for a, _ in p), statistics.median(b for _, b in p)
+        if len(p) > 3:
+            sd = (statistics.pstdev(a for a, _ in p) + statistics.pstdev(b for _, b in p)) / 2
+        else:
+            sd = 1
+        R = max(0.4, min(5.0, sd * 0.8)) * min(1.0, 0.35 + math.sqrt(len(qui)) / 12)
+        for i, t in enumerate(qui):
+            r, a = R * math.sqrt((i + 0.5) / len(qui)), i * 2.399963
+            lat = lat0 + r * math.sin(a)
+            lng = lng0 + r * math.cos(a) / max(0.25, math.cos(math.radians(lat0)))
+            out.append([t["id"], t["nome"], paese, t["caso"], t["dove"], t["logo"], t["sito"], ", ".join(t["cat"]),
+                        int(t["geo"]), int(t["a_tratti"]), t["variante"], round(lat, 3), round(lng, 3)])
+    with open(os.path.join(USCITA, "globo.json"), "w", encoding="utf-8") as f:
+        json.dump({"campi": ["id", "nome", "paese", "caso", "dove", "logo", "sito", "cat", "geo", "a_tratti", "variante", "lat", "lng"],
+                   "tv": out}, f, ensure_ascii=False, separators=(",", ":"))
+    print(len(out), "TV sul globo,", senza, "senza un paese sul globo")
 
 
 if __name__ == "__main__":
