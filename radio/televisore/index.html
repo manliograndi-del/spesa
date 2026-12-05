@@ -234,8 +234,15 @@ function mostraPaese(){
       // nell'app Etere per Android si vedono anche i canali che un sito non può mostrare (Rai, Cuba...)
       var extra = (perApp && perApp[cc]) || [];
       if (extra.length) {
-        var nomi = extra.map(function(t){ return t.nome.toLowerCase(); });
-        tvs = extra.concat(tvs.filter(function(t){ return nomi.indexOf(t.nome.toLowerCase()) < 0; }));
+        // il canale dell'app prende il posto (e la posizione in classifica) di quello del sito con lo stesso nome
+        var chiave = function(t){ return (t.nome || '').toLowerCase(); };
+        var nomi = extra.map(chiave), ids = extra.map(function(t){ return t.id; });
+        var tutti = {}; lista.forEach(function(t){ tutti[t.id] = t; tutti[chiave(t)] = t; });
+        var agg = extra.map(function(t){ var b = tutti[t.id] || tutti[chiave(t)]; return Object.assign({}, t, {p: b && b.p != null ? b.p : t.p}); });
+        tvs = tvs.filter(function(t){ return nomi.indexOf(chiave(t)) < 0 && ids.indexOf(t.id) < 0; }).concat(agg);
+        tvs = tvs.map(function(t, i){ return [t, i]; })
+          .sort(function(a, b){ return ((a[0].p != null ? a[0].p : 999) - (b[0].p != null ? b[0].p : 999)) || a[1] - b[1]; })
+          .map(function(x){ return x[0]; });
       }
       disegnaTV(); fuoco();
     }).catch(function(){ if (n === richiesta) { tvs = []; disegnaTV(); fuoco(); } });
