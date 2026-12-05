@@ -474,6 +474,15 @@
   "TVPirveli.ge": {
    "canale": "UCTyYlbh4veGYQLnXeB_UHFg",
    "nome": "TV Pirveli"
+  },
+  "SkyNews.uk": {
+   "canale": "UCoMdktPbSTixAyNGwb-UYkQ",
+   "nome": "Sky News",
+   "sito": "https://news.sky.com/watch-live",
+   "paese": "UK",
+   "cat": [
+    "Notizie"
+   ]
   }
  }
 }
