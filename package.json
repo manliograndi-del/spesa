@@ -1,0 +1,19 @@
+{
+  "name": "etere",
+  "productName": "Etere",
+  "version": "1.0.0",
+  "description": "Radio e televisioni del mondo",
+  "main": "main.js",
+  "author": "Etere",
+  "license": "UNLICENSED",
+  "scripts": { "dist": "electron-builder --win portable nsis --publish never" },
+  "devDependencies": { "electron": "^33.2.0", "electron-builder": "^25.1.8" },
+  "build": {
+    "appId": "it.spesato.etere",
+    "productName": "Etere",
+    "files": ["main.js", "preload.js", "build/icon.png"],
+    "win": { "icon": "build/icon.png", "artifactName": "Etere-PC-${version}-${arch}.${ext}" },
+    "portable": { "artifactName": "Etere-PC.exe" },
+    "nsis": { "artifactName": "Etere-PC-installa.exe", "oneClick": true, "perMachine": false, "createDesktopShortcut": true, "shortcutName": "Etere" }
+  }
+}

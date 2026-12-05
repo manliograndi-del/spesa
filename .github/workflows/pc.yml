@@ -1,0 +1,23 @@
+name: Costruisci Etere per PC
+on:
+  push:
+    branches: [app-pc]
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: npm install --no-audit --no-fund
+      - run: npm run dist
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
+      - name: Pubblica come versione scaricabile
+        shell: bash
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          ls dist
+          TAG=pc-${{ github.run_number }}
+          gh release create "$TAG" dist/Etere-PC.exe dist/Etere-PC-installa.exe --title "Etere per PC ($TAG)" --notes "Etere per Windows" --latest --target app-pc
