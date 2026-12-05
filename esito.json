@@ -1,172 +1,204 @@
 {
  "flussi": {},
- "pagine": {
-  "NTV": {
-   "https://www.tvn.cl/ntv": {
-    "finale": "https://www.tvn.cl/ntv",
-    "n": 424046,
-    "link": [
-     "https://platform.s-mdstrm.com/js/player_api.js",
-     "https://ww2.tvn.cl/tvn/js-local/MsPlayer.class.js?v=0.1.68"
-    ],
-    "iframe": [
-     "https://www.googletagmanager.com/ns.html?id=GTM-TSCL4D"
-    ]
-   },
-   "https://www.tvn.cl/en-vivo": {
-    "finale": "https://www.tvn.cl/en-vivo",
-    "n": 38425,
-    "link": [
-     "https://platform.s-mdstrm.com/js/player_api.js",
-     "https://player.cdn.mdstrm.com"
-    ],
-    "iframe": [
-     "https://www.googletagmanager.com/ns.html?id=GTM-TSCL4D"
-    ]
-   },
-   "https://www.ntv.cl/senal-en-vivo": {
-    "errore": "HTTP Error 404: Not Found"
-   },
-   "https://www.tvn.cl/en-vivo/ntv": {
-    "errore": "HTTP Error 404: Not Found"
-   }
+ "pagine": {},
+ "yt": {
+  "@PocoyoItaliano": {
+   "canale": "UCwQ-5RSINDVfzfxyTtQPSww",
+   "nome": null,
+   "live": true,
+   "titolo": "Non mi piace",
+   "video": "Jq0LO3XiE6M",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true,
+   "oembed": true
   },
-  "CNTV": {
-   "https://cntvinfantil.cl/": {
-    "finale": "https://cntvinfantil.cl/",
-    "n": 214411,
-    "link": [],
-    "iframe": []
-   },
-   "https://cntvinfantil.cl/en-vivo": {
-    "errore": "HTTP Error 404: Not Found"
-   },
-   "https://cntvinfantil.cl/vivo/": {
-    "errore": "HTTP Error 404: Not Found"
-   }
+  "@PeppaPigItalianoUfficiale": {
+   "canale": "UCS1SHyxP0UhAg84AKamy3jA",
+   "nome": null,
+   "live": true,
+   "titolo": "Non mi piace",
+   "video": "f5EB7DM_35k",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true,
+   "oembed": true
   },
-  "MiSenal": {
-   "https://www.misenal.tv/": {
-    "finale": "https://www.misenal.tv/",
-    "n": 115668,
-    "link": [],
-    "iframe": [
-     "https://www.googletagmanager.com/ns.html?id=GTM-TC723XV"
-    ]
-   },
-   "https://www.rtvcplay.co/en-vivo/mi-senal": {
-    "finale": "https://rtvcplay.co/en-vivo/mi-senal",
-    "n": 147649,
-    "link": [
-     "http://cms.rtvcplay.co/s3/styles/cover_chapter/public/field/cover_bg/streaming/Portada-En-Vivo_3.jpg?itok=QRqbImMl",
-     "http://cms.rtvcplay.co/s3/styles/cover_chapter/public/field/cover_bg/streaming/Radio-Nacional-En-Vivo_0.jpg?itok=d8m1sJ6W",
-     "http://cms.rtvcplay.co/s3/styles/cover_chapter/public/field/cover_bg/streaming/Radionica-Slider.jpg?itok=DD_b1L8v",
-     "http://cms.rtvcplay.co/s3/styles/cover_chapter/public/field/cover_bg/streaming/cover-canal-institucional.jpg?itok=8RJjwsVD",
-     "http:\\/\\/cms.rtvcplay.co\\/s3\\/styles\\/cover_chapter\\/public\\/field\\/cover_bg\\/streaming\\/Portada-En-Vivo_3.jpg?itok=QRqbImMl\\",
-     "http:\\/\\/cms.rtvcplay.co\\/s3\\/styles\\/cover_chapter\\/public\\/field\\/cover_bg\\/streaming\\/Radio-Nacional-En-Vivo_0.jpg?itok=d8m1sJ6W\\",
-     "http:\\/\\/cms.rtvcplay.co\\/s3\\/styles\\/cover_chapter\\/public\\/field\\/cover_bg\\/streaming\\/Radionica-Slider.jpg?itok=DD_b1L8v\\",
-     "http:\\/\\/cms.rtvcplay.co\\/s3\\/styles\\/cover_chapter\\/public\\/field\\/cover_bg\\/streaming\\/cover-canal-institucional.jpg?itok=8RJjwsVD\\",
-     "https://rtvcplay-v2.s3-accelerate.amazonaws.com/s3fs-public/field/logo/streaming/RTVC-Ahora-cover-Logo-Blanco.png",
-     "https://rtvcplay-v2.s3-accelerate.amazonaws.com/s3fs-public/field/logo/streaming/logo-canal-institucional_0.png",
-     "https://rtvcplay-v2.s3-accelerate.amazonaws.com/s3fs-public/field/logo/streaming/logo-radio-nacional.png",
-     "https://rtvcplay-v2.s3-accelerate.amazonaws.com/s3fs-public/field/logo/streaming/logo-senal-colombia.png",
-     "https://rtvcplay-v2.s3-accelerate.amazonaws.com/s3fs-public/field/logo/streaming/radionica-low.png",
-     "https://rtvcplay-v2.s3.amazonaws.com/s3fs-public/styles/cover_chapter/public/field/cover_bg/streaming/RTVC-Ahora-cover-1920X823.jpg?itok=E1vbQLsi",
-     "https://streaming.rtvc.gov.co/RTVCPlay-vod/smil:[node:field_asset_id].smil/playlist.m3u8",
-     "https:\\/\\/rtvcplay-v2.s3-accelerate.amazonaws.com\\/s3fs-public\\/field\\/logo\\/streaming\\/RTVC-Ahora-cover-Logo-Blanco.png\\",
-     "https:\\/\\/rtvcplay-v2.s3-accelerate.amazonaws.com\\/s3fs-public\\/field\\/logo\\/streaming\\/logo-canal-institucional_0.png\\",
-     "https:\\/\\/rtvcplay-v2.s3-accelerate.amazonaws.com\\/s3fs-public\\/field\\/logo\\/streaming\\/logo-radio-nacional.png\\",
-     "https:\\/\\/rtvcplay-v2.s3-accelerate.amazonaws.com\\/s3fs-public\\/field\\/logo\\/streaming\\/logo-senal-colombia.png\\",
-     "https:\\/\\/rtvcplay-v2.s3-accelerate.amazonaws.com\\/s3fs-public\\/field\\/logo\\/streaming\\/radionica-low.png\\",
-     "https:\\/\\/rtvcplay-v2.s3.amazonaws.com\\/s3fs-public\\/styles\\/cover_chapter\\/public\\/field\\/cover_bg\\/streaming\\/RTVC-Ahora-cover-1920X823.jpg?itok=E1vbQLsi\\",
-     "https:\\/\\/streaming.rtvc.gov.co\\/RTVCPlay-vod\\/smil:[node:field_asset_id].smil\\/playlist.m3u8\\"
-    ],
-    "iframe": [
-     "https://www.googletagmanager.com/ns.html?id=GTM-TRTKFGG"
-    ]
-   },
-   "https://www.rtvcplay.co/senal-colombia-en-vivo": {
-    "finale": "https://rtvcplay.co/senal-colombia-en-vivo",
-    "n": 147684,
-    "link": [
-     "http://cms.rtvcplay.co/s3/styles/cover_chapter/public/field/cover_bg/streaming/Portada-En-Vivo_3.jpg?itok=QRqbImMl",
-     "http://cms.rtvcplay.co/s3/styles/cover_chapter/public/field/cover_bg/streaming/Radio-Nacional-En-Vivo_0.jpg?itok=d8m1sJ6W",
-     "http://cms.rtvcplay.co/s3/styles/cover_chapter/public/field/cover_bg/streaming/Radionica-Slider.jpg?itok=DD_b1L8v",
-     "http://cms.rtvcplay.co/s3/styles/cover_chapter/public/field/cover_bg/streaming/cover-canal-institucional.jpg?itok=8RJjwsVD",
-     "http:\\/\\/cms.rtvcplay.co\\/s3\\/styles\\/cover_chapter\\/public\\/field\\/cover_bg\\/streaming\\/Portada-En-Vivo_3.jpg?itok=QRqbImMl\\",
-     "http:\\/\\/cms.rtvcplay.co\\/s3\\/styles\\/cover_chapter\\/public\\/field\\/cover_bg\\/streaming\\/Radio-Nacional-En-Vivo_0.jpg?itok=d8m1sJ6W\\",
-     "http:\\/\\/cms.rtvcplay.co\\/s3\\/styles\\/cover_chapter\\/public\\/field\\/cover_bg\\/streaming\\/Radionica-Slider.jpg?itok=DD_b1L8v\\",
-     "http:\\/\\/cms.rtvcplay.co\\/s3\\/styles\\/cover_chapter\\/public\\/field\\/cover_bg\\/streaming\\/cover-canal-institucional.jpg?itok=8RJjwsVD\\",
-     "https://rtvcplay-v2.s3-accelerate.amazonaws.com/s3fs-public/field/logo/streaming/RTVC-Ahora-cover-Logo-Blanco.png",
-     "https://rtvcplay-v2.s3-accelerate.amazonaws.com/s3fs-public/field/logo/streaming/logo-canal-institucional_0.png",
-     "https://rtvcplay-v2.s3-accelerate.amazonaws.com/s3fs-public/field/logo/streaming/logo-radio-nacional.png",
-     "https://rtvcplay-v2.s3-accelerate.amazonaws.com/s3fs-public/field/logo/streaming/logo-senal-colombia.png",
-     "https://rtvcplay-v2.s3-accelerate.amazonaws.com/s3fs-public/field/logo/streaming/radionica-low.png",
-     "https://rtvcplay-v2.s3.amazonaws.com/s3fs-public/styles/cover_chapter/public/field/cover_bg/streaming/RTVC-Ahora-cover-1920X823.jpg?itok=E1vbQLsi",
-     "https://streaming.rtvc.gov.co/RTVCPlay-vod/smil:[node:field_asset_id].smil/playlist.m3u8",
-     "https:\\/\\/rtvcplay-v2.s3-accelerate.amazonaws.com\\/s3fs-public\\/field\\/logo\\/streaming\\/RTVC-Ahora-cover-Logo-Blanco.png\\",
-     "https:\\/\\/rtvcplay-v2.s3-accelerate.amazonaws.com\\/s3fs-public\\/field\\/logo\\/streaming\\/logo-canal-institucional_0.png\\",
-     "https:\\/\\/rtvcplay-v2.s3-accelerate.amazonaws.com\\/s3fs-public\\/field\\/logo\\/streaming\\/logo-radio-nacional.png\\",
-     "https:\\/\\/rtvcplay-v2.s3-accelerate.amazonaws.com\\/s3fs-public\\/field\\/logo\\/streaming\\/logo-senal-colombia.png\\",
-     "https:\\/\\/rtvcplay-v2.s3-accelerate.amazonaws.com\\/s3fs-public\\/field\\/logo\\/streaming\\/radionica-low.png\\",
-     "https:\\/\\/rtvcplay-v2.s3.amazonaws.com\\/s3fs-public\\/styles\\/cover_chapter\\/public\\/field\\/cover_bg\\/streaming\\/RTVC-Ahora-cover-1920X823.jpg?itok=E1vbQLsi\\",
-     "https:\\/\\/streaming.rtvc.gov.co\\/RTVCPlay-vod\\/smil:[node:field_asset_id].smil\\/playlist.m3u8\\"
-    ],
-    "iframe": [
-     "https://www.googletagmanager.com/ns.html?id=GTM-TRTKFGG"
-    ]
-   }
+  "@PJMasksItaliano": {
+   "canale": "UCd5bEFlK6AwebK3At50uDUA",
+   "nome": null,
+   "live": true,
+   "titolo": "4,7K",
+   "video": "44YIu_tYHTg",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true,
+   "oembed": true
   },
-  "Pakapaka": {
-   "https://www.argentina.gob.ar/pakapaka": {
-    "errore": "HTTP Error 404: Not Found"
-   },
-   "https://pakapaka.gob.ar/": {
-    "errore": "<urlopen error [Errno -3] Temporary failure in name resolution>"
-   },
-   "https://www.cont.ar/channel/pakapaka": {
-    "errore": "HTTP Error 403: Forbidden"
-   },
-   "https://www.youtube.com/@pakapakatv/live": {
-    "finale": "https://www.youtube.com/@pakapakatv/live",
-    "n": 599989,
-    "link": [],
-    "iframe": []
-   },
-   "https://www.youtube.com/@CanalPakapaka/live": {
-    "finale": "https://www.youtube.com/@CanalPakapaka/live",
-    "n": 599989,
-    "link": [],
-    "iframe": []
-   }
+  "@PlazaSesamo": {
+   "canale": "UC2H_ikinZV8cHVGawVENHpg",
+   "nome": "Plaza Sésamo",
+   "live": true,
+   "titolo": "Plaza Sésamo: ¡Disfruta de tus vacaciones junto a Elmo y sus amigos! |  1 HORA DE ELMO",
+   "video": "vAYStC6xc1Q",
+   "embed": true,
+   "lingua": "it-IT",
+   "verificato": true,
+   "oembed": true
   },
-  "TVPeru": {
-   "https://www.tvperu.gob.pe/envivo": {
-    "errore": "HTTP Error 403: Forbidden"
-   },
-   "https://www.tvperu.gob.pe/": {
-    "errore": "HTTP Error 403: Forbidden"
-   }
+  "@PawPatrolEspanol": {
+   "canale": "UCJNBZaQWMIHACqvHT_k2cWw",
+   "nome": null,
+   "live": true,
+   "titolo": "2,3K",
+   "video": "bTtI-sgFw4w",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true,
+   "oembed": true
   },
-  "EducaEC": {
-   "https://educa.ec/": {
-    "errore": "<urlopen error timed out>"
-   },
-   "https://www.educa.ec/en-vivo": {
-    "errore": "<urlopen error timed out>"
-   }
+  "@BlueyEspanol": {
+   "canale": "UCYvpkMpzo1S_rmcj2Axmbig",
+   "nome": null,
+   "live": true,
+   "titolo": "6,3K",
+   "video": "dFG6UtPPC5s",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true,
+   "oembed": true
   },
-  "Encuentro": {
-   "https://www.encuentro.gob.ar/": {
-    "errore": "<urlopen error [Errno -3] Temporary failure in name resolution>"
-   },
-   "https://www.youtube.com/@encuentro/live": {
-    "finale": "https://www.youtube.com/@encuentro/live",
-    "n": 599989,
-    "link": [],
-    "iframe": []
-   }
+  "@Pocoyo": {
+   "canale": "UCnB5W_ZJgiDFnklejRGADxw",
+   "nome": null,
+   "live": true,
+   "titolo": "276",
+   "video": "1N4nqgW80XQ",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true,
+   "oembed": true
+  },
+  "@PeppaPigOfficial": {
+   "canale": "UCAOtE1V7Ots4DjM8JLlrYgg",
+   "nome": null,
+   "live": true,
+   "titolo": "303",
+   "video": "bQ9lacLaj1g",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true,
+   "oembed": true
+  },
+  "@Numberblocks": {
+   "canale": "UCPlwvN0w4qFSP1FllALB92w",
+   "nome": null,
+   "live": true,
+   "titolo": "4,5K",
+   "video": "-dKDf6im0C4",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true,
+   "oembed": true
+  },
+  "@MrBean": {
+   "canale": "UCkAGrHCLFmlK3H2kd6isipg",
+   "nome": null,
+   "live": true,
+   "titolo": "13K",
+   "video": "bW4tmblLS6Y",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true,
+   "oembed": true
+  },
+  "@SesameStreet": {
+   "canale": "UCoookXUzPciGrEZEXmh4Jjg",
+   "nome": null,
+   "live": true,
+   "titolo": "631",
+   "video": "IMk39Yw3o7U",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true,
+   "oembed": true
+  },
+  "@PJMasksOfficial": {
+   "canale": "UCY2jUnU118sVkdj2xafiJ0g",
+   "nome": null,
+   "live": true,
+   "titolo": "Non mi piace",
+   "video": "4SAr1ccY-eg",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true,
+   "oembed": true
+  },
+  "@PawPatrolOfficial": {
+   "canale": "UCSVSJ1OCSv5ClFgKFTHIDew",
+   "nome": null,
+   "live": true,
+   "titolo": "264",
+   "video": "nQlLJc3fAXE",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true,
+   "oembed": true
+  },
+  "@CBCKids": {
+   "canale": "UCWCOoCApFUtccYENOYeL1uw",
+   "nome": "CBC Kids",
+   "live": true,
+   "titolo": "🔴 Mittens \\u0026 Pants, True and the Rainbow Kingdom, and more | CBC Kids Full Episodes 24/7 Livestream",
+   "video": "O5p3SJK21eI",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true,
+   "oembed": true
+  },
+  "@Caillou": {
+   "canale": "UC4yQCVlLhTmOqX5kUkAGr0g",
+   "nome": null,
+   "live": true,
+   "titolo": "2,9K",
+   "video": "dwFeOcNNR4c",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true,
+   "oembed": true
+  },
+  "@BlueyOfficialChannel": {
+   "canale": "UCVzLLZkDuFGAE2BGdBuBNBg",
+   "nome": null,
+   "live": true,
+   "titolo": "27K",
+   "video": "gON2ODSc7Zs",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true,
+   "oembed": true
+  },
+  "@Pinkfong": {
+   "canale": "UCcdwLMPsaU2ezNSJU1nFoBQ",
+   "nome": null,
+   "live": true,
+   "titolo": "679",
+   "video": "sOfE8XL-dfY",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true,
+   "oembed": true
+  },
+  "@CBeebies": {
+   "canale": "UC0fXNmjDoC7ckPyT6qM8Urw",
+   "nome": null,
+   "live": true,
+   "titolo": "7,1K",
+   "video": "wBDD9nSzDHY",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true,
+   "oembed": true
   }
- },
- "yt": {}
+ }
 }
