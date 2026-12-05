@@ -325,7 +325,7 @@ body:not(.radio-scelta) #player{display:none!important}
 .sintonia .tvf-logo.grande{width:84px;height:84px;border-radius:18px;font-size:26px;animation:pulsa 1.6s ease-in-out infinite}
 @keyframes pulsa{50%{opacity:.55;transform:scale(.94)}}
 @keyframes lampeggia{50%{opacity:.6}}
-.tocca-avvio{position:fixed;left:50%;transform:translateX(-50%);z-index:5;padding:12px 22px;border-radius:999px;background:rgba(10,14,26,.82);color:#fff;font-weight:800;font-size:16px;border:1px solid rgba(255,181,71,.6);box-shadow:0 6px 24px rgba(0,0,0,.5);animation:lampeggia 1.8s ease-in-out infinite}
+.tocca-avvio{position:fixed;left:50%;transform:translateX(-50%);z-index:5;width:auto;white-space:nowrap;padding:12px 22px;border-radius:999px;background:rgba(10,14,26,.92);color:#fff;font-weight:800;font-size:16px;border:1px solid rgba(255,181,71,.6);box-shadow:0 6px 24px rgba(0,0,0,.5);animation:lampeggia 1.8s ease-in-out infinite}
 .gruppo-tv .freccia{margin-left:auto;opacity:.7;font-size:14px}.gruppo-dentro{margin-left:10px;border-left:2px solid rgba(255,255,255,.08)}
 .sezione.piccola-sez{font-size:10px;letter-spacing:.06em;opacity:.8}
 .sezione{margin:10px 6px 4px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--tenue)}
@@ -547,8 +547,11 @@ fetch('stazioni.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).
       var meta = c ? {lat: c.lat, lng: c.lng, altitude: 1.9} : {lat: 43.5, lng: 11.5, altitude: 1.9};
       globo.pointOfView(meta, 1600);
       // a volte il volo iniziale viene interrotto mentre la pagina si sistema: se non siamo arrivati, ci si va
-      setTimeout(function(){ var v = globo.pointOfView(); if (!luogoAttuale || distanza(v.lat, v.lng, meta.lat, meta.lng) > 3) { if (attuale === r && !tvAttuale) globo.pointOfView(meta, 900); } }, 2200);
-      // si prepara la radio più ascoltata del paese, che parte al primo tocco (le TV le apre chi guarda)
+      setTimeout(function(){ var v = globo.pointOfView(); if (!luogoAttuale || distanza(v.lat, v.lng, meta.lat, meta.lng) > 3) { if (!tvAttuale) globo.pointOfView(meta, 900); } }, 2200);
+      // la radio più ascoltata del paese parte appena si sa qual è (dopo la classifica, schede.json); le TV le apre chi guarda
+      partenza = function(){
+      partenza = null;
+      if (attuale || tvAttuale) return;
       var r = cc && (radioNazionali(cc)[0] || (perPaese[cc] || []).slice().sort(function(a,b){ return (b.k || 0) - (a.k || 0); })[0]);
       if (!r) return;
       preparaRadio(r);
@@ -568,6 +571,7 @@ fetch('stazioni.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).
       };
       $('gioca').click();
       setTimeout(function(){ avvioBloccato = null; }, 8000);
+      };
     })();
   }
 
@@ -579,14 +583,15 @@ fetch('stazioni.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).
     if (h && !s && perUuid[h[1]]) { var t = perUuid[h[1]], c = centroPaese(t.paese); if (c) vola(c.lat, c.lng, 1.4); preparaRadio(t); }
     if (scheda !== 'pref') disegnaElenco();
     if ($('cerca').value.trim()) cerca();
-    return fetch('schede.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
-      if (!d) return;
+    return fetch('schede.json').then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }).then(function(d){
+      if (!d) { if (partenza) partenza(); return; }
       schedeDati = d.schede; schedeData = d.aggiornate;
       Object.keys(schedeDati).forEach(function(u){ var c = schedeDati[u].paese; (paesiTop[c] = paesiTop[c] || []).push(u); });
       Object.keys(paesiTop).forEach(function(c){ paesiTop[c].sort(function(a,b){ return schedeDati[a].pos_paese - schedeDati[b].pos_paese; }); });
       $('t-top').hidden = false;
       if (scheda === 'qui' && luogoAttuale) disegnaElenco();
       if (attuale) aggiornaBottoneScheda();
+      if (partenza) partenza();
     });
   }).catch(function(){});
 }).catch(function(){ $('carica-testo').textContent = 'Non riesco a caricare l\'elenco delle radio. Riprova tra poco.'; });
@@ -869,7 +874,7 @@ function ascolta(s){
   aggiornaPulsante();
   try { fetch('https://de1.api.radio-browser.info/json/url/' + s.uuid, {mode:'cors'}).catch(function(){}); } catch(e){}
 }
-var avvioBloccato = null;
+var avvioBloccato = null, partenza = null;
 function guasto(){
   delete audio.dataset.attesa;
   stato('Non risponde', 'errore');
