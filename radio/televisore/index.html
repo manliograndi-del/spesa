@@ -387,7 +387,7 @@ datiPronti.then(function(d){
     .sort(function(a, b){ return dati[a].n.localeCompare(dati[b].n, 'it'); });
   // il paese di chi guarda sta in cima e anche al suo posto in ordine alfabetico
   paesi.unshift(mio);
-  iPaese = Math.max(0, paesi.indexOf(leggi('etere.tv.paese', null)));
+  iPaese = 0; // si parte sempre dal paese di chi guarda (l'Italia, se non si capisce)
   disegnaPaesi(); mostraPaese();
   if (globo) globo.pointOfView({lat: dati[paesi[iPaese]].lat, lng: dati[paesi[iPaese]].lng, altitude: 1.6}, 0);
   $('carica').classList.add('via');
