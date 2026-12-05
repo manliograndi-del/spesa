@@ -1479,9 +1479,9 @@ function aggiungiTVApp(d){
     var paese = cc === 'UK' ? 'GB' : cc;
     d[cc].forEach(function(a, i){
       var p = tvTutte.filter(function(x){ return x.tv.paese === paese && (x.tv.id === a.id || n(x.tv.nome) === n(a.nome)); })[0];
-      if (p) { p.tv.caso = 'diretta'; p.tv.dove = a.dove; p.tv.referer = a.referer || ''; p.tv.geo = false; p.tv.a_tratti = false; if (!(p.tv.p > 0)) p.tv.p = 0.5 + i / 100; return; }
+      if (p) { p.tv.caso = 'diretta'; p.tv.dove = a.dove; p.tv.referer = a.referer || ''; p.tv.geo = false; p.tv.a_tratti = false; if (!(p.tv.p > 0)) p.tv.p = 50 + i; return; }
       var c = centroPaese(paese) || {lat: 0, lng: 0};
-      var t = {id: a.id, nome: a.nome, paese: paese, caso: 'diretta', dove: a.dove, logo: a.logo || '', sito: a.sito || '', cat: (a.cat || []).join(', '), referer: a.referer || '', p: 0.5 + i / 100, lat: c.lat, lng: c.lng};
+      var t = {id: a.id, nome: a.nome, paese: paese, caso: 'diretta', dove: a.dove, logo: a.logo || '', sito: a.sito || '', cat: (a.cat || []).join(', '), referer: a.referer || '', p: 50 + i, lat: c.lat, lng: c.lng};
       tvPerId[t.id] = t; tvTutte.push({lat: t.lat, lng: t.lng, tv: t, radio: []});
     });
   });
