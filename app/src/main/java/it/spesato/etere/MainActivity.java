@@ -70,6 +70,10 @@ public class MainActivity extends Activity {
         televisore = (ui != null && ui.getCurrentModeType() == Configuration.UI_MODE_TYPE_TELEVISION)
                 || !getPackageManager().hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN);
         referer.put("teveo.cu", "https://teveo.cu/");
+        // alcuni server (per esempio quelli della Rai) danno un "biglietto" come cookie con la prima lista
+        // e lo vogliono indietro per i pezzi del video: l'app li ricorda come un browser
+        if (!(java.net.CookieHandler.getDefault() instanceof java.net.CookieManager))
+            java.net.CookieHandler.setDefault(new java.net.CookieManager(null, java.net.CookiePolicy.ACCEPT_ALL));
 
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         radice = new FrameLayout(this);
@@ -239,7 +243,9 @@ public class MainActivity extends Activity {
     }
 
     /** chiede un flusso al server come farebbe un'app, e lo passa alla pagina */
-    WebResourceResponse chiedi(String url, Map<String, String> richiesta) throws IOException {
+    WebResourceResponse chiedi(String url, Map<String, String> richiesta) throws IOException { return chiedi(url, richiesta, 0); }
+
+    WebResourceResponse chiedi(String url, Map<String, String> richiesta, int salto) throws IOException {
         HttpURLConnection c = null;
         for (int salti = 0; salti < 8; salti++) {
             URL u = new URL(url);
@@ -275,8 +281,14 @@ public class MainActivity extends Activity {
         String cl = c.getHeaderField("Content-Length");
 
         boolean lista = tipo.toLowerCase().contains("mpegurl") || url.toLowerCase().contains(".m3u8");
-        if (lista && codice < 400) {
+        boolean rinvio = url.contains("relinkerServlet") && codice < 400;
+        if ((lista || rinvio) && codice < 400) {
             String testo = leggi(in);
+            if (!testo.startsWith("#EXTM3U") && rinvio && salto < 3) {
+                // il rinviatore della Rai a volte risponde con l'indirizzo vero scritto nel testo (o in un XML)
+                Matcher m = Pattern.compile("(https?://[^\\s\"<>\\]]+)").matcher(testo);
+                if (m.find()) return chiedi(m.group(1).replace("&amp;", "&"), richiesta, salto + 1);
+            }
             if (testo.startsWith("#EXTM3U")) {
                 testo = assoluti(testo, url);
                 return risposta(codice, "OK", "application/vnd.apple.mpegurl",
