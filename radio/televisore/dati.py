@@ -105,7 +105,7 @@ if 'UK' in tvp:
 paesi = {}
 for cc in set(per_paese) | set(tvp):
     ntv = (tvp.get(cc) or [0, 0, 0])
-    gioca = ntv[1] + ntv[2]
+    gioca = ntv[1]   # solo le TV che si vedono direttamente dentro Etere (non YouTube, non sul loro sito)
     rr = radio_paese(cc)
     if gioca == 0 and len(rr) < 3:
         continue
