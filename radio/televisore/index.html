@@ -397,7 +397,9 @@ datiPronti.then(function(d){
   dati = d.paesi;
   if (perApp) Object.keys(perApp).forEach(function(c){ if (dati[c] && Array.isArray(perApp[c])) dati[c].tv += perApp[c].length; });
   // solo i paesi con canali che si vedono direttamente; prima il paese di chi guarda, poi i più conosciuti
-  var mio = (navigator.language || 'it-IT').split('-')[1] || 'IT';
+  // Italia se l'orologio è su Roma, altrimenti il paese della lingua del browser
+  var fuso = ''; try { fuso = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e) {}
+  var mio = fuso === 'Europe/Rome' ? 'IT' : ((navigator.language || 'it-IT').split('-')[1] || 'IT');
   paeseMio = mio.toUpperCase();
   if (!dati[mio] || !dati[mio].tv) mio = 'IT';
   paesi = Object.keys(dati).filter(function(c){ return dati[c].tv > 0; })
