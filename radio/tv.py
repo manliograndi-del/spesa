@@ -1,47 +1,90 @@
-"""Costruisce radio/tv.json, l'elenco delle televisioni di Etere.
+"""Costruisce le televisioni di Etere: radio/tv/<PAESE>.json e radio/tv/paesi.json.
 
-Fonti (archivio aperto iptv-org, scaricate in radio/.cache/iptv/):
-  it.m3u        https://raw.githubusercontent.com/iptv-org/iptv/master/streams/it.m3u
-  channels.csv  https://raw.githubusercontent.com/iptv-org/database/master/data/channels.csv
-  logos.csv     https://raw.githubusercontent.com/iptv-org/database/master/data/logos.csv
-  blocklist.csv https://raw.githubusercontent.com/iptv-org/database/master/data/blocklist.csv
+Fonti (archivio aperto iptv-org, in radio/.cache/iptv/):
+  repo/streams/*.m3u   i flussi di tutto il mondo   (git clone github.com/iptv-org/iptv, solo la cartella streams)
+  channels.csv, logos.csv, blocklist.csv            (raw.githubusercontent.com/iptv-org/database/master/data/)
 File tenuti a mano:
-  radio/tv_prove.json    esito delle prove dei flussi fatte in un browser dall'Italia (url -> true/false)
-  radio/tv_youtube.json  TV che trasmettono in diretta sul loro canale YouTube ufficiale (id -> canale)
+  radio/tv_prove.json    flussi provati in un browser dall'Italia: "ok" = elenco di quelli che funzionano
+  radio/tv_youtube.json  TV che trasmettono la diretta sul loro canale YouTube ufficiale
 
 Ogni TV finisce in uno di tre casi:
   "diretta"  flusso https provato che funziona: si guarda dentro Etere
-  "youtube"  diretta sul canale YouTube ufficiale: si guarda dentro Etere col player di YouTube
+  "youtube"  diretta sul canale YouTube ufficiale, che permette il player esterno
   "sito"     nessuno dei due: pulsante per guardarla sul sito ufficiale
-Uso:  python radio/tv.py            (scarica le fonti e scrive tv.json)
-      python radio/tv.py --prove    (scrive solo .cache/iptv/candidati.json, gli url da provare)"""
-import csv, json, os, re, sys, urllib.request
+Uso:  python radio/tv.py              scarica le fonti e scrive i file
+      python radio/tv.py --offline    usa le fonti già scaricate
+      python radio/tv.py --prove      scrive solo .cache/iptv/candidati.json (gli url da provare)"""
+import csv, json, os, re, subprocess, sys, urllib.request
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(QUI, ".cache", "iptv")
-FONTI = {
-    "it.m3u": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/it.m3u",
-    "channels.csv": "https://raw.githubusercontent.com/iptv-org/database/master/data/channels.csv",
-    "logos.csv": "https://raw.githubusercontent.com/iptv-org/database/master/data/logos.csv",
-    "blocklist.csv": "https://raw.githubusercontent.com/iptv-org/database/master/data/blocklist.csv",
-}
-PAESE = "IT"
+USCITA = os.path.join(QUI, "tv")
+DB = "https://raw.githubusercontent.com/iptv-org/database/master/data/"
 
-# server che ripetono canali di altri senza esserne i titolari: esclusi
-NON_UFFICIALI = re.compile(r"(cdn-redge\.media|d3k8wzt41aflvx\.cloudfront\.net|workers\.dev|pages\.dev|giocabet\.tv|team-tv\.co|dailymotion\.com)$")
+# server che ripetono canali altrui senza esserne i titolari (rivenditori, raccolte, ritrasmissioni): esclusi
+NON_UFFICIALI = re.compile(r"(^|\.)(cdn-redge\.media|bozztv\.com|jmp2\.uk|freem3u\.xyz|githubusercontent\.com|github\.io|github\.com|"
+                           r"workers\.dev|pages\.dev|onrender\.com|smartplaytv\.in|tangotv\.in|pishow\.tv|cinerama\.uz|antik\.sk|"
+                           r"aynaott\.com|giatvcdn\.com|playtv4k\.live|tv360\.bitel\.com\.pe|dethich\.pw|thaimomo\.com|livekadeh\.com|"
+                           r"giocabet\.tv|team-tv\.co|dailymotion\.com|rumble\.com|d3k8wzt41aflvx\.cloudfront\.net)$")
 
 CATEGORIE = {
     "general": "Generaliste", "news": "Notizie", "sports": "Sport", "music": "Musica",
     "religious": "Religiose", "kids": "Bambini", "animation": "Bambini", "movies": "Cinema e serie",
     "series": "Cinema e serie", "classic": "Cinema e serie", "comedy": "Intrattenimento",
-    "entertainment": "Intrattenimento", "family": "Intrattenimento", "documentary": "Cultura e documentari",
-    "culture": "Cultura e documentari", "education": "Cultura e documentari", "science": "Cultura e documentari",
-    "lifestyle": "Stile di vita", "cooking": "Stile di vita", "travel": "Stile di vita", "woman": "Stile di vita",
-    "outdoor": "Stile di vita", "relax": "Stile di vita", "auto": "Motori", "business": "Economia",
-    "shop": "Televendite", "legislative": "Istituzioni", "public": "Istituzioni", "weather": "Notizie",
+    "entertainment": "Intrattenimento", "family": "Intrattenimento", "interactive": "Intrattenimento",
+    "documentary": "Cultura e documentari", "culture": "Cultura e documentari", "education": "Cultura e documentari",
+    "science": "Cultura e documentari", "lifestyle": "Stile di vita", "cooking": "Stile di vita", "travel": "Stile di vita",
+    "woman": "Stile di vita", "outdoor": "Stile di vita", "relax": "Stile di vita", "auto": "Motori",
+    "business": "Economia", "shop": "Televendite", "legislative": "Istituzioni", "public": "Istituzioni", "weather": "Notizie",
 }
-# grandi gruppi nazionali (per il filtro "Reti nazionali")
-NAZIONALI = re.compile(r"\b(rai|mediaset|mediasat|mfe|mediaforeurope|la7|cairo|sky|sky italia|discovery|skydance|paramount|viacom|nickelodeon|nbcuniversal|sportitalia|class editori|cei|rtl 102\.500|de agostini|boing|cartoon network|gedi)\b", re.I)
+# in Italia: i grandi gruppi nazionali (per il filtro "Solo i grandi gruppi")
+NAZIONALI_IT = re.compile(r"\b(rai|mediaset|mediasat|mfe|mediaforeurope|la7|cairo|sky|sky italia|discovery|skydance|paramount|viacom|"
+                          r"nickelodeon|nbcuniversal|sportitalia|class editori|cei|rtl 102\.500|de agostini|boing|cartoon network|gedi)\b", re.I)
+
+
+def scarica():
+    os.makedirs(CACHE, exist_ok=True)
+    for nome in ("channels.csv", "logos.csv", "blocklist.csv"):
+        req = urllib.request.Request(DB + nome, headers={"User-Agent": "Etere/1.0"})
+        with urllib.request.urlopen(req, timeout=120) as r, open(os.path.join(CACHE, nome), "wb") as f:
+            f.write(r.read())
+    repo = os.path.join(CACHE, "repo")
+    if os.path.isdir(os.path.join(repo, ".git")):
+        subprocess.run(["git", "-C", repo, "pull", "-q", "--depth", "1"], check=True)
+    else:
+        subprocess.run(["git", "clone", "-q", "--depth", "1", "--filter=blob:none", "--sparse",
+                        "https://github.com/iptv-org/iptv", repo], check=True)
+        subprocess.run(["git", "-C", repo, "sparse-checkout", "set", "streams"], check=True)
+
+
+def adatto(url):
+    """un flusso che un browser può aprire dentro Etere e che parte da un server dell'emittente"""
+    host = re.match(r"https://([^/:]+)", url)
+    return bool(host) and not re.fullmatch(r"[\d.]+", host.group(1)) and not NON_UFFICIALI.search(host.group(1))
+
+
+def leggi_flussi():
+    """canale -> lista di (url, geobloccato, non sempre in onda, titolo)"""
+    flussi = {}
+    cartella = os.path.join(CACHE, "repo", "streams")
+    for nome in sorted(os.listdir(cartella)):
+        testa, opzioni = None, False
+        for riga in open(os.path.join(cartella, nome), encoding="utf-8"):
+            riga = riga.strip()
+            if riga.startswith("#EXTINF"):
+                testa, opzioni = riga, False
+            elif riga.startswith("#EXTVLCOPT") or riga.startswith("#KODIPROP"):
+                opzioni = True  # chiede intestazioni speciali: un browser non le può mandare
+            elif riga and not riga.startswith("#") and testa:
+                m = re.search(r'tvg-id="([^"@]*)', testa)
+                canale = m.group(1) if m else ""
+                if canale and not opzioni and adatto(riga):
+                    titolo = re.sub(r"\s*[\[(].*$", "", testa.split(",", 1)[-1]).strip()
+                    voce = (riga, "[Geo-blocked]" in testa, "[Not 24/7]" in testa, titolo)
+                    if voce[0] not in [f[0] for f in flussi.get(canale, [])]:
+                        flussi.setdefault(canale, []).append(voce)
+                testa = None
+    return flussi
 
 
 def uguale(titolo, nome):
@@ -50,61 +93,30 @@ def uguale(titolo, nome):
     return n(titolo) == n(nome) or n(titolo).startswith(n(nome)) and len(n(titolo)) - len(n(nome)) <= 2
 
 
-def scarica():
-    os.makedirs(CACHE, exist_ok=True)
-    for nome, url in FONTI.items():
-        req = urllib.request.Request(url, headers={"User-Agent": "Etere/1.0"})
-        with urllib.request.urlopen(req, timeout=120) as r, open(os.path.join(CACHE, nome), "wb") as f:
-            f.write(r.read())
-
-
-def leggi_flussi():
-    """canale -> lista di (url, geobloccato, non sempre in onda)"""
-    flussi, testa, opzioni = {}, None, False
-    for riga in open(os.path.join(CACHE, "it.m3u"), encoding="utf-8"):
-        riga = riga.strip()
-        if riga.startswith("#EXTINF"):
-            testa, opzioni = riga, False
-        elif riga.startswith("#EXTVLCOPT") or riga.startswith("#KODIPROP"):
-            opzioni = True  # chiede intestazioni speciali: un browser non le può mandare
-        elif riga and not riga.startswith("#") and testa:
-            m = re.search(r'tvg-id="([^"@]*)', testa)
-            canale = m.group(1) if m else ""
-            url = riga
-            host = re.match(r"https://([^/:]+)", url)
-            ok = (canale and host and not opzioni
-                  and not re.fullmatch(r"[\d.]+", host.group(1))
-                  and not NON_UFFICIALI.search(host.group(1)))
-            if ok:
-                titolo = re.sub(r"\s*[\[(].*$", "", testa.split(",", 1)[-1]).strip()
-                flussi.setdefault(canale, []).append((url, "[Geo-blocked]" in testa, "[Not 24/7]" in testa, titolo))
-            testa = None
-    return flussi
+def carica(nome):
+    p = os.path.join(QUI, nome)
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
 
 
 def main():
     if "--offline" not in sys.argv and "--prove" not in sys.argv:
         scarica()
-    canali = [c for c in csv.DictReader(open(os.path.join(CACHE, "channels.csv"), encoding="utf-8"))
-              if c["country"] == PAESE and not c["closed"] and c["is_nsfw"] != "TRUE"]
-    bloccati = {b["channel"] for b in csv.DictReader(open(os.path.join(CACHE, "blocklist.csv"), encoding="utf-8"))}
-    loghi = {}
-    for l in csv.DictReader(open(os.path.join(CACHE, "logos.csv"), encoding="utf-8")):
-        if l["url"].startswith("https://") and (l["channel"] not in loghi or not l["feed"]):
-            loghi[l["channel"]] = l["url"]
+    leggi = lambda n: csv.DictReader(open(os.path.join(CACHE, n), encoding="utf-8"))
+    bloccati = {b["channel"] for b in leggi("blocklist.csv")}
+    canali = [c for c in leggi("channels.csv") if not c["closed"] and c["is_nsfw"] != "TRUE" and c["id"] not in bloccati]
     flussi = leggi_flussi()
 
     if "--prove" in sys.argv:
-        cand = {c["id"]: [f[0] for f in flussi.get(c["id"], [])] for c in canali if c["id"] not in bloccati}
-        cand = {k: v for k, v in cand.items() if v}
-        json.dump(cand, open(os.path.join(CACHE, "candidati.json"), "w"), ensure_ascii=False, indent=0)
-        print(len(cand), "canali,", sum(map(len, cand.values())), "flussi da provare")
+        cand = sorted({f[0] for c in canali for f in flussi.get(c["id"], [])})
+        json.dump(cand, open(os.path.join(CACHE, "candidati.json"), "w"))
+        print(len(cand), "flussi da provare")
         return
 
-    def carica(nome):
-        p = os.path.join(QUI, nome)
-        return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
-    prove = carica("tv_prove.json").get("esiti", {})
+    loghi = {}
+    for l in leggi("logos.csv"):
+        if l["url"].startswith("https://") and (l["channel"] not in loghi or not l["feed"]):
+            loghi[l["channel"]] = l["url"]
+    ok = set(carica("tv_prove.json").get("ok", []))
     youtube = carica("tv_youtube.json").get("canali", {})
 
     # TV su YouTube che mancano dall'archivio (o vi risultano chiuse per errore)
@@ -112,14 +124,14 @@ def main():
     for cid, y in youtube.items():
         if cid not in presenti and y.get("nome"):
             canali.append({"id": cid, "name": y["nome"], "website": y.get("sito", ""), "categories": "",
-                           "network": y.get("gruppo", ""), "owners": "", "_cat": y.get("cat", [])})
+                           "country": y.get("paese", "IT"), "network": y.get("gruppo", ""), "owners": "", "_cat": y.get("cat", [])})
 
-    tv, conta = [], {"diretta": 0, "youtube": 0, "sito": 0}
+    per_paese, conta = {}, {"diretta": 0, "youtube": 0, "sito": 0}
     for c in canali:
-        cid = c["id"]
-        buoni = [] if cid in bloccati else [f for f in flussi.get(cid, []) if prove.get(f[0]) is True]
+        cid, paese = c["id"], c["country"]
+        buoni = [f for f in flussi.get(cid, []) if f[0] in ok]
         # prima quelli visibili ovunque e sempre in onda, poi la versione principale (non quelle regionali)
-        buoni.sort(key=lambda f: (f[1], f[2], uguale(f[3], c["name"]) is False, "bis" in f[3].lower()))
+        buoni.sort(key=lambda f: (f[1], f[2], not uguale(f[3], c["name"]), "bis" in f[3].lower()))
         yt = youtube.get(cid)
         if yt and yt.get("sito"):
             c["website"] = yt["sito"]
@@ -139,20 +151,28 @@ def main():
                 cat.append(n)
         gruppo = c["network"] or c["owners"].split(";")[0]
         conta[caso] += 1
-        tv.append({
+        per_paese.setdefault(paese, []).append({
             "id": cid, "nome": c["name"], "cat": cat, "sito": sito, "logo": loghi.get(cid, ""),
             "caso": caso, "dove": dove,
             "variante": buoni[0][3] if buoni and not uguale(buoni[0][3], c["name"]) else "",
             "geo": bool(buoni and buoni[0][1]), "a_tratti": bool(buoni and buoni[0][2]),
-            "gruppo": gruppo, "nazionale": bool(NAZIONALI.search(gruppo + " " + c["owners"])),
-            "paese": PAESE,
+            "gruppo": gruppo, "nazionale": paese == "IT" and bool(NAZIONALI_IT.search(gruppo + " " + c["owners"])),
         })
-    tv.sort(key=lambda t: (not t["nazionale"], {"diretta": 0, "youtube": 1, "sito": 2}[t["caso"]], t["nome"].lower()))
-    out = {"nota": "Generato da tv.py dall'archivio aperto iptv-org (database e flussi); flussi provati da tv_prove.json, YouTube da tv_youtube.json.",
-           "tv": tv}
-    with open(os.path.join(QUI, "tv.json"), "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
-    print(len(tv), "TV:", conta)
+
+    os.makedirs(USCITA, exist_ok=True)
+    for vecchio in os.listdir(USCITA):
+        os.remove(os.path.join(USCITA, vecchio))
+    indice = {}
+    ordine = {"diretta": 0, "youtube": 1, "sito": 2}
+    for paese, tv in per_paese.items():
+        tv.sort(key=lambda t: (not t["nazionale"], ordine[t["caso"]], t["nome"].lower()))
+        with open(os.path.join(USCITA, paese + ".json"), "w", encoding="utf-8") as f:
+            json.dump(tv, f, ensure_ascii=False, separators=(",", ":"))
+        indice[paese] = [len(tv)] + [sum(1 for t in tv if t["caso"] == k) for k in ("diretta", "youtube")]
+    with open(os.path.join(USCITA, "paesi.json"), "w", encoding="utf-8") as f:
+        json.dump({"nota": "Generato da tv.py dall'archivio aperto iptv-org. paese: [TV, in diretta qui, su YouTube]",
+                   "paesi": indice}, f, ensure_ascii=False, separators=(",", ":"))
+    print(sum(map(len, per_paese.values())), "TV in", len(per_paese), "paesi:", conta)
 
 
 if __name__ == "__main__":
