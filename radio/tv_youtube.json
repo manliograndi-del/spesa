@@ -1,0 +1,9 @@
+{
+"nota": "TV che trasmettono la diretta sul loro canale YouTube ufficiale (controllato il 2026-12-05 dal browser di Manlio: canale in diretta). canale = id del canale YouTube. Le voci con 'nome' non sono nell'archivio iptv-org (o sono segnate chiuse per errore) e vengono aggiunte così.",
+"canali": {
+  "SkyTG24.it": {"canale": "UCz6E3lF72mb6uoJ-mOlNo2A", "nome": "Sky TG24", "sito": "https://tg24.sky.it/diretta", "cat": ["Notizie"], "gruppo": "Sky Italia"},
+  "EuronewsItaliano": {"canale": "UC1mX9vuLOYf8fhaXS_KcDRg", "nome": "Euronews Italiano", "sito": "https://it.euronews.com/live", "cat": ["Notizie"], "gruppo": "Euronews"},
+  "VaticanNewsItaliano.va": {"canale": "UCkwbN2a1L1H6P9rcA7FhAqg", "nome": "Vatican News Italiano", "sito": "https://www.vaticannews.va/it.html", "cat": ["Religiose", "Notizie"], "gruppo": "Vatican Media"},
+  "CanaleItalia.it": {"canale": "UCC9UQUh73ptVsYf-7sYmOtw"}
+}
+}
