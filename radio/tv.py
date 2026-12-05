@@ -3,6 +3,7 @@
 Fonti (archivio aperto iptv-org, in radio/.cache/iptv/):
   repo/streams/*.m3u   i flussi di tutto il mondo   (git clone github.com/iptv-org/iptv, solo la cartella streams)
   channels.csv, logos.csv, blocklist.csv            (raw.githubusercontent.com/iptv-org/database/master/data/)
+  freetv.m3u8          l'elenco curato Free-TV/IPTV (solo canali gratuiti e ufficiali): flussi in più e segno "verificata"
 File tenuti a mano:
   radio/tv_prove.json    flussi provati in un browser dall'Italia: "ok" = elenco di quelli che funzionano
   radio/tv_youtube.json  TV che trasmettono la diretta sul loro canale YouTube ufficiale
@@ -42,8 +43,14 @@ NAZIONALI_IT = re.compile(r"\b(rai|mediaset|mediasat|mfe|mediaforeurope|la7|cair
                           r"nickelodeon|nbcuniversal|sportitalia|class editori|cei|rtl 102\.500|de agostini|boing|cartoon network|gedi)\b", re.I)
 
 
+FREETV = "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8"
+
+
 def scarica():
     os.makedirs(CACHE, exist_ok=True)
+    with urllib.request.urlopen(urllib.request.Request(FREETV, headers={"User-Agent": "Etere/1.0"}), timeout=120) as r, \
+            open(os.path.join(CACHE, "freetv.m3u8"), "wb") as f:
+        f.write(r.read())
     for nome in ("channels.csv", "logos.csv", "blocklist.csv"):
         req = urllib.request.Request(DB + nome, headers={"User-Agent": "Etere/1.0"})
         with urllib.request.urlopen(req, timeout=120) as r, open(os.path.join(CACHE, nome), "wb") as f:
@@ -87,6 +94,23 @@ def leggi_flussi():
     return flussi
 
 
+def leggi_freetv():
+    """Free-TV/IPTV: canale -> lista di url (flussi diretti e pagine YouTube /live)"""
+    p, out, testa = os.path.join(CACHE, "freetv.m3u8"), {}, None
+    if not os.path.exists(p):
+        return out
+    for riga in open(p, encoding="utf-8"):
+        riga = riga.strip()
+        if riga.startswith("#EXTINF"):
+            testa = riga
+        elif riga.startswith("http") and testa:
+            m = re.search(r'tvg-id="([^"]+)"', testa)
+            if m and "VOD" not in testa:
+                out.setdefault(m.group(1).split("@")[0], []).append(riga)
+            testa = None
+    return out
+
+
 def uguale(titolo, nome):
     """vero se il titolo del flusso è solo un altro modo di scrivere il nome della TV"""
     n = lambda x: re.sub(r"(tv|hd|italia|sicilia|lombardia)+$", "", re.sub(r"[^a-z0-9]", "", x.lower()))
@@ -105,6 +129,11 @@ def main():
     bloccati = {b["channel"] for b in leggi("blocklist.csv")}
     canali = [c for c in leggi("channels.csv") if not c["closed"] and c["is_nsfw"] != "TRUE" and c["id"] not in bloccati]
     flussi = leggi_flussi()
+    freetv = leggi_freetv()
+    for cid, urls in freetv.items():
+        for u in urls:
+            if "youtube.com" not in u and adatto(u) and u not in [f[0] for f in flussi.get(cid, [])]:
+                flussi.setdefault(cid, []).append((u, False, False, ""))
 
     if "--prove" in sys.argv:
         cand = sorted({f[0] for c in canali for f in flussi.get(c["id"], [])})
@@ -131,7 +160,7 @@ def main():
         cid, paese = c["id"], c["country"]
         buoni = [f for f in flussi.get(cid, []) if f[0] in ok]
         # prima quelli visibili ovunque e sempre in onda, poi la versione principale (non quelle regionali)
-        buoni.sort(key=lambda f: (f[1], f[2], not uguale(f[3], c["name"]), "bis" in f[3].lower()))
+        buoni.sort(key=lambda f: (f[1], f[2], not uguale(f[3] or c["name"], c["name"]), "bis" in f[3].lower()))
         yt = youtube.get(cid)
         if yt and yt.get("sito"):
             c["website"] = yt["sito"]
@@ -154,8 +183,9 @@ def main():
         per_paese.setdefault(paese, []).append({
             "id": cid, "nome": c["name"], "cat": cat, "sito": sito, "logo": loghi.get(cid, ""),
             "caso": caso, "dove": dove,
-            "variante": buoni[0][3] if buoni and not uguale(buoni[0][3], c["name"]) else "",
+            "variante": buoni[0][3] if buoni and buoni[0][3] and not uguale(buoni[0][3], c["name"]) else "",
             "geo": bool(buoni and buoni[0][1]), "a_tratti": bool(buoni and buoni[0][2]),
+            "verificata": cid in freetv,
             "gruppo": gruppo, "nazionale": paese == "IT" and bool(NAZIONALI_IT.search(gruppo + " " + c["owners"])),
         })
 

@@ -126,7 +126,8 @@ input[type=search]{flex:1;min-width:200px}
       <span style="color:var(--youtube)">●</span> <b>Su YouTube</b>: la TV trasmette la diretta sul suo canale YouTube ufficiale, che si guarda qui col player di YouTube.
       <span style="color:var(--sito)">●</span> <b>Sul sito</b>: la TV si vede solo dal suo sito o dalla sua app; il pulsante apre la loro pagina.</p>
     <p>Alcune dirette si vedono <b>solo dall'Italia</b> (per i diritti) e alcune TV locali <b>non trasmettono tutto il giorno</b>: lo trovi scritto nella scheda.
-      L'elenco viene dall'archivio aperto <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">iptv-org</a>;
+      L'elenco viene dall'archivio aperto <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">iptv-org</a>, controllato con l'elenco curato
+      <a href="https://github.com/Free-TV/IPTV" target="_blank" rel="noopener">Free-TV</a> (segno ✓ nella scheda);
       Etere tiene solo i flussi che partono dai server delle emittenti (o dalle piattaforme a cui le affidano), non le copie ritrasmesse da altri. Le dirette sono state provate dall'Italia.</p>
   </div>
 </div>
@@ -256,7 +257,8 @@ function accendi(t){
   $('iNome').textContent = t.nome;
   $('iCat').textContent = [t.cat.join(', '), t.gruppo, t.variante ? 'edizione: ' + t.variante : ''].filter(Boolean).join(' · ');
   $('iCaso').innerHTML = '<span style="color:' + CASI[t.caso].c + '">●</span> ' + CASI[t.caso].nome +
-    (t.geo ? ' · si vede solo dall\'Italia' : '') + (t.a_tratti ? ' · non trasmette tutto il giorno' : '');
+    (t.geo ? ' · si vede solo dall\'Italia' : '') + (t.a_tratti ? ' · non trasmette tutto il giorno' : '') +
+    (t.verificata ? '<br><span style="color:var(--tenue)">✓ Anche nell\'elenco curato <a href="https://github.com/Free-TV/IPTV" target="_blank" rel="noopener">Free-TV</a> dei canali gratuiti e ufficiali</span>' : '');
   $('iNota').textContent = t.caso === 'diretta' ? 'Il flusso è quello pubblico della TV. Se resta nero, la TV può essere momentaneamente fuori onda: prova dal sito ufficiale.'
     : t.caso === 'youtube' ? 'La diretta è quella del canale YouTube ufficiale della TV.'
     : 'Questa TV non mette a disposizione un flusso che si possa guardare fuori dal suo sito.';
