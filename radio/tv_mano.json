@@ -24,11 +24,167 @@
   ],
   "France24.fr": [
    "https://live.france24.com/hls/live/2037179/F24_FR_HI_HLS/master_5000.m3u8"
+  ],
+  "TVes.ve": [
+   "https://vs20.live.opencaster.com/tves_5fd18b1e/index.m3u8"
   ]
  },
  "solo_nel_paese": {
   "arte.fr": [
    "https://artesimulcast.akamaized.net/hls/live/2030993/artelive_fr/index.m3u8"
+  ],
+  "TRTSpor.tr": [
+   "https://tv-trtspor1.medya.trt.com.tr/master.m3u8"
+  ],
+  "TV8.tr": [
+   "https://tv8-live.daioncdn.net/tv8/tv8.m3u8"
+  ],
+  "Antena1.ro": [
+   "https://live77cdn2.antenaplay.ro/live2_aws4_sdi01/live2_aws4_sdi01_5000k.m3u8"
+  ],
+  "HappyChannel.ro": [
+   "https://live77cdn2.antenaplay.ro/live2_aws4_sdi12/live2_aws4_sdi12_5000k.m3u8"
+  ],
+  "AntenaStars.ro": [
+   "https://live77cdn2.antenaplay.ro/live2_aws4_sdi10/live2_aws4_sdi10_5000k.m3u8"
+  ],
+  "ORF2.at": [
+   "https://orf2-247.mdn.ors.at/orf/orf2/qxa-247/manifest.m3u8"
+  ],
+  "ServusTV.at": [
+   "https://stv-live.akamaized.net/hls/live/20001604/lingeoSTVATwebPri-MSL5/master.m3u8"
+  ],
+  "CBCTelevision.ca": [
+   "https://cbcrclinear-tor.akamaized.net/hls/live/2042763/CBCRCLINEAR_TOR_9/master5.m3u8"
+  ],
+  "TVA.ca": [
+   "https://tvalive-dai01.akamaized.net/Content/HLS/Live/channel(575b93c5-be31-ee34-6285-14620fd14048)/index.m3u8"
+  ],
+  "LCN.ca": [
+   "https://tvalive.akamaized.net/hls/live/2014213/tvan01/tvan01.m3u8"
+  ],
+  "ThaiPBS.th": [
+   "https://thaipbs-live.cdn.byteark.com/live/playlist.m3u8"
+  ],
+  "NationTV.th": [
+   "https://nationtv-1jdcjo.cdn.byteark.com/fleetstream/nationtvlive/index.m3u8"
+  ],
+  "ShenzhenSatelliteTV.cn": [
+   "https://livepull-tcms.sztv.com.cn/live/sz4Kpgm.m3u8"
+  ],
+  "DR1.dk": [
+   "https://drlivedr1hls.akamaized.net/hls/live/2113625/drlivedr1/master.m3u8"
+  ],
+  "DR2.dk": [
+   "https://drlivedr2hls.akamaized.net/hls/live/2113623/drlivedr2/master.m3u8"
+  ],
+  "DRRamasjang.dk": [
+   "https://drlive03hls.akamaized.net/hls/live/2014190/drlive03/master.m3u8"
+  ],
+  "NRK1.no": [
+   "https://nrk-live-no.akamaized.net/nrk1/muxed.m3u8"
+  ],
+  "NRK2.no": [
+   "https://nrk-live-no.akamaized.net/nrk2/muxed.m3u8"
+  ],
+  "NRK3.no": [
+   "https://nrk-live-no.akamaized.net/nrk3/muxed.m3u8"
+  ],
+  "NRKSuper.no": [
+   "https://nrk-live-no.akamaized.net/nrksuper/muxed.m3u8"
+  ],
+  "BBCOne.uk": [
+   "https://vs-hls-push-uk-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_one_hd/mobile_wifi_main_hd_abr_v2.m3u8"
+  ],
+  "BBCTwo.uk": [
+   "https://vs-hls-push-uk-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_two_hd/mobile_wifi_main_hd_abr_v2.m3u8"
+  ],
+  "BBCFour.uk": [
+   "https://vs-hls-pushb-uk-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_four_hd/mobile_wifi_main_hd_abr_v2.m3u8"
+  ],
+  "BBCParliament.uk": [
+   "https://vs-hls-pushb-uk-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_parliament/pc_hd_abr_v2.m3u8"
+  ],
+  "CBBC.uk": [
+   "https://vs-hls-pushb-uk-live.akamaized.net/x=4/i=urn:bbc:pips:service:cbbc_hd/mobile_wifi_main_hd_abr_v2.m3u8"
+  ],
+  "BBCAlba.uk": [
+   "https://vs-hls-pushb-uk-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_alba/iptv_hd_abr_v1.m3u8"
+  ],
+  "W9.fr": [
+   "https://origin-m6web.live.6cloud.fr/out/v1/6play/6play-w9/cmaf_q2hyb21h/hls-short-hd720.m3u8"
+  ],
+  "RIK1.cy": [
+   "https://l6.cloudskep.com/rikct/rik1/playlist.m3u8"
+  ],
+  "RIK2.cy": [
+   "https://l6.cloudskep.com/rikct/rik2/playlist.m3u8"
+  ],
+  "ZDF.de": [
+   "https://zdf-hls-15.akamaized.net/hls/live/2016498/de/high/master.m3u8"
+  ],
+  "3sat.de": [
+   "https://zdf-hls-18.akamaized.net/hls/live/2016501/dach/high/master.m3u8"
+  ],
+  "arte.de": [
+   "https://artesimulcast.akamaized.net/hls/live/2030993/artelive_de/index.m3u8"
+  ],
+  "ZDFneo.de": [
+   "https://zdf-hls-16.akamaized.net/hls/live/2016499/de/high/master.m3u8"
+  ],
+  "One.de": [
+   "https://mcdn-one.ard.de/ardone/hls/master.m3u8"
+  ],
+  "ZDFinfo.de": [
+   "https://zdf-hls-17.akamaized.net/hls/live/2016500/de/high/master.m3u8"
+  ],
+  "phoenix.de": [
+   "https://zdf-hls-19.akamaized.net/hls/live/2016502/de/high/master.m3u8"
+  ],
+  "MDRFernsehen.de": [
+   "https://mdrtvsnhls.akamaized.net/hls/live/2016928/mdrtvsn/index.m3u8"
+  ],
+  "rbbFernsehen.de": [
+   "https://rbb-hls-berlin.akamaized.net/hls/live/2017824/rbb_berlin/index.m3u8"
+  ],
+  "SVT1.se": [
+   "https://svt-live-channel.akamaized.net/l4/se/svt1/master-fmp4.m3u8?defaultSubLang=1&format=hls"
+  ],
+  "SVT2.se": [
+   "https://svt-live-channel.akamaized.net/l6/se/svt2/master-fmp4.m3u8?defaultSubLang=1&format=hls"
+  ],
+  "Kunskapskanalen.se": [
+   "https://svt-live-channel.akamaized.net/l6/se/svtk/master-fmp4.m3u8?defaultSubLang=1&format=hls"
+  ],
+  "Teledeporte.es": [
+   "https://rtvelivestream.rtve.es/rtvesec/tdp/tdp_main.m3u8"
+  ],
+  "Energy.es": [
+   "https://directos.energytv.es/orilinear03/live/linear03/main/main.isml/main-audio_spa=128000-video=1500000.m3u8"
+  ],
+  "Divinity.es": [
+   "https://directos.divinity.es/orilinear04/live/linear04/main/main.isml/main-audio_spa=128000-video=1500000.m3u8"
+  ],
+  "BeMad.es": [
+   "https://directos.bemad.es/orilinear02/live/linear02/main/main.isml/main-audio_spa=128000-video=1500000.m3u8"
+  ],
+  "TV3.es": [
+   "https://directes3-tv-cat.3catdirectes.cat/live-content/tv3-hls/master.m3u8"
+  ],
+  "Univision.us": [
+   "https://streaming-live-fcdn.api.prd.univisionnow.com/unieast/unieast.isml/hls/unieast.m3u8"
+  ],
+  "UniMas.us": [
+   "https://streaming-live-fcdn.api.prd.univisionnow.com/kuvn/kuvn.isml/hls/kuvn.m3u8"
+  ],
+  "24Horas.cl": [
+   "https://mdstrm.com/live-stream-playlist/689ba606ecfe7915e1f8f741.m3u8"
+  ],
+  "CanalCapital.co": [
+   "https://mdstrm.com/live-stream-playlist/6952dc88cb62083467eb6ab4.m3u8"
+  ],
+  "Canal5ElLider.hn": [
+   "https://mdstrm.com/live-stream-playlist/6287fda8ea3b8b397d1ca2ed.m3u8"
   ]
  },
  "nota_solo_nel_paese": "Flussi ufficiali bloccati fuori dal paese del canale: dall'Italia rispondono 'vietato', in quel paese funzionano. Sul sito sono segnati 'solo in <paese>'."

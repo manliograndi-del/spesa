@@ -223,7 +223,7 @@ def main():
         if yt and yt.get("sito"):
             c["website"] = yt["sito"]
         sito = c["website"] if c["website"].startswith("http") else ""
-        if buoni:
+        if buoni and not (buoni[0][1] and yt and yt.get("embed", True)):  # YouTube vale più di una diretta bloccata fuori dal paese
             caso, dove = "diretta", buoni[0][0]
         elif yt and yt.get("embed", True):
             caso, dove = "youtube", yt["canale"]
@@ -242,7 +242,7 @@ def main():
             "id": cid, "nome": c["name"], "cat": cat, "sito": sito, "logo": loghi.get(cid, ""),
             "caso": caso, "dove": dove,
             "variante": buoni[0][3] if buoni and buoni[0][3] and not uguale(buoni[0][3], c["name"]) else "",
-            "geo": bool(buoni and buoni[0][1]), "a_tratti": bool(buoni and buoni[0][2]),
+            "geo": caso == "diretta" and bool(buoni[0][1]), "a_tratti": caso == "diretta" and bool(buoni[0][2]),
             "verificata": cid in freetv,
             "gruppo": gruppo, "nazionale": paese == "IT" and bool(NAZIONALI_IT.search(gruppo + " " + c["owners"])),
         })
