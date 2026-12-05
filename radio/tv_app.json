@@ -138,5 +138,175 @@
    "dove": "https://cdn.teveo.cu/live/video/A36pWmuWvZBQskuZ/ngrp:gppfydfzpSUn9Udy.stream/playlist.m3u8",
    "referer": "https://teveo.cu/"
   }
+ ],
+ "AR": [
+  {
+   "id": "AmericaTV.ar",
+   "nome": "America TV",
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Am%C3%A9rica_TV_%28Nuevo_logo_Junio_2020%29.png/500px-Am%C3%A9rica_TV_%28Nuevo_logo_Junio_2020%29.png",
+   "cat": [
+    "Generaliste"
+   ],
+   "sito": "https://www.americatv.com.ar/",
+   "dove": "https://prepublish.f.qaotic.net/a07/americahls-100056/playlist_720p.m3u8",
+   "user_agent": "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, como Gecko) Chrome/112.0.0.0 Mobile Safari/537.36"
+  },
+  {
+   "id": "ElTrece.ar",
+   "nome": "El Trece",
+   "logo": "https://i.imgur.com/TrgBAdA.png",
+   "cat": [
+    "Generaliste"
+   ],
+   "sito": "https://www.eltrecetv.com.ar/",
+   "dove": "https://livetrx01.vodgc.net/eltrecetv/index.m3u8",
+   "referer": "https://vodgc.net"
+  }
+ ],
+ "DO": [
+  {
+   "id": "Telecentro.do",
+   "nome": "Telecentro",
+   "logo": "https://i.imgur.com/F17zNXh.png",
+   "cat": [
+    "Generaliste"
+   ],
+   "sito": "https://telecentro.com.do/",
+   "dove": "https://live2.telemicro.com.do/live/telecentrocast_1080p/playlist.m3u8",
+   "referer": "https://telemicro.com.do/players/13tv/index_pc.php",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:152.0) Gecko/20100101 Firefox/152.0"
+  }
+ ],
+ "FR": [
+  {
+   "id": "LEquipe.fr",
+   "nome": "L'Equipe",
+   "logo": "https://i.imgur.com/t35zhM9.png",
+   "cat": [
+    "Sport"
+   ],
+   "sito": "https://www.lequipe.fr/lachainelequipe/",
+   "dove": "https://dq37unyetkpcz.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-m04j89j7k5gtp/LEquipe_FR.m3u8",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36"
+  }
+ ],
+ "ID": [
+  {
+   "id": "GTV.id",
+   "nome": "GTV",
+   "logo": "https://i.imgur.com/jjuKnYs.png",
+   "cat": [
+    "Generaliste"
+   ],
+   "sito": "https://www.gtv.id/",
+   "dove": "https://linier-gtv.rctiplus.id/gtv-sdi-avc1_1000000=7-mp4a_96000=1.m3u8",
+   "referer": "https://www.rctiplus.com/",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+  }
+ ],
+ "MY": [
+  {
+   "id": "BeritaRTM.my",
+   "nome": "Berita RTM",
+   "logo": "https://i.imgur.com/1Xzxsgl.png",
+   "cat": [
+    "Notizie"
+   ],
+   "sito": "https://berita.rtm.gov.my/",
+   "dove": "https://d25tgymtnqzu8s.cloudfront.net/smil:berita/playlist.m3u8?id=5",
+   "referer": "https://rtm-player.glueapi.io/"
+  },
+  {
+   "id": "Okey.my",
+   "nome": "Okey",
+   "logo": "https://i.imgur.com/V2jREQ5.png",
+   "cat": [
+    "Generaliste"
+   ],
+   "sito": "https://okey.rtm.gov.my/",
+   "dove": "https://d25tgymtnqzu8s.cloudfront.net/smil:okey/playlist.m3u8?id=3",
+   "referer": "https://rtm-player.glueapi.io/"
+  },
+  {
+   "id": "TV1.my",
+   "nome": "TV1",
+   "logo": "https://i.imgur.com/wSyPmiY.png",
+   "cat": [
+    "Generaliste"
+   ],
+   "sito": "https://tv1.rtm.gov.my/",
+   "dove": "https://d25tgymtnqzu8s.cloudfront.net/smil:tv1/playlist.m3u8?id=1",
+   "referer": "https://rtm-player.glueapi.io/"
+  },
+  {
+   "id": "TV2.my",
+   "nome": "TV2",
+   "logo": "https://i.imgur.com/LGEdeyJ.png",
+   "cat": [
+    "Generaliste"
+   ],
+   "sito": "https://tv2.rtm.gov.my/",
+   "dove": "https://d25tgymtnqzu8s.cloudfront.net/smil:tv2/playlist.m3u8?id=2",
+   "referer": "https://rtm-player.glueapi.io/"
+  }
+ ],
+ "PT": [
+  {
+   "id": "RTP1.pt",
+   "nome": "RTP 1",
+   "logo": "https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/rtp1_2026.png",
+   "cat": [
+    "Generaliste"
+   ],
+   "sito": "http://www.rtp.pt/rtp1/",
+   "dove": "https://streaming-live.rtp.pt/liverepeater/rtp1HD.smil/playlist.m3u8",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:93.0) Gecko/20100101 Firefox/93.0"
+  },
+  {
+   "id": "RTPAcores.pt",
+   "nome": "RTP Acores",
+   "logo": "https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/rtpacores_2026.png",
+   "cat": [
+    "Generaliste"
+   ],
+   "sito": "https://acores.rtp.pt/",
+   "dove": "https://streaming-live.rtp.pt/liverepeater/smil:rtpacoresHD.smil/playlist.m3u8",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:93.0) Gecko/20100101 Firefox/93.0"
+  },
+  {
+   "id": "RTPAfrica.pt",
+   "nome": "RTP Africa",
+   "logo": "https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/rtpafrica_2026.png",
+   "cat": [
+    "Generaliste"
+   ],
+   "sito": "https://africa.rtp.pt/",
+   "dove": "https://streaming-live.rtp.pt/liverepeater/smil:rtpafrica.smil/playlist.m3u8",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:93.0) Gecko/20100101 Firefox/93.0"
+  },
+  {
+   "id": "RTPMadeira.pt",
+   "nome": "RTP Madeira",
+   "logo": "https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/rtpmadeira_2026.png",
+   "cat": [
+    "Generaliste"
+   ],
+   "sito": "https://madeira.rtp.pt/",
+   "dove": "https://streaming-live.rtp.pt/liverepeater/smil:rtpmadeira.smil/playlist.m3u8",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:93.0) Gecko/20100101 Firefox/93.0"
+  }
+ ],
+ "PY": [
+  {
+   "id": "Latele.py",
+   "nome": "Latele",
+   "logo": "https://i.imgur.com/Qcf6Qev.png",
+   "cat": [
+    "Generaliste"
+   ],
+   "sito": "https://latele.com.py/",
+   "dove": "https://copacotf.desdeparaguay.net/latele/latele_py_alta/playlist.m3u8?admin=tvaccion",
+   "referer": "https://www.latele.com.py/en-vivo"
+  }
  ]
 }

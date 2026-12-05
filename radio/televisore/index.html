@@ -288,6 +288,7 @@ function guarda(i){
   messaggio('Sintonizzando…', t.nome);
   v.addEventListener('playing', function(){ $('msg').classList.remove('si'); });
   if (t.referer && window.EtereApp) try { EtereApp.referer(new URL(t.dove).hostname, t.referer); } catch (e) {}
+  if (t.user_agent && window.EtereApp && EtereApp.agente) try { EtereApp.agente(new URL(t.dove).hostname, t.user_agent); } catch (e) {}
   var guasto = function(){ if (tvOra === i) { if (hlsT) { hlsT.destroy(); hlsT = null; } messaggio('Questo canale ora non risponde', 'Prova il canale successivo con ▼, oppure premi Indietro per tornare all\'elenco.'); dettagli(); } };
   if (window.Hls && Hls.isSupported()) {
     hlsT = new Hls({enableWorker: true}); hlsT.on(Hls.Events.ERROR, function(e, d){ if (d.fatal) { ultimoErrore = d.details + (d.response && d.response.code ? ' ' + d.response.code : ''); guasto(); } });
