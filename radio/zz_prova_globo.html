@@ -566,10 +566,10 @@ fetch('stazioni.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).
           document.removeEventListener('pointerdown', primo, true); b.remove();
           if (attuale !== r || !audio.paused || tvAttuale) return;
           if (e.target.closest('#gioca, .riga, #tvf, a')) return;
-          $('gioca').click();
+          $('gioca').click(); history.replaceState(null, '', location.pathname);
         }, true);
       };
-      $('gioca').click();
+      $('gioca').click(); history.replaceState(null, '', location.pathname);
       setTimeout(function(){ avvioBloccato = null; }, 8000);
       };
     })();
