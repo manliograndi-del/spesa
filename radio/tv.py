@@ -15,7 +15,7 @@ Ogni TV finisce in uno di tre casi:
 Uso:  python radio/tv.py              scarica le fonti e scrive i file
       python radio/tv.py --offline    usa le fonti già scaricate
       python radio/tv.py --prove      scrive solo .cache/iptv/candidati.json (gli url da provare)"""
-import csv, json, os, re, subprocess, sys, urllib.request
+import csv, json, os, re, subprocess, sys, unicodedata, urllib.request
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(QUI, ".cache", "iptv")
@@ -156,6 +156,7 @@ def main():
                            "country": y.get("paese", "IT"), "network": y.get("gruppo", ""), "owners": "", "_cat": y.get("cat", [])})
 
     per_paese, conta = {}, {"diretta": 0, "youtube": 0, "sito": 0}
+    principali = leggi_principali()
     for c in canali:
         cid, paese = c["id"], c["country"]
         buoni = [f for f in flussi.get(cid, []) if f[0] in ok]
@@ -188,6 +189,7 @@ def main():
             "verificata": cid in freetv,
             "gruppo": gruppo, "nazionale": paese == "IT" and bool(NAZIONALI_IT.search(gruppo + " " + c["owners"])),
         })
+    segna_principali(per_paese, principali)
 
     os.makedirs(USCITA, exist_ok=True)
     for vecchio in os.listdir(USCITA):
@@ -195,7 +197,7 @@ def main():
     indice = {}
     ordine = {"diretta": 0, "youtube": 1, "sito": 2}
     for paese, tv in per_paese.items():
-        tv.sort(key=lambda t: (not t["nazionale"], ordine[t["caso"]], t["nome"].lower()))
+        tv.sort(key=lambda t: (t.get("p", 999), not t["nazionale"], ordine[t["caso"]], t["nome"].lower()))
         with open(os.path.join(USCITA, paese + ".json"), "w", encoding="utf-8") as f:
             json.dump(tv, f, ensure_ascii=False, separators=(",", ":"))
         indice[paese] = [len(tv)] + [sum(1 for t in tv if t["caso"] == k) for k in ("diretta", "youtube")]
@@ -204,6 +206,47 @@ def main():
         json.dump({"nota": "Generato da tv.py dall'archivio aperto iptv-org. paese: [TV, in diretta qui, su YouTube]",
                    "paesi": indice}, f, ensure_ascii=False, separators=(",", ":"))
     print(sum(map(len, per_paese.values())), "TV in", len(per_paese), "paesi:", conta)
+
+
+def norma(s):
+    s = unicodedata.normalize("NFKD", s.lower())
+    s = "".join(ch for ch in s if ch.isalnum())
+    return s[:-2] if s.endswith("hd") and len(s) > 4 else s
+
+
+def leggi_principali():
+    """tv_principali.txt: per ogni paese i canali nazionali che la gente guarda davvero, in ordine."""
+    out = {}
+    for riga in open(os.path.join(QUI, "tv_principali.txt"), encoding="utf-8"):
+        if ":" not in riga or riga.startswith("#"):
+            continue
+        paese, resto = riga.split(":", 1)
+        out[paese.strip()] = [[norma(a) for a in voce.split("|") if a.strip()] for voce in resto.split(";") if voce.strip()]
+    return out
+
+
+def segna_principali(per_paese, principali):
+    """Dà a ogni canale principale il suo posto (p = 1, 2, 3...). Se più TV hanno lo stesso nome vince quella che si guarda qui."""
+    ordine = {"diretta": 0, "youtube": 1, "sito": 2}
+    mancano = {}
+    for paese, voci in principali.items():
+        tv = sorted(per_paese.get("UK" if paese == "GB" and "UK" in per_paese else paese, []), key=lambda t: ordine[t["caso"]])
+        nomi = {}
+        for t in tv:
+            for n in {norma(t["nome"]), norma(t["id"].split(".")[0])}:
+                nomi.setdefault(n, t)
+        presi = set()
+        for i, alias in enumerate(voci, 1):
+            t = next((nomi[a] for a in alias if a in nomi and nomi[a]["id"] not in presi), None)
+            if t:
+                t["p"] = i
+                presi.add(t["id"])
+            else:
+                mancano.setdefault(paese, []).append(alias[0])
+    with open(os.path.join(CACHE, "principali_mancanti.json"), "w", encoding="utf-8") as f:
+        json.dump(mancano, f, ensure_ascii=False, indent=0)
+    print("canali principali trovati:", sum(1 for tv in per_paese.values() for t in tv if t.get("p")),
+          "- non trovati:", sum(map(len, mancano.values())))
 
 
 def scrivi_globo(per_paese):
@@ -217,7 +260,8 @@ def scrivi_globo(per_paese):
             pos.setdefault(r[4], []).append((r[1], r[2]))
     out, senza = [], 0
     for paese, tv in per_paese.items():
-        qui = [t for t in tv if t["caso"] != "sito"]
+        # dove c'è l'elenco dei canali principali, sul globo vanno solo quelli (anche se si guardano solo sul sito)
+        qui = [t for t in tv if t.get("p")] or [t for t in tv if t["caso"] != "sito"]
         if not qui:
             continue
         p = pos.get("GB" if paese == "UK" else paese)
@@ -235,9 +279,9 @@ def scrivi_globo(per_paese):
             lat = lat0 + r * math.sin(a)
             lng = lng0 + r * math.cos(a) / max(0.25, math.cos(math.radians(lat0)))
             out.append([t["id"], t["nome"], paese, t["caso"], t["dove"], t["logo"], t["sito"], ", ".join(t["cat"]),
-                        int(t["geo"]), int(t["a_tratti"]), t["variante"], round(lat, 3), round(lng, 3)])
+                        int(t["geo"]), int(t["a_tratti"]), t["variante"], round(lat, 3), round(lng, 3), t.get("p", 0)])
     with open(os.path.join(USCITA, "globo.json"), "w", encoding="utf-8") as f:
-        json.dump({"campi": ["id", "nome", "paese", "caso", "dove", "logo", "sito", "cat", "geo", "a_tratti", "variante", "lat", "lng"],
+        json.dump({"campi": ["id", "nome", "paese", "caso", "dove", "logo", "sito", "cat", "geo", "a_tratti", "variante", "lat", "lng", "p"],
                    "tv": out}, f, ensure_ascii=False, separators=(",", ":"))
     print(len(out), "TV sul globo,", senza, "senza un paese sul globo")
 
