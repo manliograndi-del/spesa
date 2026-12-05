@@ -282,6 +282,8 @@ a.gettone:hover{background:rgba(255,181,71,.16);color:var(--testo)}
 .tvf-video .msg a{color:var(--ambra);font-weight:700}
 .tvf.piccola{width:min(380px,calc(100vw - 24px))}
 @media (max-width:720px){.tvf{top:70px}}
+.piede.corto{padding-top:6px;padding-bottom:6px}.piede.corto details{display:inline}.piede.corto summary{display:inline;cursor:pointer;text-decoration:underline}.piede.corto details[open]{display:block;margin-top:4px}
+.sezione.piccola-sez{font-size:10px;letter-spacing:.06em;opacity:.8}
 .sezione{margin:10px 6px 4px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--tenue)}
 .riga .segno-tv{font-size:11.5px;font-weight:700;color:var(--c)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -355,7 +357,7 @@ a.gettone:hover{background:rgba(255,181,71,.16);color:var(--testo)}
   </div>
   <div class="luogo" id="luogo"><h3 id="luogo-nome">—</h3><span id="luogo-info"></span></div>
   <div class="elenco" id="elenco"></div>
-  <div class="piede">Radio dall'archivio aperto <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">radio-browser.info</a>. I flussi sono delle singole emittenti. Mappa: NASA Blue Marble; disegni dei monumenti originali di Etere.<br><a href="https://spesato.it/radio/enciclopedia.html">Enciclopedia delle radio italiane</a> · <a href="https://spesato.it/radio/generi.html">I generi delle radio</a></div>
+  <div class="piede corto"><a href="https://spesato.it/radio/enciclopedia.html">Enciclopedia</a> · <a href="https://spesato.it/radio/generi.html">Generi</a> · <a href="tv.html">Tutte le TV</a> · <details><summary>Fonti</summary>Radio da <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">radio-browser.info</a>, TV da <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">iptv-org</a> e Free-TV. I flussi sono delle singole emittenti. Mappa: NASA Blue Marble; disegni dei monumenti originali di Etere.</details></div>
 </section>
 
 <div class="velo" id="velo" role="dialog" aria-modal="true" aria-label="Scheda della radio">
@@ -607,7 +609,7 @@ function disegnaElenco(){
   if (paeseQui && tvTutte) {
     // NAZIONALI: le TV principali del paese e le sue radio più ascoltate; LOCALI: TV e radio della zona sotto il mirino
     var tvNaz = tvTutte.filter(function(p){ return p.tv.paese === paeseQui && p.tv.p >= 0; }).map(function(p){ return p.tv; })
-      .sort(function(a,b){ return (a.p || 999) - (b.p || 999); });
+      .sort(function(a,b){ return (a.caso === 'sito') - (b.caso === 'sito') || (a.p || 999) - (b.p || 999); });
     var pov = globo.pointOfView(), raggioTV = Math.max(0.6, pov.altitude * 3);
     var tvLoc = tvTutte.filter(function(p){ return p.tv.p === -1 && distanza(pov.lat, pov.lng, p.lat, p.lng) <= raggioTV; })
       .map(function(p){ return p.tv; });
@@ -615,7 +617,11 @@ function disegnaElenco(){
     lista = lista.filter(function(s){ return radioNaz.indexOf(s) < 0; });
     var sez = function(testo){ var h = document.createElement('div'); h.className = 'sezione'; h.textContent = testo; frag.appendChild(h); };
     sez('Nazionali · ' + nomePaese(paeseQui));
-    tvNaz.forEach(function(t){ frag.appendChild(rigaTV(t, false)); });
+    var primaSito = true;
+    tvNaz.forEach(function(t){
+      if (t.caso === 'sito' && primaSito) { primaSito = false; var h = document.createElement('div'); h.className = 'sezione piccola-sez'; h.textContent = 'Queste si guardano sul loro sito'; frag.appendChild(h); }
+      frag.appendChild(rigaTV(t, false));
+    });
     radioNaz.forEach(function(s){ frag.appendChild(riga(s, false)); });
     var nt = tvPaesi && tvPaesi[paeseQui];
     if (nt && nt[0] > tvNaz.length + tvLoc.length) {
