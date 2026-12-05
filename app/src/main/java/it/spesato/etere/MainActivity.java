@@ -50,6 +50,7 @@ public class MainActivity extends Activity {
     static final String SITO = "https://spesato.it/radio/";
     static final String SITO_TV = "https://spesato.it/radio/televisore/";
     static final String CASA = "spesato.it";
+    volatile String paginaHost = CASA;
 
     WebView web;
     FrameLayout radice;
@@ -103,6 +104,8 @@ public class MainActivity extends Activity {
         agente = s.getUserAgentString().replace(" EtereApp/1", "").replace(" EtereTV", "");
         web.setBackgroundColor(Color.parseColor("#0b0e17"));
         web.addJavascriptInterface(new Ponte(), "EtereApp");
+        // i lettori dei siti delle TV a volte usano cookie di altri server
+        android.webkit.CookieManager.getInstance().setAcceptThirdPartyCookies(web, true);
         web.setWebViewClient(new Cliente());
         web.setWebChromeClient(new Cromo());
         if (televisore) web.requestFocus();
@@ -166,17 +169,20 @@ public class MainActivity extends Activity {
 
     /** Quello che la pagina può chiedere all'app */
     class Ponte {
+        // solo le pagine di Etere possono usare questi comandi, non i siti delle TV aperti dentro l'app
+        boolean nostra() { String h = paginaHost; return h.equals(CASA) || h.endsWith("." + CASA); }
         @JavascriptInterface public boolean tv() { return televisore; }
-        @JavascriptInterface public int versione() { return 4; }
+        @JavascriptInterface public int versione() { return 5; }
         @JavascriptInterface public String diario() {
+            if (!nostra()) return "";
             synchronized (diario) { return String.join("\n", diario); }
         }
         @JavascriptInterface public void agente(String server, String ua) {
-            if (server != null && ua != null && !ua.isEmpty()) agenti.put(server.toLowerCase(), ua);
+            if (nostra() && server != null && ua != null && !ua.isEmpty()) agenti.put(server.toLowerCase(), ua);
         }
         /** per i canali che vogliono sapere "da dove" si guarda */
         @JavascriptInterface public void referer(String server, String da) {
-            if (server != null && da != null) referer.put(server.toLowerCase(), da);
+            if (nostra() && server != null && da != null) referer.put(server.toLowerCase(), da);
         }
     }
 
@@ -212,11 +218,23 @@ public class MainActivity extends Activity {
 
     class Cliente extends WebViewClient {
         @Override
+        public void onPageStarted(WebView v, String url, android.graphics.Bitmap icona) {
+            Uri u = Uri.parse(url);
+            paginaHost = u.getHost() == null ? "" : u.getHost().toLowerCase();
+        }
+
+        @Override
         public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
             Uri u = r.getUrl();
             String h = u.getHost() == null ? "" : u.getHost();
             if (h.equals(CASA) || h.endsWith("." + CASA)) return false;
-            // gli altri siti (il sito della TV, YouTube...) si aprono fuori da Etere
+            // i siti delle TV si aprono dentro Etere, a tutto schermo; con Indietro si torna all'elenco.
+            // Fuori da Etere solo YouTube (meglio la sua app) e i link speciali (WhatsApp, email...)
+            String sc = u.getScheme() == null ? "" : u.getScheme();
+            boolean fuori = !(sc.equals("http") || sc.equals("https"))
+                    || h.endsWith("youtube.com") || h.equals("youtu.be") || h.endsWith("whatsapp.com") || h.endsWith("wa.me")
+                    || h.endsWith("play.google.com");
+            if (!fuori) return false;
             try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception e) { /* nessuna app adatta */ }
             return true;
         }
