@@ -322,8 +322,10 @@ a.gettone:hover{background:rgba(255,181,71,.16);color:var(--testo)}
 .tocca-audio{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 20px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font-weight:800;font-size:16px;border:1px solid rgba(255,255,255,.35);z-index:3}
 body:not(.radio-scelta) #player{display:none!important}
 .sintonia{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#05070d;color:var(--tenue);font-weight:700;z-index:2;pointer-events:none}
-.sintonia .tvf-logo.grande{width:84px;height:84px;border-radius:18px;font-size:26px;animation:respiro 1.6s ease-in-out infinite}
-@keyframes respiro{50%{opacity:.55;transform:scale(.94)}}
+.sintonia .tvf-logo.grande{width:84px;height:84px;border-radius:18px;font-size:26px;animation:pulsa 1.6s ease-in-out infinite}
+@keyframes pulsa{50%{opacity:.55;transform:scale(.94)}}
+@keyframes lampeggia{50%{opacity:.6}}
+.tocca-avvio{position:fixed;left:50%;transform:translateX(-50%);z-index:5;padding:12px 22px;border-radius:999px;background:rgba(10,14,26,.82);color:#fff;font-weight:800;font-size:16px;border:1px solid rgba(255,181,71,.6);box-shadow:0 6px 24px rgba(0,0,0,.5);animation:lampeggia 1.8s ease-in-out infinite}
 .gruppo-tv .freccia{margin-left:auto;opacity:.7;font-size:14px}.gruppo-dentro{margin-left:10px;border-left:2px solid rgba(255,255,255,.08)}
 .sezione.piccola-sez{font-size:10px;letter-spacing:.06em;opacity:.8}
 .sezione{margin:10px 6px 4px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--tenue)}
@@ -546,13 +548,23 @@ fetch('stazioni.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).
       // si prepara la radio più ascoltata del paese, che parte al primo tocco (le TV le apre chi guarda)
       var r = cc && (radioNazionali(cc)[0] || (perPaese[cc] || []).slice().sort(function(a,b){ return (b.k || 0) - (a.k || 0); })[0]);
       if (!r) return;
-      preparaRadio(r); stato('Tocca per ascoltare', 'fermo'); history.replaceState(null, '', location.pathname);
-      document.addEventListener('pointerdown', function primo(e){
-        document.removeEventListener('pointerdown', primo, true);
-        if (attuale !== r || !audio.paused || tvAttuale) return;
-        if (e.target.closest('#gioca, .riga, #tvf, a')) return;
-        $('gioca').click();
-      }, true);
+      preparaRadio(r);
+      // si prova a farla partire subito; se il browser non lo permette, la scritta al centro e parte al primo tocco
+      avvioBloccato = function(){
+        if (attuale !== r) return;
+        stato('Tocca per ascoltare', 'fermo'); history.replaceState(null, '', location.pathname);
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'tocca-avvio'; b.textContent = '▶ Tocca per ascoltare';
+        var m = document.querySelector('.mirino').getBoundingClientRect(); b.style.top = (m.bottom + 14) + 'px';
+        document.body.appendChild(b);
+        document.addEventListener('pointerdown', function primo(e){
+          document.removeEventListener('pointerdown', primo, true); b.remove();
+          if (attuale !== r || !audio.paused || tvAttuale) return;
+          if (e.target.closest('#gioca, .riga, #tvf, a')) return;
+          $('gioca').click();
+        }, true);
+      };
+      $('gioca').click();
+      setTimeout(function(){ avvioBloccato = null; }, 8000);
     })();
   }
 
@@ -850,10 +862,11 @@ function ascolta(s){
   } else {
     audio.src = s.url;
   }
-  var p = audio.play(); if (p && p.catch) p.catch(function(err){ if (err && err.name === 'NotAllowedError') { stato('Tocca play', 'fermo'); delete audio.dataset.attesa; aggiornaPulsante(); } });
+  var p = audio.play(); if (p && p.catch) p.catch(function(err){ if (err && err.name === 'NotAllowedError') { stato('Tocca play', 'fermo'); delete audio.dataset.attesa; aggiornaPulsante(); if (avvioBloccato) { var f = avvioBloccato; avvioBloccato = null; f(); } } });
   aggiornaPulsante();
   try { fetch('https://de1.api.radio-browser.info/json/url/' + s.uuid, {mode:'cors'}).catch(function(){}); } catch(e){}
 }
+var avvioBloccato = null;
 function guasto(){
   delete audio.dataset.attesa;
   stato('Non risponde', 'errore');
