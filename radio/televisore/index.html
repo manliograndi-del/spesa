@@ -29,22 +29,24 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--fondo);color:v
 #c-tv{left:676px;right:96px}
 .colonna h2{padding:24px 28px 14px;font-size:24px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--fioco);flex:none;display:flex;align-items:baseline;gap:16px;white-space:nowrap;overflow:hidden}
 .colonna h2 b{font-family:Fraunces,Georgia,serif;font-size:40px;letter-spacing:0;text-transform:none;color:var(--testo);font-weight:600}
-.finestra{position:relative;flex:1;overflow:hidden}
-.lista{position:absolute;left:16px;right:16px;top:0;transition:transform .22s}
+.finestra{position:relative;flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:6px 16px 16px}
+.finestra::-webkit-scrollbar{display:none}
+.lista{display:flex;flex-direction:column}
+button.voce{width:100%;background:none;color:inherit;font-family:inherit;text-align:left;outline:none;cursor:pointer;-webkit-appearance:none;appearance:none}
 .voce{display:flex;align-items:center;gap:18px;height:76px;padding:0 18px;border-radius:16px;font-size:30px;font-weight:600;white-space:nowrap;border:3px solid transparent}
 .voce .bandiera{width:48px;height:34px;border-radius:5px;object-fit:cover;flex:none;background:rgba(255,255,255,.08)}
 .voce .n{flex:1;overflow:hidden;text-overflow:ellipsis}
 .voce .quante{font-size:22px;color:var(--fioco);font-weight:600}
 .voce.scelto{background:rgba(255,192,97,.14);border-color:rgba(255,192,97,.45)}
-.voce.fuoco{background:#fff6e4;color:#1b1206;border-color:var(--oro);box-shadow:0 0 0 5px rgba(255,192,97,.3)}
-.voce.fuoco .quante{color:#5b4a33}
+.voce.fuoco,.voce:focus{background:#fff6e4;color:#1b1206;border-color:var(--oro);box-shadow:0 0 0 5px rgba(255,192,97,.3)}
+.voce:focus .quante,.voce.fuoco .quante{color:#5b4a33}
 #c-tv .voce{height:96px;gap:22px}
 .num{width:56px;text-align:right;font-family:Fraunces,Georgia,serif;font-size:32px;color:var(--oro);flex:none}
-.voce.fuoco .num{color:#9a5b00}
+.voce:focus .num,.voce.fuoco .num{color:#9a5b00}
 .sig{width:112px;height:72px;border-radius:12px;display:grid;place-items:center;font-family:Fraunces,Georgia,serif;font-size:30px;color:#fff;flex:none;background-size:contain;background-position:center;background-repeat:no-repeat}
 .sig.img{background-color:#f4f1ea;background-origin:content-box;padding:6px}
 .voce .cat{font-size:22px;color:var(--fioco);font-weight:500;padding-left:20px;flex:none}
-.voce.fuoco .cat{color:#5b4a33}
+.voce:focus .cat,.voce.fuoco .cat{color:#5b4a33}
 .vuota{padding:30px 34px;font-size:28px;color:var(--fioco)}
 body.in-paesi #c-tv{opacity:.72}
 body.in-tv #c-paesi{opacity:.6}
@@ -154,19 +156,21 @@ function segno(el, nome, logo){
 
 /* ---------- disegno ---------- */
 var ALTO_P = 82, ALTO_T = 102;   // altezza di una riga (con lo spazio)
-function scorri(lista, i, alto){
-  var fin = lista.parentNode.clientHeight, tot = lista.children.length * alto;
-  var y = Math.max(0, Math.min(i * alto - fin / 2 + alto / 2, tot - fin + 10));
-  lista.style.transform = 'translateY(' + (-y) + 'px)';
+function scorri(lista, i){
+  var fin = lista.parentNode, el = lista.children[i]; if (!el) { fin.scrollTop = 0; return; }
+  var y = Math.max(0, el.offsetTop - fin.clientHeight / 2 + el.offsetHeight / 2);
+  try { fin.scrollTo({top: y, behavior: 'smooth'}); } catch(e) { fin.scrollTop = y; }
 }
 function disegnaPaesi(){
   var l = $('l-paesi'); l.innerHTML = '';
   paesi.forEach(function(c, i){
-    var p = dati[c], d = document.createElement('div'); d.className = 'voce'; d.style.marginBottom = (ALTO_P - 76) + 'px';
+    var p = dati[c], d = document.createElement('button'); d.type = 'button'; d.className = 'voce'; d.style.marginBottom = (ALTO_P - 76) + 'px';
     d.innerHTML = '<img class="bandiera" alt=""><span class="n"></span><span class="quante"></span>';
     d.children[0].src = bandiera(c); d.children[0].onerror = function(){ this.style.visibility = 'hidden'; };
     d.children[1].textContent = p.n; d.children[2].textContent = p.tv;
-    d.onclick = function(){ iPaese = i; mostraPaese(); entra('tv'); };
+    // il browser del televisore può spostarsi da solo tra i pulsanti: si segue dove va
+    d.onfocus = function(){ if (sposto) return; if (livello === 'tv') { iPaese = i; history.back(); return; } if (livello !== 'paesi') return; iPaese = i; mostraPaese(); };
+    d.onclick = function(){ iPaese = i; mostraPaese(); if (tvs.length || tvs.caricando) { iTv = 0; entra('tv'); } };
     l.appendChild(d);
   });
 }
@@ -178,28 +182,33 @@ function disegnaTV(){
   $('h-tv').children[1].textContent = tvs.caricando ? '' : tvs.length + (tvs.length === 1 ? ' canale' : ' canali');
   if (!tvs.length) { l.innerHTML = '<div class="vuota">' + (tvs.caricando ? 'Carico i canali…' : 'Nessun canale da vedere qui') + '</div>'; return; }
   tvs.forEach(function(t, i){
-    var d = document.createElement('div'); d.className = 'voce'; d.style.marginBottom = (ALTO_T - 96) + 'px';
+    var d = document.createElement('button'); d.type = 'button'; d.className = 'voce'; d.style.marginBottom = (ALTO_T - 96) + 'px';
     d.innerHTML = '<span class="num">' + (i + 1) + '</span><div class="sig"></div><span class="n"></span><span class="cat"></span>';
     segno(d.children[1], t.nome, t.logo);
     d.children[2].textContent = t.nome;
     d.children[3].textContent = (t.cat || [])[0] || '';
+    d.onfocus = function(){ if (sposto) return; iTv = i; if (livello === 'paesi') entra('tv'); else if (livello === 'tv') fuoco(); };
     d.onclick = function(){ iTv = i; guarda(i); };
     l.appendChild(d);
   });
 }
 var AIUTI = {
-  paesi: [['▲','▼'], 'scegli il paese', ['OK'], 'vai ai canali'],
-  tv: [['▲','▼'], 'scegli il canale', ['OK'], 'guarda a tutto schermo', ['↩'], 'torna ai paesi']
+  paesi: [['▲','▼'], 'scegli il paese', ['▶'], 'oppure', ['OK'], 'vai ai canali'],
+  tv: [['▲','▼'], 'scegli il canale', ['OK'], 'guarda a tutto schermo', ['◀'], 'oppure', ['↩'], 'torna ai paesi']
 };
+var sposto = false;
 function fuoco(){
   document.body.classList.toggle('in-paesi', livello === 'paesi');
   document.body.classList.toggle('in-tv', livello === 'tv');
   var lp = $('l-paesi').children;
   for (var i = 0; i < lp.length; i++) { lp[i].classList.toggle('fuoco', livello === 'paesi' && i === iPaese); lp[i].classList.toggle('scelto', livello !== 'paesi' && i === iPaese); }
-  scorri($('l-paesi'), iPaese, ALTO_P);
+  scorri($('l-paesi'), iPaese);
   var lt = $('l-tv').children;
   for (var j = 0; j < lt.length; j++) lt[j].classList.toggle('fuoco', livello === 'tv' && j === iTv);
-  if (tvs.length) scorri($('l-tv'), livello === 'paesi' ? 0 : iTv, ALTO_T); else $('l-tv').style.transform = '';
+  scorri($('l-tv'), livello === 'paesi' ? 0 : iTv);
+  // il pulsante scelto riceve anche il fuoco vero del browser
+  var bersaglio = livello === 'paesi' ? lp[iPaese] : livello === 'tv' ? lt[iTv] : null;
+  if (bersaglio && bersaglio.tagName === 'BUTTON' && document.activeElement !== bersaglio) { sposto = true; try { bersaglio.focus({preventScroll: true}); } catch(e) { bersaglio.focus(); } sposto = false; }
   var a = AIUTI[livello] || AIUTI.tv, h = '';
   for (var k = 0; k < a.length; k += 2) h += '<span>' + a[k].map(function(x){ return '<span class="tasto' + (x === 'OK' ? ' tondo' : '') + '">' + x + '</span>'; }).join('') + a[k + 1] + '</span>';
   $('aiuto').innerHTML = h;
@@ -233,7 +242,7 @@ function mostra(l){
   livello = l;
   document.body.classList.toggle('schermo', l === 'schermo');
   if (l !== 'schermo') spegniTV();
-  fuoco();
+  if (l === 'paesi' && dati) mostraPaese(); else fuoco();
 }
 addEventListener('popstate', function(e){ mostra(e.state && e.state.l || 'paesi'); });
 history.replaceState({l: 'paesi'}, '');
