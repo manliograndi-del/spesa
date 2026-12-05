@@ -319,6 +319,7 @@ a.gettone:hover{background:rgba(255,181,71,.16);color:var(--testo)}
 }
 .piede.corto{padding-top:6px;padding-bottom:6px}.piede.corto details{display:inline}.piede.corto summary{display:inline;cursor:pointer;text-decoration:underline}.piede.corto details[open]{display:block;margin-top:4px}
 .salti{display:flex;gap:8px;margin:0 0 6px;padding:4px 6px 6px;position:sticky;top:0;z-index:2;background:rgb(14,19,33);box-shadow:0 6px 10px -6px rgba(0,0,0,.6)}.salto{height:32px;padding:0 14px;border-radius:999px;border:1px solid var(--bordo-forte);font-size:13px;font-weight:700;color:var(--testo)}
+.tocca-audio{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 20px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font-weight:800;font-size:16px;border:1px solid rgba(255,255,255,.35);z-index:3}
 .gruppo-tv .freccia{margin-left:auto;opacity:.7;font-size:14px}.gruppo-dentro{margin-left:10px;border-left:2px solid rgba(255,255,255,.08)}
 .sezione.piccola-sez{font-size:10px;letter-spacing:.06em;opacity:.8}
 .sezione{margin:10px 6px 4px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--tenue)}
@@ -534,8 +535,25 @@ fetch('stazioni.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).
   else {
     // ogni volta un paese a caso (tra quelli con almeno 5 radio sul globo)
     var paesi = Object.keys(perPaese).filter(function(cc){ return perPaese[cc].filter(function(s){ return s.lat != null; }).length >= 5; });
-    var c = paesi.length && centroPaese(paesi[Math.floor(Math.random() * paesi.length)]);
-    globo.pointOfView(c ? {lat: c.lat, lng: c.lng, altitude: 1.9} : {lat: 43.5, lng: 11.5, altitude: 1.9}, 1600);
+    // e parte subito, senza audio, la TV principale di quel paese che si guarda dentro Etere
+    var migliore = function(cc){ return (tvTutte || []).map(function(p){ return p.tv; }).filter(function(t){ return t.paese === cc && t.p >= 0 && t.caso === 'diretta' && !t.a_tratti && !t.geo; }).sort(function(a,b){ return (a.p || 999) - (b.p || 999); })[0]; };
+    caricaTV().then(function(){
+      if (location.hash.match(/tv=/)) return;
+      var cc = paesi.length && paesi[Math.floor(Math.random() * paesi.length)], c = cc && centroPaese(cc);
+      globo.pointOfView(c ? {lat: c.lat, lng: c.lng, altitude: 1.9} : {lat: 43.5, lng: 11.5, altitude: 1.9}, 1600);
+      var t = cc && migliore(cc);
+      if (t) { guardaTV(t, true); return; }
+      // nessuna TV in diretta: si prepara la radio più ascoltata del paese, che parte al primo tocco
+      var r = cc && (radioNazionali(cc)[0] || (perPaese[cc] || []).slice().sort(function(a,b){ return (b.k || 0) - (a.k || 0); })[0]);
+      if (!r) return;
+      preparaRadio(r);
+      document.addEventListener('pointerdown', function primo(e){
+        document.removeEventListener('pointerdown', primo, true);
+        if (attuale !== r || !audio.paused || tvAttuale) return;
+        if (e.target.closest('#gioca, .riga, #tvf, a')) return;
+        $('gioca').click();
+      }, true);
+    });
   }
 
   // poi, con calma, le radio senza posizione esatta
@@ -1521,7 +1539,9 @@ function disegnaTV(){
   }
   el.appendChild(frag); el.scrollTop = 0;
 }
+var tvMuta = null;
 function spegniTV(){
+  tvMuta = null;
   if (tvHls) { tvHls.destroy(); tvHls = null; }
   $('tvf-video').textContent = '';
 }
@@ -1529,9 +1549,9 @@ function messaggioTV(titolo, testo, t){
   $('tvf-video').innerHTML = '<div class="msg"><b></b><span></span>' + (t && t.sito ? '<a target="_blank" rel="noopener">Guardala sul sito ufficiale ↗</a>' : '') + '</div>';
   var m = $('tvf-video').firstChild; m.children[0].textContent = titolo; m.children[1].textContent = testo; if (t && t.sito) m.children[2].href = t.sito;
 }
-function guardaTV(t){
+function guardaTV(t, muta){
   if (!t) return;
-  tvAttuale = t; spegniTV();
+  tvAttuale = t; spegniTV(); tvMuta = null;
   if (!audio.paused) audio.pause();
   $('tvf').hidden = false; document.body.classList.add('guardando');
   logoTV($('tvf-logo'), t);
@@ -1552,6 +1572,12 @@ function guardaTV(t){
   var v = document.createElement('video');
   v.controls = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', '');
   $('tvf-video').appendChild(v);
+  if (muta) {
+    // i browser non lasciano partire l'audio da solo: si parte muti e al primo tocco si sente
+    v.muted = true; tvMuta = v;
+    var bm = document.createElement('button'); bm.type = 'button'; bm.className = 'tocca-audio'; bm.textContent = '🔊 Tocca per sentire';
+    $('tvf-video').appendChild(bm);
+  }
   var guasto = function(){ if (tvAttuale === t) { spegniTV(); messaggioTV('La diretta ora non risponde', t.a_tratti ? 'Questa TV non trasmette tutto il giorno: riprova più tardi.' : 'Può essere un guasto momentaneo della TV.', t); } };
   if (window.Hls && Hls.isSupported()) {
     tvHls = new Hls({enableWorker: true});
@@ -1568,6 +1594,7 @@ $('tvf-globo').onclick = function(){ $('tvf-chiudi').click(); };
   document.addEventListener('pointerdown', function(e){ x0 = e.clientX; y0 = e.clientY; }, true);
   document.addEventListener('click', function(e){
     if ($('tvf').hidden || !tvAttuale) return;
+    if (tvMuta && !e.target.closest('#tvf-chiudi')) { tvMuta.muted = false; tvMuta.play(); tvMuta = null; var bm = document.querySelector('.tocca-audio'); if (bm) bm.remove(); return; }
     if (Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0) > 8) return;
     var t = e.target;
     if (t.closest('#tvf') || t.closest('.salti') || t.closest('.cerca-box') || t.closest('.gruppo-tv')) return;
