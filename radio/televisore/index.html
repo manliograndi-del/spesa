@@ -170,6 +170,7 @@ function disegnaPaesi(){
     d.children[1].textContent = p.n; d.children[2].textContent = p.tv;
     // il browser del televisore può spostarsi da solo tra i pulsanti: si segue dove va
     d.onfocus = function(){ if (sposto) return; if (livello === 'tv') { iPaese = i; history.back(); return; } if (livello !== 'paesi') return; iPaese = i; mostraPaese(); };
+    d.onmouseenter = function(){ if (document.activeElement !== d) d.focus(); };
     d.onclick = function(){ iPaese = i; mostraPaese(); if (tvs.length || tvs.caricando) { iTv = 0; entra('tv'); } };
     l.appendChild(d);
   });
@@ -188,6 +189,7 @@ function disegnaTV(){
     d.children[2].textContent = t.nome;
     d.children[3].textContent = (t.cat || [])[0] || '';
     d.onfocus = function(){ if (sposto) return; iTv = i; if (livello === 'paesi') entra('tv'); else if (livello === 'tv') fuoco(); };
+    d.onmouseenter = function(){ if (livello !== "schermo" && document.activeElement !== d) d.focus(); };
     d.onclick = function(){ iTv = i; guarda(i); };
     l.appendChild(d);
   });
@@ -246,6 +248,8 @@ function mostra(l){
 }
 addEventListener('popstate', function(e){ mostra(e.state && e.state.l || 'paesi'); });
 history.replaceState({l: 'paesi'}, '');
+// con il cursore del browser: un clic sul video a tutto schermo torna all'elenco
+document.getElementById('schermo').addEventListener('click', function(){ if (livello === 'schermo') indietro(); });
 function indietro(){ if (livello !== 'paesi') history.back(); }
 
 /* ---------- TV a tutto schermo ---------- */
