@@ -363,6 +363,8 @@ def trova_citta(t, paese, citta):
 CITTA_FISSE = {"IT": {"prato": (43.88, 11.10)}}  # nomi del TV -> città giusta quando il nome è ambiguo
 
 # canali tematici o di televendita che non sono TV di una città, anche se il nome sembra dirlo
+# canali per bambini da non mettere nella lista "Bambini": copie di canali a pagamento (Disney, Nickelodeon...) o canali poco seri
+BAMBINI_NO = re.compile(r"(Disney|Nickelodeon|Nick Jr|PBS Kids (Alaska|Hawaii|Mountain|Pacific|Central|West)|RetroCrush|Placid|NickOnline|Cartoon Network|Cartoon Cartoons|Minimax|Discovery Kids|Cartoonito CEE|BabyTV|BabyFirst|ducktv|Persiana|LAMIL35|Xtrema|Extrema|JapanimTV|Super Toons|Tiguerito|Logos TV|Dios Te Ve|Bravo! Kids|^Kids TV$|Epic Kids|Jungle Book|WOW Kidz|Reino Infantil|Dreiko|Kuriakos|TL\+|TVCARiB|Botflix|FilmRise|eSports|MAX Anime|ADN TV|Sat 7|Pixel TV|Baby Time|Radost|Solnce|Tamyr|Tooku|TraLaLa)", re.I)
 NON_LOCALI = re.compile(r"(QVC|HSN|Got Talent|Shortcake|WWE|Jim Rome|Tyler Perry|TNT Latin|ABN Freedom|Gene Scott|EWTN|NTD TV|\+1$|BEK TV Sports|WeatherNation)", re.I)
 GENERICHE = {"news", "sport", "music", "radio", "canal", "canale", "channel", "nova", "nuova", "nueva", "rete", "star",
              "plus", "live", "life", "family", "cinema", "kids", "gold", "vision", "film", "italia", "trece", "uno",
@@ -392,7 +394,7 @@ def scrivi_globo(per_paese):
             c = (CITTA_FISSE.get(paese, {}).get(norma(t["nome"]).replace("tv", "")) or trova_citta(t, paese, citta))
             if c:
                 a = i * 2.399963
-                out.append([t["id"], t["nome"], paese, t["caso"], t["dove"], t["logo"], t["sito"], ", ".join(t["cat"]),
+                out.append([t["id"], t["nome"], paese, t["caso"], t["dove"], t["logo"], t["sito"], ", ".join(c for c in t["cat"] if c != "Bambini" or not BAMBINI_NO.search(t["nome"])),
                             int(t["geo"]), int(t["a_tratti"]), t["variante"], round(c[0] + 0.05 * math.sin(a), 3),
                             round(c[1] + 0.05 * math.cos(a), 3), -1])
                 t["locale"] = True
@@ -400,7 +402,8 @@ def scrivi_globo(per_paese):
         # dove c'è l'elenco dei canali principali, sul globo vanno solo quelli (anche se si guardano solo sul sito)
         qui = [t for t in tv if t.get("p")] or [t for t in tv if t["caso"] != "sito" and not t.get("locale")]
         # i canali per bambini che si guardano in Etere ci vanno sempre (in cima all'elenco c'è la voce "Bambini")
-        qui += [t for t in tv if "Bambini" in t["cat"] and t["caso"] != "sito" and not t.get("locale") and t not in qui][:12]
+        qui += [t for t in tv if "Bambini" in t["cat"] and t["caso"] != "sito" and not t.get("locale") and t not in qui
+                and not BAMBINI_NO.search(t["nome"])][:12]
         if not qui:
             continue
         p = pos.get("GB" if paese == "UK" else paese)
@@ -417,7 +420,7 @@ def scrivi_globo(per_paese):
             r, a = R * math.sqrt((i + 0.5) / len(qui)), i * 2.399963
             lat = lat0 + r * math.sin(a)
             lng = lng0 + r * math.cos(a) / max(0.25, math.cos(math.radians(lat0)))
-            out.append([t["id"], t["nome"], paese, t["caso"], t["dove"], t["logo"], t["sito"], ", ".join(t["cat"]),
+            out.append([t["id"], t["nome"], paese, t["caso"], t["dove"], t["logo"], t["sito"], ", ".join(c for c in t["cat"] if c != "Bambini" or not BAMBINI_NO.search(t["nome"])),
                         int(t["geo"]), int(t["a_tratti"]), t["variante"], round(lat, 3), round(lng, 3), t.get("p", 0)])
     with open(os.path.join(USCITA, "globo.json"), "w", encoding="utf-8") as f:
         json.dump({"campi": ["id", "nome", "paese", "caso", "dove", "logo", "sito", "cat", "geo", "a_tratti", "variante", "lat", "lng", "p"],
