@@ -1,37 +1,750 @@
 {
- "A24.ar": "errore HTTP Error 404: Not Found",
- "AmericaTV.ar": "ok",
- "ElTrece.ar": "ok",
- "BHT1.ba": "errore HTTP Error 403: Forbidden",
- "ORTBTV.bj": "errore HTTP Error 403: Forbidden",
- "CanalTRO.co": "errore HTTP Error 403: Forbidden",
- "Teleantioquia.co": "errore HTTP Error 403: Forbidden",
- "Telecafe.co": "errore HTTP Error 403: Forbidden",
- "Telecaribe.co": "errore HTTP Error 403: Forbidden",
- "CanalCaribe.cu": "errore URL can't contain control characters. '/live/video/A36pWmuWvZBQskuZ/ngrp:CKZ3s6W",
- "Cubavision.cu": "errore URL can't contain control characters. '/live/video/A36pWmuWvZBQskuZ/ngrp:9KJTMRB",
- "CubavisionInternacional.cu": "errore HTTP Error 404: Not Found",
- "Telecentro.do": "ok",
- "LEquipe.fr": "ok",
- "BeritaSatu.id": "errore <urlopen error [Errno -2] Name or service not known>",
- "CNBCIndonesia.id": "errore <urlopen error _ssl.c:1063: The handshake operation timed out>",
- "CNNIndonesia.id": "errore <urlopen error _ssl.c:1063: The handshake operation timed out>",
- "GTV.id": "ok",
- "BeritaRTM.my": "ok",
- "Okey.my": "ok",
- "TV1.my": "ok",
- "TV2.my": "ok",
- "ATV.pe": "errore <urlopen error [Errno -2] Name or service not known>",
- "RTP1.pt": "errore URL can't contain control characters. '/liverepeater/rtp1HD.smil/�\\x08\\x00\\x00\\x",
- "RTP2.pt": "errore HTTP Error 404: Not Found",
- "RTPAcores.pt": "errore URL can't contain control characters. '/liverepeater/smil:rtpacoresHD.smil/�\\x08",
- "RTPAfrica.pt": "ok",
- "RTPMadeira.pt": "errore URL can't contain control characters. '/liverepeater/smil:rtpmadeira.smil/�\\x08\\",
- "Latele.py": "ok",
- "Univision.us": "errore HTTP Error 403: Unauthorized",
- "LemanBleu.ch": "ok",
- "HunanTV.cn": "ok",
- "TVChosun.kr": "ok",
- "TVMInternacional.mz": "errore <urlopen error timed out>",
- "TA3.sk": "errore HTTP Error 400: Bad Request"
+ "flussi": {
+  "kan": "ok",
+  "pbskids": "ok",
+  "kika_ww": "ok",
+  "orfkids_hls": "ok",
+  "sx3": "errore HTTP Error 403: geofence:blocked",
+  "svtb": "errore HTTP Error 403: Forbidden",
+  "misenal_rtvc": "ok",
+  "karusel": "ok",
+  "trtcocuk": "ok",
+  "ebskids": "ok",
+  "balapan": "ok",
+  "akili": "ok"
+ },
+ "pagine": {
+  "Majid": {
+   "https://www.admn.ae/en/brand/4197603/majid-tv": {
+    "finale": "https://www.admn.ae/en/brand/4197603/majid-tv",
+    "n": 50098,
+    "link": [],
+    "iframe": [
+     "https://www.googletagmanager.com/ns.html?id=GTM-W8T3X3C"
+    ]
+   },
+   "https://www.adtv.ae/en/live": {
+    "errore": "HTTP Error 403: Forbidden"
+   },
+   "https://majid.ae/": {
+    "errore": "HTTP Error 403: Forbidden"
+   }
+  },
+  "Pakapaka": {
+   "https://www.pakapaka.gob.ar/": {
+    "errore": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+   },
+   "https://www.argentina.gob.ar/pakapaka": {
+    "errore": "The read operation timed out"
+   },
+   "https://www.pakapaka.gob.ar/vivo": {
+    "errore": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+   }
+  },
+  "Once Ninos": {
+   "https://canalonce.mx/envivo": {
+    "errore": "HTTP Error 404: Not Found"
+   },
+   "https://www.canalonce.mx/onceninos": {
+    "errore": "HTTP Error 404: Not Found"
+   },
+   "https://www.canalonce.mx/once-ninas-y-ninos": {
+    "errore": "HTTP Error 404: Not Found"
+   }
+  },
+  "CNTV Infantil": {
+   "https://www.cntvinfantil.cl/": {
+    "finale": "https://cntvinfantil.cl/",
+    "n": 214413,
+    "link": [],
+    "iframe": []
+   },
+   "https://www.cntvinfantil.cl/en-vivo/": {
+    "errore": "HTTP Error 404: Not Found"
+   },
+   "https://cntvinfantil.cl/senal-en-vivo/": {
+    "errore": "HTTP Error 404: Not Found"
+   }
+  },
+  "NTV Chile": {
+   "https://www.ntv.cl/en-vivo": {
+    "errore": "HTTP Error 404: Not Found"
+   },
+   "https://www.ntv.cl/": {
+    "finale": "https://www.tvn.cl/ntv",
+    "n": 424046,
+    "link": [
+     "https://ww2.tvn.cl/tvn/js-local/MsPlayer.class.js?v=0.1.68"
+    ],
+    "iframe": [
+     "https://www.googletagmanager.com/ns.html?id=GTM-TSCL4D"
+    ]
+   },
+   "https://www.tvn.cl/en-vivo": {
+    "finale": "https://www.tvn.cl/en-vivo",
+    "n": 38425,
+    "link": [
+     "https://player.cdn.mdstrm.com"
+    ],
+    "iframe": [
+     "https://www.googletagmanager.com/ns.html?id=GTM-TSCL4D"
+    ]
+   }
+  },
+  "Mi Senal": {
+   "https://www.misenal.tv/": {
+    "finale": "https://www.misenal.tv/",
+    "n": 115668,
+    "link": [],
+    "iframe": [
+     "https://www.googletagmanager.com/ns.html?id=GTM-TC723XV"
+    ]
+   },
+   "https://www.rtvcplay.co/en-vivo/mi-senal": {
+    "finale": "https://rtvcplay.co/en-vivo/mi-senal",
+    "n": 147649,
+    "link": [
+     "http://cms.rtvcplay.co/s3/styles/cover_chapter/public/field/cover_bg/streaming/Portada-En-Vivo_3.jpg?itok=QRqbImMl",
+     "http://cms.rtvcplay.co/s3/styles/cover_chapter/public/field/cover_bg/streaming/Radio-Nacional-En-Vivo_0.jpg?itok=d8m1sJ6W",
+     "http://cms.rtvcplay.co/s3/styles/cover_chapter/public/field/cover_bg/streaming/Radionica-Slider.jpg?itok=DD_b1L8v",
+     "http://cms.rtvcplay.co/s3/styles/cover_chapter/public/field/cover_bg/streaming/cover-canal-institucional.jpg?itok=8RJjwsVD",
+     "http:\\/\\/cms.rtvcplay.co\\/s3\\/styles\\/cover_chapter\\/public\\/field\\/cover_bg\\/streaming\\/Portada-En-Vivo_3.jpg?itok=QRqbImMl\\",
+     "http:\\/\\/cms.rtvcplay.co\\/s3\\/styles\\/cover_chapter\\/public\\/field\\/cover_bg\\/streaming\\/Radio-Nacional-En-Vivo_0.jpg?itok=d8m1sJ6W\\",
+     "http:\\/\\/cms.rtvcplay.co\\/s3\\/styles\\/cover_chapter\\/public\\/field\\/cover_bg\\/streaming\\/Radionica-Slider.jpg?itok=DD_b1L8v\\",
+     "http:\\/\\/cms.rtvcplay.co\\/s3\\/styles\\/cover_chapter\\/public\\/field\\/cover_bg\\/streaming\\/cover-canal-institucional.jpg?itok=8RJjwsVD\\",
+     "https://rtvcplay-v2.s3-accelerate.amazonaws.com/s3fs-public/field/logo/streaming/RTVC-Ahora-cover-Logo-Blanco.png",
+     "https://rtvcplay-v2.s3-accelerate.amazonaws.com/s3fs-public/field/logo/streaming/logo-canal-institucional_0.png",
+     "https://rtvcplay-v2.s3-accelerate.amazonaws.com/s3fs-public/field/logo/streaming/logo-radio-nacional.png",
+     "https://rtvcplay-v2.s3-accelerate.amazonaws.com/s3fs-public/field/logo/streaming/logo-senal-colombia.png",
+     "https://rtvcplay-v2.s3-accelerate.amazonaws.com/s3fs-public/field/logo/streaming/radionica-low.png",
+     "https://rtvcplay-v2.s3.amazonaws.com/s3fs-public/styles/cover_chapter/public/field/cover_bg/streaming/RTVC-Ahora-cover-1920X823.jpg?itok=E1vbQLsi",
+     "https://streaming.rtvc.gov.co/RTVCPlay-vod/smil:[node:field_asset_id].smil/playlist.m3u8",
+     "https:\\/\\/rtvcplay-v2.s3-accelerate.amazonaws.com\\/s3fs-public\\/field\\/logo\\/streaming\\/RTVC-Ahora-cover-Logo-Blanco.png\\",
+     "https:\\/\\/rtvcplay-v2.s3-accelerate.amazonaws.com\\/s3fs-public\\/field\\/logo\\/streaming\\/logo-canal-institucional_0.png\\",
+     "https:\\/\\/rtvcplay-v2.s3-accelerate.amazonaws.com\\/s3fs-public\\/field\\/logo\\/streaming\\/logo-radio-nacional.png\\",
+     "https:\\/\\/rtvcplay-v2.s3-accelerate.amazonaws.com\\/s3fs-public\\/field\\/logo\\/streaming\\/logo-senal-colombia.png\\",
+     "https:\\/\\/rtvcplay-v2.s3-accelerate.amazonaws.com\\/s3fs-public\\/field\\/logo\\/streaming\\/radionica-low.png\\",
+     "https:\\/\\/rtvcplay-v2.s3.amazonaws.com\\/s3fs-public\\/styles\\/cover_chapter\\/public\\/field\\/cover_bg\\/streaming\\/RTVC-Ahora-cover-1920X823.jpg?itok=E1vbQLsi\\",
+     "https:\\/\\/streaming.rtvc.gov.co\\/RTVCPlay-vod\\/smil:[node:field_asset_id].smil\\/playlist.m3u8\\"
+    ],
+    "iframe": [
+     "https://www.googletagmanager.com/ns.html?id=GTM-TRTKFGG"
+    ]
+   },
+   "https://www.rtvcplay.co/en-vivo": {
+    "finale": "https://rtvcplay.co/en-vivo",
+    "n": 147593,
+    "link": [
+     "http://cms.rtvcplay.co/s3/styles/cover_chapter/public/field/cover_bg/streaming/Portada-En-Vivo_3.jpg?itok=QRqbImMl",
+     "http://cms.rtvcplay.co/s3/styles/cover_chapter/public/field/cover_bg/streaming/Radio-Nacional-En-Vivo_0.jpg?itok=d8m1sJ6W",
+     "http://cms.rtvcplay.co/s3/styles/cover_chapter/public/field/cover_bg/streaming/Radionica-Slider.jpg?itok=DD_b1L8v",
+     "http://cms.rtvcplay.co/s3/styles/cover_chapter/public/field/cover_bg/streaming/cover-canal-institucional.jpg?itok=8RJjwsVD",
+     "http:\\/\\/cms.rtvcplay.co\\/s3\\/styles\\/cover_chapter\\/public\\/field\\/cover_bg\\/streaming\\/Portada-En-Vivo_3.jpg?itok=QRqbImMl\\",
+     "http:\\/\\/cms.rtvcplay.co\\/s3\\/styles\\/cover_chapter\\/public\\/field\\/cover_bg\\/streaming\\/Radio-Nacional-En-Vivo_0.jpg?itok=d8m1sJ6W\\",
+     "http:\\/\\/cms.rtvcplay.co\\/s3\\/styles\\/cover_chapter\\/public\\/field\\/cover_bg\\/streaming\\/Radionica-Slider.jpg?itok=DD_b1L8v\\",
+     "http:\\/\\/cms.rtvcplay.co\\/s3\\/styles\\/cover_chapter\\/public\\/field\\/cover_bg\\/streaming\\/cover-canal-institucional.jpg?itok=8RJjwsVD\\",
+     "https://rtvcplay-v2.s3-accelerate.amazonaws.com/s3fs-public/field/logo/streaming/RTVC-Ahora-cover-Logo-Blanco.png",
+     "https://rtvcplay-v2.s3-accelerate.amazonaws.com/s3fs-public/field/logo/streaming/logo-canal-institucional_0.png",
+     "https://rtvcplay-v2.s3-accelerate.amazonaws.com/s3fs-public/field/logo/streaming/logo-radio-nacional.png",
+     "https://rtvcplay-v2.s3-accelerate.amazonaws.com/s3fs-public/field/logo/streaming/logo-senal-colombia.png",
+     "https://rtvcplay-v2.s3-accelerate.amazonaws.com/s3fs-public/field/logo/streaming/radionica-low.png",
+     "https://rtvcplay-v2.s3.amazonaws.com/s3fs-public/styles/cover_chapter/public/field/cover_bg/streaming/RTVC-Ahora-cover-1920X823.jpg?itok=E1vbQLsi",
+     "https://streaming.rtvc.gov.co/RTVCPlay-vod/smil:[node:field_asset_id].smil/playlist.m3u8",
+     "https:\\/\\/rtvcplay-v2.s3-accelerate.amazonaws.com\\/s3fs-public\\/field\\/logo\\/streaming\\/RTVC-Ahora-cover-Logo-Blanco.png\\",
+     "https:\\/\\/rtvcplay-v2.s3-accelerate.amazonaws.com\\/s3fs-public\\/field\\/logo\\/streaming\\/logo-canal-institucional_0.png\\",
+     "https:\\/\\/rtvcplay-v2.s3-accelerate.amazonaws.com\\/s3fs-public\\/field\\/logo\\/streaming\\/logo-radio-nacional.png\\",
+     "https:\\/\\/rtvcplay-v2.s3-accelerate.amazonaws.com\\/s3fs-public\\/field\\/logo\\/streaming\\/logo-senal-colombia.png\\",
+     "https:\\/\\/rtvcplay-v2.s3-accelerate.amazonaws.com\\/s3fs-public\\/field\\/logo\\/streaming\\/radionica-low.png\\",
+     "https:\\/\\/rtvcplay-v2.s3.amazonaws.com\\/s3fs-public\\/styles\\/cover_chapter\\/public\\/field\\/cover_bg\\/streaming\\/RTVC-Ahora-cover-1920X823.jpg?itok=E1vbQLsi\\",
+     "https:\\/\\/streaming.rtvc.gov.co\\/RTVCPlay-vod\\/smil:[node:field_asset_id].smil\\/playlist.m3u8\\"
+    ],
+    "iframe": [
+     "https://www.googletagmanager.com/ns.html?id=GTM-TRTKFGG"
+    ]
+   }
+  },
+  "Roya Kids": {
+   "https://royakids.tv/": {
+    "finale": "https://royakids.tv/",
+    "n": 31483,
+    "link": [
+     "https://www.youtube.com/embed/eUVJY91sfRM"
+    ],
+    "iframe": [
+     "https://www.youtube.com/embed/eUVJY91sfRM"
+    ]
+   },
+   "https://royakids.tv/live": {
+    "errore": "HTTP Error 404: Not Found"
+   },
+   "https://www.roya.tv/live": {
+    "errore": "HTTP Error 403: Forbidden"
+   }
+  },
+  "RTSH Femije": {
+   "https://www.rtsh.al/live/": {
+    "finale": "https://rtsh.al/live-androrra-shqiperi-0-0/",
+    "n": 262869,
+    "link": [],
+    "iframe": []
+   },
+   "https://www.rtsh.al/live/rtsh-femije": {
+    "finale": "https://rtsh.al/wp-content/uploads/2025/03/rtsh-femije.svg",
+    "n": 5621,
+    "link": [],
+    "iframe": []
+   },
+   "https://rtsh.al/": {
+    "finale": "https://rtsh.al/",
+    "n": 324042,
+    "link": [
+     "https://www.youtube.com/watch?v=2MddKrjSZz4",
+     "https://www.youtube.com/watch?v=3eA5TENHph8",
+     "https://www.youtube.com/watch?v=5-aTgLxC1kk",
+     "https://www.youtube.com/watch?v=67FX5p3OmCw",
+     "https://www.youtube.com/watch?v=69utVXO0feM",
+     "https://www.youtube.com/watch?v=8o-YDYk8qzo",
+     "https://www.youtube.com/watch?v=GbMMXuEImik",
+     "https://www.youtube.com/watch?v=JkKBVQlRXv4",
+     "https://www.youtube.com/watch?v=PeaAoK21VW8",
+     "https://www.youtube.com/watch?v=RFi4pT1hFdQ",
+     "https://www.youtube.com/watch?v=Rpo98GuHpls",
+     "https://www.youtube.com/watch?v=S0V6Oe0M6ts",
+     "https://www.youtube.com/watch?v=Ux4qLAKFY3Y",
+     "https://www.youtube.com/watch?v=c6kW629dfEo",
+     "https://www.youtube.com/watch?v=clE3EJFUM50",
+     "https://www.youtube.com/watch?v=eDEGxipiMuw",
+     "https://www.youtube.com/watch?v=f3h6SXG4C94",
+     "https://www.youtube.com/watch?v=fG9IOwt9vl4",
+     "https://www.youtube.com/watch?v=okoW-Dg0kX4",
+     "https://www.youtube.com/watch?v=rLF4dii3L1M",
+     "https://www.youtube.com/watch?v=rMy9x9P-BZk",
+     "https://www.youtube.com/watch?v=srOuc5krhK4",
+     "https://www.youtube.com/watch?v=vB8LzluhD5M",
+     "https://www.youtube.com/watch?v=wTTt-CfouBA"
+    ],
+    "iframe": []
+   }
+  },
+  "Bolajon": {
+   "https://mtrk.uz/uz/live": {
+    "finale": "https://mtrk.uz/uz/live",
+    "n": 1347,
+    "link": [],
+    "iframe": []
+   },
+   "https://bolajon.uz/": {
+    "errore": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1081)>"
+   },
+   "https://mtrk.uz/": {
+    "finale": "https://mtrk.uz/",
+    "n": 1347,
+    "link": [],
+    "iframe": []
+   }
+  },
+  "Balastan": {
+   "https://ktrk.kg/live": {
+    "finale": "https://ktrk.kg/",
+    "n": 173365,
+    "link": [],
+    "iframe": []
+   },
+   "https://balastan.kg/": {
+    "errore": "<urlopen error [Errno -2] Name or service not known>"
+   },
+   "https://ktrk.kg/": {
+    "finale": "https://ktrk.kg/",
+    "n": 173365,
+    "link": [],
+    "iframe": []
+   }
+  },
+  "ORF Kids": {
+   "https://on.orf.at/live": {
+    "finale": "https://on.orf.at/live",
+    "n": 19871,
+    "link": [],
+    "iframe": []
+   },
+   "https://kids.orf.at/": {
+    "finale": "https://kids.orf.at/",
+    "n": 599566,
+    "link": [
+     "https://soph-assets.orf.at/sis/image/577d06e6-c292-4695-a32f-7f8f90fc49ce/AAABmgX8oxQ/AAABoRuBTfc/kids_2_3/kids-livestream100.webp?width=1200",
+     "https://soph-assets.orf.at/sis/image/577d06e6-c292-4695-a32f-7f8f90fc49ce/AAABmgX8oxQ/AAABoRuBTfc/kids_2_3/kids-livestream100.webp?width=600,",
+     "https://soph-assets.orf.at/sis/image/577d06e6-c292-4695-a32f-7f8f90fc49ce/AAABmgX8oxQ/AAABoRuBTfc/kids_2_3/kids-livestream100.webp?width=800",
+     "https://soph-assets.orf.at/sis/image/577d06e6-c292-4695-a32f-7f8f90fc49ce/AAABmgX8oxQ/AAABoRuBdRs/kids_16_9/kids-livestream100.webp?width=1000,",
+     "https://soph-assets.orf.at/sis/image/577d06e6-c292-4695-a32f-7f8f90fc49ce/AAABmgX8oxQ/AAABoRuBdRs/kids_16_9/kids-livestream100.webp?width=1400,",
+     "https://soph-assets.orf.at/sis/image/577d06e6-c292-4695-a32f-7f8f90fc49ce/AAABmgX8oxQ/AAABoRuBdRs/kids_16_9/kids-livestream100.webp?width=1600",
+     "https://soph-assets.orf.at/sis/image/577d06e6-c292-4695-a32f-7f8f90fc49ce/AAABmgX8oxQ/AAABoRuBdRs/kids_16_9/kids-livestream100.webp?width=1600,",
+     "https://soph-assets.orf.at/sis/image/577d06e6-c292-4695-a32f-7f8f90fc49ce/AAABmgX8oxQ/AAABoRuBdRs/kids_16_9/kids-livestream100.webp?width=2000",
+     "https://soph-assets.orf.at/sis/image/577d06e6-c292-4695-a32f-7f8f90fc49ce/AAABmgX8oxQ/AAABoRuBdRs/kids_16_9/kids-livestream100.webp?width=2200",
+     "https://soph-assets.orf.at/sis/image/577d06e6-c292-4695-a32f-7f8f90fc49ce/AAABmgX8oxQ/AAABoRuBdRs/kids_16_9/kids-livestream100.webp?width=2400,",
+     "https://soph-assets.orf.at/sis/image/577d06e6-c292-4695-a32f-7f8f90fc49ce/AAABmgX8oxQ/AAABoRuBdRs/kids_16_9/kids-livestream100.webp?width=2560",
+     "https://soph-assets.orf.at/sis/image/577d06e6-c292-4695-a32f-7f8f90fc49ce/AAABmgX8oxQ/AAABoRuBdRs/kids_16_9/kids-livestream100.webp?width=834"
+    ],
+    "iframe": []
+   }
+  },
+  "SX3": {
+   "https://www.3cat.cat/3cat/directes/sx3/": {
+    "finale": "https://www.3cat.cat/3cat/directes/sx3/",
+    "n": 103099,
+    "link": [],
+    "iframe": []
+   },
+   "https://www.3cat.cat/sx3/": {
+    "finale": "https://www.3cat.cat/3cat/sx3/",
+    "n": 213124,
+    "link": [],
+    "iframe": []
+   }
+  },
+  "SVT Barn": {
+   "https://www.svtplay.se/kanaler/svtbarn": {
+    "finale": "https://www.svtplay.se/kanaler/svtbarn",
+    "n": 283667,
+    "link": [],
+    "iframe": []
+   }
+  },
+  "TVP ABC": {
+   "https://abc.tvp.pl/": {
+    "finale": "https://abc.tvp.pl/",
+    "n": 185374,
+    "link": [
+     "https://stream.tvp.pl/?channel_id=51466516",
+     "https://stream.tvp.pl/?channel_id=56969941"
+    ],
+    "iframe": [
+     "https://www.googletagmanager.com/ns.html?id=GTM-KCNKTMB"
+    ]
+   },
+   "https://tvpstream.vod.tvp.pl/": {
+    "finale": "https://stream.tvp.pl/",
+    "n": 186410,
+    "link": [
+     "https://stream.tvp.pl/",
+     "https://stream.tvp.pl/#tvseries",
+     "https://stream.tvp.pl/#website",
+     "https://stream.tvp.pl/?channel_id=51466516",
+     "https://stream.tvp.pl/?channel_id=56969941"
+    ],
+    "iframe": [
+     "https://www.googletagmanager.com/ns.html?id=GTM-M496NBG"
+    ]
+   }
+  },
+  "CT Decko": {
+   "https://decko.ceskatelevize.cz/": {
+    "finale": "https://decko.ceskatelevize.cz/",
+    "n": 108178,
+    "link": [
+     "https://player.decko.ceskatelevize.cz/"
+    ],
+    "iframe": [
+     "https://www.googletagmanager.com/ns.html?id=GTM-WR543Z2"
+    ]
+   },
+   "https://www.ceskatelevize.cz/zive/ct-d/": {
+    "finale": "https://www.ceskatelevize.cz/zive/",
+    "n": 131947,
+    "link": [
+     "https://player.ceskatelevize.cz/"
+    ],
+    "iframe": []
+   }
+  },
+  "M2": {
+   "https://mediaklikk.hu/m2-petofi-elo/": {
+    "errore": "HTTP Error 503: Service Unavailable"
+   },
+   "https://mediaklikk.hu/m2-elo/": {
+    "finale": "https://mediaklikk.hu/elo/mtv2live",
+    "n": 180507,
+    "link": [
+     "https://m4sport.hu/wp-content/plugins/hms-global-widgets/interfaces/streamJSONs/StreamSelector.json",
+     "https://mediaklikk.hu/wp-content/plugins/hms-bob-audio-player/audio-player/common/scripts/bobAudioPlayer.js?ver=6.9",
+     "https://mediaklikk.hu/wp-content/plugins/hms-global-widgets/widgets/LiveStreamSelector/../../common/scripts/liveStreamSelectorFrontend.js?ver=1792055001",
+     "https://mediaklikk.hu/wp-content/plugins/hms-global-widgets/widgets/LiveStreamSelector/../../common/scripts/liveStreamSelectorMenetrendFrontend.js?ver=1.0",
+     "https://mediaklikk.hu/wp-content/plugins/hms-global-widgets/widgets/LiveStreamSelector/../../common/styles/liveStreamSelectorMenetrend.css?ver=1.2",
+     "https://mediaklikk.hu/wp-content/plugins/hms-global-widgets/widgets/LiveStreamSelector/../../interfaces/streamJSONs/Results.json",
+     "https://mr-stream.connectmedia.hu/4611/mr10.mp3",
+     "https://mr-stream.connectmedia.hu/4691/mr9.mp3",
+     "https://mr-stream.connectmedia.hu/4736/mr1.mp3",
+     "https://mr-stream.connectmedia.hu/4738/mr2.mp3",
+     "https://mr-stream.connectmedia.hu/4741/mr3.mp3",
+     "https://mr-stream.connectmedia.hu/4744/mr4.mp3",
+     "https://mr-stream.connectmedia.hu/4746/mr5.mp3",
+     "https://mr-stream.connectmedia.hu/4748/mr7.mp3",
+     "https://player.mediaklikk.hu/playernew/js/jwp8/jwplayer.js?ver=6.9",
+     "https://player.mediaklikk.hu/playernew/js/mtva-player.js?ver=6.9"
+    ],
+    "iframe": []
+   }
+  },
+  "Ketnet": {
+   "https://www.ketnet.be/live": {
+    "finale": "https://www.vrt.be/vrtmax/ketnet/?utm_medium=redirect&utm_campaign=ketnet-migratie&utm_source=ketnet-be",
+    "n": 44759,
+    "link": [
+     "https://player.vrt.be"
+    ],
+    "iframe": []
+   },
+   "https://www.vrt.be/vrtmax/livestream/video/ketnet/": {
+    "finale": "https://www.vrt.be/vrtmax/livestream/video/ketnet/",
+    "n": 44759,
+    "link": [
+     "https://player.vrt.be"
+    ],
+    "iframe": []
+   }
+  },
+  "OUFtivi": {
+   "https://auvio.rtbf.be/direct": {
+    "finale": "https://auvio.rtbf.be/direct",
+    "n": 348138,
+    "link": [],
+    "iframe": []
+   },
+   "https://www.rtbf.be/ouftivi": {
+    "finale": "https://www.rtbf.be/auviokidstv",
+    "n": 598562,
+    "link": [
+     "https://gabe.hit.gemius.pl/gplayer.js",
+     "https://gabe.hit.gemius.pl/gplayer.js\\"
+    ],
+    "iframe": []
+   }
+  },
+  "Baraem": {
+   "https://www.baraem.tv/": {
+    "finale": "https://www.baraem.tv/",
+    "n": 4286,
+    "link": [],
+    "iframe": [
+     "https://www.googletagmanager.com/ns.html?id=GTM-K3BDK2TT"
+    ]
+   },
+   "https://www.baraem.tv/live": {
+    "errore": "HTTP Error 404: The requested content does not exist."
+   },
+   "https://jeemtv.net/live": {
+    "errore": "HTTP Error 404: Not Found"
+   },
+   "https://www.jeemtv.net/": {
+    "finale": "https://www.jeemtv.net/",
+    "n": 51227,
+    "link": [
+     "https://www.youtube.com/embed/Vm3Lr5RoRQo?enablejsapi=1&autoplay=0&cc_load_policy=1&cc_lang_pref=ar&iv_load_policy=1&loop=0&rel=0&fs=1&playsinline=0&autohide=2&theme=dark&color=red&controls=1&disablekb=0&"
+    ],
+    "iframe": [
+     "https://www.googletagmanager.com/ns.html?id=GTM-M2ZV3JGB",
+     "https://www.youtube.com/embed/Vm3Lr5RoRQo?enablejsapi=1&autoplay=0&cc_load_policy=1&cc_lang_pref=ar&iv_load_policy=1&loop=0&rel=0&fs=1&playsinline=0&autohide=2&theme=dark&color=red&controls=1&disablekb=0&"
+    ]
+   }
+  },
+  "CCTV-14": {
+   "https://tv.cctv.com/live/cctv14/": {
+    "errore": "HTTP Error 404: Not Found"
+   },
+   "https://tv.cctv.com/cctv14/": {
+    "finale": "https://tv.cctv.com/cctv14/",
+    "n": 32826,
+    "link": [],
+    "iframe": []
+   }
+  },
+  "KBS Kids": {
+   "https://onair.kbs.co.kr/index.html?sname=onair&stype=live&ch_code=N91": {
+    "finale": "https://onair.kbs.co.kr/index.html?sname=onair&stype=live&ch_code=N91&ch_type=globalList",
+    "n": 88194,
+    "link": [
+     "https://kbsnvod.gscdn.kbs.co.kr/playlists/nvod1.m3u8\\",
+     "https://kbsnvod.gscdn.kbs.co.kr/playlists/nvod10.m3u8\\",
+     "https://kbsnvod.gscdn.kbs.co.kr/playlists/nvod2.m3u8\\",
+     "https://kbsnvod.gscdn.kbs.co.kr/playlists/nvod3.m3u8\\",
+     "https://kbsnvod.gscdn.kbs.co.kr/playlists/nvod4.m3u8\\",
+     "https://kbsnvod.gscdn.kbs.co.kr/playlists/nvod5.m3u8\\",
+     "https://kbsnvod.gscdn.kbs.co.kr/playlists/nvod6.m3u8\\",
+     "https://kbsnvod.gscdn.kbs.co.kr/playlists/nvod7.m3u8\\",
+     "https://kbsnvod.gscdn.kbs.co.kr/playlists/nvod8.m3u8\\",
+     "https://kbsnvod.gscdn.kbs.co.kr/playlists/nvod9.m3u8\\",
+     "https://static.kbs.co.kr/contents/20261203123143/resources/js/jwplayer8_38_4/jwplayer.js",
+     "https://static.kbs.co.kr/contents/20261203123143/resources/onair/js/livePlayer.js",
+     "https://static.kbs.co.kr/contents/20261203123143/resources/onair/js/midroll.adPlayer.js"
+    ],
+    "iframe": []
+   },
+   "https://kids.kbs.co.kr/": {
+    "errore": "<urlopen error [Errno -2] Name or service not known>"
+   }
+  },
+  "ALTV": {
+   "https://altv.tv/live": {
+    "errore": "HTTP Error 404: Not Found"
+   },
+   "https://www.altv.tv/": {
+    "finale": "https://altv.thaipbs.or.th/home",
+    "n": 549236,
+    "link": [
+     "https://vod.thaipbs.or.th/video-objects/SIsGdB7wtiuH/playlist.m3u8",
+     "https://vod.thaipbs.or.th/video-objects/SNXwQrCv0H4/playlist.m3u8",
+     "https://vod.thaipbs.or.th/video-objects/SrKvwGruf7yl/playlist.m3u8",
+     "https://www.youtube.com/embed/uyMAXr4qivo\\"
+    ],
+    "iframe": [
+     "https://www.googletagmanager.com/ns.html?id=GTM-T4TVG39P"
+    ]
+   },
+   "https://www.thaipbs.or.th/live": {
+    "finale": "https://www.thaipbs.or.th/live",
+    "n": 567880,
+    "link": [
+     "https://thaipbs-mcx0wm.cdn.byteark.com/vtt-live/playlist.m3u8"
+    ],
+    "iframe": [
+     "https://www.googletagmanager.com/ns.html?id=GTM-MX6HGM"
+    ]
+   }
+  },
+  "VTV7": {
+   "https://vtv.vn/truyen-hinh-truc-tuyen/vtv7.htm": {
+    "finale": "https://vtv.vn/truyen-hinh-truc-tuyen/vtv7.htm",
+    "n": 168559,
+    "link": [
+     "https://adminplayer.sohatv.vn/resource/init-script/playerInitScript.js",
+     "https://player.sohatv.vn/resource/init-script/playerInitScript.js",
+     "https://vcplayer.mediacdn.vn"
+    ],
+    "iframe": []
+   },
+   "https://vtvgo.vn/xem-truc-tuyen-kenh-vtv7-27.html": {
+    "finale": "https://vtvgo.vn/channel/27",
+    "n": 142374,
+    "link": [],
+    "iframe": []
+   }
+  },
+  "TV Okey": {
+   "https://rtmklik.rtm.gov.my/live/tvokey": {
+    "finale": "https://rtmklik.rtm.gov.my/live/tv/tvokey",
+    "n": 47934,
+    "link": [
+     "https://rtm-player.glueapi.io/latest/includes/css/default.css",
+     "https://rtm-player.glueapi.io/latest/includes/css/default.css\\",
+     "https://rtm-player.glueapi.io/latest/includes/css/glueplyr.css",
+     "https://rtm-player.glueapi.io/latest/includes/css/glueplyr.css\\"
+    ],
+    "iframe": [
+     "https://rtmklik-epg-production.s3.ap-southeast-1.amazonaws.com/epg-tv/epg-tv-v1.html?channel=tvokey"
+    ]
+   },
+   "https://rtmklik.rtm.gov.my/": {
+    "finale": "https://rtmklik.rtm.gov.my/",
+    "n": 107185,
+    "link": [
+     "https://rtm-player.glueapi.io/latest/includes/css/default.css",
+     "https://rtm-player.glueapi.io/latest/includes/css/default.css\\",
+     "https://rtm-player.glueapi.io/latest/includes/css/glueplyr.css",
+     "https://rtm-player.glueapi.io/latest/includes/css/glueplyr.css\\"
+    ],
+    "iframe": []
+   }
+  },
+  "Knowledge Channel": {
+   "https://knowledgechannel.org/": {
+    "finale": "https://www.knowledgechannel.org/",
+    "n": 578148,
+    "link": [
+     "https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.summary/a4c22ea5-f290-4783-aa34-f345aca4e55b_804/embed-video-player.js"
+    ],
+    "iframe": []
+   },
+   "https://knowledgechannel.org/live": {
+    "errore": "HTTP Error 404: Not Found"
+   }
+  },
+  "Karusel": {
+   "https://www.karusel-tv.ru/": {
+    "finale": "https://www.karusel-tv.ru/",
+    "n": 84352,
+    "link": [],
+    "iframe": [
+     "/video/21777/frame",
+     "https://puzzle-2d.karusel-tv.ru/?theme=glavgeroi&v=6.8.2032"
+    ]
+   },
+   "https://www.karusel-tv.ru/live": {
+    "finale": "https://www.karusel-tv.ru/live",
+    "n": 51672,
+    "link": [
+     "https://player.mediavitrina.ru/karusel/carusel/ao___karusel____web/67ad9799d21cf/player.html"
+    ],
+    "iframe": [
+     "https://player.mediavitrina.ru/karusel/carusel/ao___karusel____web/67ad9799d21cf/player.html"
+    ]
+   },
+   "https://smotrim.ru/live/channel/karusel": {
+    "errore": "HTTP Error 404: Not Found"
+   }
+  },
+  "Mult": {
+   "https://multtv.ru/": {
+    "errore": "<urlopen error [Errno 111] Connection refused>"
+   },
+   "https://www.multtv.ru/live": {
+    "errore": "<urlopen error [Errno 111] Connection refused>"
+   }
+  },
+  "Rai Yoyo": {
+   "https://www.raiplay.it/dirette/raiyoyo": {
+    "finale": "https://www.raiplay.it/dirette/raiyoyo",
+    "n": 72669,
+    "link": [],
+    "iframe": []
+   }
+  },
+  "Rai Gulp": {
+   "https://www.raiplay.it/dirette/raigulp": {
+    "finale": "https://www.raiplay.it/dirette/raigulp",
+    "n": 72023,
+    "link": [],
+    "iframe": []
+   }
+  },
+  "France 4": {
+   "https://www.france.tv/france-4/direct.html": {
+    "finale": "https://www.france.tv/france-4/direct.html",
+    "n": 302163,
+    "link": [],
+    "iframe": []
+   }
+  },
+  "Gulli": {
+   "https://www.gulli.fr/direct": {
+    "errore": "HTTP Error 404: Not Found"
+   },
+   "https://www.6play.fr/gulli/direct": {
+    "finale": "https://www.m6.fr/gulli/direct",
+    "n": 553386,
+    "link": [
+     "https://apps.apple.com/fr/app/m6-tv-replay-streaming/id369692259\\",
+     "https://m6.live.6cloud.fr/out/u/event1_hd_c.m3u8\\",
+     "https://rtlfr.live.6cloud.fr/out/u/6play/rtl_c.m3u8\\",
+     "https://sr-m6web.live.6cloud.fr/out/v1/6play/6play-gulli/cmaf_cenc00/dash-short-hd.mpd?srtoken=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJpYXQiOjE3OTY1MTA0NDEuNzMyNTcyLCJleHAiOjE3OTY1MzkyNDEuNzMyNTcyLCJyX2hhc2giOiJjZTdjNDM3ZGYwODI5ZWI4MzNjMDI0NjZiZjcwYjljYzU4Y2U3NmU4IiwiZ2VvIjp7ImNvdW50cnlfY29kZSI6IkZSIiwiYXNuIjoiIiwiaXAiOiIzNS4xODAuNi45OCIsImlzX2Fub255bW91cyI6ZmFsc2V9LCJhdXRoX21ldGhvZCI6InRpbWVzdGFtcCIsImRldmljZWlkIjoibTZncm91cF93ZWJ8bm9kZWpzLXNzci1kbnRfYjRmZTk3ZjBlY2JlMzc3MGI2YTNmM2JhMGJjMGY5OWZmOWU3YzdmNCJ9.HngRCdvsLZA6Prv2h5m3iGj8mZiSLGVThNcAv69RYeIAzxr7ejzS0lD7zh6tafxdQ0e2avJpkpZ5-IL4FXsIHQ",
+     "https://sr-m6web.live.6cloud.fr/out/v1/6play/6play-gulli/cmaf_cenc00/dash-short-hd.mpd?srtoken=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJpYXQiOjE3OTY1MTA0NDEuNzMyNTcyLCJleHAiOjE3OTY1MzkyNDEuNzMyNTcyLCJyX2hhc2giOiJjZTdjNDM3ZGYwODI5ZWI4MzNjMDI0NjZiZjcwYjljYzU4Y2U3NmU4IiwiZ2VvIjp7ImNvdW50cnlfY29kZSI6IkZSIiwiYXNuIjoiIiwiaXAiOiIzNS4xODAuNi45OCIsImlzX2Fub255bW91cyI6ZmFsc2V9LCJhdXRoX21ldGhvZCI6InRpbWVzdGFtcCIsImRldmljZWlkIjoibTZncm91cF93ZWJ8bm9kZWpzLXNzci1kbnRfYjRmZTk3ZjBlY2JlMzc3MGI2YTNmM2JhMGJjMGY5OWZmOWU3YzdmNCJ9.HngRCdvsLZA6Prv2h5m3iGj8mZiSLGVThNcAv69RYeIAzxr7ejzS0lD7zh6tafxdQ0e2avJpkpZ5-IL4FXsIHQ\\",
+     "https://sr-m6web.live.6cloud.fr/out/v1/6play/6play-gulli/cmaf_cenc00/dash-short-hd.mpd?srtoken=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJpYXQiOjE3OTY1MTA0NDEuNzMyNjkzLCJleHAiOjE3OTY1MzkyNDEuNzMyNjkzLCJyX2hhc2giOiJjZTdjNDM3ZGYwODI5ZWI4MzNjMDI0NjZiZjcwYjljYzU4Y2U3NmU4IiwiZ2VvIjp7ImNvdW50cnlfY29kZSI6IkZSIiwiYXNuIjoiIiwiaXAiOiIzNS4xODAuNi45OCIsImlzX2Fub255bW91cyI6ZmFsc2V9LCJhdXRoX21ldGhvZCI6InRpbWVzdGFtcCIsImRldmljZWlkIjoibTZncm91cF93ZWJ8bm9kZWpzLXNzci1kbnRfYjRmZTk3ZjBlY2JlMzc3MGI2YTNmM2JhMGJjMGY5OWZmOWU3YzdmNCJ9.DbSdk76gQMclmmx6MgzA2v4UwRDHhQGk5twsyxT9ZpRaFd_T25q1PdwOw2B-nG8eqSLMwo5kHHjUKaS-iBPvag\\",
+     "https://sr-m6web.live.6cloud.fr/out/v1/6play/6play-gulli/cmaf_cenc00/dash-short-hd.mpd?srtoken=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJpYXQiOjE3OTY1MTA0NDEuNzMyODcsImV4cCI6MTc5NjUzOTI0MS43MzI4Nywicl9oYXNoIjoiY2U3YzQzN2RmMDgyOWViODMzYzAyNDY2YmY3MGI5Y2M1OGNlNzZlOCIsImdlbyI6eyJjb3VudHJ5X2NvZGUiOiJGUiIsImFzbiI6IiIsImlwIjoiMzUuMTgwLjYuOTgiLCJpc19hbm9ueW1vdXMiOmZhbHNlfSwiYXV0aF9tZXRob2QiOiJ0aW1lc3RhbXAiLCJkZXZpY2VpZCI6Im02Z3JvdXBfd2VifG5vZGVqcy1zc3ItZG50X2I0ZmU5N2YwZWNiZTM3NzBiNmEzZjNiYTBiYzBmOTlmZjllN2M3ZjQifQ.ARwvverl9tL_KfWBiJ7YDjs7OosdY8fXABLI8FB69f66u5wboKp32Pe5OHxsJ1gN0blE11XgIxVPiJ-d_uPI-Q\\",
+     "https://sr-m6web.live.6cloud.fr/out/v1/6play/6play-gulli/cmaf_cenc00/dash-short-hd720.mpd?srtoken=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJpYXQiOjE3OTY1MTA0NDEuNzMyNjE0LCJleHAiOjE3OTY1MzkyNDEuNzMyNjE0LCJyX2hhc2giOiI4Y2FiNTc5YzMzZDM4Mjg4NWZlYzNjOGVkYWE1NjgwOTgzOWQ4ZDdmIiwiZ2VvIjp7ImNvdW50cnlfY29kZSI6IkZSIiwiYXNuIjoiIiwiaXAiOiIzNS4xODAuNi45OCIsImlzX2Fub255bW91cyI6ZmFsc2V9LCJhdXRoX21ldGhvZCI6InRpbWVzdGFtcCIsImRldmljZWlkIjoibTZncm91cF93ZWJ8bm9kZWpzLXNzci1kbnRfYjRmZTk3ZjBlY2JlMzc3MGI2YTNmM2JhMGJjMGY5OWZmOWU3YzdmNCJ9.9FQIhWPXj2QASHoXdgjINYMTVzj0n7HH0i7LQsLCgVWnNw_gF_2xadataV98S6FUF_PNrgSIe6JEMRvDixmaug\\",
+     "https://sr-m6web.live.6cloud.fr/out/v1/6play/6play-gulli/cmaf_cenc00/dash-short-hd720.mpd?srtoken=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJpYXQiOjE3OTY1MTA0NDEuNzMyNzU3LCJleHAiOjE3OTY1MzkyNDEuNzMyNzU3LCJyX2hhc2giOiI4Y2FiNTc5YzMzZDM4Mjg4NWZlYzNjOGVkYWE1NjgwOTgzOWQ4ZDdmIiwiZ2VvIjp7ImNvdW50cnlfY29kZSI6IkZSIiwiYXNuIjoiIiwiaXAiOiIzNS4xODAuNi45OCIsImlzX2Fub255bW91cyI6ZmFsc2V9LCJhdXRoX21ldGhvZCI6InRpbWVzdGFtcCIsImRldmljZWlkIjoibTZncm91cF93ZWJ8bm9kZWpzLXNzci1kbnRfYjRmZTk3ZjBlY2JlMzc3MGI2YTNmM2JhMGJjMGY5OWZmOWU3YzdmNCJ9.ZA3t4wi_BM0Gy8taPHuv6jPui7M45h8A8on34hUspnsXTFp1DjprhuNwTgBStS1AE_9Mnr1Y5JB7cTdzMCcjew\\",
+     "https://sr-m6web.live.6cloud.fr/out/v1/6play/6play-gulli/cmaf_cenc00/dash-short-hd720.mpd?srtoken=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJpYXQiOjE3OTY1MTA0NDEuNzMyOTA5LCJleHAiOjE3OTY1MzkyNDEuNzMyOTA5LCJyX2hhc2giOiI4Y2FiNTc5YzMzZDM4Mjg4NWZlYzNjOGVkYWE1NjgwOTgzOWQ4ZDdmIiwiZ2VvIjp7ImNvdW50cnlfY29kZSI6IkZSIiwiYXNuIjoiIiwiaXAiOiIzNS4xODAuNi45OCIsImlzX2Fub255bW91cyI6ZmFsc2V9LCJhdXRoX21ldGhvZCI6InRpbWVzdGFtcCIsImRldmljZWlkIjoibTZncm91cF93ZWJ8bm9kZWpzLXNzci1kbnRfYjRmZTk3ZjBlY2JlMzc3MGI2YTNmM2JhMGJjMGY5OWZmOWU3YzdmNCJ9.lhrJuDIi1AJR5epgBsJBoWGofHXatG8zZFvT9XJgZhx5Qp6cB_ZpopD1sVHuqBWCex-mNPDQrx7nAee1A_eeRw\\",
+     "https://sr-m6web.live.6cloud.fr/out/v1/6play/6play-gulli/cmaf_fp00/hls-short-hd.m3u8?srtoken=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJpYXQiOjE3OTY1MTA0NDEuNzMyNjI3LCJleHAiOjE3OTY1MzkyNDEuNzMyNjI3LCJyX2hhc2giOiI1ZGEwMjVhZTA1ODc0ZDk2YzYyOTE0YjQ2MWY1N2I2ZDVjMThhZjVkIiwiZ2VvIjp7ImNvdW50cnlfY29kZSI6IkZSIiwiYXNuIjoiIiwiaXAiOiIzNS4xODAuNi45OCIsImlzX2Fub255bW91cyI6ZmFsc2V9LCJhdXRoX21ldGhvZCI6InRpbWVzdGFtcCIsImRldmljZWlkIjoibTZncm91cF93ZWJ8bm9kZWpzLXNzci1kbnRfYjRmZTk3ZjBlY2JlMzc3MGI2YTNmM2JhMGJjMGY5OWZmOWU3YzdmNCJ9.jBRse3WLdnmnivTwvpMdqS8xFj37Kh187wLoCrMsIKyWSGZ85DX0OsZdqOKkM_YHGB63ZYdsgaC2wjWJ9jTCgQ\\",
+     "https://sr-m6web.live.6cloud.fr/out/v1/6play/6play-gulli/cmaf_fp00/hls-short-hd.m3u8?srtoken=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJpYXQiOjE3OTY1MTA0NDEuNzMyNzcyLCJleHAiOjE3OTY1MzkyNDEuNzMyNzcyLCJyX2hhc2giOiI1ZGEwMjVhZTA1ODc0ZDk2YzYyOTE0YjQ2MWY1N2I2ZDVjMThhZjVkIiwiZ2VvIjp7ImNvdW50cnlfY29kZSI6IkZSIiwiYXNuIjoiIiwiaXAiOiIzNS4xODAuNi45OCIsImlzX2Fub255bW91cyI6ZmFsc2V9LCJhdXRoX21ldGhvZCI6InRpbWVzdGFtcCIsImRldmljZWlkIjoibTZncm91cF93ZWJ8bm9kZWpzLXNzci1kbnRfYjRmZTk3ZjBlY2JlMzc3MGI2YTNmM2JhMGJjMGY5OWZmOWU3YzdmNCJ9.QVXSng48yFfbRazhCVFOahtRzG-B54ZkWmcThjxckLemhFyQ3fL-puWDz-JdZiKraQXLaogNGKESAwqNqp8E5Q\\",
+     "https://sr-m6web.live.6cloud.fr/out/v1/6play/6play-gulli/cmaf_fp00/hls-short-hd.m3u8?srtoken=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJpYXQiOjE3OTY1MTA0NDEuNzMyOTIyLCJleHAiOjE3OTY1MzkyNDEuNzMyOTIyLCJyX2hhc2giOiI1ZGEwMjVhZTA1ODc0ZDk2YzYyOTE0YjQ2MWY1N2I2ZDVjMThhZjVkIiwiZ2VvIjp7ImNvdW50cnlfY29kZSI6IkZSIiwiYXNuIjoiIiwiaXAiOiIzNS4xODAuNi45OCIsImlzX2Fub255bW91cyI6ZmFsc2V9LCJhdXRoX21ldGhvZCI6InRpbWVzdGFtcCIsImRldmljZWlkIjoibTZncm91cF93ZWJ8bm9kZWpzLXNzci1kbnRfYjRmZTk3ZjBlY2JlMzc3MGI2YTNmM2JhMGJjMGY5OWZmOWU3YzdmNCJ9.I4_AjmANoBBpzf18ZuwtL0-FLMjH9MPGklBRUVFvE1aw6qzG4j5FZxuChEGI4fkT2l2LrdMa6oCQmexyfu_0iQ\\",
+     "https://sr-m6web.live.6cloud.fr/out/v1/6play/6play-gulli/cmaf_fp00/hls-short-hd720.m3u8?srtoken=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJpYXQiOjE3OTY1MTA0NDEuNzMyNiwiZXhwIjoxNzk2NTM5MjQxLjczMjYsInJfaGFzaCI6IjcwOWZjNGI3YjM4MGFkOWEzMzU3YWYyMWYwMzRlNTc0MWQzODczZTAiLCJnZW8iOnsiY291bnRyeV9jb2RlIjoiRlIiLCJhc24iOiIiLCJpcCI6IjM1LjE4MC42Ljk4IiwiaXNfYW5vbnltb3VzIjpmYWxzZX0sImF1dGhfbWV0aG9kIjoidGltZXN0YW1wIiwiZGV2aWNlaWQiOiJtNmdyb3VwX3dlYnxub2RlanMtc3NyLWRudF9iNGZlOTdmMGVjYmUzNzcwYjZhM2YzYmEwYmMwZjk5ZmY5ZTdjN2Y0In0.JHwQlKUTGKEi5YrNZyFX1QJD40uOlNZ18hdV39CJxfbfwtsGeoOtwitRPDNdQp3Ptn4GbN4Uay1s0eFADeKzFQ\\",
+     "https://sr-m6web.live.6cloud.fr/out/v1/6play/6play-gulli/cmaf_fp00/hls-short-hd720.m3u8?srtoken=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJpYXQiOjE3OTY1MTA0NDEuNzMyNzQxLCJleHAiOjE3OTY1MzkyNDEuNzMyNzQxLCJyX2hhc2giOiI3MDlmYzRiN2IzODBhZDlhMzM1N2FmMjFmMDM0ZTU3NDFkMzg3M2UwIiwiZ2VvIjp7ImNvdW50cnlfY29kZSI6IkZSIiwiYXNuIjoiIiwiaXAiOiIzNS4xODAuNi45OCIsImlzX2Fub255bW91cyI6ZmFsc2V9LCJhdXRoX21ldGhvZCI6InRpbWVzdGFtcCIsImRldmljZWlkIjoibTZncm91cF93ZWJ8bm9kZWpzLXNzci1kbnRfYjRmZTk3ZjBlY2JlMzc3MGI2YTNmM2JhMGJjMGY5OWZmOWU3YzdmNCJ9.fDQUzrncNk4r0tJkTyFoUfALfgzNqOZsSD3RmlVz58GBt0XHmVTiHyKAt8Dv5fI4PsyAv4kYtZvJxcfUTCf7dQ\\",
+     "https://sr-m6web.live.6cloud.fr/out/v1/6play/6play-gulli/cmaf_fp00/hls-short-hd720.m3u8?srtoken=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJpYXQiOjE3OTY1MTA0NDEuNzMyODk0LCJleHAiOjE3OTY1MzkyNDEuNzMyODk0LCJyX2hhc2giOiI3MDlmYzRiN2IzODBhZDlhMzM1N2FmMjFmMDM0ZTU3NDFkMzg3M2UwIiwiZ2VvIjp7ImNvdW50cnlfY29kZSI6IkZSIiwiYXNuIjoiIiwiaXAiOiIzNS4xODAuNi45OCIsImlzX2Fub255bW91cyI6ZmFsc2V9LCJhdXRoX21ldGhvZCI6InRpbWVzdGFtcCIsImRldmljZWlkIjoibTZncm91cF93ZWJ8bm9kZWpzLXNzci1kbnRfYjRmZTk3ZjBlY2JlMzc3MGI2YTNmM2JhMGJjMGY5OWZmOWU3YzdmNCJ9.Z6nFceSQiV3fMQ7htZM8ApxgGAQM5i0Jd5KknqtRJHOAwhhMIxY21FmRf63o6PPDCAT_njrcTGfmRg0_8MMuVA\\"
+    ],
+    "iframe": []
+   }
+  },
+  "Zapp": {
+   "https://npo.nl/start/live?channel=NPO1&zapp": {
+    "finale": "https://npo.nl/start/live?channel=NPO1&zapp",
+    "n": 31488,
+    "link": [],
+    "iframe": []
+   },
+   "https://www.zapp.nl/": {
+    "finale": "https://www.zapp.nl/",
+    "n": 28997,
+    "link": [
+     "https://cdn.npoplayer.nl/player/v2/npoplayer-video-ui.js",
+     "https://cdn.npoplayer.nl/player/v2/npoplayer.js",
+     "https://npoplayer.omroep.nl/js/npoplayer.min.js"
+    ],
+    "iframe": []
+   }
+  },
+  "Tele-Quebec": {
+   "https://www.telequebec.tv/": {
+    "finale": "https://telequebec.tv/",
+    "n": 588049,
+    "link": [],
+    "iframe": []
+   },
+   "https://squat.telequebec.tv/": {
+    "finale": "https://telequebec.tv/section/jeunesse",
+    "n": 583423,
+    "link": [],
+    "iframe": []
+   }
+  },
+  "ABC Kids": {
+   "https://iview.abc.net.au/channel/abckids": {
+    "finale": "https://iview.abc.net.au/channel/abckids",
+    "n": 133539,
+    "link": [],
+    "iframe": [
+     "https://www.googletagmanager.com/ns.html?id=GTM-NZ6NQM6F"
+    ]
+   }
+  },
+  "TV Cultura": {
+   "https://cultura.uol.com.br/aovivo/": {
+    "finale": "https://cultura.uol.com.br/aovivo/",
+    "n": 24923,
+    "link": [
+     "https://player-tvcultura.stream.uol.com.br/live/tvcultura.m3u8",
+     "https://unpkg.com/@videojs/http-streaming@3/dist/videojs-http-streaming.min.js"
+    ],
+    "iframe": []
+   }
+  },
+  "Pooya": {
+   "https://www.telewebion.com/live/pooya": {
+    "errore": "<urlopen error [Errno -2] Name or service not known>"
+   },
+   "https://pooya.ir/": {
+    "finale": "https://pooya.ir/",
+    "n": 346275,
+    "link": [],
+    "iframe": []
+   }
+  },
+  "Spacetoon": {
+   "https://spacetoongo.com/": {
+    "finale": "https://spacetoongo.com/en",
+    "n": 407745,
+    "link": [],
+    "iframe": [
+     "https://www.googletagmanager.com/ns.html?id=GTM-NSF72RJR"
+    ]
+   }
+  },
+  "EBS": {
+   "https://www.ebs.co.kr/onair": {
+    "finale": "https://www.ebs.co.kr/onair",
+    "n": 96447,
+    "link": [
+     "https://liveotu.ebs.co.kr/ebs1/onair.smil/playlist.m3u8?Policy=eyJTdGF0ZW1lbnQiOiBbeyJSZXNvdXJjZSI6Imh0dHBzOi8vbGl2ZW90dS5lYnMuY28ua3IvZWJzMS9vbmFpci5zbWlsLyoiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkFXUzpFcG9jaFRpbWUiOjE3OTY1OTY4NTR9LCJJcEFkZHJlc3MiOnsiQVdTOlNvdXJjZUlwIjoiMC4wLjAuMC8wIn19fV19&Signature=Wa~36AEyxc8XlRdi7cXWqFPHqX8kgTPfUm23dHM3aMvqW473GOUTBlrRs~fxQ23Qo0gF-V8tYk9lje~Qu-wLkXvyfiq3QeFKzM9TDF6gpzCPPy29QZ6Jps0lV~wcLlVp75PVcX-hC5ltfVTIspiqUr6Vr~SpmRJVDd9VvFqftOo_&Key-Pair-Id=pub_liveotu.ebs.co.kr"
+    ],
+    "iframe": [
+     "//ad.ad4989.co.kr/cgi-bin/PelicanC.dll?impr?pageid=07YM&out=iframe",
+     "//ad.ad4989.co.kr/cgi-bin/PelicanC.dll?impr?pageid=07YP&lang=UTF-8&out=iframe",
+     "//ad.ad4989.co.kr/cgi-bin/PelicanC.dll?impr?pageid=07YP&out=iframe",
+     "//ad.ad4989.co.kr/cgi-bin/PelicanC.dll?impr?pageid=091c&out=iframe",
+     "https://www.googletagmanager.com/ns.html?id=GTM-NLRHL9NX"
+    ]
+   }
+  },
+  "Akili": {
+   "https://akilikids.co.ke/": {
+    "errore": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f"
+   }
+  }
+ }
 }
