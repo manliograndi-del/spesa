@@ -93,7 +93,7 @@ input[type=search]{flex:1;min-width:200px}
     <a class="l" href="enciclopedia.html">Enciclopedia</a>
     <a class="l" href="./">← le radio</a>
   </header>
-  <h1>Le televisioni italiane</h1>
+  <h1 id="titolo">Le televisioni del mondo</h1>
   <p class="sotto" id="sotto">Carico le televisioni…</p>
 
   <section class="schermo" id="schermo" hidden>
@@ -112,6 +112,7 @@ input[type=search]{flex:1;min-width:200px}
   </section>
 
   <div class="comandi">
+    <select id="paese" aria-label="Paese"></select>
     <input type="search" id="cerca" placeholder="Cerca una televisione" aria-label="Cerca">
     <select id="cat" aria-label="Tipo di televisione"><option value="">Tutti i tipi</option></select>
     <select id="rete" aria-label="Reti"><option value="">Nazionali e locali</option><option value="naz">Solo i grandi gruppi</option><option value="loc">Solo le altre</option></select>
@@ -126,7 +127,7 @@ input[type=search]{flex:1;min-width:200px}
       <span style="color:var(--sito)">●</span> <b>Sul sito</b>: la TV si vede solo dal suo sito o dalla sua app; il pulsante apre la loro pagina.</p>
     <p>Alcune dirette si vedono <b>solo dall'Italia</b> (per i diritti) e alcune TV locali <b>non trasmettono tutto il giorno</b>: lo trovi scritto nella scheda.
       L'elenco viene dall'archivio aperto <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">iptv-org</a>;
-      Etere tiene solo i flussi che partono dai server delle emittenti, non le copie ritrasmesse da altri.</p>
+      Etere tiene solo i flussi che partono dai server delle emittenti (o dalle piattaforme a cui le affidano), non le copie ritrasmesse da altri. Le dirette sono state provate dall'Italia.</p>
   </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.2/dist/hls.min.js"></script>
@@ -139,7 +140,9 @@ var CASI = {
   youtube: {nome:'Su YouTube', c:'var(--youtube)'},
   sito:    {nome:'Sul sito', c:'var(--sito)'}
 };
-var tutte = [], perId = {}, filtroCaso = '', attuale = null, hls = null, quante = 120;
+var tutte = [], perId = {}, filtroCaso = '', attuale = null, hls = null, quante = 120, paese = 'IT', indice = {};
+var nomiPaesi = (function(){ try { return new Intl.DisplayNames(['it'], {type:'region'}); } catch(e){ return null; } })();
+function nomePaese(cc){ var c = cc === 'UK' ? 'GB' : cc; try { return (nomiPaesi && nomiPaesi.of(c)) || cc; } catch(e){ return cc; } }
 
 function iniziali(n){ return n.replace(/[^\p{L}\p{N} ]/gu,'').split(' ').filter(Boolean).slice(0,2).map(function(p){return p[0];}).join('').toUpperCase(); }
 function logo(el, t){
@@ -151,25 +154,50 @@ function logo(el, t){
 }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
-fetch('tv.json').then(function(r){ return r.json(); }).then(function(d){
-  tutte = d.tv;
-  tutte.forEach(function(t){ perId[t.id] = t; t.cerca = (t.nome + ' ' + t.gruppo + ' ' + t.cat.join(' ')).toLowerCase(); });
-  var cats = {};
-  tutte.forEach(function(t){ t.cat.forEach(function(c){ cats[c] = (cats[c]||0) + 1; }); });
-  Object.keys(cats).sort(function(a,b){ return cats[b]-cats[a]; }).forEach(function(c){
-    var o = document.createElement('option'); o.value = c; o.textContent = c + ' (' + cats[c] + ')'; $('cat').appendChild(o);
-  });
-  var n = {diretta:0, youtube:0, sito:0}; tutte.forEach(function(t){ n[t.caso]++; });
-  $('sotto').textContent = tutte.length + ' televisioni: ' + n.diretta + ' si guardano in diretta qui, ' + n.youtube +
-    ' su YouTube, le altre ' + n.sito + ' dal loro sito ufficiale. Tocca una TV per accenderla.';
-  var html = '<button class="caso" data-caso="" aria-pressed="true" style="--c:var(--ambra)"><i></i>Tutte <small>' + tutte.length + '</small></button>';
-  Object.keys(CASI).forEach(function(k){
-    html += '<button class="caso" data-caso="' + k + '" aria-pressed="false" style="--c:' + CASI[k].c + '"><i></i>' + CASI[k].nome + ' <small>' + n[k] + '</small></button>';
-  });
-  $('casi').innerHTML = html;
-  disegna();
-  apriDaIndirizzo();
+function leggiIndirizzo(){
+  var p = location.hash.match(/p=([A-Z]{2})/), t = location.hash.match(/tv=([^&]+)/);
+  return {paese: p ? p[1] : null, tv: t ? decodeURIComponent(t[1]) : null};
+}
+fetch('tv/paesi.json').then(function(r){ return r.json(); }).then(function(d){
+  indice = d.paesi;
+  var codici = Object.keys(indice).sort(function(a,b){ return nomePaese(a).localeCompare(nomePaese(b), 'it'); });
+  $('paese').innerHTML = codici.map(function(cc){
+    var n = indice[cc];
+    return '<option value="' + cc + '">' + esc(nomePaese(cc)) + ' · ' + n[0] + (n[1] + n[2] ? ' (' + (n[1] + n[2]) + ' qui)' : '') + '</option>';
+  }).join('');
+  var a = leggiIndirizzo();
+  if (a.tv && !a.paese && /\.([a-z]{2})$/.test(a.tv)) a.paese = a.tv.slice(-2).toUpperCase();
+  caricaPaese(a.paese && indice[a.paese] ? a.paese : 'IT', a.tv);
 }).catch(function(){ $('elenco').innerHTML = '<p class="carica">Non riesco a caricare l\'elenco delle televisioni.</p>'; });
+
+function caricaPaese(cc, apri){
+  paese = cc; $('paese').value = cc; filtroCaso = ''; quante = 120;
+  $('rete').hidden = cc !== 'IT'; if (cc !== 'IT') $('rete').value = '';
+  $('titolo').textContent = 'Le televisioni: ' + nomePaese(cc);
+  $('elenco').innerHTML = '<p class="carica">Carico…</p>';
+  return fetch('tv/' + cc + '.json').then(function(r){ return r.json(); }).then(function(lista){
+    if (paese !== cc) return;
+    tutte = lista; perId = {};
+    tutte.forEach(function(t){ perId[t.id] = t; t.cerca = (t.nome + ' ' + t.gruppo + ' ' + t.cat.join(' ')).toLowerCase(); });
+    var cats = {};
+    tutte.forEach(function(t){ t.cat.forEach(function(c){ cats[c] = (cats[c]||0) + 1; }); });
+    $('cat').innerHTML = '<option value="">Tutti i tipi</option>';
+    Object.keys(cats).sort(function(a,b){ return cats[b]-cats[a]; }).forEach(function(c){
+      var o = document.createElement('option'); o.value = c; o.textContent = c + ' (' + cats[c] + ')'; $('cat').appendChild(o);
+    });
+    var n = {diretta:0, youtube:0, sito:0}; tutte.forEach(function(t){ n[t.caso]++; });
+    $('sotto').textContent = tutte.length + ' televisioni: ' + n.diretta + ' si guardano in diretta qui, ' + n.youtube +
+      ' su YouTube, le altre ' + n.sito + ' dal loro sito ufficiale. Tocca una TV per accenderla.';
+    var html = '<button class="caso" data-caso="" aria-pressed="true" style="--c:var(--ambra)"><i></i>Tutte <small>' + tutte.length + '</small></button>';
+    Object.keys(CASI).forEach(function(k){
+      html += '<button class="caso" data-caso="' + k + '" aria-pressed="false" style="--c:' + CASI[k].c + '"><i></i>' + CASI[k].nome + ' <small>' + n[k] + '</small></button>';
+    });
+    $('casi').innerHTML = html;
+    disegna();
+    if (apri && perId[apri]) accendi(perId[apri]);
+  });
+}
+$('paese').onchange = function(){ history.replaceState(null, '', '#p=' + this.value); caricaPaese(this.value); };
 
 function filtrate(){
   var q = $('cerca').value.trim().toLowerCase(), c = $('cat').value, r = $('rete').value;
@@ -193,7 +221,8 @@ function disegna(){
   if (!l.length) { $('elenco').innerHTML = '<p class="carica">Nessuna televisione trovata.</p>'; return; }
   var naz = l.filter(function(t){ return t.nazionale; }), loc = l.filter(function(t){ return !t.nazionale; });
   var mostrate = 0;
-  [['I grandi gruppi nazionali', naz], ['Le altre televisioni, nazionali e locali', loc]].forEach(function(g){
+  var gruppi = naz.length ? [['I grandi gruppi nazionali', naz], ['Le altre televisioni, nazionali e locali', loc]] : [[nomePaese(paese), loc]];
+  gruppi.forEach(function(g){
     if (!g[1].length || mostrate >= quante) return;
     var pezzo = g[1].slice(0, quante - mostrate); mostrate += pezzo.length;
     html += '<div class="sezione">' + g[0] + ' · ' + g[1].length + '</div><div class="griglia">' + pezzo.map(scheda).join('') + '</div>';
@@ -232,7 +261,7 @@ function accendi(t){
     : t.caso === 'youtube' ? 'La diretta è quella del canale YouTube ufficiale della TV.'
     : 'Questa TV non mette a disposizione un flusso che si possa guardare fuori dal suo sito.';
   $('iSito').hidden = !t.sito; if (t.sito) $('iSito').href = t.sito;
-  history.replaceState(null, '', '#tv=' + encodeURIComponent(t.id));
+  history.replaceState(null, '', '#p=' + paese + '&tv=' + encodeURIComponent(t.id));
   document.querySelectorAll('.tv.attiva').forEach(function(e){ e.classList.remove('attiva'); });
   var c = document.querySelector('.tv[data-id="' + CSS.escape(t.id) + '"]'); if (c) c.classList.add('attiva');
 
@@ -260,12 +289,13 @@ function accendi(t){
   if (window.innerWidth > 820) window.scrollTo({top: $('schermo').offsetTop - 10, behavior: 'smooth'});
 }
 $('chiudi').onclick = function(){
-  spegni(); attuale = null; $('schermo').hidden = true; history.replaceState(null, '', location.pathname);
+  spegni(); attuale = null; $('schermo').hidden = true; history.replaceState(null, '', '#p=' + paese);
   document.querySelectorAll('.tv.attiva').forEach(function(e){ e.classList.remove('attiva'); });
 };
 function apriDaIndirizzo(){
-  var m = location.hash.match(/tv=([^&]+)/);
-  if (m && perId[decodeURIComponent(m[1])]) accendi(perId[decodeURIComponent(m[1])]);
+  var a = leggiIndirizzo();
+  if (a.paese && a.paese !== paese && indice[a.paese]) { caricaPaese(a.paese, a.tv); return; }
+  if (a.tv && perId[a.tv] && (!attuale || attuale.id !== a.tv)) accendi(perId[a.tv]);
 }
 window.addEventListener('hashchange', apriDaIndirizzo);
 })();
