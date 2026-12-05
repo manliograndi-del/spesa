@@ -1,25 +1,34 @@
 name: Guida dei programmi
 on:
+  schedule:
+    - cron: "15 4,16 * * *"
   push:
     branches: [epg]
   workflow_dispatch:
 permissions:
   contents: write
+concurrency: guida
 jobs:
   guida:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Canali di Etere e guide disponibili
+        run: |
+          curl -sSfL -o guides.json https://iptv-org.github.io/api/guides.json
+          git clone -q --depth 1 --branch gh-pages --filter=blob:none --sparse https://github.com/${{ github.repository }}.git sito
+          git -C sito sparse-checkout set radio/tv
+          python3 scegli.py guides.json sito/radio/tv canali.xml
       - name: Scarica le guide (iptv-org/epg)
         run: |
-          git clone --depth 1 https://github.com/iptv-org/epg.git epg-src
+          git clone -q --depth 1 https://github.com/iptv-org/epg.git epg-src
           cd epg-src
           npm install --no-audit --no-fund
-          npm run grab --- --sites=raiplay.it,mediasetinfinity.mediaset.it,guidatv.sky.it --days=2 --maxConnections=5 --output=../guide.xml || true
+          npm run grab --- --channels=../canali.xml --days=2 --maxConnections=10 --output=../guide.xml || true
           ls -la ../guide.xml || true
       - name: Prepara programmi.json
         run: python3 programmi.py guide.xml programmi.json
@@ -28,5 +37,5 @@ jobs:
           git config user.name "etere-bot"
           git config user.email "etere-bot@users.noreply.github.com"
           git add programmi.json
-          git commit -m "Programmi aggiornati [skip ci]" || exit 0
-          git push
+          git commit -q -m "Programmi aggiornati [skip ci]" || exit 0
+          git pull -q --rebase origin epg && git push -q

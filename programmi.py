@@ -1,5 +1,5 @@
 """guide.xml (XMLTV) -> programmi.json compatto: {canale: [[inizio, fine, titolo], ...]}, orari in secondi UTC.
-Tiene solo da 6 ore fa a 36 ore avanti, per restare piccolo."""
+Tiene solo da 3 ore fa a 30 ore avanti, per restare piccolo."""
 import json, sys, time, xml.etree.ElementTree as ET
 from datetime import datetime
 
@@ -17,7 +17,7 @@ for _, el in ET.iterparse(sys.argv[1]):
         except Exception:
             el.clear()
             continue
-        if b > ora - 6 * 3600 and a < ora + 36 * 3600:
+        if b > ora - 3 * 3600 and a < ora + 30 * 3600:
             tit = (el.findtext("title") or "").strip()
             cid = el.get("channel", "").split("@")[0]
             if tit and cid:
