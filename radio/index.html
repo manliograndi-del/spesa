@@ -292,7 +292,7 @@ a.gettone:hover{background:rgba(255,181,71,.16);color:var(--testo)}
 .tvf-video .msg a{color:var(--ambra);font-weight:700}
 .tvf.piccola{width:min(380px,calc(100vw - 24px))}
 @media (max-width:720px){.tvf{top:70px}
-  body:not(.radio-scelta) #player, .strumenti, .piede.corto, .brano, .brano-piu, .schede{display:none!important}
+  .strumenti, .piede.corto, .brano, .brano-piu, .schede{display:none!important}
   #globo{top:calc(54px + env(safe-area-inset-top));bottom:62dvh;height:auto}
   .mirino{top:calc(27px + env(safe-area-inset-top)/2 + 19dvh)}
   .pannello{height:62dvh}
@@ -319,6 +319,14 @@ a.gettone:hover{background:rgba(255,181,71,.16);color:var(--testo)}
 }
 .piede.corto{padding-top:6px;padding-bottom:6px}.piede.corto details{display:inline}.piede.corto summary{display:inline;cursor:pointer;text-decoration:underline}.piede.corto details[open]{display:block;margin-top:4px}
 .salti{display:flex;gap:8px;margin:0 0 6px;padding:4px 6px 6px;position:sticky;top:0;z-index:2;background:rgb(14,19,33);box-shadow:0 6px 10px -6px rgba(0,0,0,.6)}.salto{height:32px;padding:0 14px;border-radius:999px;border:1px solid var(--bordo-forte);font-size:13px;font-weight:700;color:var(--testo)}
+.tocca-audio{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 20px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font-weight:800;font-size:16px;border:1px solid rgba(255,255,255,.35);z-index:3}
+body:not(.radio-scelta) #player{display:none!important}
+.sintonia{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#05070d;color:var(--tenue);font-weight:700;z-index:2;pointer-events:none}
+.sintonia .tvf-logo.grande{width:84px;height:84px;border-radius:18px;font-size:26px;animation:pulsa 1.6s ease-in-out infinite}
+@keyframes pulsa{50%{opacity:.55;transform:scale(.94)}}
+@keyframes lampeggia{50%{opacity:.6}}
+.tocca-avvio{position:fixed;left:50%;transform:translateX(-50%);z-index:5;width:auto;white-space:nowrap;padding:12px 22px;border-radius:999px;background:rgba(10,14,26,.92);color:#fff;font-weight:800;font-size:16px;border:1px solid rgba(255,181,71,.6);box-shadow:0 6px 24px rgba(0,0,0,.5);animation:lampeggia 1.8s ease-in-out infinite}
+.gruppo-tv .freccia{margin-left:auto;opacity:.7;font-size:14px}.gruppo-dentro{margin-left:10px;border-left:2px solid rgba(255,255,255,.08)}
 .sezione.piccola-sez{font-size:10px;letter-spacing:.06em;opacity:.8}
 .sezione{margin:10px 6px 4px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--tenue)}
 .riga .segno-tv{font-size:11.5px;font-weight:700;color:var(--c)}
@@ -533,8 +541,38 @@ fetch('stazioni.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).
   else {
     // ogni volta un paese a caso (tra quelli con almeno 5 radio sul globo)
     var paesi = Object.keys(perPaese).filter(function(cc){ return perPaese[cc].filter(function(s){ return s.lat != null; }).length >= 5; });
-    var c = paesi.length && centroPaese(paesi[Math.floor(Math.random() * paesi.length)]);
-    globo.pointOfView(c ? {lat: c.lat, lng: c.lng, altitude: 1.9} : {lat: 43.5, lng: 11.5, altitude: 1.9}, 1600);
+    (function(){
+      if (location.hash.match(/tv=/)) return;
+      var cc = paesi.length && paesi[Math.floor(Math.random() * paesi.length)], c = cc && centroPaese(cc);
+      var meta = c ? {lat: c.lat, lng: c.lng, altitude: 1.9} : {lat: 43.5, lng: 11.5, altitude: 1.9};
+      globo.pointOfView(meta, 1600);
+      // a volte il volo iniziale viene interrotto mentre la pagina si sistema: se non siamo arrivati, ci si va
+      setTimeout(function(){ var v = globo.pointOfView(); if (!luogoAttuale || distanza(v.lat, v.lng, meta.lat, meta.lng) > 3) { if (!tvAttuale) globo.pointOfView(meta, 900); } }, 2200);
+      // la radio più ascoltata del paese parte appena si sa qual è (dopo la classifica, schede.json); le TV le apre chi guarda
+      partenza = function(){
+      partenza = null;
+      if (attuale || tvAttuale) return;
+      var r = cc && (radioNazionali(cc)[0] || (perPaese[cc] || []).slice().sort(function(a,b){ return (b.k || 0) - (a.k || 0); })[0]);
+      if (!r) return;
+      preparaRadio(r);
+      // si prova a farla partire subito; se il browser non lo permette, la scritta al centro e parte al primo tocco
+      avvioBloccato = function(){
+        if (attuale !== r) return;
+        stato('Tocca per ascoltare', 'fermo'); history.replaceState(null, '', location.pathname);
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'tocca-avvio'; b.textContent = '▶ Tocca per ascoltare';
+        var m = document.querySelector('.mirino').getBoundingClientRect(); b.style.top = (m.bottom + 14) + 'px';
+        document.body.appendChild(b);
+        document.addEventListener('pointerdown', function primo(e){
+          document.removeEventListener('pointerdown', primo, true); b.remove();
+          if (attuale !== r || !audio.paused || tvAttuale) return;
+          if (e.target.closest('#gioca, .riga, #tvf, a')) return;
+          $('gioca').click();
+        }, true);
+      };
+      $('gioca').click();
+      setTimeout(function(){ avvioBloccato = null; }, 8000);
+      };
+    })();
   }
 
   // poi, con calma, le radio senza posizione esatta
@@ -545,14 +583,15 @@ fetch('stazioni.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).
     if (h && !s && perUuid[h[1]]) { var t = perUuid[h[1]], c = centroPaese(t.paese); if (c) vola(c.lat, c.lng, 1.4); preparaRadio(t); }
     if (scheda !== 'pref') disegnaElenco();
     if ($('cerca').value.trim()) cerca();
-    return fetch('schede.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
-      if (!d) return;
+    return fetch('schede.json').then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }).then(function(d){
+      if (!d) { if (partenza) partenza(); return; }
       schedeDati = d.schede; schedeData = d.aggiornate;
       Object.keys(schedeDati).forEach(function(u){ var c = schedeDati[u].paese; (paesiTop[c] = paesiTop[c] || []).push(u); });
       Object.keys(paesiTop).forEach(function(c){ paesiTop[c].sort(function(a,b){ return schedeDati[a].pos_paese - schedeDati[b].pos_paese; }); });
       $('t-top').hidden = false;
       if (scheda === 'qui' && luogoAttuale) disegnaElenco();
       if (attuale) aggiornaBottoneScheda();
+      if (partenza) partenza();
     });
   }).catch(function(){});
 }).catch(function(){ $('carica-testo').textContent = 'Non riesco a caricare l\'elenco delle radio. Riprova tra poco.'; });
@@ -649,6 +688,7 @@ function riga(s, conPaese){
   b._s = s;
   return b;
 }
+var gruppiAperti = { youtube: false, sito: false };
 function disegnaElenco(){
   if (modo === 'tv') { disegnaTV(); return; }
   var el = $('elenco'); el.textContent = '';
@@ -705,22 +745,37 @@ function disegnaElenco(){
     salto.onclick = function(e){ var b = e.target.closest('.salto'); if (!b) return; var t = document.getElementById(b.dataset.a); if (t) { var el = $('elenco'); el.scrollTop += t.getBoundingClientRect().top - el.getBoundingClientRect().top - 4; } };
     frag.appendChild(salto);
     sez('📺 Televisioni · ' + nomePaese(paeseQui), 'sez-tv');
-    var primaSito = true;
-    tvNaz.forEach(function(t){
-      if (t.caso === 'sito' && primaSito) { primaSito = false; var h = document.createElement('div'); h.className = 'sezione piccola-sez'; h.textContent = 'Queste si guardano sul loro sito'; frag.appendChild(h); }
-      frag.appendChild(rigaTV(t, false));
-    });
-    if (tvLoc.length) {
+    // prima le TV che si guardano dentro Etere; quelle su YouTube e quelle sul loro sito raccolte in una voce sola che si apre
+    var dirette = tvNaz.filter(function(t){ return t.caso === 'diretta'; }), dirLoc = tvLoc.filter(function(t){ return t.caso === 'diretta'; });
+    var gruppi = { youtube: [], sito: [] };
+    tvNaz.concat(tvLoc).forEach(function(t){ if (gruppi[t.caso]) gruppi[t.caso].push(t); });
+    dirette.forEach(function(t){ frag.appendChild(rigaTV(t, false)); });
+    if (dirLoc.length) {
       var hl = document.createElement('div'); hl.className = 'sezione piccola-sez'; hl.textContent = 'TV locali della zona sotto il mirino'; frag.appendChild(hl);
-      tvLoc.forEach(function(t){ frag.appendChild(rigaTV(t, t.paese !== paeseQui)); });
+      dirLoc.forEach(function(t){ frag.appendChild(rigaTV(t, t.paese !== paeseQui)); });
     }
-    var nt = tvPaesi && tvPaesi[paeseQui];
+    var nt = tvPaesi && tvPaesi[paeseQui], linkAltre = null;
     if (nt && nt[0] > tvNaz.length + tvLoc.length) {
-      var a = document.createElement('a'); a.className = 'riga tutte'; a.href = 'tv.html#p=' + paeseQui;
-      a.innerHTML = '<div class="ico">+</div><div class="testi"><div class="nome"></div><div class="sotto">tutte le altre, in una pagina a parte</div></div>';
-      a.querySelector('.nome').textContent = 'Altre TV di ' + nomePaese(paeseQui);
-      frag.appendChild(a);
+      linkAltre = document.createElement('a'); linkAltre.className = 'riga tutte'; linkAltre.href = 'tv.html#p=' + paeseQui;
+      linkAltre.innerHTML = '<div class="ico">+</div><div class="testi"><div class="nome"></div><div class="sotto">tutte le altre, in una pagina a parte</div></div>';
+      linkAltre.querySelector('.nome').textContent = 'Altre TV di ' + nomePaese(paeseQui);
     }
+    [['youtube', '▶', 'su YouTube', 'si guardano qui, dalla diretta YouTube'], ['sito', '🌐', 'sul loro sito', 'si aprono sul sito della TV']].forEach(function(g){
+      var elenco = gruppi[g[0]], extra = g[0] === 'sito' ? linkAltre : null;
+      if (!elenco.length) { if (extra) frag.appendChild(extra); return; }
+      var aperto = gruppiAperti[g[0]];
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'riga tutte gruppo-tv';
+      b.innerHTML = '<div class="ico"></div><div class="testi"><div class="nome"></div><div class="sotto"></div></div><span class="freccia"></span>';
+      b.querySelector('.ico').textContent = g[1];
+      b.querySelector('.nome').textContent = elenco.length + (elenco.length === 1 ? ' TV ' : ' TV ') + g[2];
+      b.querySelector('.sotto').textContent = g[3];
+      b.querySelector('.freccia').textContent = aperto ? '▴' : '▾';
+      var box = document.createElement('div'); box.className = 'gruppo-dentro'; box.hidden = !aperto;
+      elenco.forEach(function(t){ box.appendChild(rigaTV(t, t.paese !== paeseQui)); });
+      if (extra) box.appendChild(extra);
+      b.onclick = function(){ gruppiAperti[g[0]] = box.hidden; box.hidden = !box.hidden; b.querySelector('.freccia').textContent = box.hidden ? '▾' : '▴'; };
+      frag.appendChild(b); frag.appendChild(box);
+    });
     sez('📻 Radio · ' + nomePaese(paeseQui), 'sez-radio');
     if (radioNaz.length) {
       var hn = document.createElement('div'); hn.className = 'sezione piccola-sez'; hn.textContent = 'Nazionali'; frag.appendChild(hn);
@@ -802,7 +857,7 @@ function ascolta(s){
   preparaRadio(s);
   if (hls) { hls.destroy(); hls = null; }
   audio.dataset.attesa = '1';
-  stato('Mi sintonizzo…');
+  stato('Sintonizzando…');
   // hls.js anche dove il browser saprebbe fare da sé: solo così leggiamo i titoli (tag ID3)
   if ((s.hls || /\.m3u8(\?|$)/i.test(s.url)) && window.Hls && Hls.isSupported()) {
     hls = new Hls({enableWorker: true});
@@ -815,10 +870,11 @@ function ascolta(s){
   } else {
     audio.src = s.url;
   }
-  var p = audio.play(); if (p && p.catch) p.catch(function(err){ if (err && err.name === 'NotAllowedError') { stato('Tocca play', 'fermo'); delete audio.dataset.attesa; aggiornaPulsante(); } });
+  var p = audio.play(); if (p && p.catch) p.catch(function(err){ if (err && err.name === 'NotAllowedError') { stato('Tocca play', 'fermo'); delete audio.dataset.attesa; aggiornaPulsante(); if (avvioBloccato) { var f = avvioBloccato; avvioBloccato = null; f(); } } });
   aggiornaPulsante();
   try { fetch('https://de1.api.radio-browser.info/json/url/' + s.uuid, {mode:'cors'}).catch(function(){}); } catch(e){}
 }
+var avvioBloccato = null, partenza = null;
 function guasto(){
   delete audio.dataset.attesa;
   stato('Non risponde', 'errore');
@@ -834,7 +890,7 @@ $('gioca').onclick = function(){
   if (audio.paused) {
     if (!audio.getAttribute('src') && !hls) { ascolta(attuale); return; }
     if (!hls) { audio.src = attuale.url; } // riprende la diretta, non il buffer vecchio
-    stato('Mi sintonizzo…'); audio.dataset.attesa = '1';
+    stato('Sintonizzando…'); audio.dataset.attesa = '1';
     audio.play().catch(function(){ guasto(); });
   } else audio.pause();
 };
@@ -1504,7 +1560,17 @@ function disegnaTV(){
   }
   el.appendChild(frag); el.scrollTop = 0;
 }
+var tvMuta = null;
+function sintonia(t, el){
+  var d = document.createElement('div'); d.className = 'sintonia';
+  d.innerHTML = '<div class="tvf-logo grande"></div><span>Sintonizzando…</span>';
+  logoTV(d.firstChild, t); $('tvf-video').appendChild(d);
+  var via = function(){ if (d.parentNode) d.remove(); };
+  if (el.tagName === 'IFRAME') el.addEventListener('load', function(){ setTimeout(via, 1500); }); else el.addEventListener('playing', via);
+}
+function daiAudio(){ var v = tvMuta; if (!v) return; tvMuta = null; v.muted = false; var p = v.play(); if (p && p.catch) p.catch(function(){}); var bm = document.querySelector('.tocca-audio'); if (bm) bm.remove(); }
 function spegniTV(){
+  tvMuta = null;
   if (tvHls) { tvHls.destroy(); tvHls = null; }
   $('tvf-video').textContent = '';
 }
@@ -1512,9 +1578,9 @@ function messaggioTV(titolo, testo, t){
   $('tvf-video').innerHTML = '<div class="msg"><b></b><span></span>' + (t && t.sito ? '<a target="_blank" rel="noopener">Guardala sul sito ufficiale ↗</a>' : '') + '</div>';
   var m = $('tvf-video').firstChild; m.children[0].textContent = titolo; m.children[1].textContent = testo; if (t && t.sito) m.children[2].href = t.sito;
 }
-function guardaTV(t){
+function guardaTV(t, muta){
   if (!t) return;
-  tvAttuale = t; spegniTV();
+  tvAttuale = t; spegniTV(); tvMuta = null;
   if (!audio.paused) audio.pause();
   $('tvf').hidden = false; document.body.classList.add('guardando');
   logoTV($('tvf-logo'), t);
@@ -1522,7 +1588,7 @@ function guardaTV(t){
   $('tvf-info').textContent = [nomePaese(t.paese), t.variante ? 'edizione ' + t.variante : t.cat, t.geo ? 'solo dall\'Italia' : '', t.a_tratti ? 'non sempre in onda' : ''].filter(Boolean).join(' · ');
   $('tvf-sito').hidden = !t.sito; if (t.sito) $('tvf-sito').href = t.sito;
   globo.ringsData([{lat: t.lat, lng: t.lng}]);
-  history.replaceState(null, '', '#tv=' + encodeURIComponent(t.id));
+  if (!muta) history.replaceState(null, '', '#tv=' + encodeURIComponent(t.id));
   document.querySelectorAll('#elenco .riga.in-onda').forEach(function(e){ e.classList.remove('in-onda'); });
   document.querySelectorAll('#elenco .riga').forEach(function(e){ if (e._t === t) e.classList.add('in-onda'); });
   if (t.caso === 'sito') { messaggioTV('Questa TV si guarda sul suo sito', 'La diretta non si può mettere dentro Etere: si apre sul sito ufficiale della TV.', t); return; }
@@ -1530,11 +1596,17 @@ function guardaTV(t){
     var f = document.createElement('iframe');
     f.src = 'https://www.youtube.com/embed/live_stream?channel=' + encodeURIComponent(t.dove) + '&autoplay=1&rel=0';
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = t.nome;
-    $('tvf-video').appendChild(f); return;
+    $('tvf-video').appendChild(f); sintonia(t, f); return;
   }
   var v = document.createElement('video');
   v.controls = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', '');
-  $('tvf-video').appendChild(v);
+  $('tvf-video').appendChild(v); sintonia(t, v);
+  if (muta) {
+    // i browser non lasciano partire l'audio da solo: si parte muti e al primo tocco si sente
+    v.muted = true; tvMuta = v;
+    var bm = document.createElement('button'); bm.type = 'button'; bm.className = 'tocca-audio'; bm.textContent = '🔊 Tocca per sentire';
+    $('tvf-video').appendChild(bm);
+  }
   var guasto = function(){ if (tvAttuale === t) { spegniTV(); messaggioTV('La diretta ora non risponde', t.a_tratti ? 'Questa TV non trasmette tutto il giorno: riprova più tardi.' : 'Può essere un guasto momentaneo della TV.', t); } };
   if (window.Hls && Hls.isSupported()) {
     tvHls = new Hls({enableWorker: true});
@@ -1551,13 +1623,20 @@ $('tvf-globo').onclick = function(){ $('tvf-chiudi').click(); };
   document.addEventListener('pointerdown', function(e){ x0 = e.clientX; y0 = e.clientY; }, true);
   document.addEventListener('click', function(e){
     if ($('tvf').hidden || !tvAttuale) return;
-    if (Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0) > 8) return;
     var t = e.target;
-    if (t.closest('#tvf') || t.closest('.salti') || t.closest('.cerca-box')) return;
+    // TV partita da sola, senza audio: il primo tocco accende l'audio (e non chiude niente)
+    if (tvMuta && !t.closest('#tvf-chiudi')) {
+      var azione = !t.closest('#tvf') && t.closest('.riga, a, button, input');
+      daiAudio();
+      if (t.closest('#tvf-video')) { e.preventDefault(); e.stopPropagation(); }
+      if (!azione) return;
+    }
+    if (Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0) > 8) return;
+    if (t.closest('#tvf') || t.closest('.salti') || t.closest('.cerca-box') || t.closest('.gruppo-tv')) return;
     var r = t.closest('.riga'); if (r && r._t) return;
     if (matchMedia('(max-width:720px)').matches && t.closest('#pannello') && !(r && r._s)) return;
     $('tvf-chiudi').click();
-  });
+  }, true);
 })();
 $('tvf-chiudi').onclick = function(){ document.body.classList.remove('guardando'); spegniTV(); tvAttuale = null; $('tvf').hidden = true; globo.ringsData([]); history.replaceState(null, '', location.pathname); };
 $('tvf-misura').onclick = function(){ $('tvf').classList.toggle('piccola'); };
