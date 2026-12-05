@@ -34,6 +34,7 @@ h1 b{color:var(--oro);font-weight:600}
 ol{padding-left:22px;display:grid;gap:8px}
 .grande{display:block;width:100%;border:0;border-radius:16px;padding:18px;font:700 20px Manrope,system-ui,sans-serif;background:var(--oro);color:#1b1206;cursor:pointer;text-align:center;text-decoration:none;margin-top:22px}
 .grande:active{transform:scale(.98)}
+.grande:focus{outline:4px solid #fff;outline-offset:4px}
 .secondo{display:block;text-align:center;margin-top:14px;color:var(--fioco);font-size:16px}
 .secondo a{color:var(--testo)}
 .indirizzo{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border-radius:14px;padding:12px 16px;font-size:18px;font-weight:600;word-break:break-all;margin:12px 0}
@@ -58,6 +59,13 @@ ol{padding-left:22px;display:grid;gap:8px}
   <button class="grande nascosto" id="installa" type="button">⬇ Installa Etere</button>
   <p class="fatto nascosto" id="fatto">Fatto! Trovi Etere tra le tue app.</p>
   <p class="fatto nascosto" id="gia">Etere è già installata su questo dispositivo.</p>
+
+  <div class="blocco nascosto" id="tv">
+    <h2>📺 Sei sul televisore</h2>
+    <p>Premi <b>OK</b> sul telecomando per aprire Etere fatta apposta per il televisore: si usa con le frecce, OK e Indietro.</p>
+    <a class="grande" id="apri-tv" href="../televisore/">📺 Apri Etere per il televisore</a>
+    <p style="margin-top:16px">Poi salvala tra i <b>preferiti</b> del browser, così la prossima volta la apri subito.</p>
+  </div>
 
   <div class="blocco nascosto" id="iphone">
     <h2>Su iPhone e iPad</h2>
@@ -86,7 +94,7 @@ ol{padding-left:22px;display:grid;gap:8px}
 
   <p class="secondo">oppure <a href="../">apri Etere senza installare</a></p>
 
-  <div class="blocco">
+  <div class="blocco" id="tv-info">
     <h2>📺 Sul televisore</h2>
     <p>Apri il browser del televisore (smart TV, Android TV, Google TV, Fire TV) e scrivi:</p>
     <div class="indirizzo">spesato.it/radio/televisore</div>
@@ -112,10 +120,13 @@ var INDIRIZZO = 'https://spesato.it/radio/scarica/';
 var TESTO = 'Etere: radio e televisioni di tutto il mondo, in diretta. Gira il globo e scegli! ';
 var ua = navigator.userAgent, iOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 var android = /Android/i.test(ua);
+// televisori: Android TV / Google TV, Fire TV, Samsung (Tizen), LG (webOS) e altri; un Android senza schermo touch è quasi sempre un televisore
+var tv = /Android ?TV|GoogleTV|Google TV|AFT[A-Z]|BRAVIA|SMART-TV|SmartTV|Tizen|Web0S|webOS|NetCast|HbbTV|CrKey|\bTV\b/i.test(ua) || (android && navigator.maxTouchPoints === 0 && !matchMedia('(pointer: coarse)').matches);
 var installata = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 var richiesta = null;
 
 if (installata) $('gia').classList.remove('nascosto');
+else if (tv) { $('tv').classList.remove('nascosto'); $('tv-info').classList.add('nascosto'); $('apri-tv').focus(); }
 else if (iOS) $('iphone').classList.remove('nascosto');
 else if (android) $('android').classList.remove('nascosto');
 else $('computer').classList.remove('nascosto');
@@ -123,6 +134,7 @@ else $('computer').classList.remove('nascosto');
 // Chrome ed Edge: il browser offre l'installazione, noi la mostriamo come pulsante grande
 addEventListener('beforeinstallprompt', function(e){
   e.preventDefault(); richiesta = e;
+  if (tv) return;
   $('installa').classList.remove('nascosto');
   $('android').classList.add('nascosto'); $('computer').classList.add('nascosto');
 });
