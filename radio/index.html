@@ -563,7 +563,7 @@ fetch('stazioni.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).
       // si prova a farla partire subito; se il browser non lo permette, la scritta al centro e parte al primo tocco
       avvioBloccato = function(){
         if (attuale !== r) return;
-        stato('Tocca per ascoltare', 'fermo'); history.replaceState(null, '', location.pathname);
+        stato('Tocca per ascoltare', 'fermo'); history.replaceState(history.state, '', location.pathname);
         var b = document.createElement('button'); b.type = 'button'; b.className = 'tocca-avvio'; b.textContent = '▶ Tocca per ascoltare';
         var m = document.querySelector('.mirino').getBoundingClientRect(); b.style.top = (m.bottom + 14) + 'px';
         document.body.appendChild(b);
@@ -571,10 +571,10 @@ fetch('stazioni.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).
           document.removeEventListener('pointerdown', primo, true); b.remove();
           if (attuale !== r || !audio.paused || tvAttuale) return;
           if (e.target.closest('#gioca, .riga, #tvf, a')) return;
-          $('gioca').click(); history.replaceState(null, '', location.pathname);
+          $('gioca').click(); history.replaceState(history.state, '', location.pathname);
         }, true);
       };
-      $('gioca').click(); history.replaceState(null, '', location.pathname);
+      $('gioca').click(); history.replaceState(history.state, '', location.pathname);
       setTimeout(function(){ avvioBloccato = null; }, 8000);
       };
     })();
@@ -851,7 +851,7 @@ function preparaRadio(s){
   globo.ringsData(pos ? [{lat: pos.lat, lng: pos.lng}] : []);
   stato('Pronta', 'fermo');
   aggiornaRighe();
-  history.replaceState(null, '', '#r=' + s.uuid);
+  history.replaceState(history.state, '', '#r=' + s.uuid);
   if ('mediaSession' in navigator) {
     navigator.mediaSession.metadata = new MediaMetadata({title: s.nome, artist: nomePaese(s.paese), album: 'Etere',
       artwork: s.icona ? [{src: s.icona}] : []});
@@ -1341,9 +1341,10 @@ function apriScheda(s){
   if (d.wikidata) p.appendChild(link('https://www.wikidata.org/wiki/' + d.wikidata, 'Correggi su Wikidata', ''));
   f.appendChild(p);
 
+  if (!$('velo').classList.contains('aperto')) passo('scheda');
   $('velo').classList.add('aperto'); f.scrollTop = 0; chiudi.focus();
 }
-function chiudiScheda(){ $('velo').classList.remove('aperto'); }
+function chiudiScheda(){ $('velo').classList.remove('aperto'); indietroSePasso('scheda'); }
 $('velo').addEventListener('click', function(e){ if (e.target === this) chiudiScheda(); });
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && $('velo').classList.contains('aperto')) chiudiScheda(); });
 
@@ -1498,7 +1499,7 @@ function cambiaModo(m){
     scegliTV();
   });
 }
-$('m-radio').onclick = function(){ cambiaModo('radio'); history.replaceState(null, '', location.pathname); };
+$('m-radio').onclick = function(){ cambiaModo('radio'); history.replaceState(history.state, '', location.pathname); };
 $('m-tv').onclick = function(){ cambiaModo('tv'); };
 function scegliTV(){
   if (!tvTutte) return;
@@ -1585,6 +1586,7 @@ function messaggioTV(titolo, testo, t){
 }
 function guardaTV(t, muta){
   if (!t) return;
+  if (!muta && $('tvf').hidden) passo('tv');
   tvAttuale = t; spegniTV(); tvMuta = null;
   if (!audio.paused) audio.pause();
   $('tvf').hidden = false; document.body.classList.add('guardando');
@@ -1642,7 +1644,17 @@ $('tvf-globo').onclick = function(){ $('tvf-chiudi').click(); };
     $('tvf-chiudi').click();
   }, true);
 })();
-$('tvf-chiudi').onclick = function(){ document.body.classList.remove('guardando'); spegniTV(); tvAttuale = null; $('tvf').hidden = true; globo.ringsData([]); history.replaceState(null, '', location.pathname); };
+function chiudiTV(){ document.body.classList.remove('guardando'); spegniTV(); tvAttuale = null; $('tvf').hidden = true; globo.ringsData([]); }
+$('tvf-chiudi').onclick = function(){ chiudiTV(); indietroSePasso('tv'); };
+// il tasto Indietro del telefono torna alla schermata precedente di Etere (TV -> elenco -> globo), non alla pagina di prima
+function passo(tipo){ if (!(history.state && history.state.etere === tipo)) history.pushState({etere: tipo}, '', location.pathname + location.hash); }
+function indietroSePasso(tipo){ if (history.state && history.state.etere === tipo) history.back(); }
+addEventListener('popstate', function(){
+  var st = history.state && history.state.etere;
+  if (!$('tvf').hidden && st !== 'tv') chiudiTV();
+  if ($('velo').classList.contains('aperto') && st !== 'scheda') $('velo').classList.remove('aperto');
+  if ($('risultati').classList.contains('aperti') && st !== 'cerca') { $('risultati').classList.remove('aperti'); $('cerca').blur(); }
+});
 $('tvf-misura').onclick = function(){ $('tvf').classList.toggle('piccola'); };
 audio.addEventListener('play', function(){ if (tvAttuale) $('tvf-chiudi').click(); });
 // la finestra si sposta trascinandola per la testata
@@ -1683,7 +1695,7 @@ cerca = function(){
   box.classList.add('aperti');
 };
 // un vecchio indirizzo con #tv= non apre più nessuna TV da sola: si parte dal globo come sempre
-if (/tv=/.test(location.hash)) history.replaceState(null, '', location.pathname);
+if (/tv=/.test(location.hash)) history.replaceState(history.state, '', location.pathname);
 })();
 </script>
 </body>
