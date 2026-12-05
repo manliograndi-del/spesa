@@ -22,7 +22,7 @@ def prova(t):
         return 'ok'
     except Exception as e:
         return 'errore ' + str(e)[:80]
-PAT = re.compile(r'''https?:(?:\\?/){2}[^"'\s<>()]*?(?:\.m3u8|\.mpd|youtube\.com/(?:embed/|watch\?v=|channel/[^"'\s<>/]+/live)|youtu\.be/|player\.[^"'\s<>]+|/live[^"'\s<>]*\.json|stream[^"'\s<>]*)[^"'\s<>]*''', re.I)
+PAT = re.compile(r'''https?:(?:\\?/){2}[^"'\s<>()]*?(?:\.m3u8|\.mpd|youtube\.com/(?:embed/|watch\?v=|channel/[^"'\s<>/]+/live)|mdstrm\.com/[^"'\s<>]*|youtu\.be/|player\.[^"'\s<>]+|/live[^"'\s<>]*\.json|stream[^"'\s<>]*)[^"'\s<>]*''', re.I)
 def pagina(url):
     op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
     try:
