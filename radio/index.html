@@ -1471,12 +1471,30 @@ var modo = 'radio', tvTutte = null, tvPerId = {}, tvQui = null, tvAttuale = null
 var CASI_TV = {diretta: {nome: 'In diretta', c: '#8ff0a4'}, youtube: {nome: 'Su YouTube', c: '#ff7b7b'}, sito: {nome: 'Sul sito ufficiale', c: '#9cc3ff'}};
 var tvPromessa = null;
 function aggiornaPunti(){ globo.pointsData(tvTutte ? luoghi.concat(tvTutte) : luoghi); }
+// dentro l'app Etere per Android si vedono anche le TV che i siti non possono mostrare (Rai, Cuba...): vanno per prime
+function aggiungiTVApp(d){
+  var n = function(x){ return (x || '').toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  Object.keys(d).forEach(function(cc){
+    if (!Array.isArray(d[cc])) return;
+    var paese = cc === 'UK' ? 'GB' : cc;
+    d[cc].forEach(function(a, i){
+      var p = tvTutte.filter(function(x){ return x.tv.paese === paese && (x.tv.id === a.id || n(x.tv.nome) === n(a.nome)); })[0];
+      if (p) { p.tv.caso = 'diretta'; p.tv.dove = a.dove; p.tv.referer = a.referer || ''; p.tv.geo = false; p.tv.a_tratti = false; if (!(p.tv.p > 0)) p.tv.p = 0.5 + i / 100; return; }
+      var c = centroPaese(paese) || {lat: 0, lng: 0};
+      var t = {id: a.id, nome: a.nome, paese: paese, caso: 'diretta', dove: a.dove, logo: a.logo || '', sito: a.sito || '', cat: (a.cat || []).join(', '), referer: a.referer || '', p: 0.5 + i / 100, lat: c.lat, lng: c.lng};
+      tvPerId[t.id] = t; tvTutte.push({lat: t.lat, lng: t.lng, tv: t, radio: []});
+    });
+  });
+}
 function caricaTV(){
   if (tvPromessa) return tvPromessa;
   return tvPromessa = Promise.all([fetch('tv/globo.json').then(function(r){ return r.json(); }), fetch('tv/paesi.json').then(function(r){ return r.json(); })]).then(function(dd){
     var c = dd[0].campi;
     tvTutte = dd[0].tv.map(function(a){ var t = {}; c.forEach(function(k, i){ t[k] = a[i]; }); if (t.paese === 'UK') t.paese = 'GB'; tvPerId[t.id] = t; return {lat: t.lat, lng: t.lng, tv: t, radio: []}; });
     tvPaesi = dd[1].paesi; if (tvPaesi.UK) tvPaesi.GB = tvPaesi.UK;
+    if (window.EtereApp) return fetch('tv_app.json').then(function(r){ return r.json(); }).then(aggiungiTVApp).catch(function(){});
+  }).then(function(){
+    if (!tvTutte) return;
     if (luoghi.length) aggiornaPunti();
     if (scheda === 'qui') disegnaElenco();
   }).catch(function(){});
@@ -1617,6 +1635,7 @@ function guardaTV(t, muta){
   if (window.Hls && Hls.isSupported()) {
     tvHls = new Hls({enableWorker: true});
     tvHls.on(Hls.Events.ERROR, function(e, d){ if (d.fatal) guasto(); });
+    if (t.referer && window.EtereApp && EtereApp.referer) try { EtereApp.referer(new URL(t.dove).hostname, t.referer); } catch(e){}
     tvHls.loadSource(t.dove); tvHls.attachMedia(v);
   } else if (v.canPlayType('application/vnd.apple.mpegurl')) { v.src = t.dove; v.onerror = guasto; }
   else { guasto(); return; }
