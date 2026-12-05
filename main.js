@@ -15,6 +15,37 @@ function per(mappa, host) {
   for (const [k, v] of mappa) if (host === k || host.endsWith('.' + k)) return v;
   return null;
 }
+function fuori(u) {
+  try { const x = new URL(u); const h = x.hostname;
+    return !/^https?:$/.test(x.protocol) || /(^|\.)youtube\.com$/.test(h) || h === 'youtu.be' || /(^|\.)whatsapp\.com$/.test(h) || h === 'wa.me';
+  } catch (e) { return true; }
+}
+let sitoTv = null;
+function apri(url) {
+  if (nostro(url)) { finestra.loadURL(url); return; }
+  if (fuori(url)) { shell.openExternal(url); return; }
+  if (sitoTv && !sitoTv.isDestroyed()) { sitoTv.loadURL(url); sitoTv.focus(); return; }
+  const b = finestra.getBounds();
+  sitoTv = new BrowserWindow({
+    x: b.x + 30, y: b.y + 30, width: Math.max(900, b.width - 60), height: Math.max(600, b.height - 60),
+    parent: finestra, title: 'Etere', backgroundColor: '#000', autoHideMenuBar: true,
+    icon: path.join(__dirname, 'build', 'icon.png'),
+    webPreferences: { contextIsolation: true, sandbox: true, autoplayPolicy: 'no-user-gesture-required' },
+  });
+  if (finestra.isMaximized() || finestra.isFullScreen()) sitoTv.maximize();
+  let pieno = false;
+  sitoTv.webContents.on('enter-html-full-screen', () => { pieno = true; });
+  sitoTv.webContents.on('leave-html-full-screen', () => { pieno = false; });
+  sitoTv.webContents.on('before-input-event', (e, k) => {
+    if (k.type !== 'keyDown') return;
+    if (k.key === 'Escape' && !pieno) { e.preventDefault(); sitoTv.close(); }
+    if (k.key === 'F11') { e.preventDefault(); sitoTv.setFullScreen(!sitoTv.isFullScreen()); }
+    if (k.alt && k.key === 'ArrowLeft' && sitoTv.webContents.navigationHistory.canGoBack()) sitoTv.webContents.navigationHistory.goBack();
+  });
+  sitoTv.webContents.setWindowOpenHandler(({ url }) => { if (fuori(url)) shell.openExternal(url); else sitoTv.loadURL(url); return { action: 'deny' }; });
+  sitoTv.on('closed', () => { sitoTv = null; if (!finestra.isDestroyed()) finestra.focus(); });
+  sitoTv.loadURL(url);
+}
 function nostro(u) { try { const h = new URL(u).hostname; return h === CASA || h.endsWith('.' + CASA); } catch (e) { return true; } }
 const NON_TOCCARE = /(^|\.)(jsdelivr\.net|unpkg\.com|wsrv\.nl|flagcdn\.com|googleapis\.com|gstatic\.com|wikimedia\.org|wikipedia\.org|youtube\.com|youtube-nocookie\.com|ytimg\.com|google\.com|doubleclick\.net)$/;
 function daToccare(d) {
@@ -77,9 +108,10 @@ function crea() {
       { type: 'separator' }, { role: 'quit', label: 'Esci' },
     ] },
   ]));
-  // gli altri siti (il sito della TV, YouTube...) si aprono nel browser normale
-  finestra.webContents.setWindowOpenHandler(({ url }) => { if (!nostro(url)) shell.openExternal(url); else finestra.loadURL(url); return { action: 'deny' }; });
-  finestra.webContents.on('will-navigate', (e, url) => { if (!nostro(url)) { e.preventDefault(); shell.openExternal(url); } });
+  // i siti delle TV si aprono in una finestra di Etere grande sopra l'elenco: chiudendola (X o Esc) si torna a Etere com'era.
+  // Nel browser normale vanno solo YouTube e i link speciali (WhatsApp, email...)
+  finestra.webContents.setWindowOpenHandler(({ url }) => { apri(url); return { action: 'deny' }; });
+  finestra.webContents.on('will-navigate', (e, url) => { if (!nostro(url)) { e.preventDefault(); apri(url); } });
   finestra.webContents.on('did-fail-load', (e, codice, descr, url, principale) => {
     if (!principale || codice === -3) return;
     finestra.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(
