@@ -94,7 +94,7 @@ body.schermo #globo, body.schermo #ui{visibility:hidden}
   <div id="sopra">
     <div class="messaggio" id="msg"><div><b></b><span></span></div></div>
     <div class="banner" id="banner"><div class="num" id="b-num"></div><div class="sig" id="b-sig"></div><div><h3 id="b-nome"></h3><p id="b-info"></p></div>
-      <div class="dx"><span><span class="tasto">▲</span><span class="tasto">▼</span>canale precedente / successivo</span><span><span class="tasto">↩</span>torna all'elenco dei canali</span></div></div>
+      <div class="dx"><span><span class="tasto">▲</span><span class="tasto">▼</span>canale precedente / successivo</span><span><span class="tasto">◀</span><span class="tasto tondo">OK</span>torna all'elenco dei canali</span></div></div>
   </div>
 </div>
 <div id="carica"><div>Et<b>e</b>re<span>Sintonizzando…</span></div></div>
@@ -301,8 +301,9 @@ document.addEventListener('keydown', function(e){
     mostraBanner();
     if (k === 'ArrowUp') guarda((tvOra - 1 + tvs.length) % tvs.length);
     else if (k === 'ArrowDown') guarda((tvOra + 1) % tvs.length);
-    else if (k === 'ArrowLeft') indietro();
-    else if (k !== 'Enter' && k !== 'ArrowRight') fatto = false;
+    // alcuni browser dei televisori usano Indietro per la loro barra: ◀ e OK riportano all'elenco
+    else if (k === 'ArrowLeft' || k === 'Enter') indietro();
+    else if (k !== 'ArrowRight') fatto = false;
   }
   else if (livello === 'tv') {
     if (k === 'ArrowUp') { iTv = Math.max(0, iTv - 1); fuoco(); }
