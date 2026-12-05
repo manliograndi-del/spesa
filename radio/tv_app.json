@@ -102,6 +102,16 @@
    "cat": [],
    "sito": null,
    "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=747011&output=7&forceUserAgent=rainet/4.0.5"
+  },
+  {
+   "id": "RaiSport.it",
+   "nome": "Rai Sport",
+   "logo": "https://i.imgur.com/6PEevOM.png",
+   "cat": [
+    "Sport"
+   ],
+   "sito": "https://www.raisport.rai.it/",
+   "dove": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7&forceUserAgent=rainet/4.0.5"
   }
  ],
  "CU": [
