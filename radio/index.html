@@ -550,7 +550,7 @@ fetch('stazioni.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).
       // nessuna TV in diretta: si prepara la radio più ascoltata del paese, che parte al primo tocco
       var r = cc && (radioNazionali(cc)[0] || (perPaese[cc] || []).slice().sort(function(a,b){ return (b.k || 0) - (a.k || 0); })[0]);
       if (!r) return;
-      preparaRadio(r);
+      preparaRadio(r); stato('Tocca per ascoltare', 'fermo'); history.replaceState(null, '', location.pathname);
       document.addEventListener('pointerdown', function primo(e){
         document.removeEventListener('pointerdown', primo, true);
         if (attuale !== r || !audio.paused || tvAttuale) return;
