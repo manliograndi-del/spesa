@@ -332,7 +332,7 @@ fetch('dati.json').then(function(r){ return r.json(); }).then(function(d){
   var mio = (navigator.language || 'it-IT').split('-')[1] || 'IT';
   if (!dati[mio] || !dati[mio].tv) mio = 'IT';
   paesi = Object.keys(dati).filter(function(c){ return dati[c].tv > 0; })
-    .sort(function(a, b){ return (b === mio) - (a === mio) || dati[b].k - dati[a].k; });
+    .sort(function(a, b){ return (b === mio) - (a === mio) || dati[a].n.localeCompare(dati[b].n, 'it'); });
   iPaese = Math.max(0, paesi.indexOf(leggi('etere.tv.paese', null)));
   disegnaPaesi(); mostraPaese();
   if (globo) globo.pointOfView({lat: dati[paesi[iPaese]].lat, lng: dati[paesi[iPaese]].lng, altitude: 1.6}, 0);
