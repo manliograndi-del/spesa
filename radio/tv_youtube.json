@@ -458,6 +458,22 @@
   },
   "DiscoveryChannel.us": {
    "canale": "UCqOoboPm3uhY_YXhvhmL-WA"
+  },
+  "ChannelI.bd": {
+   "canale": "UCA9CI-VL_LzlIROr2_n4iqA",
+   "nome": "Channel i"
+  },
+  "NTV.bd": {
+   "canale": "UC0V3IJCnr6ZNjB9t_GLhFFA",
+   "nome": "NTV"
+  },
+  "DeshTV.bd": {
+   "canale": "UCqyt55f3byoK8rjgO0LBe4Q",
+   "nome": "Desh TV"
+  },
+  "TVPirveli.ge": {
+   "canale": "UCTyYlbh4veGYQLnXeB_UHFg",
+   "nome": "TV Pirveli"
   }
  }
 }
