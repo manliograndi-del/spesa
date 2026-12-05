@@ -249,6 +249,70 @@ def segna_principali(per_paese, principali):
           "- non trovati:", sum(map(len, mancano.values())))
 
 
+REGIONI_IT = {"lombardia": "Milano", "piemonte": "Torino", "liguria": "Genova", "veneto": "Venezia", "friuli": "Udine",
+    "trentino": "Trento", "sudtirol": "Bolzano", "altoadige": "Bolzano", "emilia": "Bologna", "romagna": "Rimini",
+    "toscana": "Firenze", "umbria": "Perugia", "marche": "Ancona", "lazio": "Roma", "abruzzo": "Pescara",
+    "molise": "Campobasso", "campania": "Napoli", "puglia": "Bari", "basilicata": "Potenza", "calabria": "Catanzaro",
+    "sicilia": "Palermo", "sardegna": "Cagliari", "valdaosta": "Aosta", "salento": "Lecce", "ciociaria": "Frosinone"}
+
+
+def citta_note():
+    """Città del mondo con coordinate (GeoNames, via github.com/lutangar/cities.json) per paese."""
+    p = os.path.join(QUI, ".cache", "geo", "cities.json")
+    if not os.path.exists(p):
+        return {}
+    out = {}
+    for c in json.load(open(p, encoding="utf-8")):
+        n = norma(c["name"])
+        if len(n) >= 4:
+            out.setdefault(c["country"], {}).setdefault(n, []).append((float(c["lat"]), float(c["lng"])))
+    # tra le città con lo stesso nome vale quella con più radio attorno (Prato in Toscana, non Prato Carnico);
+    # una città senza nessuna radio vicina non conta (spesso è una parola comune: Vita, Aurora...)
+    griglia = {}
+    for rr in json.load(open(os.path.join(QUI, "stazioni.json"), encoding="utf-8"))["radio"]:
+        if rr[1] is not None:
+            k = (round(rr[1] * 4), round(rr[2] * 4))
+            griglia[k] = griglia.get(k, 0) + 1
+    def radio_vicine(lat, lng):
+        a, b = round(lat * 4), round(lng * 4)
+        return sum(griglia.get((a + i, b + j), 0) for i in (-1, 0, 1) for j in (-1, 0, 1))
+    for paese, nomi in out.items():
+        for n, posti in list(nomi.items()):
+            voti = [(radio_vicine(*p), p) for p in posti]
+            v, p = max(voti)
+            if v:
+                nomi[n] = p
+            else:
+                del nomi[n]
+    return out
+
+
+def trova_citta(t, paese, citta):
+    """Una TV locale che nel nome porta la sua città (Telenorba no, Canale 21 Napoli sì)."""
+    cc = citta.get("GB" if paese == "UK" else paese, {})
+    parole = [norma(w) for w in re.split(r"[\s\-_/().,]+", t["nome"]) if w]
+    nomi = parole + [a + b for a, b in zip(parole, parole[1:])]
+    if paese == "IT":
+        for w in nomi:
+            for reg, capo in REGIONI_IT.items():
+                if w.startswith(reg) or w.endswith(reg):
+                    return cc.get(norma(capo))
+    for w in sorted(nomi, key=len, reverse=True):
+        if len(w) >= 4 and w in cc and w not in GENERICHE:
+            return cc[w]
+    return None
+
+
+CITTA_FISSE = {"IT": {"prato": (43.88, 11.10)}}  # nomi del TV -> città giusta quando il nome è ambiguo
+
+GENERICHE = {"news", "sport", "music", "radio", "canal", "canale", "channel", "nova", "nuova", "nueva", "rete", "star",
+             "plus", "live", "life", "family", "cinema", "kids", "gold", "vision", "film", "italia", "trece", "uno",
+             "tele", "classic", "world", "global", "center", "centro", "sud", "nord", "este", "oeste", "norte",
+             "mundo", "latina", "america", "victoria", "esperanza", "paz", "luz", "fe", "salvador", "santa", "san", "vita",
+             "arte", "aurora", "warrior", "montecarlo", "monte", "carlo", "hope", "harvest", "beach", "economy", "media",
+             "esperia", "italia", "cusano", "parole", "sicilia", "calabria", "ninja", "lacrosse", "documentary"}
+
+
 def scrivi_globo(per_paese):
     """tv/globo.json: le TV che si guardano dentro Etere, come luci sul globo.
     Le TV non hanno una posizione: stanno raccolte a spirale attorno al centro delle radio del loro paese
@@ -259,9 +323,23 @@ def scrivi_globo(per_paese):
         if r[1] is not None:
             pos.setdefault(r[4], []).append((r[1], r[2]))
     out, senza = [], 0
+    citta = citta_note()
+    locali = 0
     for paese, tv in per_paese.items():
+        # le TV locali stanno sulla loro città, quando il nome la dice
+        for i, t in enumerate(tv):
+            if t.get("p") or t["caso"] == "sito":
+                continue
+            c = (CITTA_FISSE.get(paese, {}).get(norma(t["nome"]).replace("tv", "")) or trova_citta(t, paese, citta))
+            if c:
+                a = i * 2.399963
+                out.append([t["id"], t["nome"], paese, t["caso"], t["dove"], t["logo"], t["sito"], ", ".join(t["cat"]),
+                            int(t["geo"]), int(t["a_tratti"]), t["variante"], round(c[0] + 0.05 * math.sin(a), 3),
+                            round(c[1] + 0.05 * math.cos(a), 3), -1])
+                t["locale"] = True
+                locali += 1
         # dove c'è l'elenco dei canali principali, sul globo vanno solo quelli (anche se si guardano solo sul sito)
-        qui = [t for t in tv if t.get("p")] or [t for t in tv if t["caso"] != "sito"]
+        qui = [t for t in tv if t.get("p")] or [t for t in tv if t["caso"] != "sito" and not t.get("locale")]
         if not qui:
             continue
         p = pos.get("GB" if paese == "UK" else paese)
@@ -283,7 +361,7 @@ def scrivi_globo(per_paese):
     with open(os.path.join(USCITA, "globo.json"), "w", encoding="utf-8") as f:
         json.dump({"campi": ["id", "nome", "paese", "caso", "dove", "logo", "sito", "cat", "geo", "a_tratti", "variante", "lat", "lng", "p"],
                    "tv": out}, f, ensure_ascii=False, separators=(",", ":"))
-    print(len(out), "TV sul globo,", senza, "senza un paese sul globo")
+    print(len(out), "TV sul globo,", locali, "locali sulla loro città,", senza, "senza un paese sul globo")
 
 
 if __name__ == "__main__":

@@ -499,6 +499,7 @@ fetch('stazioni.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).
       Object.keys(schedeDati).forEach(function(u){ var c = schedeDati[u].paese; (paesiTop[c] = paesiTop[c] || []).push(u); });
       Object.keys(paesiTop).forEach(function(c){ paesiTop[c].sort(function(a,b){ return schedeDati[a].pos_paese - schedeDati[b].pos_paese; }); });
       $('t-top').hidden = false;
+      if (scheda === 'qui' && luogoAttuale) disegnaElenco();
       if (attuale) aggiornaBottoneScheda();
     });
   }).catch(function(){});
@@ -604,21 +605,28 @@ function disegnaElenco(){
   }
   var frag = document.createDocumentFragment();
   if (paeseQui && tvTutte) {
-    var tvq = tvTutte.filter(function(p){ return p.tv.paese === paeseQui; }).map(function(p){ return p.tv; })
+    // NAZIONALI: le TV principali del paese e le sue radio più ascoltate; LOCALI: TV e radio della zona sotto il mirino
+    var tvNaz = tvTutte.filter(function(p){ return p.tv.paese === paeseQui && p.tv.p >= 0; }).map(function(p){ return p.tv; })
       .sort(function(a,b){ return (a.p || 999) - (b.p || 999); });
-    if (tvq.length) {
-      info = tvq.length + ' TV · ' + info;
-      var h1 = document.createElement('div'); h1.className = 'sezione'; h1.textContent = 'Televisioni'; frag.appendChild(h1);
-      tvq.forEach(function(t){ frag.appendChild(rigaTV(t, false)); });
-      var nt = tvPaesi && tvPaesi[paeseQui];
-      if (nt && nt[0] > tvq.length) {
-        var a = document.createElement('a'); a.className = 'riga tutte'; a.href = 'tv.html#p=' + paeseQui;
-        a.innerHTML = '<div class="ico">+</div><div class="testi"><div class="nome"></div><div class="sotto">le TV minori e locali, in una pagina a parte</div></div>';
-        a.querySelector('.nome').textContent = 'Altre ' + (nt[0] - tvq.length) + ' TV di ' + nomePaese(paeseQui);
-        frag.appendChild(a);
-      }
-      var h2 = document.createElement('div'); h2.className = 'sezione'; h2.textContent = 'Radio'; frag.appendChild(h2);
+    var pov = globo.pointOfView(), raggioTV = Math.max(0.6, pov.altitude * 3);
+    var tvLoc = tvTutte.filter(function(p){ return p.tv.p === -1 && distanza(pov.lat, pov.lng, p.lat, p.lng) <= raggioTV; })
+      .map(function(p){ return p.tv; });
+    var radioNaz = (paesiTop[paeseQui] || []).map(function(u){ return perUuid[u]; }).filter(Boolean);
+    lista = lista.filter(function(s){ return radioNaz.indexOf(s) < 0; });
+    var sez = function(testo){ var h = document.createElement('div'); h.className = 'sezione'; h.textContent = testo; frag.appendChild(h); };
+    sez('Nazionali · ' + nomePaese(paeseQui));
+    tvNaz.forEach(function(t){ frag.appendChild(rigaTV(t, false)); });
+    radioNaz.forEach(function(s){ frag.appendChild(riga(s, false)); });
+    var nt = tvPaesi && tvPaesi[paeseQui];
+    if (nt && nt[0] > tvNaz.length + tvLoc.length) {
+      var a = document.createElement('a'); a.className = 'riga tutte'; a.href = 'tv.html#p=' + paeseQui;
+      a.innerHTML = '<div class="ico">+</div><div class="testi"><div class="nome"></div><div class="sotto">tutte le altre, in una pagina a parte</div></div>';
+      a.querySelector('.nome').textContent = 'Altre TV di ' + nomePaese(paeseQui);
+      frag.appendChild(a);
     }
+    sez('Locali · la zona sotto il mirino');
+    tvLoc.forEach(function(t){ frag.appendChild(rigaTV(t, t.paese !== paeseQui)); });
+    info = tvNaz.length + radioNaz.length + ' nazionali · ' + (tvLoc.length + lista.length) + ' locali';
   }
   $('luogo-nome').textContent = nome; $('luogo-info').textContent = info;
   lista.forEach(function(s){
