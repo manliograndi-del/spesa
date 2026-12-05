@@ -3,7 +3,7 @@ on:
   push:
     branches: [app-android]
 permissions:
-  contents: read
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -15,12 +15,10 @@ jobs:
         with: { gradle-version: '8.14.3' }
       - run: gradle --no-daemon :app:assembleRelease
         env: { VERSIONE: '${{ github.run_number }}' }
-      - uses: actions/upload-artifact@v4
-        with:
-          name: etere-non-firmata
-          path: app/build/outputs/apk/release/*.apk
-      - run: mkdir strumenti && cp "$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)lib/apksigner.jar" strumenti/
-      - uses: actions/upload-artifact@v4
-        with:
-          name: apksigner
-          path: strumenti/apksigner.jar
+      - name: Metti il file costruito nel ramo app-file
+        run: |
+          mkdir uscita && cp app/build/outputs/apk/release/*.apk uscita/etere-non-firmata.apk
+          cp "$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)lib/apksigner.jar" uscita/
+          cd uscita && git init -q -b app-file && git add . 
+          git -c user.name=etere -c user.email=etere@users.noreply.github.com commit -qm "build ${{ github.run_number }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" app-file
