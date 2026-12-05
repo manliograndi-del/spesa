@@ -135,7 +135,7 @@ try {
 } catch(e) { globo = null; }
 scala();
 var tVola = null;
-function vola(p){ if (!globo || !p) return; clearTimeout(tVola); tVola = setTimeout(function(){ globo.pointOfView({lat: p.lat, lng: p.lng, altitude: 1.6}, 900); globo.ringsData([{lat: p.lat, lng: p.lng}]); }, 250); }
+function vola(p){ if (!globo || !p) return; clearTimeout(tVola); tVola = setTimeout(function(){ globo.pointOfView({lat: p.lat, lng: p.lng, altitude: 1.6}, 900); globo.ringsData([{lat: p.lat, lng: p.lng}]); }, 1000); }
 
 /* ---------- stato ---------- */
 var dati = null, paesi = [], iPaese = 0, cc = null, tvs = [], iTv = 0, tvOra = -1, hlsT = null;
@@ -265,7 +265,7 @@ function spegniTV(){
   if (hlsT) { hlsT.destroy(); hlsT = null; }
   $('video').innerHTML = ''; $('msg').classList.remove('si'); tvOra = -1;
 }
-function messaggio(t, s){ var m = $('msg'); m.querySelector('b').textContent = t; m.querySelector('span').textContent = s; m.classList.add('si'); }
+function messaggio(t, s){ var m = $('msg'); m.querySelectorAll('pre').forEach(function(x){ x.remove(); }); m.querySelector('b').textContent = t; m.querySelector('span').textContent = s; m.classList.add('si'); }
 var ultimoErrore = '';
 // nell'app: sotto il messaggio, i dettagli tecnici per capire perché il canale non parte
 function dettagli(){
