@@ -1540,6 +1540,7 @@ function disegnaTV(){
   el.appendChild(frag); el.scrollTop = 0;
 }
 var tvMuta = null;
+function daiAudio(){ var v = tvMuta; if (!v) return; tvMuta = null; v.muted = false; var p = v.play(); if (p && p.catch) p.catch(function(){}); var bm = document.querySelector('.tocca-audio'); if (bm) bm.remove(); }
 function spegniTV(){
   tvMuta = null;
   if (tvHls) { tvHls.destroy(); tvHls = null; }
@@ -1559,7 +1560,7 @@ function guardaTV(t, muta){
   $('tvf-info').textContent = [nomePaese(t.paese), t.variante ? 'edizione ' + t.variante : t.cat, t.geo ? 'solo dall\'Italia' : '', t.a_tratti ? 'non sempre in onda' : ''].filter(Boolean).join(' · ');
   $('tvf-sito').hidden = !t.sito; if (t.sito) $('tvf-sito').href = t.sito;
   globo.ringsData([{lat: t.lat, lng: t.lng}]);
-  history.replaceState(null, '', '#tv=' + encodeURIComponent(t.id));
+  if (!muta) history.replaceState(null, '', '#tv=' + encodeURIComponent(t.id));
   document.querySelectorAll('#elenco .riga.in-onda').forEach(function(e){ e.classList.remove('in-onda'); });
   document.querySelectorAll('#elenco .riga').forEach(function(e){ if (e._t === t) e.classList.add('in-onda'); });
   if (t.caso === 'sito') { messaggioTV('Questa TV si guarda sul suo sito', 'La diretta non si può mettere dentro Etere: si apre sul sito ufficiale della TV.', t); return; }
@@ -1594,14 +1595,20 @@ $('tvf-globo').onclick = function(){ $('tvf-chiudi').click(); };
   document.addEventListener('pointerdown', function(e){ x0 = e.clientX; y0 = e.clientY; }, true);
   document.addEventListener('click', function(e){
     if ($('tvf').hidden || !tvAttuale) return;
-    if (tvMuta && !e.target.closest('#tvf-chiudi')) { tvMuta.muted = false; tvMuta.play(); tvMuta = null; var bm = document.querySelector('.tocca-audio'); if (bm) bm.remove(); return; }
-    if (Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0) > 8) return;
     var t = e.target;
+    // TV partita da sola, senza audio: il primo tocco accende l'audio (e non chiude niente)
+    if (tvMuta && !t.closest('#tvf-chiudi')) {
+      var azione = !t.closest('#tvf') && t.closest('.riga, a, button, input');
+      daiAudio();
+      if (t.closest('#tvf-video')) { e.preventDefault(); e.stopPropagation(); }
+      if (!azione) return;
+    }
+    if (Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0) > 8) return;
     if (t.closest('#tvf') || t.closest('.salti') || t.closest('.cerca-box') || t.closest('.gruppo-tv')) return;
     var r = t.closest('.riga'); if (r && r._t) return;
     if (matchMedia('(max-width:720px)').matches && t.closest('#pannello') && !(r && r._s)) return;
     $('tvf-chiudi').click();
-  });
+  }, true);
 })();
 $('tvf-chiudi').onclick = function(){ document.body.classList.remove('guardando'); spegniTV(); tvAttuale = null; $('tvf').hidden = true; globo.ringsData([]); history.replaceState(null, '', location.pathname); };
 $('tvf-misura').onclick = function(){ $('tvf').classList.toggle('piccola'); };
