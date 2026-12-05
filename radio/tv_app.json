@@ -136,6 +136,29 @@
    ],
    "sito": "https://www.cvi.icrt.cu/",
    "dove": "https://cdn.teveo.cu/live/video/A36pWmuWvZBQskuZ/ngrp:gppfydfzpSUn9Udy.stream/playlist.m3u8",
+   "referer": "https://teveo.cu/",
+   "a_tratti": true
+  },
+  {
+   "id": "TeleRebelde.cu",
+   "nome": "Tele Rebelde",
+   "logo": "https://i.imgur.com/M6wZzuz.png",
+   "cat": [
+    "Sport"
+   ],
+   "sito": "https://www.telerebelde.icrt.cu/",
+   "dove": "https://cdn.teveo.cu/live/video/8uAFHKPD2sWTEJdS/ngrp:rT9fDMXXb9ZkBNN9.stream/playlist.m3u8",
+   "referer": "https://teveo.cu/"
+  },
+  {
+   "id": "Multivision.cu",
+   "nome": "Multivision",
+   "logo": "https://i.imgur.com/wBX0GNs.png",
+   "cat": [
+    "Generaliste"
+   ],
+   "sito": "https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/multivision",
+   "dove": "https://cdn.teveo.cu/live/video/8uAFHKPD2sWTEJdS/ngrp:thoi7waiSheeshahce.stream/playlist.m3u8",
    "referer": "https://teveo.cu/"
   }
  ],
