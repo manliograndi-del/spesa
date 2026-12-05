@@ -41,6 +41,15 @@ button{cursor:pointer;background:none;border:0;padding:0}
 /* globo */
 #globo{position:fixed;inset:0}
 #globo canvas{display:block}
+/* monumenti sul globo */
+.monu{width:0;height:0;pointer-events:none}
+.monu .pin{position:absolute;left:-15px;bottom:2px;width:30px;transition:opacity .35s,transform .35s;transform-origin:50% 100%}
+.monu .tondo-m{width:30px;height:30px;border-radius:50%;background:#fff6e4;border:1.5px solid #e9a443;display:grid;place-items:center;
+  box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.monu .tondo-m svg{width:23px;height:23px;fill:none;stroke:#3a2610;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.monu .punta{width:0;height:0;margin:-1px auto 0;border:5px solid transparent;border-top:6px solid #e9a443;border-bottom:0}
+#globo[data-zoom="1"] .monu[data-liv="2"] .pin,#globo[data-zoom="1"] .monu[data-liv="3"] .pin,
+#globo[data-zoom="2"] .monu[data-liv="3"] .pin{opacity:0;transform:scale(.4)}
 .mirino{position:fixed;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;pointer-events:none;z-index:2}
 .mirino::before{content:"";position:absolute;inset:0;border:1.5px solid rgba(255,210,122,.75);border-radius:50%;
   box-shadow:0 0 18px rgba(255,181,71,.35),inset 0 0 12px rgba(255,181,71,.15)}
@@ -316,7 +325,7 @@ a.gettone:hover{background:rgba(255,181,71,.16);color:var(--testo)}
   </div>
   <div class="luogo" id="luogo"><h3 id="luogo-nome">—</h3><span id="luogo-info"></span></div>
   <div class="elenco" id="elenco"></div>
-  <div class="piede">Radio dall'archivio aperto <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">radio-browser.info</a>. I flussi sono delle singole emittenti.<br><a href="enciclopedia.html">Enciclopedia delle radio italiane</a> · <a href="generi.html">I generi delle radio</a></div>
+  <div class="piede">Radio dall'archivio aperto <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">radio-browser.info</a>. I flussi sono delle singole emittenti. Mappa: NASA Blue Marble; disegni dei monumenti originali di Etere.<br><a href="enciclopedia.html">Enciclopedia delle radio italiane</a> · <a href="generi.html">I generi delle radio</a></div>
 </section>
 
 <div class="velo" id="velo" role="dialog" aria-modal="true" aria-label="Scheda della radio">
@@ -327,6 +336,7 @@ a.gettone:hover{background:rgba(255,181,71,.16);color:var(--testo)}
 <audio id="audio" preload="none"></audio>
 
 <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.1/dist/globe.gl.min.js"></script>
+<script src="monumenti.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.2/dist/hls.light.min.js"></script>
 <script>
 (function(){
@@ -351,13 +361,13 @@ $('volume').value = audio.volume;
 /* ---------- globo ---------- */
 var el = $('globo');
 var globo = new Globe(el, {animateIn: true})
-  .globeImageUrl(IMG + 'earth-night.jpg')
+  .globeImageUrl(IMG + 'earth-blue-marble.jpg')
   .bumpImageUrl(IMG + 'earth-topology.png')
   .backgroundImageUrl(IMG + 'night-sky.png')
   .backgroundColor('#05070d')
   .showAtmosphere(true)
-  .atmosphereColor('#f2a54a')
-  .atmosphereAltitude(0.13)
+  .atmosphereColor('#8ec5ff')
+  .atmosphereAltitude(0.15)
   .pointsMerge(true)
   .pointResolution(6)
   .pointLat('lat').pointLng('lng')
@@ -366,9 +376,18 @@ var globo = new Globe(el, {animateIn: true})
   .pointColor(function(l){ return l.radio.length > 8 ? '#ffe2a3' : l.radio.length > 2 ? '#ffc061' : '#ff9d3a'; })
   .ringColor(function(){ return function(t){ return 'rgba(255,210,122,' + (1 - t) + ')'; }; })
   .ringMaxRadius(3.2).ringPropagationSpeed(2.2).ringRepeatPeriod(900)
+  .htmlElementsData(typeof MONUMENTI === 'undefined' ? [] : MONUMENTI.map(function(m){ return {nome:m[0], citta:m[1], lat:m[2], lng:m[3], liv:m[4], d:m[5]}; }))
+  .htmlLat('lat').htmlLng('lng').htmlAltitude(0.004)
+  .htmlElement(function(m){
+    var w = document.createElement('div'); w.className = 'monu'; w.dataset.liv = m.liv;
+    w.innerHTML = '<div class="pin"><div class="tondo-m"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="' + m.d + '"/></svg></div><div class="punta"></div></div>';
+    return w;
+  })
   .onGlobeClick(function(c){ vola(c.lat, c.lng, null); })
-  .onZoom(function(){ $('mirino').classList.add('cerca'); clearTimeout(attesa); attesa = setTimeout(scegliAlCentro, 260); });
+  .onZoom(function(p){ livelloZoom(p.altitude); $('mirino').classList.add('cerca'); clearTimeout(attesa); attesa = setTimeout(scegliAlCentro, 260); });
 var attesa = null;
+function livelloZoom(a){ var z = a > 1.5 ? '1' : a > 0.6 ? '2' : a > 0.32 ? '3' : '4'; if (el.dataset.zoom !== z) el.dataset.zoom = z; }
+livelloZoom(2.5);
 var ctr = globo.controls();
 ctr.enableDamping = true; ctr.dampingFactor = 0.12; ctr.rotateSpeed = 0.55; ctr.zoomSpeed = 0.9;
 ctr.minDistance = 101.5 + 12; ctr.maxDistance = 650;
