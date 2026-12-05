@@ -474,7 +474,7 @@ fetch('stazioni.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).
     l.radio.forEach(function(s){ conti[s.paese] = (conti[s.paese]||0) + 1; });
     l.paese = Object.keys(conti).sort(function(a,b){ return conti[b]-conti[a]; })[0];
   });
-  globo.pointsData(luoghi);
+  globo.pointsData(modo === 'tv' && tvTutte ? tvTutte : luoghi);
   $('n-pref').textContent = preferite.length ? ' ' + preferite.length : '';
   $('carica').classList.add('via');
 
@@ -496,7 +496,7 @@ fetch('stazioni.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).
       schedeDati = d.schede; schedeData = d.aggiornate;
       Object.keys(schedeDati).forEach(function(u){ var c = schedeDati[u].paese; (paesiTop[c] = paesiTop[c] || []).push(u); });
       Object.keys(paesiTop).forEach(function(c){ paesiTop[c].sort(function(a,b){ return schedeDati[a].pos_paese - schedeDati[b].pos_paese; }); });
-      $('t-top').hidden = false;
+      $('t-top').hidden = modo === 'tv';
       if (attuale) aggiornaBottoneScheda();
     });
   }).catch(function(){});
@@ -1265,7 +1265,8 @@ function cambiaModo(m){
   document.querySelector('.marchio span').textContent = m === 'tv' ? 'le televisioni del mondo' : 'le radio del mondo';
   $('cerca').placeholder = m === 'tv' ? 'Cerca una televisione o un paese' : 'Cerca una radio, un paese, un genere';
   $('t-pref').hidden = m === 'tv'; if (schedeDati) $('t-top').hidden = m === 'tv';
-  $('player').hidden = m === 'tv';
+  $('player').hidden = m === 'tv'; document.querySelector('.strumenti').hidden = m === 'tv';
+  if (m === 'tv') { $('brano').hidden = true; $('brano-piu').hidden = true; }
   if (m === 'radio') { globo.pointsData(luoghi); tvQui = null; mostraScheda('qui'); scegliAlCentro(); return Promise.resolve(); }
   if (!audio.paused) audio.pause();
   return caricaTV().then(function(){
@@ -1412,7 +1413,7 @@ cerca = function(){
   if (!trovate.length) box.innerHTML = '<div class="vuoto">Nessuna televisione trovata.</div>';
   trovate.forEach(function(t){
     var r = rigaTV(t, true);
-    r.onclick = function(){ box.classList.remove('aperti'); $('cerca').blur(); vola(t.lat, t.lng, 1.2); guardaTV(t); };
+    r.onclick = function(){ box.classList.remove('aperti'); $('cerca').blur(); vola(t.lat, t.lng, 1.2); guardaTV(t); setTimeout(function(){ tvQui = null; scegliTV(); }, 1100); };
     box.appendChild(r);
   });
   box.classList.add('aperti');
@@ -1420,7 +1421,7 @@ cerca = function(){
 // #tv=<id> apre direttamente una TV
 (function(){
   var m = location.hash.match(/tv=([^&]+)/);
-  if (m) cambiaModo('tv').then(function(){ var t = tvPerId[decodeURIComponent(m[1])]; if (t) { vola(t.lat, t.lng, 1.2); guardaTV(t); } });
+  if (m) cambiaModo('tv').then(function(){ var t = tvPerId[decodeURIComponent(m[1])]; if (t) { vola(t.lat, t.lng, 1.2); guardaTV(t); setTimeout(function(){ tvQui = null; scegliTV(); }, 1100); } });
 })();
 })();
 </script>
