@@ -293,6 +293,12 @@ a.gettone:hover{background:rgba(255,181,71,.16);color:var(--testo)}
 .tvf-video .msg b{color:var(--testo)}
 .tvf-video .msg a{color:var(--ambra);font-weight:700}
 .tvf.piccola{width:min(380px,calc(100vw - 24px))}
+/* sul computer la TV occupa tutto lo spazio a destra dell'elenco (Manlio, 5/12); ▭ la rimette in una finestra che si sposta */
+@media (min-width:721px){
+  .tvf.intera{left:440px!important;right:20px;top:84px!important;bottom:20px;width:auto;transform:none!important;display:flex;flex-direction:column}
+  .tvf.intera .tvf-video{flex:1;aspect-ratio:auto;min-height:0}
+  .tvf.intera .tvf-testa{cursor:default}
+}
 @media (max-width:720px){.tvf{top:70px}
   .strumenti, .piede.corto, .brano, .brano-piu, .schede{display:none!important}
   #globo{top:calc(54px + env(safe-area-inset-top));bottom:62dvh;height:auto}
@@ -412,12 +418,12 @@ body:not(.radio-scelta) #player{display:none!important}
 </div>
 <div class="avviso" id="avviso" role="status"></div>
 
-<div class="tvf" id="tvf" hidden role="dialog" aria-label="Televisione in diretta">
+<div class="tvf intera" id="tvf" hidden role="dialog" aria-label="Televisione in diretta">
   <div class="tvf-testa" id="tvf-testa">
     <div class="tvf-logo" id="tvf-logo"></div>
     <div class="tvf-t"><b id="tvf-nome"></b><small id="tvf-info"></small><small id="tvf-ora" class="tvf-ora" hidden></small></div>
     <button type="button" id="tvf-globo" class="tvf-globo" title="Torna al globo">🌍 Globo</button>
-    <button type="button" id="tvf-misura" title="Più piccola o più grande" aria-label="Più piccola o più grande">▭</button>
+    <button type="button" id="tvf-misura" title="In una finestra o a tutto schermo" aria-label="In una finestra o a tutto schermo">▭</button>
     <a id="tvf-sito" target="_blank" rel="noopener">Sito ↗</a>
     <button type="button" id="tvf-chiudi" aria-label="Chiudi">×</button>
   </div>
@@ -1738,13 +1744,13 @@ addEventListener('popstate', function(){
   if ($('velo').classList.contains('aperto') && st !== 'scheda') $('velo').classList.remove('aperto');
   if ($('risultati').classList.contains('aperti') && st !== 'cerca') { $('risultati').classList.remove('aperti'); $('cerca').blur(); }
 });
-$('tvf-misura').onclick = function(){ $('tvf').classList.toggle('piccola'); };
+$('tvf-misura').onclick = function(){ var f = $('tvf'); f.classList.toggle('intera'); f.style.left = f.style.top = f.style.transform = ''; };
 audio.addEventListener('play', function(){ if (tvAttuale) $('tvf-chiudi').click(); });
 // la finestra si sposta trascinandola per la testata
 (function(){
   var f = $('tvf'), x0, y0, l0, t0, su = false;
   $('tvf-testa').addEventListener('pointerdown', function(e){
-    if (e.target.closest('a,button')) return;
+    if (e.target.closest('a,button') || (f.classList.contains('intera') && innerWidth > 720)) return;
     var r = f.getBoundingClientRect(); su = true; x0 = e.clientX; y0 = e.clientY; l0 = r.left; t0 = r.top;
     f.style.transform = 'none'; f.style.left = l0 + 'px'; f.style.top = t0 + 'px';
     $('tvf-testa').setPointerCapture(e.pointerId);
