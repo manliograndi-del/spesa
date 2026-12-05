@@ -1516,7 +1516,7 @@ $('tvf-globo').onclick = function(){ $('tvf-chiudi').click(); };
     var t = e.target;
     if (t.closest('#tvf') || t.closest('.salti') || t.closest('.cerca-box')) return;
     var r = t.closest('.riga'); if (r && r._t) return;
-    if (document.body.classList.contains('guardando') && t.closest('#pannello') && !(r && r._s)) return;
+    if (matchMedia('(max-width:720px)').matches && t.closest('#pannello') && !(r && r._s)) return;
     $('tvf-chiudi').click();
   });
 })();
