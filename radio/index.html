@@ -401,7 +401,7 @@ body:not(.radio-scelta) #player{display:none!important}
   </div>
   <div class="luogo" id="luogo"><h3 id="luogo-nome">—</h3><span id="luogo-info"></span></div>
   <div class="elenco" id="elenco"></div>
-  <div class="piede corto"><a href="enciclopedia.html">Enciclopedia</a> · <a href="generi.html">Generi</a> · <a href="tv.html">Tutte le TV</a> · <details><summary>Fonti</summary>Radio da <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">radio-browser.info</a>, TV da <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">iptv-org</a> e Free-TV. I flussi sono delle singole emittenti. Mappa: NASA Blue Marble; disegni dei monumenti originali di Etere.</details></div>
+  <div class="piede corto"><a href="enciclopedia.html">Enciclopedia</a> · <a href="generi.html">Generi</a> · <a href="tv.html">Tutte le TV</a> · <details><summary>Fonti</summary>Radio da <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">radio-browser.info</a>, TV da <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">iptv-org</a> e Free-TV. I flussi sono delle singole emittenti. Mappa: NASA Blue Marble, confini Natural Earth; disegni dei monumenti originali di Etere.</details></div>
 </section>
 
 <div class="velo" id="velo" role="dialog" aria-modal="true" aria-label="Scheda della radio">
@@ -481,6 +481,11 @@ var globo = new Globe(el, {animateIn: true})
   .onGlobeClick(function(c){ vola(c.lat, c.lng, null); })
   .onZoom(function(p){ livelloZoom(p.altitude); ridimensionaPunti(p.altitude); $('mirino').classList.add('cerca'); clearTimeout(attesa); attesa = setTimeout(scegliAlCentro, 260); });
 var attesa = null;
+// confini tra i paesi come linee vettoriali sottili (Natural Earth, pubblico dominio)
+fetch('confini.json').then(function(r){ return r.ok ? r.json() : []; }).then(function(c){
+  globo.pathsData(c).pathPoints(function(d){ return d; }).pathPointLat(function(p){ return p[0]; }).pathPointLng(function(p){ return p[1]; })
+    .pathPointAlt(0.0008).pathColor(function(){ return 'rgba(255,255,255,0.85)'; }).pathStroke(null).pathTransitionDuration(0);
+}).catch(function(){});
 function livelloZoom(a){ var z = a > 1.5 ? '1' : a > 0.6 ? '2' : a > 0.32 ? '3' : '4'; if (el.dataset.zoom !== z) el.dataset.zoom = z; }
 livelloZoom(2.5);
 var ctr = globo.controls();
