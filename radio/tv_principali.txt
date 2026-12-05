@@ -5,127 +5,127 @@ IT: Rai 1; Rai 2; Rai 3; Rete 4; Canale 5; Italia 1; LA7; TV8; Nove; 20|Venti; R
 SM: San Marino RTV|San Marino TV; San Marino RTV Sport
 VA: Vatican Media|Vatican News
 CH: SRF 1; SRF zwei; SRF info; RTS 1|RTS Un; RTS 2|RTS Deux; RSI LA 1|RSI La 1; RSI LA 2|RSI La 2; 3+; 4+; 5+; TeleZüri; Blue News|blue Zoom; Léman Bleu
-FR: TF1; France 2; France 3; Canal+; France 5; M6; Arte; C8; W9; TMC; TFX; NRJ 12; LCP; France 4; BFM TV|BFMTV; CNews; CStar; Gulli; TF1 Séries Films; L'Équipe|La chaine L'Equipe; 6ter; RMC Story; RMC Découverte; Chérie 25; LCI; Franceinfo; France 24; TV5Monde; Paris Première
+FR: TF1; France 2; France 3; Canal+; France 5; M6; Arte; T18; W9; TMC; TFX; Novo19; LCP; France 4; BFM TV|BFMTV; CNews; CStar; Gulli; TF1 Séries Films; L'Équipe|La chaine L'Equipe; 6ter; RMC Story; RMC Découverte; Chérie 25; LCI; Franceinfo; France 24; TV5Monde; Paris Première
 DE: Das Erste|ARD; ZDF; RTL; Sat.1; ProSieben; VOX; kabel eins; RTL Zwei|RTL II; Super RTL; 3sat; Arte; ZDFneo; ONE; ZDFinfo; tagesschau24; Phoenix; KiKA; NDR Fernsehen; WDR Fernsehen; BR Fernsehen; SWR Fernsehen; MDR Fernsehen; hr-fernsehen; rbb Fernsehen; n-tv|ntv; Welt; Sixx; ProSieben Maxx; Nitro; Tele 5; DMAX; Sport1; Eurosport 1; Deutsche Welle|DW
 AT: ORF 1|ORF eins; ORF 2; ORF III; ORF Sport+; ServusTV; ATV; ATV 2; Puls 4; Puls 24; oe24 TV; W24; 3sat
 ES: La 1; La 2; Antena 3; Cuatro; Telecinco; laSexta|La Sexta; 24 Horas|Canal 24 Horas; Clan; Teledeporte; Neox; Nova; Mega; Atreseries; FDF; Energy; Divinity; Boing; Be Mad; Trece|13 TV; DMAX; Paramount Network; Ten; DKiss; TV3; 3/24; TVG; ETB 1; ETB 2; Canal Sur; Telemadrid; À Punt; IB3; Aragón TV; CMM TV; Canarias|Televisión Canaria
 PT: RTP1; RTP2; SIC; TVI; RTP3; SIC Notícias; CNN Portugal; CMTV; RTP Açores; RTP Madeira; RTP África; RTP Internacional; Porto Canal; ARTV|Canal Parlamento
-GB: BBC One; BBC Two; ITV1|ITV; Channel 4; Channel 5; BBC Four; BBC News; BBC Parliament; CBBC; CBeebies; ITV2; ITV3; ITV4; ITVBe; E4; More4; Film4; 5Star; 5USA; Sky News; GB News; Dave; Quest; Yesterday; Drama; S4C; BBC Alba; Sky One|Sky Showcase; Al Jazeera English
+GB: BBC One; BBC Two; ITV1|ITV; Channel 4; Channel 5; BBC Four; BBC News; BBC Parliament; CBBC; CBeebies; ITV2; ITV3; ITV4; ITVBe; E4; More4; Film4; 5Star; 5USA; Sky News; GB News; Dave; Quest; Yesterday; Drama; S4C; BBC Alba; Sky One|Sky Showcase
 IE: RTÉ One; RTÉ2; Virgin Media One; Virgin Media Two; Virgin Media Three; TG4; RTÉjr; RTÉ News|RTÉ News Now; Irish TV
 BE: La Une; Tipik|La Deux; La Trois; RTL TVI; Club RTL; Plug RTL; LN24; VRT 1|Eén; Canvas|VRT Canvas; Ketnet; VTM; VTM 2; VTM 3; VTM 4; Play4; Play5; Play6; Play7; BX1; Kanaal Z
 NL: NPO 1; NPO 2; NPO 3; RTL 4; RTL 5; SBS6; RTL 7; Veronica; Net5; RTL 8; SBS9; RTL Z; NPO Politiek en Nieuws|NPO Politiek; AT5; Omroep Brabant; RTV Utrecht; NH; Omroep West; TV Rijnmond; L1
 LU: RTL Télé Lëtzebuerg|RTL Lëtzebuerg; RTL Zwee; Télé Lëtzebuerg; .dok; Chamber TV
-DK: DR1; DR2; DR Ramasjang; TV 2; TV 2 Charlie; TV 2 News; TV 2 Fri; TV 2 Sport; TV3; Kanal 4; Kanal 5; 6'eren; TV3+; Canal 9; Folketingets TV|Folketinget
-NO: NRK1; NRK2; NRK3; NRK Super; TV 2|TV 2 Direkte; TV 2 Nyheter|TV 2 Nyhetskanalen; TV 2 Zebra; TVNorge; TV3; FEM; MAX; VOX; TV 2 Livsstil; Kanal 10
+DK: DR1; DR2; DR Ramasjang; TV 2; TV 2 Charlie; TV 2 News; TV 2 Fri; TV 2 Sport; TV3|TV3; Kanal 4; Kanal 5; 6'eren; TV3+; Canal 9; Folketingets TV|Folketinget
+NO: NRK1; NRK2; NRK3; NRK Super; TV 2|TV 2 Direkte; TV 2 Nyheter|TV 2 Nyhetskanalen; TV 2 Zebra; TVNorge; TV3; FEM; MAX; VOX; TV 2 Livsstil; Kanal 10|Kanal 10 Norway
 SE: SVT1; SVT2; SVT Barn|Barnkanalen; SVT24; Kunskapskanalen; TV4; Sjuan; TV12; TV4 Fakta; TV3; TV6; TV8; TV10; Kanal 5; Kanal 9; Kanal 11
 FI: Yle TV1; Yle TV2; Yle Teema & Fem|Yle Teema Fem; MTV3; Nelonen; Sub; Jim; Liv; TV5; Kutonen; Frii; Hero; AVA; Alfa TV; Sundom TV
 IS: RÚV; RÚV 2; Stöð 2; Sjónvarp Símans; Hringbraut; N4
-GR: ERT1; ERT2|ERT2 Sport; ERT3; ERT News; Mega; ANT1; Alpha; Star; Skai; Open; Vouli TV; ERT World; Action 24; Blue Sky; Kontra; Mad TV; Epsilon
-CY: RIK 1|CyBC 1; RIK 2|CyBC 2; Omega; Ant1 Cyprus|ANT1 Cyprus; Sigma; Alpha Cyprus; Plus TV; Capital TV; Vouli TV
-MT: TVM; TVM 2|TVMNews+; ONE; NET Television|NET TV; Smash; F Living; Parliament TV
-PL: TVP1; TVP2; TVN; Polsat; TV4; TV Puls; TVP Info; TVN24; Polsat News; TVP3; TVP Kultura; TVP Historia; TVP Sport; TVP ABC; TVP Polonia; TVN 7; TV Puls 2; TV6; Super Polsat; Stopklatka; Metro; Zoom TV; Nowa TV; WP; TV Trwam; Republika|TV Republika; wPolsce24|wPolsce; Polsat Sport; TVN Turbo
+GR: ERT1; ERT2|ERT2 Sport; ERT3; ERT News; Mega|Mega Channel; ANT1; Alpha|Alpha TV; Star|Star Channel; Skai|Skai TV; Open|Open TV; Vouli TV; ERT World; Action 24; Blue Sky|Blue Sky TV; Kontra|Kontra Channel; Mad TV; Epsilon|Epsilon TV
+CY: RIK 1|CyBC 1; RIK 2|CyBC 2; Omega|Omega Channel; Ant1 Cyprus|ANT1 Cyprus; Sigma|Sigma TV; Alpha Cyprus; Plus TV; Capital TV; Vouli TV
+MT: TVM; TVM 2|TVMNews+; ONE; NET Television|NET TV; Smash|Smash TV; F Living|FLiving Channel; Parliament TV
+PL: TVP1; TVP2; TVN; Polsat; TV4; TV Puls; TVP Info; TVN24; Polsat News; TVP3; TVP Kultura; TVP Historia; TVP Sport; TVP ABC; TVP Polonia; TVN 7; TV Puls 2; TV6; Super Polsat; Stopklatka|Stopklatka TV; Metro; Zoom TV; Nowa TV; WP; TV Trwam; Republika|TV Republika; wPolsce24|wPolsce; Polsat Sport; TVN Turbo
 CZ: ČT1; ČT2; ČT24; ČT sport; ČT :D|ČT Déčko; ČT art; Nova; Prima; Barrandov|TV Barrandov; Nova Cinema; Nova Action; Prima Cool; Prima Love; Prima Max; Prima Krimi; CNN Prima News; Relax; Šlágr TV
 SK: Jednotka|STV1; Dvojka|STV2; Trojka; :24; Markíza|TV Markíza; JOJ|TV JOJ; Dajto; Doma; WAU; JOJ Plus; JOJ 24; TA3; Joj Family
-HU: M1; M2; M4 Sport; M5; Duna; Duna World; RTL|RTL Klub; TV2; ATV; Hír TV; Super TV2; RTL Kettő; Cool; Film+; Mozi+; Max4; Izaura TV; Echo TV
-SI: TV Slovenija 1|SLO 1; TV Slovenija 2|SLO 2; TV Slovenija 3|SLO 3; POP TV; Kanal A; Planet TV; Nova24TV; TV Koper|Koper; TV Maribor; Brio; Oto; Kino
+HU: M1; M2; M4 Sport; M5; Duna; Duna World; RTL|RTL Klub; TV2; ATV; Hír TV; Super TV2; RTL Kettő; Cool|Cool TV; Film+; Mozi+; Max4; Izaura TV; Echo TV
+SI: TV Slovenija 1|SLO 1; TV Slovenija 2|SLO 2; TV Slovenija 3|SLO 3; POP TV; Kanal A; Planet TV; Nova24TV; TV Koper|Koper|TV Koper-Capodistria; TV Maribor; Brio; Oto; Kino
 HR: HRT 1|HTV 1; HRT 2|HTV 2; HRT 3|HTV 3; HRT 4|HTV 4; RTL; RTL 2; Nova TV; Doma TV; N1|N1 Hrvatska; RTL Kockica; Sportska TV
-BA: BHT 1; FTV; RTRS; Hayat TV; OBN; TV1|TV 1; Face TV; N1|N1 BiH; Al Jazeera Balkans; BN Televizija|BN TV; ATV
+BA: BHT 1; FTV; RTRS|RTRS TV; Hayat TV; OBN; TV1|TV 1; Face TV; N1|N1 BiH; Al Jazeera Balkans; BN Televizija|BN TV; ATV
 RS: RTS 1; RTS 2; RTS 3; Pink|TV Pink; Prva|Prva Srpska Televizija; B92|O2; Happy|TV Happy; Nova S; N1|N1 Srbija; RTV 1|RTV Vojvodina; Informer TV; Kurir TV; Euronews Srbija
 ME: TVCG 1|RTCG 1; TVCG 2|RTCG 2; TV Vijesti; Prva TV|Prva; Nova M; Adria TV; E TV
-MK: MRT 1; MRT 2; MRT 3; Sitel; Kanal 5; Telma; Alfa|TV Alfa; Alsat|Alsat-M; 24 Vesti|24 TV; TV 21
+MK: MRT 1; MRT 2; MRT 3; Sitel; Kanal 5; Telma|Telma TV; Alfa|TV Alfa|Alfa TV; Alsat|Alsat-M; 24 Vesti|24 TV; TV 21
 AL: RTSH 1; RTSH 2; RTSH 3; RTSH 24; Top Channel; TV Klan|Klan; Vizion Plus; Report TV; News 24; ABC News; Euronews Albania; A2 CNN|A2 CNN Albania; Ora News; Syri TV; Klan Kosova; Panorama TV
 XK: RTK 1; RTK 2; RTK 3; RTK 4; KTV; Klan Kosova; RTV Dukagjini|Dukagjini; T7; Kanal 10; Rrokum TV
 RO: TVR 1; TVR 2; TVR 3; TVR Info; TVR Cultural; TVR Internațional; Pro TV; Antena 1; Kanal D; Prima TV; Digi 24; Antena 3 CNN|Antena 3; Realitatea Plus|Realitatea TV; România TV; B1 TV; Euronews România; Pro 2; Happy Channel; Antena Stars; National TV; Digi Sport 1; TVR Moldova
 MD: Moldova 1; Moldova 2; Jurnal TV; Pro TV Chișinău|Pro TV Chisinau; TV8; Canal 2; Canal 3; Prime; N4; Publika TV; Cinema 1; TVR Moldova; Zona M
 BG: BNT 1; BNT 2; BNT 3; BNT 4; bTV; Nova|Nova TV; bTV Action; bTV Cinema; bTV Comedy; Diema; Kino Nova; Nova News; Bulgaria ON AIR; Euronews Bulgaria|Euronews Bulgaria; BTV Lady; Bloomberg TV Bulgaria
-UA: Suspilne|Перший|UA:Pershyi; Rada; 1+1|1+1 Ukraine; Inter; ICTV; STB|СТБ; Novyi Kanal|Новий канал; Ukraina|Україна; TET; 2+2; Pryamyi|Прямий; 5 Kanal|5 канал; Espreso|Espreso TV; Ukraina 24; Kyiv; Freedom|FreeДом; Suspilne Kultura; Suspilne Sport
+UA: Suspilne|Перший|UA:Pershyi; Rada|Rada TV; 1+1|1+1 Ukraine; Inter; ICTV; STB|СТБ; Novyi Kanal|Новий канал; Ukraina|Україна; TET; 2+2; Pryamyi|Прямий; 5 Kanal|5 канал; Espreso|Espreso TV; Ukraina 24; Kyiv; Freedom|FreeДом; Suspilne Kultura; Suspilne Sport
 BY: Belarus 1; Belarus 2; Belarus 3; Belarus 24; ONT; STV|Stolichnoe; NTV Belarus|NTV-Belarus; RTR-Belarus; Belsat|Belsat TV
 RU: Channel One Russia|Pervyy kanal|Первый канал; Russia-1|Rossiya 1|Россия 1; NTV|НТВ; Channel 5|Pyatyy kanal|Пятый канал; Russia-K|Rossiya K|Россия К; Russia-24|Rossiya 24|Россия 24; Karusel|Карусель; OTR|ОТР; TV Centre|TV Tsentr|ТВ Центр; REN TV|РЕН ТВ; Spas|Спас; STS|СТС; Domashniy|Домашний; TV-3|ТВ-3; Pyatnitsa!|Пятница!; Zvezda|Звезда; Mir|Мир; TNT|ТНТ; Muz-TV|Муз-ТВ; Match TV|Матч ТВ
-EE: ETV|ERR ETV; ETV2; ETV+; TV3; Kanal 2; Kanal 11; TV6; Delfi TV; Duo 3
+EE: ETV|ERR ETV|ETV; ETV2; ETV+; TV3; Kanal 2; Kanal 11; TV6; Delfi TV; Duo 3
 LV: LTV1; LTV7|LTV 7; TV3; LNT; TV6; Re:TV|ReTV; 360TV; Kanāls 2
 LT: LRT Televizija|LRT TV; LRT Plius; LRT Lituanica; LNK; TV3; BTV; Lietuvos Rytas TV|LRYTAS; Info TV; TV6; TV8; TV1
-TR: TRT 1; TRT Haber; TRT Spor; TRT Çocuk; TRT Belgesel; TRT Müzik; TRT Avaz; TRT Kurdî; TRT World; Show TV; Star TV; ATV; Kanal D; Fox TV|NOW|Now TV; TV8; Kanal 7; Beyaz TV; TV100; Halk TV; Sözcü TV; CNN Türk; Habertürk; NTV; A Haber; 24|Yirmidört; Haber Global; TGRT Haber; Ülke TV; 360; Teve2
+TR: TRT 1; TRT Haber; TRT Spor; TRT Çocuk; TRT Belgesel; TRT Müzik; TRT Avaz; TRT Kurdî; TRT World; Show TV; Star TV; ATV; Kanal D; Fox TV|NOW|Now TV; TV8; Kanal 7; Beyaz TV; TV100; Halk TV; Sözcü TV; CNN Türk; Habertürk|Haberturk TV; NTV; A Haber; 24|Yirmidört; Haber Global; TGRT Haber; Ülke TV; 360; Teve2
 GE: First Channel|Pirveli Arkhi|Georgian Public Broadcaster; Rustavi 2; Imedi TV|Imedi; Mtavari Arkhi|Mtavari; Formula; TV Pirveli; POSTV; Adjara TV|Ajara TV; Maestro; GDS
-AM: Armenia 1|H1|Public TV of Armenia; Armenia TV; Shant TV|Shant; Kentron TV|Kentron; Yerkir Media; ATV; Armnews; 5th Channel|5-rd Alik; Shoghakat
+AM: Armenia 1|H1|Public TV of Armenia; Armenia TV; Shant TV|Shant; Kentron TV|Kentron; Yerkir Media; ATV; Armnews; 5th Channel|5-rd Alik; Shoghakat|Shoghakat TV
 AZ: AzTV; İctimai TV|Ictimai; Medeniyyet TV; İdman TV|Idman TV; Space TV; ATV|Azad Azerbaycan TV; Xezer TV|Khazar TV; ARB; Real TV; CBC
 IL: Kan 11|Kan 11; Keshet 12|Channel 12; Reshet 13|Channel 13; Channel 14|Now 14; i24News; Knesset Channel; Kan Educational|Kan Hinuchit; Makan 33; Channel 9|Channel 9 Israel; Hop!
-PS: Palestine TV; Al-Quds Today; Palestine Today; Al Aqsa TV; Musawa
-LB: Télé Liban|Tele Liban; LBCI; MTV Lebanon|MTV; Al Jadeed; OTV; Al Manar; NBN; Future TV
-JO: Jordan TV|Al Urdunia; Roya TV|Roya; Al Mamlaka; Jordan Sport; Al Haqiqa; Ru'ya Kids
+PS: Palestine TV; Al-Quds Today; Palestine Today; Al Aqsa TV; Musawa|Musawa Channel
+LB: Télé Liban|Tele Liban; LBCI|LBC International; MTV Lebanon|MTV; Al Jadeed; OTV; Al Manar; NBN; Future TV
+JO: Jordan TV|Al Urdunia; Roya TV|Roya; Al Mamlaka|Al Mamlaka TV; Jordan Sport; Al Haqiqa; Ru'ya Kids
 SY: Syria TV|Syrian TV; Al-Ikhbariya Syria|Syrian News Channel; Sama TV; Lana TV; Al Watan TV
-IQ: Al Iraqiya; Al Sumaria|Alsumaria; Al Sharqiya; Rudaw; Kurdistan 24; Dijlah TV|Dijlah; UTV; Al Rasheed; Kurdsat; NRT
-SA: Saudi TV|Al Saudiya; SBC; Saudi Quran|Quran TV; Saudi Sunna|Sunnah TV; KSA Sports; Al Arabiya; Al Hadath; Al Ekhbariya; MBC 1; MBC Action; Rotana Khalijia
-AE: Dubai TV; Abu Dhabi TV|Abu Dhabi; Sama Dubai; Sharjah TV; Ajman TV; Al Emarat; Abu Dhabi Sports; Dubai Sports; Dubai One; Sky News Arabia; Al Arabiya; MBC 1; Al Mashhad; Baynounah TV
+IQ: Al Iraqiya; Al Sumaria|Alsumaria; Al Sharqiya; Rudaw|Rudaw TV; Kurdistan 24; Dijlah TV|Dijlah; UTV; Al Rasheed|Al Rasheed TV; Kurdsat; NRT
+SA: Saudi TV|Al Saudiya; SBC; Saudi Quran|Quran TV; Saudi Sunna|Sunnah TV; KSA Sports|KSA Sports 1; Al Arabiya; Al Hadath; Al Ekhbariya; MBC 1; MBC Action; Rotana Khalijia
+AE: Dubai TV; Abu Dhabi TV|Abu Dhabi; Sama Dubai; Sharjah TV; Ajman TV; Al Emarat; Abu Dhabi Sports|Abu Dhabi Sports 1; Dubai Sports|Dubai Sports 1; Dubai One; Sky News Arabia; Al Arabiya; MBC 1; Al Mashhad; Baynounah TV
 QA: Qatar TV; Al Jazeera; Al Jazeera English; Al Jazeera Mubasher; Al Rayyan TV|Al Rayyan; Alkass One|Al Kass; beIN Sports News; Al Araby TV|Al Araby
-KW: KTV 1|Kuwait TV 1; KTV 2|Kuwait TV 2; KTV Sport; Al Rai TV; Al Watan TV; Alshahed
-BH: Bahrain TV; Bahrain Sports; Bahrain International
-OM: Oman TV; Oman Sports; Oman Cultural; Oman TV Live; Majan TV
-YE: Yemen TV; Al Masirah; Suhail TV; Belqees TV; Aden TV; Yemen Shabab
+KW: KTV 1|Kuwait TV 1; KTV 2|Kuwait TV 2; KTV Sport; Al Rai TV; Al Watan TV; Alshahed|Alshahed TV
+BH: Bahrain TV; Bahrain Sports|Bahrain Sports 1; Bahrain International
+OM: Oman TV; Oman Sports|Oman Sports TV; Oman Cultural; Oman TV Live; Majan TV
+YE: Yemen TV; Al Masirah; Suhail TV; Belqees TV; Aden TV; Yemen Shabab|Yemen Shabab Channel
 IR: IRIB TV1; IRIB TV2; IRIB TV3; IRIB TV4; IRIB TV5|Tehran TV; IRINN|IRIB News; IRIB Nasim; IRIB Varzesh; IRIB Namayesh; IRIB Ofogh; IRIB Pooya; IRIB Amoozesh; IRIB Shoma; Press TV; Iran International; Manoto; BBC Persian
-EG: Al Masriya|Egyptian Channel 1|Al Oula; Channel 2|Al Thania; Nile TV; ON|ON TV; ON E; CBC; CBC Extra; Al Hayah; Al Nahar; DMC; Extra News; Sada El Balad; Al Kahera Wal Nas; MBC Masr; Ten TV
-LY: Libya Al Ahrar; Libya Al Wataniya|Al Wataniya; 218 TV|218; Libya Al Hadath; Al Nabaa; Libya Al Rasmia|Al Rasmia
-TN: El Watania 1|Watania 1; El Watania 2|Watania 2; Attessia TV|Attessia; El Hiwar El Tounsi; Nessma; Carthage+; Hannibal TV; Tunisna TV
-DZ: EPTV|ENTV|Télévision Algérienne; Canal Algérie; A3|Algérie 3; TV4|Tamazight TV; TV5 Coran|Coran TV; Echorouk TV; Ennahar TV|Ennahar; El Bilad; Dzair TV; El Hayat TV; AL24 News
-MA: Al Aoula|Al Oula; 2M|2M Monde; Medi 1 TV|Medi1 TV; Arryadia; Assadissa; Athaqafia; Tamazight|Tamazight TV; Al Maghribia; Laayoune TV; Aflam TV; Chada TV
+EG: Al Masriya|Egyptian Channel 1|Al Oula|Al Masriyah; Channel 2|Al Thania; Nile TV|Nile TV International; ON|ON TV; ON E; CBC; CBC Extra; Al Hayah; Al Nahar; DMC; Extra News; Sada El Balad; Al Kahera Wal Nas; MBC Masr; Ten TV
+LY: Libya Al Ahrar; Libya Al Wataniya|Al Wataniya; 218 TV|218; Libya Al Hadath|Libya Alhadath TV; Al Nabaa; Libya Al Rasmia|Al Rasmia
+TN: El Watania 1|Watania 1; El Watania 2|Watania 2; Attessia TV|Attessia; El Hiwar El Tounsi; Nessma|Nessma El Jadida; Carthage+; Hannibal TV; Tunisna TV
+DZ: EPTV|ENTV|Télévision Algérienne; Canal Algérie; A3|Algérie 3; TV4|Tamazight TV; TV5 Coran|Coran TV; Echorouk TV; Ennahar TV|Ennahar; El Bilad|El Bilad TV; Dzair TV; El Hayat TV; AL24 News
+MA: Al Aoula|Al Oula; 2M|2M Monde; Medi 1 TV|Medi1 TV|Medi1TV Arabic; Arryadia; Assadissa; Athaqafia; Tamazight|Tamazight TV; Al Maghribia; Laayoune TV; Aflam TV; Chada TV
 SD: Sudan TV|Sudan National TV; Blue Nile TV; Sudania 24; Al Shorooq; Omdurman TV
-NG: NTA|NTA Network; NTA News 24|NTA News; Channels TV|Channels Television; AIT|Africa Independent Television; TVC News; TVC Entertainment; Arise News; Silverbird TV|STV; Galaxy TV; Plus TV Africa; Wazobia Max; Super Screen; Africa Magic; NTA International
+NG: NTA|NTA Network; NTA News 24|NTA News; Channels TV|Channels Television; AIT|Africa Independent Television|AIT National; TVC News; TVC Entertainment; Arise News; Silverbird TV|STV; Galaxy TV; Plus TV Africa; Wazobia Max|Wazobia Max TV Nigeria; Super Screen|Superscreen TV; Africa Magic; NTA International
 GH: GTV|Ghana Television; GBC 24; TV3; UTV; Joy News|JoyNews; Joy Prime; Adom TV; Metro TV; Citi TV; GHOne TV|GH One; TV Africa; Max TV; Onua TV
-KE: KBC Channel 1|KBC; KTN Home|KTN; KTN News; NTV|NTV Kenya; Citizen TV|Citizen TV Kenya; K24; TV47; Inooro TV; Ramogi TV; Kass TV; Switch TV; Kameme TV; Ebru TV
-TZ: TBC 1|TBC; ITV|ITV Tanzania; Clouds TV; Azam TV|Azam One; Channel Ten; Star TV|Star TV Tanzania; Wasafi TV; UTV; ZBC|Zanzibar TV
-UG: UBC; NTV Uganda; NBS TV|NBS; Bukedde TV; Spark TV; Urban TV; BBS Terefayina; Sanyuka TV; CBS TV
+KE: KBC Channel 1|KBC; KTN Home|KTN; KTN News; NTV|NTV Kenya; Citizen TV|Citizen TV Kenya; K24; TV47|TV47 Kenya; Inooro TV; Ramogi TV; Kass TV; Switch TV; Kameme TV; Ebru TV
+TZ: TBC 1|TBC; ITV|ITV Tanzania; Clouds TV; Azam TV|Azam One; Channel Ten; Star TV|Star TV Tanzania; Wasafi TV; UTV; ZBC|Zanzibar TV|ZBC TV
+UG: UBC|UBC TV; NTV Uganda; NBS TV|NBS; Bukedde TV|Bukedde TV 1; Spark TV; Urban TV; BBS Terefayina; Sanyuka TV; CBS TV
 RW: RTV|Rwanda TV; TV1 Rwanda; TV10; Isango Star; Flash TV
 ET: ETV|ETV Ethiopia|EBC; ETV Zena; ETV Mezinagna; Fana TV|Fana; Walta TV|Walta; Amhara TV|AMN; OBN|Oromia Broadcasting Network; EBS TV|EBS; Arts TV; Nahoo TV; Addis TV; Tigrai TV; Ahadu TV
-SO: SNTV|Somali National TV; Universal TV; Horn Cable TV; Somali Cable TV; Royal TV; SBC; Goobjoog TV; Dalsan TV; Shabelle TV; Jubbaland TV|Jubaland TV; Puntland TV; Somaliland National TV
+SO: SNTV|Somali National TV; Universal TV; Horn Cable TV; Somali Cable TV; Royal TV; SBC|SBC TV; Goobjoog TV; Dalsan TV; Shabelle TV; Jubbaland TV|Jubaland TV; Puntland TV; Somaliland National TV
 ZA: SABC 1; SABC 2; SABC 3; e.tv|etv; SABC News; eNCA; Newzroom Afrika; SABC Sport; Mzansi Magic; 1Magic; Moja Love; Mzansi Wethu; Trace Urban; SuperSport|SuperSport Variety 1; Kyknet|kykNET
 ZW: ZBC TV|ZTV; ZBC News; 3KTV; Zimpapers TV|ZTN; NRTV; Jive TV; Kumba TV
 ZM: ZNBC TV1|ZNBC; ZNBC TV2; ZNBC TV3; Muvi TV; Prime TV; Diamond TV; KBN TV
 MW: MBC TV|Malawi Broadcasting Corporation; Times TV; Zodiak TV; Luntha TV; Mibawa TV
 MZ: TVM|TVM Moçambique; TVM Internacional; STV|STV Moçambique; STV Notícias; Miramar; TV Sucesso; Soico TV
 AO: TPA 1|TPA; TPA 2; TPA Internacional; TV Zimbo; Palanca TV|TV Palanca; Zap Novelas; ZAP Viva; TV Girassol
-SN: RTS1|RTS 1|RTS; RTS2; 2STV; TFM; SenTV|Sen TV; Walf TV; Africa 7; 7TV; ITV
+SN: RTS1|RTS 1|RTS; RTS2; 2STV; TFM; SenTV|Sen TV; Walf TV; Africa 7; 7TV|7TV Senegal; ITV
 CI: RTI 1; RTI 2; La 3; NCI|Nouvelle Chaîne Ivoirienne; Life TV; 7Info; A+ Ivoire|A+ Côte d'Ivoire; Gospel TV
 CM: CRTV|CRTV Cameroon; CRTV News; Canal 2 International; Equinoxe TV|Equinoxe; STV|Spectrum TV; Vision 4; LTM TV; Dash TV; Info TV
 CD: RTNC|RTNC 1; Télé 50; B-One TV; Digital Congo|Digital Congo TV; RTGA; Antenne A; Télé Tropicale; Kin 24; Molière TV
 ML: ORTM|ORTM 1; ORTM 2|TM2; Africable|Africable TV; Joliba TV; Cherifla TV
 BF: RTB|Radiodiffusion Télévision du Burkina; RTB 2; BF1; Burkina Info; Savane TV; Canal 3
-CG: Télé Congo|Tele Congo; DRTV; ES TV; Vox TV; TopTV; Africanews
+CG: Télé Congo|Tele Congo; DRTV|DRTV International; ES TV; Vox TV; TopTV; Africanews
 GA: Gabon 1ère|Gabon 1ere; Gabon 24; Télé Africa; TV+ Gabon
 BJ: ORTB|ORTB TV; Canal 3 Bénin|Canal 3 Benin; E-Télé; Golfe TV; LC2; Eden TV
 TG: TVT|Télévision Togolaise; New World TV; TV2; Kanal FM TV; La Chaîne du Futur
 NE: Télé Sahel; Tal TV; Canal 3 Niger; Dounia TV; Bonferey
-TD: Télé Tchad|ONAMA; Électron TV; Tchad 24
-GN: RTG|RTG Koloma; Espace TV; Evasion TV; Djoma TV; Gangan TV
+TD: Télé Tchad|ONAMA; Électron TV; Tchad 24|Tchad24 TV
+GN: RTG|RTG Koloma|RTG 1; Espace TV; Evasion TV; Djoma TV; Gangan TV
 MG: TVM|TVM Madagascar; RTA; Kolo TV; Viva TV; TV Plus Madagascar; Real TV
 MU: MBC 1; MBC 2; MBC 3; Kids Channel|MBC Kids; Ena|ENA
 CV: TCV|Televisão de Cabo Verde; Record Cabo Verde; TIVER
-US: ABC; CBS; NBC; FOX; PBS; The CW|CW; ION|ION Television; MyNetworkTV; Telemundo; Univision; UniMás; CNN; Fox News|Fox News Channel; MSNBC|MS NOW; CNBC; ESPN; ESPN2; TNT; TBS; USA Network; AMC; HGTV; Food Network; Discovery Channel; History; Nickelodeon; Cartoon Network; Disney Channel; C-SPAN; NewsNation; Bloomberg TV|Bloomberg Television; ABC News Live; CBS News 24/7|CBS News; NBC News NOW; LiveNOW from FOX; Weather Channel|The Weather Channel
-CA: CBC|CBC Television; CTV; Global|Global TV; Citytv; Radio-Canada|ICI Radio-Canada Télé; TVA; Noovo; Télé-Québec; CBC News Network; CTV News Channel; ICI RDI|RDI; LCN; CPAC; TVO; APTN; Knowledge Network; TSN; Sportsnet; RDS; YTV; Treehouse; Weather Network|The Weather Network; MétéoMédia
-MX: Las Estrellas; Canal 5; Azteca Uno; Azteca 7; Imagen Televisión|Imagen TV; Canal Once|Once; Canal 22; Nu9ve|Nueve; ADN 40; Multimedios; Excélsior TV; Milenio Televisión|Milenio TV; Foro TV|N+ Foro; Canal 14|Canal Catorce; Capital 21; TV UNAM; Ingenio TV; Canal del Congreso; a+|Azteca a+; Teleformula|Telefórmula
+US: ABC; CBS; NBC; FOX; PBS; The CW|CW; ION|ION Television|ION TV; MyNetworkTV; Telemundo|Telemundo Internacional; Univision; UniMás; CNN; Fox News|Fox News Channel; MSNBC|MS NOW; CNBC; ESPN; ESPN2; TNT; TBS; USA Network; AMC; HGTV; Food Network; Discovery Channel; History; Nickelodeon; Cartoon Network; Disney Channel; C-SPAN; NewsNation; Bloomberg TV|Bloomberg Television; ABC News Live; CBS News 24/7|CBS News; NBC News NOW; LiveNOW from FOX; Weather Channel|The Weather Channel
+CA: CBC|CBC Television; CTV; Global|Global TV|Global Television Network; Citytv; Radio-Canada|ICI Radio-Canada Télé; TVA; Noovo; Télé-Québec; CBC News Network; CTV News Channel; ICI RDI|RDI; LCN; CPAC|CPAC English; TVO; APTN; Knowledge Network; TSN|TSN1; Sportsnet; RDS; YTV; Treehouse; Weather Network|The Weather Network; MétéoMédia
+MX: Las Estrellas; Canal 5; Azteca Uno; Azteca 7; Imagen Televisión|Imagen TV; Canal Once|Once; Canal 22|Canal 22 Nacional; Nu9ve|Nueve; ADN 40; Multimedios; Excélsior TV; Milenio Televisión|Milenio TV; Foro TV|N+ Foro; Canal 14|Canal Catorce; Capital 21; TV UNAM; Ingenio TV; Canal del Congreso|Canal del Congreso 45.1; a+|Azteca a+; Teleformula|Telefórmula
 GT: Canal 3; Canal 7|Televisiete; Canal 11|Teleonce; Canal 13|Trecevisión; TV Azteca Guate|Azteca Guate; Guatevisión; TN23; Canal Antigua; TGW
 SV: Canal 2; Canal 4; Canal 6; Canal 10|Canal 10 El Salvador; Canal 12; Canal 21; Canal 33; TCS; Megavisión
 HN: Televicentro|Canal 5 El Líder; HCH; Canal 11; TN5; Hondured 13; Telesistema Hondureño; Canal 8|TNH; Q'hubo TV|Qhubo TV; Une TV
 NI: Canal 2|Televicentro; Canal 4; Canal 6; Canal 8|Telenorte; Canal 10; Canal 12|Nicavisión; Canal 13|Viva Nicaragua; Canal 14|Vos TV; 100% Noticias
 CR: Teletica|Canal 7; Repretel 6|Canal 6; Repretel 4; Repretel 11; Canal 13|Trece Costa Rica; Extra TV 42|Extra TV; Telesistema 9; Teletica Deportes
-PA: TVN|TVN Panamá; Telemetro; RPC TV|RPC; Tele7; SerTV|Sertv; NexTV; Eco TV; Canal 41
+PA: TVN|TVN Panamá; Telemetro; RPC TV|RPC; Tele7; SerTV|Sertv; NexTV|Nex TV Canal 21; Eco TV; Canal 41
 CU: Cubavisión; Tele Rebelde; Canal Educativo; Canal Educativo 2; Multivisión; Canal Caribe; Cubavisión Internacional; Canal Clave; Canal Habana
-DO: Telesistema 11|Telesistema; Color Visión|Colorvision; Telemicro; Antena 7|Antena Latina; Teleantillas; CDN|CDN 37; Telecentro; Canal 4|CERTV; Telefuturo; Súper Canal 33
-PR: Telemundo Puerto Rico|WKAQ; WAPA|WAPA-TV; Univision Puerto Rico|WLII; Teleonce; WIPR|WIPR-TV; Wapa 2 Deportes; CDN 2; Canal 6
-JM: TVJ|Television Jamaica; CVM TV|CVM; PBCJ; Hype TV; RE TV; NCU TV
+DO: Telesistema 11|Telesistema; Color Visión|Colorvision; Telemicro; Antena 7|Antena Latina; Teleantillas; CDN|CDN 37; Telecentro; Canal 4|CERTV|Canal 4 RD; Telefuturo; Súper Canal 33
+PR: Telemundo Puerto Rico|WKAQ; WAPA|WAPA-TV|WAPA-TV 4.1; Univision Puerto Rico|WLII; Teleonce; WIPR|WIPR-TV|WIPR-TV 6.1; Wapa 2 Deportes; CDN 2; Canal 6
+JM: TVJ|Television Jamaica; CVM TV|CVM; PBCJ|PBC Jamaica TV; Hype TV; RE TV; NCU TV
 TT: TV6|CCN TV6; CNC3; TTT; IETV; WESN; Synergy TV
-VE: Venezolana de Televisión|VTV; Venevisión; Televen; Globovisión; TVes; Vive TV; Telesur|teleSUR; Meridiano TV; La Tele|La Tele Tuya; Tves; ANTV; Canal i; Ávila TV
-CO: Caracol TV|Caracol Televisión; RCN TV|RCN Televisión; Canal 1|Canal Uno; Señal Colombia; Canal Institucional; Citytv|Citytv Bogotá; Noticias Caracol|Noticias Caracol Ahora; Noticias RCN; Canal Capital|Capital; Teleantioquia; Telecaribe; Telepacífico; Telecafé; Canal TRO|TRO; Teleislas; Canal 13|Canal Trece; El Tiempo TV; Win Sports; Cable Noticias
+VE: Venezolana de Televisión|VTV; Venevisión; Televen; Globovisión; TVes|TVes; Vive TV; Telesur|teleSUR; Meridiano TV; La Tele|La Tele Tuya; Tves; ANTV; Canal i; Ávila TV
+CO: Caracol TV|Caracol Televisión; RCN TV|RCN Televisión; Canal 1|Canal Uno; Señal Colombia; Canal Institucional; Citytv|Citytv Bogotá; Noticias Caracol|Noticias Caracol Ahora|Noticias Caracol En Vivo; Noticias RCN; Canal Capital|Capital; Teleantioquia; Telecaribe; Telepacífico; Telecafé; Canal TRO|TRO; Teleislas; Canal 13|Canal Trece; El Tiempo TV; Win Sports; Cable Noticias
 EC: Ecuavisa; Teleamazonas; TC Televisión|TC; Gama TV|GamaTV; RTS|Red Telesistema; Ecuador TV; Canal Uno; Oromar TV; RTU; TV Legislativa
-PE: América TV|América Televisión; Latina|Latina Televisión|Frecuencia Latina; Panamericana|Panamericana TV; ATV; TV Perú; Willax|Willax TV; Global TV; ATV+; Canal N; RPP TV|RPP; Exitosa TV; Congreso TV|Canal del Congreso; TV Perú Noticias; Nativa TV
+PE: América TV|América Televisión; Latina|Latina Televisión|Frecuencia Latina; Panamericana|Panamericana TV; ATV|ATV; TV Perú; Willax|Willax TV; Global TV; ATV+; Canal N; RPP TV|RPP; Exitosa TV; Congreso TV|Canal del Congreso; TV Perú Noticias; Nativa TV
 BO: Bolivia TV|BTV|Bolivia Televisión; Unitel; Red Uno; ATB; Bolivisión|Red Bolivisión; PAT; RTP Bolivia|RTP; Gigavisión; Cadena A; Abya Yala TV; Red Erbol|Erbol
 CL: TVN|Televisión Nacional de Chile; Canal 13|13; Mega; Chilevisión|CHV; La Red; TV+|TV Más; 24 Horas; CNN Chile; T13 en vivo|T13; Meganoticias; CHV Noticias; UCV TV|UCV; Telecanal; NTV; TV Senado; Cámara de Diputados TV|Canal de la Cámara
-AR: Televisión Pública|Television Publica|TV Pública; Telefe; El Trece|eltrece; América TV|América; Canal 9|El Nueve; Net TV; TN|Todo Noticias; C5N; A24; LN+|La Nación+; Crónica TV; Canal 26; IP Noticias|IP; TV Pública Noticias; Encuentro|Canal Encuentro; Pakapaka; DeporTV; Paka Paka; Telefe Noticias; Canal 7 Mendoza; Canal 10 Córdoba; Canal 12 Córdoba; El Doce; Canal 8 Tucumán
+AR: Televisión Pública|Television Publica|TV Pública; Telefe; El Trece|eltrece; América TV|América; Canal 9|El Nueve; Net TV; TN|Todo Noticias; C5N; A24; LN+|La Nación+; Crónica TV; Canal 26; IP Noticias|IP; TV Pública Noticias; Encuentro|Canal Encuentro; Pakapaka|Pakapaka; DeporTV; Paka Paka; Telefe Noticias; Canal 7 Mendoza; Canal 10 Córdoba; Canal 12 Córdoba; El Doce; Canal 8 Tucumán
 UY: Canal 4|Montecarlo TV; Canal 10|Saeta TV; Canal 12|Teledoce; TNU|Televisión Nacional Uruguay|Canal 5; TV Ciudad; VTV|VTV Uruguay; Canal 7 Punta del Este
 PY: Paraguay TV|Paraguay TV HD; Telefuturo; SNT|Sistema Nacional de Televisión; Unicanal; La Tele; Red Guaraní; Trece|Canal 13 Paraguay; GEN|GEN Paraguay; ABC TV|ABC-TV Paraguay; NPY; C9N
-BR: Globo|TV Globo|Rede Globo; SBT; Record|RecordTV; Band|Rede Bandeirantes; RedeTV!; TV Cultura; TV Brasil; Rede Vida; TV Aparecida; Canção Nova|TV Canção Nova; Rede Gospel; Rede Século 21; CNN Brasil; GloboNews; Band News|BandNews TV; Record News; Jovem Pan News; SBT News; TV Câmara|TV Câmara dos Deputados; TV Senado; TV Justiça; Futura|Canal Futura; SporTV; Gazeta|TV Gazeta; Rede Minas; TVE RS
-IN: DD National|DD National HD; DD News; DD India; DD Sports; DD Bharati; DD Kisan; DD Urdu; Sansad TV; Star Plus; Colors|Colors TV; Zee TV; Sony Entertainment Television|Sony TV|SET; Sony SAB|SAB TV; Star Bharat; Aaj Tak; ABP News; India TV; Zee News; Republic Bharat; NDTV India; News18 India; TV9 Bharatvarsh; Times Now; NDTV 24x7; Republic TV|Republic World; India Today; WION; CNN-News18; Sun TV; Asianet; Star Maa; Zee Telugu; Star Vijay; DD Podhigai; DD Bangla; DD Sahyadri; Star Sports 1; Sony Sports Ten 1
-PK: PTV Home; PTV News; PTV Sports; PTV World; PTV Global; ARY Digital; ARY News; Geo TV|Geo Entertainment; Geo News; Hum TV; Hum News; Dunya News; Express News; Samaa TV|Samaa; 92 News; Bol News; AAJ News; Dawn News; GNN; Express Entertainment; A-Plus|A Plus; Green Entertainment; ATV
+BR: Globo|TV Globo|Rede Globo; SBT|SBT Nacional; Record|RecordTV; Band|Rede Bandeirantes|Band Nacional; RedeTV!|Rede TV! Nacional; TV Cultura; TV Brasil; Rede Vida; TV Aparecida; Canção Nova|TV Canção Nova; Rede Gospel; Rede Século 21; CNN Brasil; GloboNews; Band News|BandNews TV; Record News; Jovem Pan News; SBT News; TV Câmara|TV Câmara dos Deputados; TV Senado; TV Justiça; Futura|Canal Futura; SporTV; Gazeta|TV Gazeta; Rede Minas; TVE RS
+IN: DD National|DD National HD; DD News; DD India; DD Sports; DD Bharati; DD Kisan; DD Urdu; Sansad TV|Sansad TV 1; Star Plus; Colors|Colors TV; Zee TV; Sony Entertainment Television|Sony TV|SET; Sony SAB|SAB TV; Star Bharat; Aaj Tak; ABP News; India TV; Zee News; Republic Bharat; NDTV India; News18 India; TV9 Bharatvarsh; Times Now; NDTV 24x7; Republic TV|Republic World; India Today; WION; CNN-News18; Sun TV; Asianet; Star Maa; Zee Telugu; Star Vijay; DD Podhigai; DD Bangla; DD Sahyadri; Star Sports 1; Sony Sports Ten 1
+PK: PTV Home; PTV News; PTV Sports; PTV World; PTV Global; ARY Digital; ARY News; Geo TV|Geo Entertainment; Geo News; Hum TV; Hum News; Dunya News; Express News; Samaa TV|Samaa; 92 News; Bol News; AAJ News; Dawn News; GNN; Express Entertainment; A-Plus|A Plus|A-Plus TV; Green Entertainment; ATV
 BD: BTV|BTV National|Bangladesh Television; BTV World; BTV News; Sangsad TV; Channel i; ATN Bangla; NTV|NTV Bangladesh; RTV|RTV Bangladesh; Ekushey Television|ETV; Somoy TV; Jamuna TV; Independent TV; Channel 24; DBC News; Ekattor TV|Ekattor; ATN News; News24|News 24 Bangladesh; Maasranga Television|Maasranga TV; Deepto TV; Gazi TV|GTV; T Sports; Bangla Vision|Banglavision; Desh TV; Channel 9; Mohona TV
-LK: Rupavahini|SLRC; Channel Eye; Nethra TV; ITN|Independent Television Network; Sirasa TV|Sirasa; Shakthi TV; TV Derana|Derana; Hiru TV; Swarnavahini|Swarnavahini TV; TV1|TV 1; Siyatha TV; Ada Derana 24
+LK: Rupavahini|SLRC; Channel Eye; Nethra TV; ITN|Independent Television Network; Sirasa TV|Sirasa; Shakthi TV; TV Derana|Derana; Hiru TV; Swarnavahini|Swarnavahini TV; TV1|TV 1; Siyatha TV; Ada Derana 24|Ada Derana 24x7
 NP: Nepal Television|NTV; NTV Plus; NTV News; Kantipur TV|Kantipur Television; Image Channel; Avenues TV; AP1 TV|AP1 HD; News24 Nepal|News 24; Himalaya TV; Galaxy 4K; ABC Television|ABC News Nepal; Prime Times TV
 AF: RTA|Radio Television Afghanistan; Tolo TV|Tolo; TOLOnews|Tolo News; 1TV|1TV Afghanistan; Ariana TV|Ariana Television; Shamshad TV; Lemar TV; Khurshid TV; Ariana News; Afghanistan International; Amu TV
 KZ: Qazaqstan; Khabar|Хабар; Khabar 24|Хабар 24; Channel One Eurasia|Первый канал Евразия|Eurasia; KTK|КТК; Channel 31|31 канал; NTK|НТК; Astana TV|Астана; Almaty TV|Алматы; Balapan; El Arna|Ел Арна; 7 Kanal|7 канал; Atameken Business; Kazsport
@@ -134,19 +134,19 @@ KG: KTRK; ElTR; Ala-Too 24|Ala-Too; Balastan; Madaniyat; Musyka; NTS|NTS Kyrgyzs
 TJ: Televizioni Tojikiston|TV Tojikiston|Shabakai Avval; Safina; Bahoriston; Jahonnamo; Varzish TV|Varzish; Shabakai Dushanbe|TV Dushanbe; Sinamo
 TM: Altyn Asyr; Yashlyk; Miras; Turkmenistan; Turkmen Owazy; Ashgabat; Turkmenistan Sport
 MN: MNB|MNB 1; MNB 2; TV5|TV 5; TV9|TV 9; Eagle TV|Eagle News; UBS|UBS TV; NTV|NTV Mongolia; Mongol TV; C1; SBN|SBN TV; Edu TV|EduTV
-CN: CCTV-1|CCTV 1; CCTV-2|CCTV 2; CCTV-3|CCTV 3; CCTV-4|CCTV 4; CCTV-5|CCTV 5; CCTV-6|CCTV 6; CCTV-7|CCTV 7; CCTV-8|CCTV 8; CCTV-9|CCTV 9; CCTV-10|CCTV 10; CCTV-11|CCTV 11; CCTV-12|CCTV 12; CCTV-13|CCTV 13; CCTV-14|CCTV 14; CCTV-15|CCTV 15; CCTV-17|CCTV 17; CGTN; Hunan TV|Hunan Satellite TV; Zhejiang TV|Zhejiang Satellite TV; Jiangsu TV|Jiangsu Satellite TV; Dragon TV|Dongfang Satellite TV; Beijing TV|Beijing Satellite TV; Shenzhen TV|Shenzhen Satellite TV; Guangdong TV|Guangdong Satellite TV; Shandong TV|Shandong Satellite TV; Anhui TV|Anhui Satellite TV; Sichuan TV|Sichuan Satellite TV; Hubei TV|Hubei Satellite TV
-HK: TVB Jade|Jade; TVB Pearl|Pearl; TVB News|TVB News Channel; ViuTV; ViuTVsix; HOY TV|HOY International Business Channel|HOY; RTHK 31; RTHK 32; RTHK 33; Phoenix Chinese Channel|Phoenix TV; Phoenix InfoNews
+CN: CCTV-1|CCTV 1; CCTV-2|CCTV 2; CCTV-3|CCTV 3; CCTV-4|CCTV 4; CCTV-5|CCTV 5; CCTV-6|CCTV 6; CCTV-7|CCTV 7; CCTV-8|CCTV 8; CCTV-9|CCTV 9; CCTV-10|CCTV 10; CCTV-11|CCTV 11; CCTV-12|CCTV 12; CCTV-13|CCTV 13; CCTV-14|CCTV 14; CCTV-15|CCTV 15; CCTV-17|CCTV 17; CGTN; Hunan TV|Hunan Satellite TV; Zhejiang TV|Zhejiang Satellite TV; Jiangsu TV|Jiangsu Satellite TV; Dragon TV|Dongfang Satellite TV; Beijing TV|Beijing Satellite TV; Shenzhen TV|Shenzhen Satellite TV; Guangdong TV|Guangdong Satellite TV; Shandong TV|Shandong Satellite TV; Anhui TV|Anhui Satellite TV; Sichuan TV|Sichuan Satellite TV|Sichuan TV 1; Hubei TV|Hubei Satellite TV
+HK: TVB Jade|Jade; TVB Pearl|Pearl; TVB News|TVB News Channel; ViuTV; ViuTVsix; HOY TV|HOY International Business Channel|HOY; RTHK 31; RTHK 32; RTHK 33; Phoenix Chinese Channel|Phoenix TV; Phoenix InfoNews|Phoenix InfoNews Channel
 MO: TDM Ou Mun|TDM Canal Macau|TDM; TDM Entertainment; TDM Sports|TDM Desporto; TDM Ou Mun Macau; TDM Information
-TW: CTV|China Television; CTS|Chinese Television System; TTV|Taiwan Television; FTV|Formosa Television; PTS|Public Television Service; PTS 2|PTS2; PTS 3; Hakka TV; TITV|Taiwan Indigenous TV; TaiwanPlus; TVBS; TVBS News; SET News|SETN; SET Taiwan; Sanlih Taiwan; EBC News|EBC 51; CTi News|CTi TV; FTV News|Minshi News; CTV News Channel|CTV News; TTV News; Next TV; Congress Channel 1; Congress Channel 2
-JP: NHK General TV|NHK G|NHK Sogo; NHK E|NHK Educational TV|NHK Eテレ; Nippon TV|NTV|日本テレビ; TV Asahi|テレビ朝日; TBS|TBS Television|TBSテレビ; TV Tokyo|テレビ東京; Fuji TV|フジテレビ; Tokyo MX; NHK BS; NHK BS Premium 4K; BS Nittele|BS日テレ; BS Asahi|BS朝日; BS-TBS|BS TBS; BS TV Tokyo|BSテレ東; BS Fuji|BSフジ; NHK World Japan|NHK World-Japan; WeatherNews|Weathernews; TBS News|TBS NEWS DIG; ANN News|テレ朝news; Nippon News Network|日テレNEWS24
+TW: CTV|China Television; CTS|Chinese Television System; TTV|Taiwan Television; FTV|Formosa Television; PTS|Public Television Service; PTS 2|PTS2; PTS 3; Hakka TV; TITV|Taiwan Indigenous TV; TaiwanPlus|Taiwan Plus TV; TVBS; TVBS News; SET News|SETN; SET Taiwan; Sanlih Taiwan; EBC News|EBC 51; CTi News|CTi TV; FTV News|Minshi News; CTV News Channel|CTV News; TTV News; Next TV|Next TV News; Congress Channel 1; Congress Channel 2
+JP: NHK General TV|NHK G|NHK Sogo; NHK E|NHK Educational TV|NHK Eテレ; Nippon TV|NTV|日本テレビ; TV Asahi|テレビ朝日; TBS|TBS Television|TBSテレビ|TBS TV; TV Tokyo|テレビ東京; Fuji TV|フジテレビ; Tokyo MX; NHK BS; NHK BS Premium 4K; BS Nittele|BS日テレ; BS Asahi|BS朝日; BS-TBS|BS TBS; BS TV Tokyo|BSテレ東; BS Fuji|BSフジ; NHK World Japan|NHK World-Japan; WeatherNews|Weathernews; TBS News|TBS NEWS DIG; ANN News|テレ朝news; Nippon News Network|日テレNEWS24
 KR: KBS 1TV|KBS1; KBS 2TV|KBS2; MBC|MBC TV; SBS; EBS 1TV|EBS1; EBS 2TV|EBS2; JTBC; MBN; Channel A; TV Chosun; YTN; Yonhap News TV|연합뉴스TV; tvN; OCN; Arirang TV|Arirang; KBS World; KTV|KTV Korea; NATV|국회방송; OBS; Mnet
 KP: Korean Central Television|KCTV; Ryongnamsan TV; Mansudae TV; Sport TV|Chesu TV
-PH: GMA|GMA Network; GTV|GMA GTV; Kapamilya Channel; A2Z|A2Z Channel 11; ALLTV; TV5; One Sports; RPTV; PTV|People's Television; IBC|IBC 13; One PH; DZRH News Television|DZRH; Net 25; UNTV|UNTV Public Service; GMA News TV; ANC|ABS-CBN News Channel; One News; Bilyonaryo News Channel|BNC; CNN Philippines
-VN: VTV1; VTV2; VTV3; VTV4; VTV5; VTV6|VTV Cần Thơ; VTV7; VTV8; VTV9; VTV10; HTV7; HTV9; HTV Thể Thao; HanoiTV|Hà Nội 1|H1; Hà Nội 2|H2; VTC1; VTC14; ANTV; QPVN|Quốc phòng Việt Nam; Vnews|VNews; Nhân Dân|Nhan Dan TV|THND; VOVTV; Vĩnh Long 1|THVL1; Vĩnh Long 2|THVL2
+PH: GMA|GMA Network|GMA TV; GTV|GMA GTV; Kapamilya Channel; A2Z|A2Z Channel 11; ALLTV; TV5; One Sports; RPTV; PTV|People's Television; IBC|IBC 13; One PH; DZRH News Television|DZRH; Net 25; UNTV|UNTV Public Service; GMA News TV; ANC|ABS-CBN News Channel; One News; Bilyonaryo News Channel|BNC; CNN Philippines
+VN: VTV1; VTV2; VTV3; VTV4; VTV5; VTV6|VTV Cần Thơ; VTV7; VTV8; VTV9; VTV10; HTV7; HTV9; HTV Thể Thao; HanoiTV|Hà Nội 1|H1|HanoiTV1; Hà Nội 2|H2; VTC1; VTC14; ANTV; QPVN|Quốc phòng Việt Nam; Vnews|VNews; Nhân Dân|Nhan Dan TV|THND; VOVTV; Vĩnh Long 1|THVL1; Vĩnh Long 2|THVL2
 TH: Channel 3|Ch3; Channel 5|TV5|ททบ.5; Channel 7|CH7|Ch7 HD; MCOT HD|MCOT|9 MCOT HD; NBT|NBT 2HD|National Broadcasting Services of Thailand; Thai PBS; Workpoint TV|Workpoint; Amarin TV|Amarin TV HD; One 31|One31; GMM 25|GMM25; Mono 29|MONO29; PPTV|PPTV HD 36; Channel 8|Ch8; True4U; JKN18|JKN 18; Thairath TV|Thairath; Nation TV|Nation; TNN 16|TNN; Thai TV 5 HD1|TV5 HD; Altv|ALTV
 MM: MRTV|Myanmar Radio and Television; MRTV-4; Channel 7|Channel 7 Myanmar; Myawaddy TV|Myawaddy; MITV|Myanmar International; Mahar Bawdi; DVB|DVB TV; Mizzima TV|Mizzima; Channel 9|Channel 9 Myanmar; Fortune TV; 5 Plus; MNTV|MNTV Myanmar National TV
-KH: TVK|National Television of Cambodia; TVK 2; CTN|Cambodian Television Network; MyTV; Bayon TV; Apsara TV; CNC|Cambodia News Channel; PNN|PNN TV; TV3 Cambodia; TV5 Cambodia; Hang Meas HDTV|HM HDTV; Sea TV|SEATV; ETV|E TV
-LA: Lao National TV|LNTV|LNTV 1; LNTV 3; Lao Star|Lao Star Channel; TV Lao|Lao Station; MV Lao; Lao Army TV
+KH: TVK|National Television of Cambodia; TVK 2; CTN|Cambodian Television Network; MyTV; Bayon TV; Apsara TV|Apsara TV11; CNC|Cambodia News Channel; PNN|PNN TV; TV3 Cambodia; TV5 Cambodia; Hang Meas HDTV|HM HDTV; Sea TV|SEATV; ETV|E TV
+LA: Lao National TV|LNTV|LNTV 1; LNTV 3; Lao Star|Lao Star Channel|Lao Star TV; TV Lao|Lao Station; MV Lao|MV Lao TV; Lao Army TV
 MY: TV1|TV1 Malaysia; TV2|TV2 Malaysia; TV3|TV3 Malaysia; NTV7; 8TV; TV9|TV9 Malaysia; TV Okey|Okey; Berita RTM|RTM Berita|Bernama TV; Bernama TV; Sukan RTM; TV AlHijrah|TV Al Hijrah; Awani|Astro Awani; Astro Ria; Astro Prima; Astro Arena; Astro AEC
 SG: Channel 5|Mediacorp Channel 5; Channel 8|Mediacorp Channel 8; Channel U|Mediacorp Channel U; Suria|Mediacorp Suria; Vasantham|Mediacorp Vasantham; CNA|Channel NewsAsia|CNA International; CNA938
 BN: RTB Perdana|RTB 1; RTB Aneka|RTB 2; RTB Sukmaindera|RTB 3; RTB Harmoni
