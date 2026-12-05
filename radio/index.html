@@ -50,6 +50,13 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .monu .punta{width:0;height:0;margin:-1px auto 0;border:5px solid transparent;border-top:6px solid #e9a443;border-bottom:0}
 #globo[data-zoom="1"] .monu[data-liv="2"] .pin,#globo[data-zoom="1"] .monu[data-liv="3"] .pin,
 #globo[data-zoom="2"] .monu[data-liv="3"] .pin{opacity:0;transform:scale(.4)}
+/* sul telefono i monumenti sono più piccoli e ne compaiono meno per volta, così la mappa resta leggibile */
+@media (max-width:720px){
+  .monu .pin{transform:scale(.62)}
+  #globo[data-zoom="2"] .monu[data-liv="2"] .pin,#globo[data-zoom="3"] .monu[data-liv="3"] .pin{opacity:0;transform:scale(.25)}
+  #globo[data-zoom="1"] .monu[data-liv="2"] .pin,#globo[data-zoom="1"] .monu[data-liv="3"] .pin,
+  #globo[data-zoom="2"] .monu[data-liv="3"] .pin{opacity:0;transform:scale(.25)}
+}
 .mirino{position:fixed;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;pointer-events:none;z-index:2}
 .mirino::before{content:"";position:absolute;inset:0;border:1.5px solid rgba(255,210,122,.75);border-radius:50%;
   box-shadow:0 0 18px rgba(255,181,71,.35),inset 0 0 12px rgba(255,181,71,.15)}
