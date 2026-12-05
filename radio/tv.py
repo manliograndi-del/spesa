@@ -126,7 +126,7 @@ def main():
         sito = c["website"] if c["website"].startswith("http") else ""
         if buoni:
             caso, dove = "diretta", buoni[0][0]
-        elif yt and yt.get("embed", True):
+        elif yt:
             caso, dove = "youtube", yt["canale"]
         elif sito:
             caso, dove = "sito", ""
