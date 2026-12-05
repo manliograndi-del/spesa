@@ -322,6 +322,16 @@ function guarda(i){
   var o = inOnda(t.id); $('b-ora').hidden = !o;
   if (o) $('b-ora').textContent = 'Ora: ' + o.titolo + ' (fino alle ' + ora2(o.fine) + ')' + (o.dopo ? ' · Poi: ' + o.dopo : '');
   mostraBanner();
+  if (t.caso === 'youtube') {
+    // diretta ufficiale su YouTube: il riquadro non prende mai il fuoco, così il telecomando resta a Etere
+    $('b-info').textContent = [dati[paeseDi(t)] ? dati[paeseDi(t)].n : '', 'diretta su YouTube'].filter(Boolean).join(' · ');
+    var f = document.createElement('iframe'); f.tabIndex = -1; f.setAttribute('allow', 'autoplay; encrypted-media');
+    f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none';
+    f.src = 'https://www.youtube.com/embed/live_stream?channel=' + encodeURIComponent(t.dove) + '&autoplay=1&rel=0&controls=0';
+    f.onload = function(){ if (tvOra === i) { $('msg').classList.remove('si'); try { window.focus(); } catch (e) {} } };
+    $('video').appendChild(f); messaggio('Sintonizzando…', t.nome);
+    return;
+  }
   var v = document.createElement('video'); v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.disablePictureInPicture = true;
   $('video').appendChild(v);
   messaggio('Sintonizzando…', t.nome);

@@ -10,8 +10,9 @@ campi = g['campi']
 out = []
 for r in g['tv']:
     t = dict(zip(campi, r))
-    if 'Bambini' in (t.get('cat') or '') and t.get('caso') == 'diretta' and not t.get('geo') and (t.get('p') if t.get('p') is not None else 0) >= 0:
-        v = {k: t[k] for k in ('id', 'nome', 'logo', 'dove', 'a_tratti', 'p', 'paese') if t.get(k) not in (None, '', False)}
+    if 'Bambini' in (t.get('cat') or '') and t.get('caso') in ('diretta', 'youtube') and not t.get('geo') and (t.get('p') if t.get('p') is not None else 0) >= 0:
+        v = {k: t[k] for k in ('id', 'nome', 'logo', 'dove', 'caso', 'a_tratti', 'p', 'paese') if t.get(k) not in (None, '', False)}
+        if v.get('paese') == 'UK': v['paese'] = 'GB'  # dati.json usa GB
         v['cat'] = ['Bambini']
         out.append(v)
 out.sort(key=lambda t: (nomi.get(t['paese'], t['paese']), t.get('p', 99), t['nome'].lower()))
