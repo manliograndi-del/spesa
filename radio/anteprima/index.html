@@ -282,7 +282,19 @@ a.gettone:hover{background:rgba(255,181,71,.16);color:var(--testo)}
 .tvf-video .msg a{color:var(--ambra);font-weight:700}
 .tvf.piccola{width:min(380px,calc(100vw - 24px))}
 @media (max-width:720px){.tvf{top:70px}
-  body:not(.radio-scelta) #player, body:not(.radio-scelta) .strumenti, .piede.corto{display:none}}
+  body:not(.radio-scelta) #player, .strumenti, .piede.corto, .brano, .brano-piu, .schede{display:none!important}
+  #globo{bottom:66dvh}
+  .mirino{top:calc(17dvh + 40px)}
+  .pannello{height:66dvh}
+  .avviso{bottom:calc(66dvh + 14px)}
+  .player{padding:8px 12px;gap:10px}
+  .player .copertina{width:42px;height:42px;border-radius:10px}
+  .player h2{font-size:17px}
+  .player #sottotitolo{display:none}
+  .player .stato{font-size:10px}
+  .player .gioca{width:44px;height:44px}
+  .luogo{padding-top:8px;padding-bottom:4px}
+}
 .tvf-testa .tvf-globo{display:none;width:auto;padding:0 12px;font-size:13px}
 /* sul telefono, mentre guardi una TV: niente globo, solo la TV in alto e sotto l'elenco per cambiare canale */
 @media (max-width:720px){
