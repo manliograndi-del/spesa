@@ -182,11 +182,14 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .avviso.si{opacity:1;transform:translate(-50%,0)}
 
 @media (max-width:720px){
-  .testata{padding:calc(10px + env(safe-area-inset-top)) 16px 10px;gap:8px;flex-wrap:wrap}
+  .testata{padding:calc(8px + env(safe-area-inset-top)) 10px 8px;gap:6px;flex-wrap:nowrap}
   .marchio b{font-size:24px}
   .marchio span{display:none}
-  .cerca-box{order:3;width:100%;margin-left:0}
-  .testata .tondo{margin-left:auto}
+  .cerca-box{order:0;flex:1;min-width:0;width:auto;margin-left:4px}
+  .cerca-box input{height:38px;font-size:14px;padding-left:14px;padding-right:10px}
+  .cerca-box svg{display:none}
+  .risultati{top:44px}
+  .testata .tondo{width:38px;height:38px}
   .testata .tondo+.tondo{margin-left:0}
   #globo{bottom:52dvh}
   .mirino{top:24dvh}
@@ -291,7 +294,7 @@ a.gettone:hover{background:rgba(255,181,71,.16);color:var(--testo)}
 @media (max-width:720px){.tvf{top:70px}
   body:not(.radio-scelta) #player, .strumenti, .piede.corto, .brano, .brano-piu, .schede{display:none!important}
   #globo{bottom:66dvh}
-  .mirino{top:calc(17dvh + 40px)}
+  .mirino{top:17dvh}
   .pannello{height:66dvh}
   .avviso{bottom:calc(66dvh + 14px)}
   .player{padding:8px 12px;gap:10px}
@@ -332,7 +335,7 @@ a.gettone:hover{background:rgba(255,181,71,.16);color:var(--testo)}
   <a class="marchio" href="./"><b>Et<i>e</i>re</b><span>TV e radio del mondo</span></a>
   <div class="cerca-box">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
-    <input id="cerca" type="search" placeholder="Cerca una TV, una radio, un paese" autocomplete="off" aria-label="Cerca" aria-controls="risultati">
+    <input id="cerca" type="search" placeholder="Cerca TV, radio, paesi" autocomplete="off" aria-label="Cerca" aria-controls="risultati">
     <div class="risultati" id="risultati" role="listbox"></div>
   </div>
   <button class="tondo" id="vicino" title="Radio vicino a me" aria-label="Radio vicino a me">
