@@ -399,6 +399,8 @@ def scrivi_globo(per_paese):
                 locali += 1
         # dove c'è l'elenco dei canali principali, sul globo vanno solo quelli (anche se si guardano solo sul sito)
         qui = [t for t in tv if t.get("p")] or [t for t in tv if t["caso"] != "sito" and not t.get("locale")]
+        # i canali per bambini che si guardano in Etere ci vanno sempre (in cima all'elenco c'è la voce "Bambini")
+        qui += [t for t in tv if "Bambini" in t["cat"] and t["caso"] != "sito" and not t.get("locale") and t not in qui][:12]
         if not qui:
             continue
         p = pos.get("GB" if paese == "UK" else paese)
