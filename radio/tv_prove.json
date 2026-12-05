@@ -1,7 +1,7 @@
 {
 "nota": "Flussi provati dal browser di Manlio (Italia) su spesato.it: playlist, variante e un segmento raggiungibili. ok = quelli che funzionano; provati = quanti ne sono stati provati. Aggiunti i flussi della lista Free-TV/IPTV provati dallo stesso browser e un secondo giro di prova. | 2026-12-05: aggiunti flussi Famelack (TV Garden) provati dal browser di Manlio.",
 "data": "2026-12-05",
-"provati": 9985,
+"provati": 10419,
 "ok": [
 "https://00ff00.latnet.media/edge/swh_tv.smil/playlist.m3u8",
 "https://018e1901ad234f04ae16388eda6778e5.msvdn.net/live/S94763187/reFXDHQfBndw/playlist.m3u8",
@@ -6628,6 +6628,10 @@
 "https://wzstreaming.rai.it/TVlive/smil:liveStream.smil/index.m3u8",
 "https://yerkirmedia.am/yerkirmedia/live.m3u8",
 "https://yuppmedtaorire.akamaized.net/v1/master/a0d007312bfd99c47f76b77ae26b1ccdaae76cb1/ntv_nim_https/110322/ntv/playlist.m3u8",
-"https://zindisorani.zaroktv.com.tr/hls/stream.m3u8"
+"https://zindisorani.zaroktv.com.tr/hls/stream.m3u8",
+"https://cdn-s-lb2.pluscdn.pl/lv/1517830/349/hls/f03a76f3/masterlist.m3u8",
+"https://dq37unyetkpcz.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-m04j89j7k5gtp/LEquipe_FR.m3u8",
+"https://copacotf.desdeparaguay.net/latele/latele_py_alta/playlist.m3u8?admin=tvaccion",
+"https://live.paltodaytv.com/paltv/live/playlist.m3u8"
 ]
 }
