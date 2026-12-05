@@ -3,15 +3,15 @@
 # Vanno tutti nella voce "Canali per bambini" in cima all'elenco: prima quelli che si guardano in Etere,
 # in fondo quelli che si guardano solo sul loro sito o solo nel loro paese.
 # Scritto a mano da Claude per Etere (2026-12-05).
-IT: Rai Yoyo; Rai Gulp; Boing; Cartoonito; K2; Frisbee; Super!; DeA Kids; DeA Junior; Boomerang; Cartoon Network; Nickelodeon; Nick Jr.
+IT: Rai Yoyo; Rai Gulp; Boing; Cartoonito; K2; Frisbee; Super!; Pocoyo Italiano; Peppa Pig Italiano; PJ Masks Italiano; Mr Bean (cartoni animati); DeA Kids; DeA Junior; Boomerang; Cartoon Network; Nickelodeon; Nick Jr.
 SM:
 FR: France 4|Okoo; Gulli; Canal J; TiJi; Piwi+; Boomerang; Cartoon Network; Disney Channel; Nickelodeon; Nickelodeon Junior; Canal+ Kids; Mangas
-DE: KiKA; Toggo Plus; RiC; Nickelodeon; Disney Channel; Nick Jr.; Cartoonito; Boomerang
+DE: KiKA; Toggo Plus; RiC; LooLoo Kids; Nickelodeon; Disney Channel; Nick Jr.; Cartoonito; Boomerang
 AT: ORF Kids; Nickelodeon Austria; Disney Channel
 CH: Nick Schweiz
-ES: Clan|Clan TVE; SX3|Super3; TVG Infantil; Boing; Disney Junior; Nickelodeon; Nick Jr.; DreamWorks Channel; Clan Internacional
+ES: Clan|Clan TVE; SX3|Super3; TVG Infantil; Pocoyo; Boing; Disney Junior; Nickelodeon; Nick Jr.; DreamWorks Channel; Clan Internacional
 PT: Panda Kids|Canal Panda; Disney Channel; Disney Junior; Nickelodeon; Nick Jr.; Cartoon Network; Biggs
-UK: CBeebies; CBBC; Pop; Tiny Pop; Pop Up; Cartoon Network; Cartoonito; Nickelodeon; Nick Jr.; Sky Kids
+UK: CBeebies; CBBC; Pop; Tiny Pop; Peppa Pig; Numberblocks; Mr Bean; Pocoyo TV; Pop Up; Cartoon Network; Cartoonito; Nickelodeon; Nick Jr.; Sky Kids
 IE: Cula4; RTÉjr|RTE Jr
 BE: Ketnet; Ketnet Junior; OUFtivi; Nickelodeon Flanders; Nickelodeon Wallonia; Disney Channel
 NL: NPO Zapp|Zapp; NPO Zappelin|Zappelin; RTL Telekids; Nickelodeon; Nick Jr.; Disney Channel; Pebble TV
@@ -72,7 +72,7 @@ CN: CCTV-14|CCTV 14; BRTV Kaku Childrens Channel|Kaku; Golden Eagle Cartoon|Jiny
 HK: Miao Mi; Hands Up Channel; Ani-One
 TW: EBC YOYO|YOYO TV; PTS 3|PTS Kids; MOMO Kids|momo親子台; Cartoon Network
 JP: NHK Educational TV|NHK E|NHK ETV; Kids Station; Animax; AT-X; Cartoon Network; Disney Channel; Disney Junior
-KR: EBS Kids; EBS 2TV|EBS 2|EBS2; KBS Kids; Tooniverse; Champ TV|Champ; Anibox; Carrie TV; Pinkfong; Nickelodeon; Cartoon Network
+KR: EBS Kids; Pinkfong Baby Shark; EBS 2TV|EBS 2|EBS2; KBS Kids; Tooniverse; Champ TV|Champ; Anibox; Carrie TV; Pinkfong; Nickelodeon; Cartoon Network
 VN: VTV7; ON Kids; ON BiBi; Happy Kids
 TH: ALTV|ALTV 4; Thai PBS Kids; Toonee; Boom
 KH: One TV Kids 5
@@ -80,11 +80,11 @@ MY: TV Okey; Astro Ceria; Nickelodeon
 SG: ZooMoo; Nickelodeon Asia; Cartoon Network Asia
 ID: TVRI World|TVRI Kids; Biznet Kids; Horee!; My Kidz; Spacetoon Indonesia; Nick Jr. Indonesia
 PH: Knowledge Channel; HUB Junior; Cartoon Network; Nickelodeon
-AU: ABC Kids|ABC Kids/ABC TV Plus; 9Go!; 10 Shake|Nickelodeon (10 Shake); Nickelodeon; Nick Jr.; Cartoon Network; CBeebies
+AU: ABC Kids|ABC Kids/ABC TV Plus; Bluey; 9Go!; 10 Shake|Nickelodeon (10 Shake); Nickelodeon; Nick Jr.; Cartoon Network; CBeebies
 NZ: HeiHei
-CA: TVOKids|TVO Kids; Knowledge Network|Knowledge Kids; CBC Kids; Télé-Québec|Tele-Quebec; Treehouse TV|Treehouse; YTV; Teletoon|Cartoon Network; Télétoon|Teletoon French; Family Channel
-US: PBS Kids; Nickelodeon; Cartoon Network; Disney Channel; Disney Junior; Nick Jr.; Universal Kids; Boomerang; Kartoon Channel!; Ryan and Friends; Super Simple Songs; Lego Channel; Smurf TV
-MX: Once Niñas y Niños|Once Ninas y Ninos; El Chavo TV; Discovery Kids; Cartoon Network; Nickelodeon
+CA: TVOKids|TVO Kids; Knowledge Network|Knowledge Kids; CBC Kids; Caillou; Télé-Québec|Tele-Quebec; Treehouse TV|Treehouse; YTV; Teletoon|Cartoon Network; Télétoon|Teletoon French; Family Channel
+US: PBS Kids; Toon Goggles en Espanol; Sesame Street; PJ Masks; PAW Patrol; Nickelodeon; Cartoon Network; Disney Channel; Disney Junior; Nick Jr.; Boomerang; Kartoon Channel!; Kiddo+; Cartoon Classics; ToonGoggles; Ryan and Friends; Super Simple Songs; Lego Channel; Smurf TV
+MX: Once Niñas y Niños|Once Ninas y Ninos; Plaza Sésamo; PAW Patrol en Español; Bluey en Español; El Chavo TV; Discovery Kids; Cartoon Network; Nickelodeon
 GT:
 CR:
 PA: Recreo TV

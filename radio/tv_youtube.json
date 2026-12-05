@@ -504,6 +504,169 @@
   },
   "KhurshidTV.af": {
    "canale": "UCtW-aCBUBHIklGH4OW7J3kg"
+  },
+  "PocoyoItalianoYT.it": {
+   "canale": "UCwQ-5RSINDVfzfxyTtQPSww",
+   "nome": "Pocoyo Italiano",
+   "sito": "https://www.pocoyo.com/",
+   "cat": [
+    "Bambini"
+   ],
+   "paese": "IT",
+   "gruppo": ""
+  },
+  "PeppaPigItalianoYT.it": {
+   "canale": "UCS1SHyxP0UhAg84AKamy3jA",
+   "nome": "Peppa Pig Italiano",
+   "sito": "https://www.peppapig.it/",
+   "cat": [
+    "Bambini"
+   ],
+   "paese": "IT",
+   "gruppo": ""
+  },
+  "PJMasksItalianoYT.it": {
+   "canale": "UCd5bEFlK6AwebK3At50uDUA",
+   "nome": "PJ Masks Italiano",
+   "sito": "https://www.pjmasks.com/",
+   "cat": [
+    "Bambini"
+   ],
+   "paese": "IT",
+   "gruppo": ""
+  },
+  "PlazaSesamoYT.mx": {
+   "canale": "UC2H_ikinZV8cHVGawVENHpg",
+   "nome": "Plaza Sésamo",
+   "sito": "https://www.sesamo.com/",
+   "cat": [
+    "Bambini"
+   ],
+   "paese": "MX",
+   "gruppo": ""
+  },
+  "PawPatrolEspanolYT.mx": {
+   "canale": "UCJNBZaQWMIHACqvHT_k2cWw",
+   "nome": "PAW Patrol en Español",
+   "sito": "https://www.pawpatrol.com/",
+   "cat": [
+    "Bambini"
+   ],
+   "paese": "MX",
+   "gruppo": ""
+  },
+  "BlueyEspanolYT.mx": {
+   "canale": "UCYvpkMpzo1S_rmcj2Axmbig",
+   "nome": "Bluey en Español",
+   "sito": "https://www.bluey.tv/",
+   "cat": [
+    "Bambini"
+   ],
+   "paese": "MX",
+   "gruppo": ""
+  },
+  "PocoyoYT.es": {
+   "canale": "UCnB5W_ZJgiDFnklejRGADxw",
+   "nome": "Pocoyo",
+   "sito": "https://www.pocoyo.com/",
+   "cat": [
+    "Bambini"
+   ],
+   "paese": "ES",
+   "gruppo": ""
+  },
+  "PeppaPigYT.uk": {
+   "canale": "UCAOtE1V7Ots4DjM8JLlrYgg",
+   "nome": "Peppa Pig",
+   "sito": "https://www.peppapig.com/",
+   "cat": [
+    "Bambini"
+   ],
+   "paese": "UK",
+   "gruppo": ""
+  },
+  "NumberblocksYT.uk": {
+   "canale": "UCPlwvN0w4qFSP1FllALB92w",
+   "nome": "Numberblocks",
+   "sito": "https://www.learningblocks.tv/",
+   "cat": [
+    "Bambini"
+   ],
+   "paese": "UK",
+   "gruppo": ""
+  },
+  "MrBeanYT.uk": {
+   "canale": "UCkAGrHCLFmlK3H2kd6isipg",
+   "nome": "Mr Bean",
+   "sito": "https://www.mrbean.com/",
+   "cat": [
+    "Bambini"
+   ],
+   "paese": "UK",
+   "gruppo": ""
+  },
+  "SesameStreetYT.us": {
+   "canale": "UCoookXUzPciGrEZEXmh4Jjg",
+   "nome": "Sesame Street",
+   "sito": "https://www.sesamestreet.org/",
+   "cat": [
+    "Bambini"
+   ],
+   "paese": "US",
+   "gruppo": ""
+  },
+  "PJMasksYT.us": {
+   "canale": "UCY2jUnU118sVkdj2xafiJ0g",
+   "nome": "PJ Masks",
+   "sito": "https://www.pjmasks.com/",
+   "cat": [
+    "Bambini"
+   ],
+   "paese": "US",
+   "gruppo": ""
+  },
+  "PawPatrolYT.us": {
+   "canale": "UCSVSJ1OCSv5ClFgKFTHIDew",
+   "nome": "PAW Patrol",
+   "sito": "https://www.pawpatrol.com/",
+   "cat": [
+    "Bambini"
+   ],
+   "paese": "US",
+   "gruppo": ""
+  },
+  "CaillouYT.ca": {
+   "canale": "UC4yQCVlLhTmOqX5kUkAGr0g",
+   "nome": "Caillou",
+   "sito": "https://www.caillou.com/",
+   "cat": [
+    "Bambini"
+   ],
+   "paese": "CA",
+   "gruppo": ""
+  },
+  "BlueyYT.au": {
+   "canale": "UCVzLLZkDuFGAE2BGdBuBNBg",
+   "nome": "Bluey",
+   "sito": "https://www.bluey.tv/",
+   "cat": [
+    "Bambini"
+   ],
+   "paese": "AU",
+   "gruppo": ""
+  },
+  "PinkfongYT.kr": {
+   "canale": "UCcdwLMPsaU2ezNSJU1nFoBQ",
+   "nome": "Pinkfong Baby Shark",
+   "sito": "https://www.pinkfong.com/",
+   "cat": [
+    "Bambini"
+   ],
+   "paese": "KR",
+   "gruppo": ""
+  },
+  "CBCKids.ca": {
+   "canale": "UCWCOoCApFUtccYENOYeL1uw"
   }
  }
 }
