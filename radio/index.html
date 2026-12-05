@@ -258,9 +258,30 @@ a.gettone:hover{background:rgba(255,181,71,.16);color:var(--testo)}
   .piede-scheda{margin:22px 18px calc(26px + env(safe-area-inset-bottom))}
   .dati{grid-template-columns:1fr 1fr}
 }
-.vai-tv{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;background:var(--ambra,#ffb547);color:#1a1205;font-weight:700;font-size:14px;text-decoration:none;flex:none;box-shadow:0 6px 20px rgba(0,0,0,.35)}
-.vai-tv svg{width:19px;height:19px}
-@media (max-width:560px){.vai-tv span{display:none}.vai-tv{padding:0 12px}}
+.modi{display:flex;flex:none;padding:3px;border-radius:999px;background:rgba(11,16,32,.82);border:1px solid var(--bordo-forte);backdrop-filter:blur(10px)}
+.modi button{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px;border-radius:999px;font-weight:700;font-size:14px;color:var(--tenue)}
+.modi button svg{width:18px;height:18px}
+.modi button[aria-pressed=true]{background:var(--ambra);color:#1a1205}
+@media (max-width:560px){.modi button span{display:none}.modi button{padding:0 11px}}
+.tvf{position:fixed;z-index:30;left:50%;top:84px;transform:translateX(-50%);width:min(760px,calc(100vw - 24px));background:rgba(8,12,24,.96);
+  border:1px solid var(--bordo-forte);border-radius:18px;box-shadow:0 24px 80px rgba(0,0,0,.6);overflow:hidden;backdrop-filter:blur(12px)}
+.tvf-testa{display:flex;align-items:center;gap:12px;padding:10px 12px;cursor:grab;user-select:none;touch-action:none}
+.tvf-testa:active{cursor:grabbing}
+.tvf-logo{width:40px;height:40px;flex:none;border-radius:10px;background:#fff center/contain no-repeat;display:grid;place-items:center;font-weight:700;color:#1a1f33;font-size:13px}
+.tvf-logo.vuoto{background:#10172b;color:var(--tenue)}
+.tvf-t{min-width:0;flex:1}
+.tvf-t b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tvf-t small{display:block;color:var(--tenue);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tvf-testa a,.tvf-testa button{flex:none;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--bordo-forte);display:inline-flex;align-items:center;font-size:13px;font-weight:600;color:var(--testo);text-decoration:none}
+.tvf-testa button{width:34px;padding:0;justify-content:center;font-size:20px}
+.tvf-video{position:relative;aspect-ratio:16/9;background:#000}
+.tvf-video video,.tvf-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.tvf-video .msg{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--tenue)}
+.tvf-video .msg b{color:var(--testo)}
+.tvf-video .msg a{color:var(--ambra);font-weight:700}
+.tvf.piccola{width:min(380px,calc(100vw - 24px))}
+@media (max-width:720px){.tvf{top:70px}}
+.riga .segno-tv{font-size:11.5px;font-weight:700;color:var(--c)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -283,9 +304,10 @@ a.gettone:hover{background:rgba(255,181,71,.16);color:var(--testo)}
   <button class="tondo" id="caso" title="Una radio a caso" aria-label="Una radio a caso">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3.5c2 0 3.2 1 4.3 2.7l2.4 4.6c1.1 1.7 2.3 2.7 4.3 2.7H21M3 17h3.5c1.4 0 2.4-.5 3.2-1.4M14.3 8.4c.8-.9 1.8-1.4 3.2-1.4H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>
   </button>
-  <a class="vai-tv" href="tv.html" title="Le televisioni del mondo">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 3l4 4 4-4"/></svg><span>Televisioni</span>
-  </a>
+  <div class="modi" role="group" aria-label="Radio o televisioni">
+    <button type="button" id="m-radio" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2.5"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg><span>Radio</span></button>
+    <button type="button" id="m-tv" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 3l4 4 4-4"/></svg><span>TV</span></button>
+  </div>
 </header>
 
 <section class="pannello" id="pannello" aria-label="Radio">
@@ -339,6 +361,16 @@ a.gettone:hover{background:rgba(255,181,71,.16);color:var(--testo)}
 </div>
 <div class="avviso" id="avviso" role="status"></div>
 
+<div class="tvf" id="tvf" hidden role="dialog" aria-label="Televisione in diretta">
+  <div class="tvf-testa" id="tvf-testa">
+    <div class="tvf-logo" id="tvf-logo"></div>
+    <div class="tvf-t"><b id="tvf-nome"></b><small id="tvf-info"></small></div>
+    <button type="button" id="tvf-misura" title="Più piccola o più grande" aria-label="Più piccola o più grande">▭</button>
+    <a id="tvf-sito" target="_blank" rel="noopener">Sito ↗</a>
+    <button type="button" id="tvf-chiudi" aria-label="Chiudi">×</button>
+  </div>
+  <div class="tvf-video" id="tvf-video"></div>
+</div>
 <audio id="audio" preload="none"></audio>
 
 <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.1/dist/globe.gl.min.js"></script>
@@ -377,9 +409,9 @@ var globo = new Globe(el, {animateIn: true})
   .pointsMerge(true)
   .pointResolution(6)
   .pointLat('lat').pointLng('lng')
-  .pointAltitude(function(l){ return 0.002 + Math.min(0.018, l.radio.length * 0.0006); })
-  .pointRadius(function(l){ return 0.1 + Math.min(0.35, Math.sqrt(l.radio.length) * 0.06); })
-  .pointColor(function(l){ return l.radio.length > 8 ? '#ffe2a3' : l.radio.length > 2 ? '#ffc061' : '#ff9d3a'; })
+  .pointAltitude(function(l){ return l.tv ? 0.004 : 0.002 + Math.min(0.018, l.radio.length * 0.0006); })
+  .pointRadius(function(l){ return l.tv ? 0.13 : 0.1 + Math.min(0.35, Math.sqrt(l.radio.length) * 0.06); })
+  .pointColor(function(l){ return l.tv ? (l.tv.caso === 'youtube' ? '#ff7b7b' : '#8ff0a4') : l.radio.length > 8 ? '#ffe2a3' : l.radio.length > 2 ? '#ffc061' : '#ff9d3a'; })
   .ringColor(function(){ return function(t){ return 'rgba(255,210,122,' + (1 - t) + ')'; }; })
   .ringMaxRadius(3.2).ringPropagationSpeed(2.2).ringRepeatPeriod(900)
   .htmlElementsData(typeof MONUMENTI === 'undefined' ? [] : MONUMENTI.map(function(m){ return {nome:m[0], citta:m[1], lat:m[2], lng:m[3], liv:m[4], d:m[5]}; }))
@@ -478,6 +510,7 @@ function distanza(a1, o1, a2, o2){
 }
 function scegliAlCentro(){
   $('mirino').classList.remove('cerca');
+  if (modo === 'tv') { scegliTV(); return; }
   if (!luoghi.length) return;
   var pov = globo.pointOfView(), vicini = [];
   var raggio = Math.max(0.35, pov.altitude * 2.4), soglia = Math.max(0.6, pov.altitude * 4.5);
@@ -528,6 +561,7 @@ function riga(s, conPaese){
   return b;
 }
 function disegnaElenco(){
+  if (modo === 'tv') { disegnaTV(); return; }
   var el = $('elenco'); el.textContent = '';
   var lista, nome, info;
   var paeseQui = null;
@@ -1210,6 +1244,184 @@ document.addEventListener('keydown', function(e){
   if (e.key === '/' && document.activeElement !== $('cerca')) { e.preventDefault(); $('cerca').focus(); }
   if (e.key === ' ' && e.target === document.body && attuale) { e.preventDefault(); $('gioca').click(); }
 });
+
+/* ---------- televisioni sul globo ---------- */
+var modo = 'radio', tvTutte = null, tvPerId = {}, tvQui = null, tvAttuale = null, tvHls = null, tvPaesi = null;
+var CASI_TV = {diretta: {nome: 'In diretta', c: '#8ff0a4'}, youtube: {nome: 'Su YouTube', c: '#ff7b7b'}};
+function caricaTV(){
+  if (tvTutte) return Promise.resolve();
+  $('carica').classList.remove('via'); $('carica-testo').textContent = 'Accendo le televisioni del mondo…';
+  return Promise.all([fetch('tv/globo.json').then(function(r){ return r.json(); }), fetch('tv/paesi.json').then(function(r){ return r.json(); })]).then(function(dd){
+    var c = dd[0].campi;
+    tvTutte = dd[0].tv.map(function(a){ var t = {}; c.forEach(function(k, i){ t[k] = a[i]; }); tvPerId[t.id] = t; return {lat: t.lat, lng: t.lng, tv: t, radio: []}; });
+    tvPaesi = dd[1].paesi;
+    $('carica').classList.add('via');
+  }).catch(function(){ $('carica-testo').textContent = 'Non riesco a caricare le televisioni.'; });
+}
+function cambiaModo(m){
+  if (m === modo) return Promise.resolve();
+  modo = m;
+  $('m-radio').setAttribute('aria-pressed', m === 'radio'); $('m-tv').setAttribute('aria-pressed', m === 'tv');
+  document.querySelector('.marchio span').textContent = m === 'tv' ? 'le televisioni del mondo' : 'le radio del mondo';
+  $('cerca').placeholder = m === 'tv' ? 'Cerca una televisione o un paese' : 'Cerca una radio, un paese, un genere';
+  $('t-pref').hidden = m === 'tv'; if (schedeDati) $('t-top').hidden = m === 'tv';
+  $('player').hidden = m === 'tv';
+  if (m === 'radio') { globo.pointsData(luoghi); tvQui = null; mostraScheda('qui'); scegliAlCentro(); return Promise.resolve(); }
+  if (!audio.paused) audio.pause();
+  return caricaTV().then(function(){
+    if (modo !== 'tv') return;
+    globo.pointsData(tvTutte); scheda = 'qui';
+    $('t-qui').setAttribute('aria-selected', true); $('t-pref').setAttribute('aria-selected', false); $('t-top').setAttribute('aria-selected', false);
+    scegliTV();
+  });
+}
+$('m-radio').onclick = function(){ cambiaModo('radio'); history.replaceState(null, '', location.pathname); };
+$('m-tv').onclick = function(){ cambiaModo('tv'); };
+function scegliTV(){
+  if (!tvTutte) return;
+  var pov = globo.pointOfView(), vicini = [];
+  var raggio = Math.max(0.5, pov.altitude * 3), soglia = Math.max(1, pov.altitude * 6);
+  tvTutte.forEach(function(p){ var d = distanza(pov.lat, pov.lng, p.lat, p.lng); if (d <= soglia) vicini.push({p: p, d: d}); });
+  vicini.sort(function(a,b){ return a.d - b.d; });
+  if (!vicini.length) { tvQui = null; disegnaTV(); return; }
+  var cc = vicini[0].p.tv.paese;
+  var dentro = vicini.filter(function(v){ return v.d <= raggio; }).map(function(v){ return v.p.tv; });
+  // tutte le TV del paese al centro, poi quelle vicine di altri paesi
+  var lista = tvTutte.filter(function(p){ return p.tv.paese === cc; }).map(function(p){ return p.tv; });
+  dentro.forEach(function(t){ if (t.paese !== cc && lista.indexOf(t) < 0) lista.push(t); });
+  var chiave = cc + ':' + lista.length;
+  if (tvQui && tvQui.chiave === chiave) return;
+  tvQui = {chiave: chiave, paese: cc, tv: lista};
+  disegnaTV();
+}
+function logoTV(el, t){
+  el.textContent = ''; el.style.backgroundImage = ''; el.classList.remove('vuoto');
+  var ini = (t.nome.replace(/[^\p{L}\p{N} ]/gu, '').split(' ').filter(Boolean).slice(0, 2).map(function(p){ return p[0]; }).join('') || 'TV').toUpperCase();
+  if (!t.logo) { el.classList.add('vuoto'); el.textContent = ini; return; }
+  var im = new Image(); im.referrerPolicy = 'no-referrer';
+  im.onload = function(){ el.style.backgroundImage = 'url("' + t.logo.replace(/"/g, '%22') + '")'; };
+  im.onerror = function(){ el.classList.add('vuoto'); el.textContent = ini; };
+  im.src = t.logo;
+}
+function rigaTV(t, conPaese){
+  var b = document.createElement('button'); b.className = 'riga'; b.type = 'button';
+  if (tvAttuale === t) b.classList.add('in-onda');
+  var ico = document.createElement('div'); ico.className = 'ico'; ico.style.background = '#fff';
+  ico.textContent = (t.nome.replace(/[^\p{L}\p{N}]/gu, '')[0] || 'T').toUpperCase(); ico.style.color = '#1a1f33';
+  if (t.logo) { var im = new Image(); im.loading = 'lazy'; im.alt = ''; im.referrerPolicy = 'no-referrer'; im.style.objectFit = 'contain';
+    im.onload = function(){ ico.textContent = ''; ico.appendChild(im); }; im.src = t.logo; }
+  b.appendChild(ico);
+  var x = document.createElement('div'); x.className = 'testi';
+  var n = document.createElement('div'); n.className = 'nome'; n.textContent = t.nome;
+  var g = document.createElement('div'); g.className = 'sotto';
+  g.textContent = [conPaese ? nomePaese(t.paese) : '', t.cat].filter(Boolean).join(' — ') || 'televisione';
+  var k = document.createElement('div'); k.className = 'segno-tv'; k.style.setProperty('--c', CASI_TV[t.caso].c);
+  k.textContent = '● ' + CASI_TV[t.caso].nome + (t.geo ? ' · solo dall\'Italia' : t.a_tratti ? ' · non sempre in onda' : '');
+  x.appendChild(n); x.appendChild(g); x.appendChild(k); b.appendChild(x);
+  b.onclick = function(){ guardaTV(t); };
+  return b;
+}
+function disegnaTV(){
+  var el = $('elenco'); el.textContent = '';
+  if (!tvQui) {
+    $('luogo-nome').textContent = 'Mare aperto'; $('luogo-info').textContent = '';
+    el.innerHTML = '<div class="vuoto">Nessuna televisione sotto il mirino. Avvicina una luce verde al centro.</div>'; return;
+  }
+  var cc = tvQui.paese, n = tvPaesi && tvPaesi[cc];
+  var qui = tvQui.tv.filter(function(t){ return t.paese === cc; }).length;
+  $('luogo-nome').textContent = nomePaese(cc);
+  $('luogo-info').textContent = qui === 1 ? '1 TV da guardare qui' : qui + ' TV da guardare qui';
+  var frag = document.createDocumentFragment();
+  tvQui.tv.slice(0, 300).forEach(function(t){ frag.appendChild(rigaTV(t, t.paese !== cc)); });
+  if (n && n[0] > qui) {
+    var a = document.createElement('a'); a.className = 'riga tutte'; a.href = 'tv.html#p=' + cc;
+    a.innerHTML = '<div class="ico">+</div><div class="testi"><div class="nome"></div><div class="sotto">anche quelle che si guardano dal loro sito</div></div>';
+    a.querySelector('.nome').textContent = 'Tutte le ' + n[0] + ' TV di ' + nomePaese(cc);
+    frag.appendChild(a);
+  }
+  el.appendChild(frag); el.scrollTop = 0;
+}
+function spegniTV(){
+  if (tvHls) { tvHls.destroy(); tvHls = null; }
+  $('tvf-video').textContent = '';
+}
+function messaggioTV(titolo, testo, t){
+  $('tvf-video').innerHTML = '<div class="msg"><b></b><span></span>' + (t && t.sito ? '<a target="_blank" rel="noopener">Guardala sul sito ufficiale ↗</a>' : '') + '</div>';
+  var m = $('tvf-video').firstChild; m.children[0].textContent = titolo; m.children[1].textContent = testo; if (t && t.sito) m.children[2].href = t.sito;
+}
+function guardaTV(t){
+  if (!t) return;
+  tvAttuale = t; spegniTV();
+  if (!audio.paused) audio.pause();
+  $('tvf').hidden = false;
+  logoTV($('tvf-logo'), t);
+  $('tvf-nome').textContent = t.nome;
+  $('tvf-info').textContent = [nomePaese(t.paese), t.variante ? 'edizione ' + t.variante : t.cat, t.geo ? 'solo dall\'Italia' : '', t.a_tratti ? 'non sempre in onda' : ''].filter(Boolean).join(' · ');
+  $('tvf-sito').hidden = !t.sito; if (t.sito) $('tvf-sito').href = t.sito;
+  globo.ringsData([{lat: t.lat, lng: t.lng}]);
+  history.replaceState(null, '', '#tv=' + encodeURIComponent(t.id));
+  document.querySelectorAll('#elenco .riga.in-onda').forEach(function(e){ e.classList.remove('in-onda'); });
+  if (t.caso === 'youtube') {
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube.com/embed/live_stream?channel=' + encodeURIComponent(t.dove) + '&autoplay=1&rel=0';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = t.nome;
+    $('tvf-video').appendChild(f); return;
+  }
+  var v = document.createElement('video');
+  v.controls = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', '');
+  $('tvf-video').appendChild(v);
+  var guasto = function(){ if (tvAttuale === t) { spegniTV(); messaggioTV('La diretta ora non risponde', t.a_tratti ? 'Questa TV non trasmette tutto il giorno: riprova più tardi.' : 'Può essere un guasto momentaneo della TV.', t); } };
+  if (window.Hls && Hls.isSupported()) {
+    tvHls = new Hls({enableWorker: true});
+    tvHls.on(Hls.Events.ERROR, function(e, d){ if (d.fatal) guasto(); });
+    tvHls.loadSource(t.dove); tvHls.attachMedia(v);
+  } else if (v.canPlayType('application/vnd.apple.mpegurl')) { v.src = t.dove; v.onerror = guasto; }
+  else { guasto(); return; }
+  var p = v.play(); if (p && p.catch) p.catch(function(){});
+}
+$('tvf-chiudi').onclick = function(){ spegniTV(); tvAttuale = null; $('tvf').hidden = true; globo.ringsData([]); history.replaceState(null, '', location.pathname); };
+$('tvf-misura').onclick = function(){ $('tvf').classList.toggle('piccola'); };
+audio.addEventListener('play', function(){ if (tvAttuale) $('tvf-chiudi').click(); });
+// la finestra si sposta trascinandola per la testata
+(function(){
+  var f = $('tvf'), x0, y0, l0, t0, su = false;
+  $('tvf-testa').addEventListener('pointerdown', function(e){
+    if (e.target.closest('a,button')) return;
+    var r = f.getBoundingClientRect(); su = true; x0 = e.clientX; y0 = e.clientY; l0 = r.left; t0 = r.top;
+    f.style.transform = 'none'; f.style.left = l0 + 'px'; f.style.top = t0 + 'px';
+    $('tvf-testa').setPointerCapture(e.pointerId);
+  });
+  $('tvf-testa').addEventListener('pointermove', function(e){
+    if (!su) return;
+    var l = Math.max(-f.offsetWidth + 80, Math.min(innerWidth - 80, l0 + e.clientX - x0));
+    var t = Math.max(0, Math.min(innerHeight - 60, t0 + e.clientY - y0));
+    f.style.left = l + 'px'; f.style.top = t + 'px';
+  });
+  $('tvf-testa').addEventListener('pointerup', function(){ su = false; });
+})();
+// ricerca nelle TV quando il globo mostra le TV
+var cercaRadio = cerca;
+cerca = function(){
+  if (modo !== 'tv' || !tvTutte) return cercaRadio();
+  var box = $('risultati'), q = $('cerca').value.trim().toLowerCase();
+  box.textContent = '';
+  if (!q) { box.classList.remove('aperti'); return; }
+  var trovate = tvTutte.map(function(p){ return p.tv; }).filter(function(t){
+    return (t.nome + ' ' + nomePaese(t.paese) + ' ' + t.cat).toLowerCase().indexOf(q) >= 0;
+  }).slice(0, 40);
+  if (!trovate.length) box.innerHTML = '<div class="vuoto">Nessuna televisione trovata.</div>';
+  trovate.forEach(function(t){
+    var r = rigaTV(t, true);
+    r.onclick = function(){ box.classList.remove('aperti'); $('cerca').blur(); vola(t.lat, t.lng, 1.2); guardaTV(t); };
+    box.appendChild(r);
+  });
+  box.classList.add('aperti');
+};
+// #tv=<id> apre direttamente una TV
+(function(){
+  var m = location.hash.match(/tv=([^&]+)/);
+  if (m) cambiaModo('tv').then(function(){ var t = tvPerId[decodeURIComponent(m[1])]; if (t) { vola(t.lat, t.lng, 1.2); guardaTV(t); } });
+})();
 })();
 </script>
 </body>
