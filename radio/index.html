@@ -164,6 +164,8 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .riga .testi{min-width:0;flex:1}
 .riga .nome{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .riga .sotto{color:var(--fioco);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.riga .ora-tv{color:#ffd479;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tvf-t .tvf-ora{color:#ffd479}
 .riga .freccia{width:18px;height:18px;color:var(--fioco);flex:none}
 .riga.in-onda .freccia{color:var(--ambra)}
 
@@ -413,7 +415,7 @@ body:not(.radio-scelta) #player{display:none!important}
 <div class="tvf" id="tvf" hidden role="dialog" aria-label="Televisione in diretta">
   <div class="tvf-testa" id="tvf-testa">
     <div class="tvf-logo" id="tvf-logo"></div>
-    <div class="tvf-t"><b id="tvf-nome"></b><small id="tvf-info"></small></div>
+    <div class="tvf-t"><b id="tvf-nome"></b><small id="tvf-info"></small><small id="tvf-ora" class="tvf-ora" hidden></small></div>
     <button type="button" id="tvf-globo" class="tvf-globo" title="Torna al globo">🌍 Globo</button>
     <button type="button" id="tvf-misura" title="Più piccola o più grande" aria-label="Più piccola o più grande">▭</button>
     <a id="tvf-sito" target="_blank" rel="noopener">Sito ↗</a>
@@ -1546,6 +1548,27 @@ function logoTV(el, t){
   im.onerror = function(){ el.classList.add('vuoto'); el.textContent = ini; };
   im.src = t.logo;
 }
+/* Guida dei programmi: GitHub la prepara due volte al giorno (ramo epg), qui si mostra cosa va in onda adesso */
+var programmi = null;
+function caricaProgrammi(){
+  fetch('https://raw.githubusercontent.com/manliograndi-del/spesa/epg/programmi.json?o=' + Math.floor(Date.now() / 1800000))
+    .then(function(r){ return r.json(); }).then(function(d){ programmi = d.canali || {}; aggiornaOra(); }).catch(function(){});
+}
+function inOnda(id){
+  var l = programmi && programmi[id]; if (!l) return null;
+  var s = Date.now() / 1000;
+  for (var i = 0; i < l.length; i++) if (l[i][0] <= s && s < l[i][1]) return {titolo: l[i][2], fine: l[i][1], dopo: l[i + 1] && l[i + 1][0] - l[i][1] < 600 ? l[i + 1][2] : ''};
+  return null;
+}
+function ora2(sec){ var d = new Date(sec * 1000); return d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2); }
+function segnaOra(e){ var o = inOnda(e._id); e.textContent = o ? '▶ ' + o.titolo : ''; e.hidden = !o; if (o) e.title = 'In onda fino alle ' + ora2(o.fine) + (o.dopo ? ' · poi: ' + o.dopo : ''); }
+function aggiornaOra(){
+  document.querySelectorAll('.ora-tv').forEach(segnaOra);
+  var t = tvAttuale, q = $('tvf-ora');
+  if (q) { var o = t && inOnda(t.id); q.hidden = !o; if (o) q.textContent = 'Ora: ' + o.titolo + ' (fino alle ' + ora2(o.fine) + ')' + (o.dopo ? ' · Poi: ' + o.dopo : ''); }
+}
+caricaProgrammi(); setInterval(aggiornaOra, 60000); setInterval(caricaProgrammi, 3 * 3600000);
+
 function rigaTV(t, conPaese){
   var b = document.createElement('button'); b.className = 'riga'; b.type = 'button';
   if (tvAttuale === t) b.classList.add('in-onda');
@@ -1556,11 +1579,12 @@ function rigaTV(t, conPaese){
   b.appendChild(ico);
   var x = document.createElement('div'); x.className = 'testi';
   var n = document.createElement('div'); n.className = 'nome'; n.textContent = t.nome;
+  var o = document.createElement('div'); o.className = 'ora-tv'; o._id = t.id; segnaOra(o);
   var g = document.createElement('div'); g.className = 'sotto';
   g.textContent = [conPaese ? nomePaese(t.paese) : '', t.cat].filter(Boolean).join(' — ') || 'televisione';
   var k = document.createElement('div'); k.className = 'segno-tv'; k.style.setProperty('--c', CASI_TV[t.caso].c);
   k.textContent = '● ' + CASI_TV[t.caso].nome + (t.geo ? ' · solo in ' + nomePaese(t.paese) : t.a_tratti ? ' · non sempre in onda' : '');
-  x.appendChild(n); x.appendChild(g); x.appendChild(k); b.appendChild(x);
+  x.appendChild(n); x.appendChild(o); x.appendChild(g); x.appendChild(k); b.appendChild(x);
   b.onclick = function(){ guardaTV(t); };
   b._t = t;
   return b;
@@ -1610,7 +1634,7 @@ function guardaTV(t, muta){
   if (!audio.paused) audio.pause();
   $('tvf').hidden = false; document.body.classList.add('guardando');
   logoTV($('tvf-logo'), t);
-  $('tvf-nome').textContent = t.nome;
+  $('tvf-nome').textContent = t.nome; aggiornaOra();
   $('tvf-info').textContent = [nomePaese(t.paese), t.variante ? 'edizione ' + t.variante : t.cat, t.geo ? 'solo in ' + nomePaese(t.paese) : '', t.a_tratti ? 'non sempre in onda' : ''].filter(Boolean).join(' · ');
   $('tvf-sito').hidden = !t.sito; if (t.sito) $('tvf-sito').href = t.sito;
   globo.ringsData([{lat: t.lat, lng: t.lng}]);
