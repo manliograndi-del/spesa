@@ -19,3 +19,8 @@ jobs:
         with:
           name: etere-non-firmata
           path: app/build/outputs/apk/release/*.apk
+      - run: mkdir strumenti && cp "$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)lib/apksigner.jar" strumenti/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apksigner
+          path: strumenti/apksigner.jar
