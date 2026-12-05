@@ -282,6 +282,18 @@ a.gettone:hover{background:rgba(255,181,71,.16);color:var(--testo)}
 .tvf-video .msg a{color:var(--ambra);font-weight:700}
 .tvf.piccola{width:min(380px,calc(100vw - 24px))}
 @media (max-width:720px){.tvf{top:70px}}
+.tvf-testa .tvf-globo{display:none;width:auto;padding:0 12px;font-size:13px}
+/* sul telefono, mentre guardi una TV: niente globo, solo la TV in alto e sotto l'elenco per cambiare canale */
+@media (max-width:720px){
+  body.guardando #globo, body.guardando .mirino, body.guardando .testata, body.guardando #player,
+  body.guardando .strumenti, body.guardando .schede, body.guardando .piede, body.guardando #tvf-misura{display:none!important}
+  body.guardando .tvf{left:0!important;top:0!important;right:0;width:100%!important;transform:none!important;border-radius:0;border-left:0;border-right:0;
+    padding-top:env(safe-area-inset-top)}
+  body.guardando .tvf-testa{cursor:default;padding:8px 10px;gap:8px}
+  body.guardando .tvf-logo{width:34px;height:34px}
+  body.guardando .tvf-testa .tvf-globo{display:inline-flex}
+  body.guardando .pannello{top:calc(56.25vw + 52px + env(safe-area-inset-top));height:auto;border-radius:0}
+}
 .piede.corto{padding-top:6px;padding-bottom:6px}.piede.corto details{display:inline}.piede.corto summary{display:inline;cursor:pointer;text-decoration:underline}.piede.corto details[open]{display:block;margin-top:4px}
 .sezione.piccola-sez{font-size:10px;letter-spacing:.06em;opacity:.8}
 .sezione{margin:10px 6px 4px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--tenue)}
@@ -369,6 +381,7 @@ a.gettone:hover{background:rgba(255,181,71,.16);color:var(--testo)}
   <div class="tvf-testa" id="tvf-testa">
     <div class="tvf-logo" id="tvf-logo"></div>
     <div class="tvf-t"><b id="tvf-nome"></b><small id="tvf-info"></small></div>
+    <button type="button" id="tvf-globo" class="tvf-globo" title="Torna al globo">🌍 Globo</button>
     <button type="button" id="tvf-misura" title="Più piccola o più grande" aria-label="Più piccola o più grande">▭</button>
     <a id="tvf-sito" target="_blank" rel="noopener">Sito ↗</a>
     <button type="button" id="tvf-chiudi" aria-label="Chiudi">×</button>
@@ -1385,6 +1398,7 @@ function rigaTV(t, conPaese){
   k.textContent = '● ' + CASI_TV[t.caso].nome + (t.geo ? ' · solo dall\'Italia' : t.a_tratti ? ' · non sempre in onda' : '');
   x.appendChild(n); x.appendChild(g); x.appendChild(k); b.appendChild(x);
   b.onclick = function(){ guardaTV(t); };
+  b._t = t;
   return b;
 }
 function disegnaTV(){
@@ -1419,7 +1433,7 @@ function guardaTV(t){
   if (!t) return;
   tvAttuale = t; spegniTV();
   if (!audio.paused) audio.pause();
-  $('tvf').hidden = false;
+  $('tvf').hidden = false; document.body.classList.add('guardando');
   logoTV($('tvf-logo'), t);
   $('tvf-nome').textContent = t.nome;
   $('tvf-info').textContent = [nomePaese(t.paese), t.variante ? 'edizione ' + t.variante : t.cat, t.geo ? 'solo dall\'Italia' : '', t.a_tratti ? 'non sempre in onda' : ''].filter(Boolean).join(' · ');
@@ -1427,6 +1441,7 @@ function guardaTV(t){
   globo.ringsData([{lat: t.lat, lng: t.lng}]);
   history.replaceState(null, '', '#tv=' + encodeURIComponent(t.id));
   document.querySelectorAll('#elenco .riga.in-onda').forEach(function(e){ e.classList.remove('in-onda'); });
+  document.querySelectorAll('#elenco .riga').forEach(function(e){ if (e._t === t) e.classList.add('in-onda'); });
   if (t.caso === 'sito') { messaggioTV('Questa TV si guarda sul suo sito', 'La diretta non si può mettere dentro Etere: si apre sul sito ufficiale della TV.', t); return; }
   if (t.caso === 'youtube') {
     var f = document.createElement('iframe');
@@ -1446,7 +1461,8 @@ function guardaTV(t){
   else { guasto(); return; }
   var p = v.play(); if (p && p.catch) p.catch(function(){});
 }
-$('tvf-chiudi').onclick = function(){ spegniTV(); tvAttuale = null; $('tvf').hidden = true; globo.ringsData([]); history.replaceState(null, '', location.pathname); };
+$('tvf-globo').onclick = function(){ $('tvf-chiudi').click(); };
+$('tvf-chiudi').onclick = function(){ document.body.classList.remove('guardando'); spegniTV(); tvAttuale = null; $('tvf').hidden = true; globo.ringsData([]); history.replaceState(null, '', location.pathname); };
 $('tvf-misura').onclick = function(){ $('tvf').classList.toggle('piccola'); };
 audio.addEventListener('play', function(){ if (tvAttuale) $('tvf-chiudi').click(); });
 // la finestra si sposta trascinandola per la testata
