@@ -42,4 +42,9 @@ try:
     esito['pagine'] = {nome: {u: pagina(u) for u in urls} for nome, urls in json.load(open('pagine.json')).items()}
 except Exception as e:
     esito['pagine'] = str(e)
+import subprocess; subprocess.run(['python3', 'yt.py'])
+try:
+    esito['yt'] = json.load(open('esito_yt.json'))
+except Exception as e:
+    esito['yt'] = str(e)
 json.dump(esito, open('esito.json', 'w'), indent=1, ensure_ascii=False)
