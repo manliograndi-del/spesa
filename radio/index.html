@@ -293,10 +293,10 @@ a.gettone:hover{background:rgba(255,181,71,.16);color:var(--testo)}
 .tvf.piccola{width:min(380px,calc(100vw - 24px))}
 @media (max-width:720px){.tvf{top:70px}
   body:not(.radio-scelta) #player, .strumenti, .piede.corto, .brano, .brano-piu, .schede{display:none!important}
-  #globo{bottom:66dvh}
-  .mirino{top:17dvh}
-  .pannello{height:66dvh}
-  .avviso{bottom:calc(66dvh + 14px)}
+  #globo{top:calc(54px + env(safe-area-inset-top));bottom:62dvh;height:auto}
+  .mirino{top:calc(27px + env(safe-area-inset-top)/2 + 19dvh)}
+  .pannello{height:62dvh}
+  .avviso{bottom:calc(62dvh + 14px)}
   .player{padding:8px 12px;gap:10px}
   .player .copertina{width:42px;height:42px;border-radius:10px}
   .player h2{font-size:17px}
