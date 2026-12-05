@@ -111,6 +111,46 @@ def leggi_freetv():
     return out
 
 
+# Famelack (la lista di TV Garden): flussi in più; esclusi anche i server di canali "FAST" e ripetitori
+FAMELACK_NO = re.compile(r"(amagi|rakuten|samsung|stingray|hopslan|tivio|isp\.bg|catcast|wurl|plex|pluto|xumo|tubi|runtime|ektv\.in|klowdtv|botflix|vju\.tv|iptv2022|persiana\.live|dai\.google\.com|transmit\.live|_GB\.m3u8|scheduleMaster)", re.I)
+
+
+def leggi_famelack(canali):
+    """famelack-channels (MIT): per paese nome + flussi. Si aggancia ai canali dell'archivio per nome;
+    quelli che mancano diventano canali nuovi (id FL.<nanoid>)."""
+    cartella = os.path.join(QUI, ".cache", "famelack")
+    indice = {}
+    for c in canali:
+        for n in [c["name"]] + [a for a in c.get("alt_names", "").split(";") if a]:
+            indice.setdefault((c["country"], norma(n)), c["id"])
+    flussi, nuovi = {}, []
+    if not os.path.isdir(cartella):
+        return flussi, nuovi
+    for f in sorted(os.listdir(cartella)):
+        if not f.endswith(".json") or len(f) != 7:
+            continue
+        try:
+            voci = json.load(open(os.path.join(cartella, f), encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(voci, list):
+            continue
+        for v in voci:
+            if v.get("isGeoBlocked"):
+                continue
+            urls = [u for u in (v.get("sources") or {}).get("streams") or [] if adatto(u) and not FAMELACK_NO.search(u)]
+            if not urls:
+                continue
+            paese = (v.get("country") or f[:2]).upper()
+            cid = indice.get((paese, norma(v.get("name", ""))))
+            if not cid:
+                cid = "FL." + v.get("nanoid", norma(v.get("name", "")))
+                nuovi.append({"id": cid, "name": v.get("name", ""), "website": "", "categories": "", "country": paese,
+                              "network": "", "owners": "", "closed": "", "_cat": []})
+            flussi.setdefault(cid, []).extend(urls)
+    return flussi, nuovi
+
+
 def uguale(titolo, nome):
     """vero se il titolo del flusso è solo un altro modo di scrivere il nome della TV"""
     n = lambda x: re.sub(r"(tv|hd|italia|sicilia|lombardia)+$", "", re.sub(r"[^a-z0-9]", "", x.lower()))
@@ -133,6 +173,14 @@ def main():
     for cid, urls in freetv.items():
         for u in urls:
             if "youtube.com" not in u and adatto(u) and u not in [f[0] for f in flussi.get(cid, [])]:
+                flussi.setdefault(cid, []).append((u, False, False, ""))
+
+    famelack, nuovi = leggi_famelack(canali)
+    presenti = {c["id"] for c in canali}
+    canali += [c for c in nuovi if c["id"] not in presenti]
+    for cid, urls in famelack.items():
+        for u in urls:
+            if u not in [f[0] for f in flussi.get(cid, [])]:
                 flussi.setdefault(cid, []).append((u, False, False, ""))
 
     if "--prove" in sys.argv:
@@ -305,6 +353,8 @@ def trova_citta(t, paese, citta):
 
 CITTA_FISSE = {"IT": {"prato": (43.88, 11.10)}}  # nomi del TV -> città giusta quando il nome è ambiguo
 
+# canali tematici o di televendita che non sono TV di una città, anche se il nome sembra dirlo
+NON_LOCALI = re.compile(r"(QVC|HSN|Got Talent|Shortcake|WWE|Jim Rome|Tyler Perry|TNT Latin|ABN Freedom|Gene Scott|EWTN|NTD TV|\+1$|BEK TV Sports|WeatherNation)", re.I)
 GENERICHE = {"news", "sport", "music", "radio", "canal", "canale", "channel", "nova", "nuova", "nueva", "rete", "star",
              "plus", "live", "life", "family", "cinema", "kids", "gold", "vision", "film", "italia", "trece", "uno",
              "tele", "classic", "world", "global", "center", "centro", "sud", "nord", "este", "oeste", "norte",
@@ -328,7 +378,7 @@ def scrivi_globo(per_paese):
     for paese, tv in per_paese.items():
         # le TV locali stanno sulla loro città, quando il nome la dice
         for i, t in enumerate(tv):
-            if t.get("p") or t["caso"] == "sito":
+            if t.get("p") or t["caso"] == "sito" or NON_LOCALI.search(t["nome"]):
                 continue
             c = (CITTA_FISSE.get(paese, {}).get(norma(t["nome"]).replace("tv", "")) or trova_citta(t, paese, citta))
             if c:
