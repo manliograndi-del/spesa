@@ -764,7 +764,7 @@ function disegnaElenco(){
     frag.appendChild(salto);
     // in cima a tutto: i canali per bambini di tutto il mondo che si guardano dentro Etere (Manlio, 5/12)
     // prima quelli che si guardano dentro Etere, in fondo quelli solo sul loro sito o solo nel loro paese; il paese di chi guarda per primo
-    var mio = paeseSpettatore(), siVede = function(t){ return t.caso !== 'sito' && !t.geo; };
+    var mio = paeseSpettatore(), siVede = function(t){ return t.caso !== 'sito' && (!t.geo || t.paese === mio); };  // chi sta in Svezia vede anche quelli solo in Svezia
     var bimbi = tvTutte.map(function(p){ return p.tv; }).filter(function(t){ return t.kb > 0 || (/Bambini/.test(t.cat || '') && siVede(t) && t.p >= 0); })
       .sort(function(a, b){ return siVede(b) - siVede(a) || (b.paese === mio) - (a.paese === mio) || nomePaese(a.paese).localeCompare(nomePaese(b.paese), 'it') || (a.kb || 999) - (b.kb || 999) || (a.p || 999) - (b.p || 999); });
     var bimbiQui = bimbi.filter(siVede).length;

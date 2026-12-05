@@ -36,6 +36,12 @@
   ],
   "KnowledgeNetwork.ca": [
    "https://d1wal6k3d7ssin.cloudfront.net/out/v1/ea91db0906c847a4931b46a9ec36e77b/index.m3u8"
+  ],
+  "OnceNinasyNinos.mx": [
+   "https://vivo.canaloncelive.tv/oncedos/ngrp:pruebachunks_all/playlist.m3u8"
+  ],
+  "ToonGogglesenEspanol.us": [
+   "https://stream.ads.ottera.tv/playlist.m3u8?network_id=771"
   ]
  },
  "solo_nel_paese": {
@@ -202,5 +208,38 @@
    "https://svt-live-channel.akamaized.net/l6/se/svtb/master-fmp4.m3u8?defaultSubLang=1&format=hls"
   ]
  },
- "nota_solo_nel_paese": "Flussi ufficiali bloccati fuori dal paese del canale: dall'Italia rispondono 'vietato', in quel paese funzionano. Sul sito sono segnati 'solo in <paese>'."
+ "nota_solo_nel_paese": "Flussi ufficiali bloccati fuori dal paese del canale: dall'Italia rispondono 'vietato', in quel paese funzionano. Sul sito sono segnati 'solo in <paese>'.",
+ "nota_nuovi": "Canali ufficiali gratuiti (Samsung TV Plus, Rakuten TV, ecc.) che l'archivio iptv-org non collega a un canale: provati dal browser di Manlio su spesato.it.",
+ "nuovi": {
+  "MrBeanCartoni.it": {
+   "nome": "Mr Bean (cartoni animati)",
+   "paese": "IT",
+   "sito": "https://www.mrbean.com/",
+   "dove": "https://amg00627-amg00627c29-rakuten-it-3989.playouts.now.amagi.tv/playlist/amg00627-banijayfast-mrbeanitcc-rakutenit/playlist.m3u8"
+  },
+  "KiddoPlus.us": {
+   "nome": "Kiddo+",
+   "paese": "US",
+   "sito": "https://sofast.tv/",
+   "dove": "https://streams2.sofast.tv/sofastplayout/8258122f-b4c0-416b-a2db-8407847f0c3c_1000015692_HLS/master.m3u8"
+  },
+  "CartoonClassics.us": {
+   "nome": "Cartoon Classics",
+   "paese": "US",
+   "sito": "https://sofast.tv/",
+   "dove": "https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/d5543c06-5122-49a7-9662-32187f48aa2c/manifest.m3u8"
+  },
+  "LooLooKids.de": {
+   "nome": "LooLoo Kids",
+   "paese": "DE",
+   "sito": "https://looloo.tv/",
+   "dove": "https://amg02757-amg02757c3-rakuten-de-6135.playouts.now.amagi.tv/playlist/amg02757-loolookids-llkdefast-rakutende/playlist.m3u8"
+  },
+  "PocoyoTV.uk": {
+   "nome": "Pocoyo TV",
+   "paese": "UK",
+   "sito": "https://www.pocoyo.com/",
+   "dove": "https://d16ecq77cfclte.cloudfront.net/Pocoyo_GB.m3u8"
+  }
+ }
 }

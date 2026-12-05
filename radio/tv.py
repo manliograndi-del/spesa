@@ -205,6 +205,16 @@ def main():
     ok |= {u for urls in carica("tv_mano.json").get("solo_nel_paese", {}).values() for u in urls}
     youtube = carica("tv_youtube.json").get("canali", {})
 
+    # canali ufficiali che l'archivio non conosce (canali gratuiti delle smart TV, versioni in altre lingue), provati a mano
+    for cid, v in carica("tv_mano.json").get("nuovi", {}).items():
+        canali = [c for c in canali if c["id"] != cid]
+        canali.append({"id": cid, "name": v["nome"], "website": v.get("sito", ""), "categories": "", "country": v["paese"],
+                       "network": "", "owners": "", "_cat": v.get("cat", ["Bambini"])})
+        flussi[cid] = [(v["dove"], False, False, "")]
+        ok.add(v["dove"])
+        if v.get("logo"):
+            loghi[cid] = v["logo"]
+
     # TV su YouTube che mancano dall'archivio (o vi risultano chiuse per errore)
     presenti = {c["id"] for c in canali}
     for cid, y in youtube.items():
