@@ -112,7 +112,7 @@ def leggi_freetv():
 
 
 # Famelack (la lista di TV Garden): flussi in più; esclusi anche i server di canali "FAST" e ripetitori
-FAMELACK_NO = re.compile(r"(amagi|rakuten|samsung|stingray|hopslan|tivio|isp\.bg|catcast|wurl|plex|pluto|xumo|tubi|runtime)", re.I)
+FAMELACK_NO = re.compile(r"(amagi|rakuten|samsung|stingray|hopslan|tivio|isp\.bg|catcast|wurl|plex|pluto|xumo|tubi|runtime|ektv\.in|klowdtv|botflix|vju\.tv|iptv2022|persiana\.live|dai\.google\.com|transmit\.live|_GB\.m3u8|scheduleMaster)", re.I)
 
 
 def leggi_famelack(canali):
@@ -353,6 +353,8 @@ def trova_citta(t, paese, citta):
 
 CITTA_FISSE = {"IT": {"prato": (43.88, 11.10)}}  # nomi del TV -> città giusta quando il nome è ambiguo
 
+# canali tematici o di televendita che non sono TV di una città, anche se il nome sembra dirlo
+NON_LOCALI = re.compile(r"(QVC|HSN|Got Talent|Shortcake|WWE|Jim Rome|Tyler Perry|TNT Latin|ABN Freedom|Gene Scott|EWTN|NTD TV|\\+1$|BEK TV Sports|WeatherNation)", re.I)
 GENERICHE = {"news", "sport", "music", "radio", "canal", "canale", "channel", "nova", "nuova", "nueva", "rete", "star",
              "plus", "live", "life", "family", "cinema", "kids", "gold", "vision", "film", "italia", "trece", "uno",
              "tele", "classic", "world", "global", "center", "centro", "sud", "nord", "este", "oeste", "norte",
@@ -376,7 +378,7 @@ def scrivi_globo(per_paese):
     for paese, tv in per_paese.items():
         # le TV locali stanno sulla loro città, quando il nome la dice
         for i, t in enumerate(tv):
-            if t.get("p") or t["caso"] == "sito":
+            if t.get("p") or t["caso"] == "sito" or NON_LOCALI.search(t["nome"]):
                 continue
             c = (CITTA_FISSE.get(paese, {}).get(norma(t["nome"]).replace("tv", "")) or trova_citta(t, paese, citta))
             if c:
