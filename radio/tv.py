@@ -186,6 +186,10 @@ def main():
     # flussi ufficiali trovati a mano (tv_mano.json), prima di quelli degli elenchi
     for cid, urls in carica("tv_mano.json").get("flussi", {}).items():
         flussi[cid] = [(u, False, False, "") for u in urls] + [f for f in flussi.get(cid, []) if f[0] not in urls]
+    # flussi ufficiali che si vedono solo nel paese del canale (da qui non si possono provare)
+    solo_paese = carica("tv_mano.json").get("solo_nel_paese", {})
+    for cid, urls in solo_paese.items():
+        flussi[cid] = [(u, True, False, "") for u in urls] + [f for f in flussi.get(cid, []) if f[0] not in urls]
 
     if "--prove" in sys.argv:
         cand = sorted({f[0] for c in canali for f in flussi.get(c["id"], [])})
@@ -198,6 +202,7 @@ def main():
         if l["url"].startswith("https://") and (l["channel"] not in loghi or not l["feed"]):
             loghi[l["channel"]] = l["url"]
     ok = set(carica("tv_prove.json").get("ok", []))
+    ok |= {u for urls in carica("tv_mano.json").get("solo_nel_paese", {}).values() for u in urls}
     youtube = carica("tv_youtube.json").get("canali", {})
 
     # TV su YouTube che mancano dall'archivio (o vi risultano chiuse per errore)

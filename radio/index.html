@@ -1559,7 +1559,7 @@ function rigaTV(t, conPaese){
   var g = document.createElement('div'); g.className = 'sotto';
   g.textContent = [conPaese ? nomePaese(t.paese) : '', t.cat].filter(Boolean).join(' — ') || 'televisione';
   var k = document.createElement('div'); k.className = 'segno-tv'; k.style.setProperty('--c', CASI_TV[t.caso].c);
-  k.textContent = '● ' + CASI_TV[t.caso].nome + (t.geo ? ' · solo dall\'Italia' : t.a_tratti ? ' · non sempre in onda' : '');
+  k.textContent = '● ' + CASI_TV[t.caso].nome + (t.geo ? ' · solo in ' + nomePaese(t.paese) : t.a_tratti ? ' · non sempre in onda' : '');
   x.appendChild(n); x.appendChild(g); x.appendChild(k); b.appendChild(x);
   b.onclick = function(){ guardaTV(t); };
   b._t = t;
@@ -1611,7 +1611,7 @@ function guardaTV(t, muta){
   $('tvf').hidden = false; document.body.classList.add('guardando');
   logoTV($('tvf-logo'), t);
   $('tvf-nome').textContent = t.nome;
-  $('tvf-info').textContent = [nomePaese(t.paese), t.variante ? 'edizione ' + t.variante : t.cat, t.geo ? 'solo dall\'Italia' : '', t.a_tratti ? 'non sempre in onda' : ''].filter(Boolean).join(' · ');
+  $('tvf-info').textContent = [nomePaese(t.paese), t.variante ? 'edizione ' + t.variante : t.cat, t.geo ? 'solo in ' + nomePaese(t.paese) : '', t.a_tratti ? 'non sempre in onda' : ''].filter(Boolean).join(' · ');
   $('tvf-sito').hidden = !t.sito; if (t.sito) $('tvf-sito').href = t.sito;
   globo.ringsData([{lat: t.lat, lng: t.lng}]);
   document.querySelectorAll('#elenco .riga.in-onda').forEach(function(e){ e.classList.remove('in-onda'); });
@@ -1632,7 +1632,7 @@ function guardaTV(t, muta){
     var bm = document.createElement('button'); bm.type = 'button'; bm.className = 'tocca-audio'; bm.textContent = '🔊 Tocca per sentire';
     $('tvf-video').appendChild(bm);
   }
-  var guasto = function(d){ if (tvAttuale === t) { spegniTV(); messaggioTV('La diretta ora non risponde', t.a_tratti ? 'Questa TV non trasmette tutto il giorno: riprova più tardi.' : 'Può essere un guasto momentaneo della TV.', t);
+  var guasto = function(d){ if (tvAttuale === t) { spegniTV(); messaggioTV('La diretta ora non risponde', t.a_tratti ? 'Questa TV non trasmette tutto il giorno: riprova più tardi.' : t.geo ? 'Questa diretta si vede solo in ' + nomePaese(t.paese) + ': fuori dal paese la TV la blocca.' : 'Può essere un guasto momentaneo della TV.', t);
     // dentro l'app: piccolo diario tecnico per capire cosa risponde il server (si legge da una foto dello schermo)
     if (window.EtereApp && EtereApp.diario) try {
       var pre = document.createElement('pre'); pre.className = 'diario';

@@ -25,5 +25,11 @@
   "France24.fr": [
    "https://live.france24.com/hls/live/2037179/F24_FR_HI_HLS/master_5000.m3u8"
   ]
- }
+ },
+ "solo_nel_paese": {
+  "arte.fr": [
+   "https://artesimulcast.akamaized.net/hls/live/2030993/artelive_fr/index.m3u8"
+  ]
+ },
+ "nota_solo_nel_paese": "Flussi ufficiali bloccati fuori dal paese del canale: dall'Italia rispondono 'vietato', in quel paese funzionano. Sul sito sono segnati 'solo in <paese>'."
 }
