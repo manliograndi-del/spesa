@@ -571,10 +571,10 @@ fetch('stazioni.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).
           document.removeEventListener('pointerdown', primo, true); b.remove();
           if (attuale !== r || !audio.paused || tvAttuale) return;
           if (e.target.closest('#gioca, .riga, #tvf, a')) return;
-          $('gioca').click();
+          $('gioca').click(); history.replaceState(null, '', location.pathname);
         }, true);
       };
-      $('gioca').click();
+      $('gioca').click(); history.replaceState(null, '', location.pathname);
       setTimeout(function(){ avvioBloccato = null; }, 8000);
       };
     })();
@@ -1593,7 +1593,6 @@ function guardaTV(t, muta){
   $('tvf-info').textContent = [nomePaese(t.paese), t.variante ? 'edizione ' + t.variante : t.cat, t.geo ? 'solo dall\'Italia' : '', t.a_tratti ? 'non sempre in onda' : ''].filter(Boolean).join(' · ');
   $('tvf-sito').hidden = !t.sito; if (t.sito) $('tvf-sito').href = t.sito;
   globo.ringsData([{lat: t.lat, lng: t.lng}]);
-  if (!muta) history.replaceState(null, '', '#tv=' + encodeURIComponent(t.id));
   document.querySelectorAll('#elenco .riga.in-onda').forEach(function(e){ e.classList.remove('in-onda'); });
   document.querySelectorAll('#elenco .riga').forEach(function(e){ if (e._t === t) e.classList.add('in-onda'); });
   if (t.caso === 'sito') { messaggioTV('Questa TV si guarda sul suo sito', 'La diretta non si può mettere dentro Etere: si apre sul sito ufficiale della TV.', t); return; }
@@ -1683,11 +1682,8 @@ cerca = function(){
   });
   box.classList.add('aperti');
 };
-// #tv=<id> apre direttamente una TV
-(function(){
-  var m = location.hash.match(/tv=([^&]+)/);
-  if (m) caricaTV().then(function(){ var t = tvPerId[decodeURIComponent(m[1])]; if (t) { vola(t.lat, t.lng, 1.2); guardaTV(t); } });
-})();
+// un vecchio indirizzo con #tv= non apre più nessuna TV da sola: si parte dal globo come sempre
+if (/tv=/.test(location.hash)) history.replaceState(null, '', location.pathname);
 })();
 </script>
 </body>
