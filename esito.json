@@ -1,516 +1,172 @@
 {
  "flussi": {},
- "pagine": {},
- "yt": {
-  "@Pocoyo": {
-   "canale": "UCnB5W_ZJgiDFnklejRGADxw",
-   "nome": null,
-   "live": true,
-   "titolo": "276",
-   "video": "5Lab41Dzxvk",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@PocoyoItaliano": {
-   "canale": "UCwQ-5RSINDVfzfxyTtQPSww",
-   "nome": null,
-   "live": true,
-   "titolo": "Non mi piace",
-   "video": "rKwBTfcakT0",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@PocoyoEnglish": {
-   "canale": "UCdknlZNiH-2VWrvjXkx9dJA",
-   "nome": null,
-   "live": true,
-   "titolo": "102",
-   "video": "AaR4s_72w6g",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@PeppaPigOfficial": {
-   "canale": "UCAOtE1V7Ots4DjM8JLlrYgg",
-   "nome": null,
-   "live": true,
-   "titolo": "301",
-   "video": "QqdiqMqAuMQ",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@SuperSimpleSongs": {
-   "canale": "UCLsooMJoIpl_7ux2jvdPB-Q",
-   "nome": null,
-   "live": true,
-   "titolo": "462",
-   "video": "DbiKrRUNFuE",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@PBSKIDS": {
-   "canale": "UCrNnk0wFBnCS1awGjq_ijGQ",
-   "nome": null,
-   "live": true,
-   "titolo": "178",
-   "video": "aIWPanpc_fU",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@CBeebies": {
-   "canale": "UC0fXNmjDoC7ckPyT6qM8Urw",
-   "nome": null,
-   "live": true,
-   "titolo": "7,1K",
-   "video": "wBDD9nSzDHY",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@Teletubbies": {
-   "canale": "UCOk55dAgB8VnMlhaTEMeX5A",
-   "nome": null,
-   "live": true,
-   "titolo": "Non mi piace",
-   "video": "aB1jJ4LZRaY",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@BlueyOfficialChannel": {
-   "canale": "UCVzLLZkDuFGAE2BGdBuBNBg",
-   "nome": null,
-   "live": true,
-   "titolo": "27K",
-   "video": "z12vsGF2sqA",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@SesameStreet": {
-   "canale": "UCoookXUzPciGrEZEXmh4Jjg",
-   "nome": null,
-   "live": true,
-   "titolo": "629",
-   "video": "_ZfN5G6DAhY",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@PlazaSesamo": {
-   "canale": "UC2H_ikinZV8cHVGawVENHpg",
-   "nome": "Plaza Sésamo",
-   "live": true,
-   "titolo": "Plaza Sésamo: ¡Disfruta de tus vacaciones junto a Elmo y sus amigos! |  1 HORA DE ELMO",
-   "video": "vAYStC6xc1Q",
-   "embed": true,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@Numberblocks": {
-   "canale": "UCPlwvN0w4qFSP1FllALB92w",
-   "nome": null,
-   "live": true,
-   "titolo": "4,5K",
-   "video": "-dKDf6im0C4",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@CBCKids": {
-   "canale": "UCWCOoCApFUtccYENOYeL1uw",
-   "nome": "CBC Kids",
-   "live": true,
-   "titolo": "🔴 Mittens \\u0026 Pants, True and the Rainbow Kingdom, and more | CBC Kids Full Episodes 24/7 Livestream",
-   "video": "O5p3SJK21eI",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@PJMasksOfficial": {
-   "canale": "UCY2jUnU118sVkdj2xafiJ0g",
-   "nome": null,
-   "live": true,
-   "titolo": "Non mi piace",
-   "video": "LEZp1NyPtZU",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@PJMasksItaliano": {
-   "canale": "UCd5bEFlK6AwebK3At50uDUA",
-   "nome": null,
-   "live": true,
-   "titolo": "4,7K",
-   "video": "i9UQkNl5o4o",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@PawPatrolEspanol": {
-   "canale": "UCJNBZaQWMIHACqvHT_k2cWw",
-   "nome": null,
-   "live": true,
-   "titolo": "2,3K",
-   "video": "7sKX39_3lQE",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@BabyFirstTV": {
-   "canale": "UCmJ6eP-7_6gqm8moQukzd4A",
-   "nome": null,
-   "live": true,
-   "titolo": "Non mi piace",
-   "video": "kqrpfYF-i-g",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@Babybus": {
-   "canale": "UCpYye8D5fFMUPf9nSfgd4bA",
-   "nome": null,
-   "live": true,
-   "titolo": "592",
-   "video": "I9GZgb-04n4",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@PeppaPigEnEspanol": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@PeppaPigItaliana": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@peppapigitalia": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@PeppaPigItalianoUfficiale": {
-   "canale": "UCS1SHyxP0UhAg84AKamy3jA",
-   "nome": null,
-   "live": true,
-   "titolo": "Non mi piace",
-   "video": "vyg2e586ZZM",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@MashaYElOso": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@MashaYElOsoOficial": {
-   "canale": "UCGm6K-C-Y3hdfELK4f1ZfQA",
-   "nome": "Masha y el oso oficial",
-   "live": false,
-   "titolo": "Video",
-   "video": null,
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": false
-  },
-  "@MashaEOrsoOfficial": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@MashaeOrsoUfficiale": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@MashaAndTheBearOfficial": {
-   "canale": "UCKyktVt07QDhjILWOrN2eag",
-   "nome": "Maneco64",
-   "live": false,
-   "titolo": "Home",
-   "video": null,
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": false
-  },
-  "@BlueyEspanol": {
-   "canale": "UCYvpkMpzo1S_rmcj2Axmbig",
-   "nome": null,
-   "live": true,
-   "titolo": "6,3K",
-   "video": "vTRSaeOtLv0",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@BlueyItaliano": {
-   "canale": "UC4WGeitAQn7thhXxkr5jO3A",
-   "nome": "learn italian",
-   "live": false,
-   "titolo": "Video",
-   "video": "hMgmG7boQzM",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": false
-  },
-  "@NumberblocksEspanol": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@TeletubbiesEnEspanol": {
-   "canale": "UCRsCSfBZcDXOjzulWP-lloQ",
-   "nome": "Teletubbies (En Español)",
-   "live": false,
-   "titolo": "Video",
-   "video": "Q6COiVEYTOo",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": false
-  },
-  "@TeletubbiesInItaliano": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@SuperSimpleItaliano": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@PJMasksEnEspanol": {
-   "canale": "UCBADRkYmnh1FF_YVQut9X1w",
-   "nome": "PJ Masks en Español - Dibujos Animados",
-   "live": false,
-   "titolo": "Home",
-   "video": "NwOKnTmVPLA",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@PawPatrolItalia": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@PawPatrolOfficial": {
-   "canale": "UCSVSJ1OCSv5ClFgKFTHIDew",
-   "nome": null,
-   "live": true,
-   "titolo": "264",
-   "video": "U8O8DpC0kvQ",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@PocoyoPortugues": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@CleoCuquin": {
-   "canale": "UCYAgIgrvHkPT9449nM3noIg",
-   "nome": "Cleo &amp; Cuquin",
-   "live": false,
-   "titolo": "Home",
-   "video": "2hocpGdqhgk",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": false
-  },
-  "@PeppaPigEspanolOficial": {
-   "canale": "UCBErs5AlvBpzKfVRNj9ogAQ",
-   "nome": "Peppa Pig Español - Canal Oficial",
-   "live": false,
-   "titolo": "Home",
-   "video": "8EtuM5xgpno",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@PeppaPig": {
-   "canale": null,
-   "nome": null,
-   "live": false,
-   "titolo": null,
-   "video": null,
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": false
-  },
-  "@Masha": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@KidsTVEspanol": {
-   "canale": "UCLTYVQrvtb-wEdCjeyzJUlg",
-   "nome": "Kids TV Español ",
-   "live": false,
-   "titolo": "Home",
-   "video": null,
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": false
-  },
-  "@CaillouEspanol": {
-   "canale": "UCCzR0RTeFKJr-kcwADUlSnw",
-   "nome": "Caillou Español - WildBrain",
-   "live": false,
-   "titolo": "Home",
-   "video": "JSvNMab96fs",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@CaillouOfficial": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@Caillou": {
-   "canale": "UC4yQCVlLhTmOqX5kUkAGr0g",
-   "nome": null,
-   "live": true,
-   "titolo": "2,9K",
-   "video": "RjGoO__JthQ",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@CaillouItaliano": {
-   "canale": "UCm2UZj5zy__YO5lR7x1Ghzw",
-   "nome": "Caillou Italiano - WildBrain",
-   "live": false,
-   "titolo": "Home",
-   "video": "rPeSRExCBxQ",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@BarneyEspanol": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@StrawberryShortcake": {
-   "canale": "UCURCSaXYhIsnsiK-jFFZg3w",
-   "nome": null,
-   "live": true,
-   "titolo": "170",
-   "video": "J2GAAN24TUc",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@Doraemon": {
-   "canale": "UCY0bLYX0RMPDlBw-u16u0WQ",
-   "nome": "Doraemon",
-   "live": false,
-   "titolo": "Home",
-   "video": "JqSRYmKg9v4",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@PopularMMOs": {
-   "canale": "UCpGdL9Sn3Q5YWUH2DVUW1Ug",
-   "nome": "PopularMMOs",
-   "live": false,
-   "titolo": "Home",
-   "video": "Z-GvYzDI5Xs",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": false
-  },
-  "@MiniBeat": {
-   "canale": "UCoXJblIbm5-WUCnGCVONF5A",
-   "nome": "Minibeat",
-   "live": false,
-   "titolo": "Home",
-   "video": "sl670OnOUkk",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": false
-  },
-  "@PinkfongEspanol": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@Pinkfong": {
-   "canale": "UCcdwLMPsaU2ezNSJU1nFoBQ",
-   "nome": null,
-   "live": true,
-   "titolo": "679",
-   "video": "whhtqz4Stww",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@BabySharkOfficial": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@PinkfongItaliano": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@ChuChuTVEspanol": {
-   "canale": "UCBbsyG0o_cWlyY46ZRSdYJg",
-   "nome": "ChuChuTV Español",
-   "live": false,
-   "titolo": "Home",
-   "video": "6HTk4ogZeMo",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": false
-  },
-  "@ChuChuTV": {
-   "canale": "UCBnZ16ahKA2DZ_T5W0FPUXg",
-   "nome": "ChuChu TV Nursery Rhymes &amp; Kids Songs",
-   "live": false,
-   "titolo": "Home",
-   "video": "cr-zFhn5S-U",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@LooLooKidsEspanol": {
-   "canale": "UC5WwPdvAHvdS1ZK_v6AE90A",
-   "nome": "Canciones Infantiles - LooLoo",
-   "live": false,
-   "titolo": "Home",
-   "video": "_pap5Wx5DzY",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@LooLooKids": {
-   "canale": "UC4NALVCmcmL5ntpV0thoH6w",
-   "nome": "LooLoo Kids - Nursery Rhymes and Children&#39;s Songs",
-   "live": false,
-   "titolo": "Home",
-   "video": "D4HSVeGyyRY",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@HeyBear": {
-   "canale": "UCtf9cFBJkHVAf2qMqF01xYg",
-   "nome": null,
-   "live": true,
-   "titolo": "2,9K",
-   "video": "nw5UTodA1Ro",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@TomandJerry": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@MrBean": {
-   "canale": "UCkAGrHCLFmlK3H2kd6isipg",
-   "nome": null,
-   "live": true,
-   "titolo": "13K",
-   "video": "UJ-p5O801oo",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": true
-  },
-  "@MrBeanCartoon": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@MrBeanEspanol": {
-   "canale": "UCpvsRMf4MquvGgo2JFa9Xuw",
-   "nome": "Mr. Bean Español 2017",
-   "live": false,
-   "titolo": "Home",
-   "video": "cDjmoGwtITI",
-   "embed": false,
-   "lingua": "it-IT",
-   "verificato": false
-  },
-  "@MrBeanItaliano": {
-   "errore": "HTTP Error 404: Not Found"
+ "pagine": {
+  "NTV": {
+   "https://www.tvn.cl/ntv": {
+    "finale": "https://www.tvn.cl/ntv",
+    "n": 424046,
+    "link": [
+     "https://platform.s-mdstrm.com/js/player_api.js",
+     "https://ww2.tvn.cl/tvn/js-local/MsPlayer.class.js?v=0.1.68"
+    ],
+    "iframe": [
+     "https://www.googletagmanager.com/ns.html?id=GTM-TSCL4D"
+    ]
+   },
+   "https://www.tvn.cl/en-vivo": {
+    "finale": "https://www.tvn.cl/en-vivo",
+    "n": 38425,
+    "link": [
+     "https://platform.s-mdstrm.com/js/player_api.js",
+     "https://player.cdn.mdstrm.com"
+    ],
+    "iframe": [
+     "https://www.googletagmanager.com/ns.html?id=GTM-TSCL4D"
+    ]
+   },
+   "https://www.ntv.cl/senal-en-vivo": {
+    "errore": "HTTP Error 404: Not Found"
+   },
+   "https://www.tvn.cl/en-vivo/ntv": {
+    "errore": "HTTP Error 404: Not Found"
+   }
+  },
+  "CNTV": {
+   "https://cntvinfantil.cl/": {
+    "finale": "https://cntvinfantil.cl/",
+    "n": 214411,
+    "link": [],
+    "iframe": []
+   },
+   "https://cntvinfantil.cl/en-vivo": {
+    "errore": "HTTP Error 404: Not Found"
+   },
+   "https://cntvinfantil.cl/vivo/": {
+    "errore": "HTTP Error 404: Not Found"
+   }
+  },
+  "MiSenal": {
+   "https://www.misenal.tv/": {
+    "finale": "https://www.misenal.tv/",
+    "n": 115668,
+    "link": [],
+    "iframe": [
+     "https://www.googletagmanager.com/ns.html?id=GTM-TC723XV"
+    ]
+   },
+   "https://www.rtvcplay.co/en-vivo/mi-senal": {
+    "finale": "https://rtvcplay.co/en-vivo/mi-senal",
+    "n": 147649,
+    "link": [
+     "http://cms.rtvcplay.co/s3/styles/cover_chapter/public/field/cover_bg/streaming/Portada-En-Vivo_3.jpg?itok=QRqbImMl",
+     "http://cms.rtvcplay.co/s3/styles/cover_chapter/public/field/cover_bg/streaming/Radio-Nacional-En-Vivo_0.jpg?itok=d8m1sJ6W",
+     "http://cms.rtvcplay.co/s3/styles/cover_chapter/public/field/cover_bg/streaming/Radionica-Slider.jpg?itok=DD_b1L8v",
+     "http://cms.rtvcplay.co/s3/styles/cover_chapter/public/field/cover_bg/streaming/cover-canal-institucional.jpg?itok=8RJjwsVD",
+     "http:\\/\\/cms.rtvcplay.co\\/s3\\/styles\\/cover_chapter\\/public\\/field\\/cover_bg\\/streaming\\/Portada-En-Vivo_3.jpg?itok=QRqbImMl\\",
+     "http:\\/\\/cms.rtvcplay.co\\/s3\\/styles\\/cover_chapter\\/public\\/field\\/cover_bg\\/streaming\\/Radio-Nacional-En-Vivo_0.jpg?itok=d8m1sJ6W\\",
+     "http:\\/\\/cms.rtvcplay.co\\/s3\\/styles\\/cover_chapter\\/public\\/field\\/cover_bg\\/streaming\\/Radionica-Slider.jpg?itok=DD_b1L8v\\",
+     "http:\\/\\/cms.rtvcplay.co\\/s3\\/styles\\/cover_chapter\\/public\\/field\\/cover_bg\\/streaming\\/cover-canal-institucional.jpg?itok=8RJjwsVD\\",
+     "https://rtvcplay-v2.s3-accelerate.amazonaws.com/s3fs-public/field/logo/streaming/RTVC-Ahora-cover-Logo-Blanco.png",
+     "https://rtvcplay-v2.s3-accelerate.amazonaws.com/s3fs-public/field/logo/streaming/logo-canal-institucional_0.png",
+     "https://rtvcplay-v2.s3-accelerate.amazonaws.com/s3fs-public/field/logo/streaming/logo-radio-nacional.png",
+     "https://rtvcplay-v2.s3-accelerate.amazonaws.com/s3fs-public/field/logo/streaming/logo-senal-colombia.png",
+     "https://rtvcplay-v2.s3-accelerate.amazonaws.com/s3fs-public/field/logo/streaming/radionica-low.png",
+     "https://rtvcplay-v2.s3.amazonaws.com/s3fs-public/styles/cover_chapter/public/field/cover_bg/streaming/RTVC-Ahora-cover-1920X823.jpg?itok=E1vbQLsi",
+     "https://streaming.rtvc.gov.co/RTVCPlay-vod/smil:[node:field_asset_id].smil/playlist.m3u8",
+     "https:\\/\\/rtvcplay-v2.s3-accelerate.amazonaws.com\\/s3fs-public\\/field\\/logo\\/streaming\\/RTVC-Ahora-cover-Logo-Blanco.png\\",
+     "https:\\/\\/rtvcplay-v2.s3-accelerate.amazonaws.com\\/s3fs-public\\/field\\/logo\\/streaming\\/logo-canal-institucional_0.png\\",
+     "https:\\/\\/rtvcplay-v2.s3-accelerate.amazonaws.com\\/s3fs-public\\/field\\/logo\\/streaming\\/logo-radio-nacional.png\\",
+     "https:\\/\\/rtvcplay-v2.s3-accelerate.amazonaws.com\\/s3fs-public\\/field\\/logo\\/streaming\\/logo-senal-colombia.png\\",
+     "https:\\/\\/rtvcplay-v2.s3-accelerate.amazonaws.com\\/s3fs-public\\/field\\/logo\\/streaming\\/radionica-low.png\\",
+     "https:\\/\\/rtvcplay-v2.s3.amazonaws.com\\/s3fs-public\\/styles\\/cover_chapter\\/public\\/field\\/cover_bg\\/streaming\\/RTVC-Ahora-cover-1920X823.jpg?itok=E1vbQLsi\\",
+     "https:\\/\\/streaming.rtvc.gov.co\\/RTVCPlay-vod\\/smil:[node:field_asset_id].smil\\/playlist.m3u8\\"
+    ],
+    "iframe": [
+     "https://www.googletagmanager.com/ns.html?id=GTM-TRTKFGG"
+    ]
+   },
+   "https://www.rtvcplay.co/senal-colombia-en-vivo": {
+    "finale": "https://rtvcplay.co/senal-colombia-en-vivo",
+    "n": 147684,
+    "link": [
+     "http://cms.rtvcplay.co/s3/styles/cover_chapter/public/field/cover_bg/streaming/Portada-En-Vivo_3.jpg?itok=QRqbImMl",
+     "http://cms.rtvcplay.co/s3/styles/cover_chapter/public/field/cover_bg/streaming/Radio-Nacional-En-Vivo_0.jpg?itok=d8m1sJ6W",
+     "http://cms.rtvcplay.co/s3/styles/cover_chapter/public/field/cover_bg/streaming/Radionica-Slider.jpg?itok=DD_b1L8v",
+     "http://cms.rtvcplay.co/s3/styles/cover_chapter/public/field/cover_bg/streaming/cover-canal-institucional.jpg?itok=8RJjwsVD",
+     "http:\\/\\/cms.rtvcplay.co\\/s3\\/styles\\/cover_chapter\\/public\\/field\\/cover_bg\\/streaming\\/Portada-En-Vivo_3.jpg?itok=QRqbImMl\\",
+     "http:\\/\\/cms.rtvcplay.co\\/s3\\/styles\\/cover_chapter\\/public\\/field\\/cover_bg\\/streaming\\/Radio-Nacional-En-Vivo_0.jpg?itok=d8m1sJ6W\\",
+     "http:\\/\\/cms.rtvcplay.co\\/s3\\/styles\\/cover_chapter\\/public\\/field\\/cover_bg\\/streaming\\/Radionica-Slider.jpg?itok=DD_b1L8v\\",
+     "http:\\/\\/cms.rtvcplay.co\\/s3\\/styles\\/cover_chapter\\/public\\/field\\/cover_bg\\/streaming\\/cover-canal-institucional.jpg?itok=8RJjwsVD\\",
+     "https://rtvcplay-v2.s3-accelerate.amazonaws.com/s3fs-public/field/logo/streaming/RTVC-Ahora-cover-Logo-Blanco.png",
+     "https://rtvcplay-v2.s3-accelerate.amazonaws.com/s3fs-public/field/logo/streaming/logo-canal-institucional_0.png",
+     "https://rtvcplay-v2.s3-accelerate.amazonaws.com/s3fs-public/field/logo/streaming/logo-radio-nacional.png",
+     "https://rtvcplay-v2.s3-accelerate.amazonaws.com/s3fs-public/field/logo/streaming/logo-senal-colombia.png",
+     "https://rtvcplay-v2.s3-accelerate.amazonaws.com/s3fs-public/field/logo/streaming/radionica-low.png",
+     "https://rtvcplay-v2.s3.amazonaws.com/s3fs-public/styles/cover_chapter/public/field/cover_bg/streaming/RTVC-Ahora-cover-1920X823.jpg?itok=E1vbQLsi",
+     "https://streaming.rtvc.gov.co/RTVCPlay-vod/smil:[node:field_asset_id].smil/playlist.m3u8",
+     "https:\\/\\/rtvcplay-v2.s3-accelerate.amazonaws.com\\/s3fs-public\\/field\\/logo\\/streaming\\/RTVC-Ahora-cover-Logo-Blanco.png\\",
+     "https:\\/\\/rtvcplay-v2.s3-accelerate.amazonaws.com\\/s3fs-public\\/field\\/logo\\/streaming\\/logo-canal-institucional_0.png\\",
+     "https:\\/\\/rtvcplay-v2.s3-accelerate.amazonaws.com\\/s3fs-public\\/field\\/logo\\/streaming\\/logo-radio-nacional.png\\",
+     "https:\\/\\/rtvcplay-v2.s3-accelerate.amazonaws.com\\/s3fs-public\\/field\\/logo\\/streaming\\/logo-senal-colombia.png\\",
+     "https:\\/\\/rtvcplay-v2.s3-accelerate.amazonaws.com\\/s3fs-public\\/field\\/logo\\/streaming\\/radionica-low.png\\",
+     "https:\\/\\/rtvcplay-v2.s3.amazonaws.com\\/s3fs-public\\/styles\\/cover_chapter\\/public\\/field\\/cover_bg\\/streaming\\/RTVC-Ahora-cover-1920X823.jpg?itok=E1vbQLsi\\",
+     "https:\\/\\/streaming.rtvc.gov.co\\/RTVCPlay-vod\\/smil:[node:field_asset_id].smil\\/playlist.m3u8\\"
+    ],
+    "iframe": [
+     "https://www.googletagmanager.com/ns.html?id=GTM-TRTKFGG"
+    ]
+   }
+  },
+  "Pakapaka": {
+   "https://www.argentina.gob.ar/pakapaka": {
+    "errore": "HTTP Error 404: Not Found"
+   },
+   "https://pakapaka.gob.ar/": {
+    "errore": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+   },
+   "https://www.cont.ar/channel/pakapaka": {
+    "errore": "HTTP Error 403: Forbidden"
+   },
+   "https://www.youtube.com/@pakapakatv/live": {
+    "finale": "https://www.youtube.com/@pakapakatv/live",
+    "n": 599989,
+    "link": [],
+    "iframe": []
+   },
+   "https://www.youtube.com/@CanalPakapaka/live": {
+    "finale": "https://www.youtube.com/@CanalPakapaka/live",
+    "n": 599989,
+    "link": [],
+    "iframe": []
+   }
+  },
+  "TVPeru": {
+   "https://www.tvperu.gob.pe/envivo": {
+    "errore": "HTTP Error 403: Forbidden"
+   },
+   "https://www.tvperu.gob.pe/": {
+    "errore": "HTTP Error 403: Forbidden"
+   }
+  },
+  "EducaEC": {
+   "https://educa.ec/": {
+    "errore": "<urlopen error timed out>"
+   },
+   "https://www.educa.ec/en-vivo": {
+    "errore": "<urlopen error timed out>"
+   }
+  },
+  "Encuentro": {
+   "https://www.encuentro.gob.ar/": {
+    "errore": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+   },
+   "https://www.youtube.com/@encuentro/live": {
+    "finale": "https://www.youtube.com/@encuentro/live",
+    "n": 599989,
+    "link": [],
+    "iframe": []
+   }
   }
- }
+ },
+ "yt": {}
 }
