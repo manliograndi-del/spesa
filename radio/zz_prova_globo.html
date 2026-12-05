@@ -611,7 +611,7 @@ function disegnaElenco(){
     var pov = globo.pointOfView(), raggioTV = Math.max(0.6, pov.altitude * 3);
     var tvLoc = tvTutte.filter(function(p){ return p.tv.p === -1 && distanza(pov.lat, pov.lng, p.lat, p.lng) <= raggioTV; })
       .map(function(p){ return p.tv; });
-    var radioNaz = (paesiTop[paeseQui] || []).map(function(u){ return perUuid[u]; }).filter(Boolean);
+    var radioNaz = radioNazionali(paeseQui);
     lista = lista.filter(function(s){ return radioNaz.indexOf(s) < 0; });
     var sez = function(testo){ var h = document.createElement('div'); h.className = 'sezione'; h.textContent = testo; frag.appendChild(h); };
     sez('Nazionali · ' + nomePaese(paeseQui));
@@ -1272,6 +1272,36 @@ document.addEventListener('keydown', function(e){
   if (e.key === ' ' && e.target === document.body && attuale) { e.preventDefault(); $('gioca').click(); }
 });
 
+var RADIO_NAZ = {
+  IT: 'Rai Radio 1|Rai Radio 2|Rai Radio 3|RTL 102.5|Radio Deejay|RDS|Radio 105|Radio Italia|Virgin Radio|Radio Kiss Kiss|Radio Capital|m2o|R101|Radio Monte Carlo|Radio 24|Radio Radicale|Radio Freccia|Radio Maria|Radio Zeta|Isoradio|Radio Subasio|Radio Bruno',
+  FR: 'France Inter|franceinfo|France Culture|France Musique|FIP|Mouv|RTL|Europe 1|RMC|NRJ|Skyrock|Fun Radio|Nostalgie|Chérie FM|RFM|Virgin Radio|Rire et Chansons|Radio Classique|RFI|Sud Radio',
+  DE: 'Deutschlandfunk|Deutschlandfunk Kultur|Deutschlandfunk Nova|1LIVE|WDR 2|SWR3|Bayern 3|NDR 2|hr3|Antenne Bayern|Radio Bob|bigFM|Klassik Radio|Radio Energy|Sunshine Live|MDR Jump|radioeins|Fritz|Bayern 1|N-Joy',
+  AT: 'Ö1|Ö3|FM4|Radio Wien|Kronehit|Antenne Österreich|Radio Arabella|Life Radio|88.6',
+  CH: 'SRF 1|SRF 3|SRF 2 Kultur|Radio Swiss Pop|Radio Swiss Jazz|Radio Swiss Classic|Couleur 3|La Première|Espace 2|Rete Uno|Rete Tre|Radio Energy Zürich|Radio 24',
+  ES: 'Cadena SER|COPE|Onda Cero|RNE Radio Nacional|Radio Nacional|Radio 3|Radio Clásica|Los40|Cadena 100|Cadena Dial|Rock FM|Europa FM|Kiss FM|esRadio|Radio Marca|Catalunya Ràdio|RAC1|Flaix FM|Radio 5',
+  PT: 'Antena 1|Antena 2|Antena 3|TSF|Rádio Renascença|RFM|Rádio Comercial|M80|Cidade FM|Smooth FM|Observador',
+  GB: 'BBC Radio 1|BBC Radio 2|BBC Radio 3|BBC Radio 4|BBC Radio 5 Live|BBC Radio 6 Music|BBC World Service|Capital|Heart|Classic FM|Smooth|Kiss|Absolute Radio|LBC|Magic|Radio X|Times Radio|talkSPORT|Greatest Hits Radio|Virgin Radio UK',
+  US: 'NPR|WNYC|KEXP|WFMU|KCRW|Classical KUSC|WQXR|Z100|KIIS FM|Hot 97|Power 106|WBGO|SomaFM|Radio Paradise|WBUR|KQED|WAMU|Bloomberg Radio|ESPN Radio|iHeart',
+  NL: 'NPO Radio 1|NPO Radio 2|NPO 3FM|NPO Klassiek|Radio 538|Qmusic|Sky Radio|Radio 10|100% NL|Radio Veronica|SLAM!|BNR',
+  BE: 'Radio 1|Studio Brussel|MNM|Radio 2|Klara|Qmusic|Joe|La Première|VivaCité|Classic 21|Tipik|Musiq3|Bel RTL|Radio Contact|NRJ Belgique|Nostalgie',
+  BR: 'Jovem Pan|Rádio Globo|CBN|BandNews FM|Band FM|Antena 1|Mix FM|Transamérica|Rádio Nacional|Rádio Bandeirantes|Alpha FM|Nova Brasil FM|89 FM|Kiss FM|Rádio Gaúcha|Itatiaia',
+  AR: 'Radio Mitre|La 100|Radio Nacional|Aspen|Radio 10|Metro|Rock & Pop|Vorterix|Continental|Cadena 3|Radio con Vos|Urbana Play|Los 40|La Red|Pop Radio|Radio Disney',
+  MX: 'W Radio|Radio Fórmula|Los 40|Exa FM|Ke Buena|La Mejor|Imagen Radio|Reactor|Radio UNAM|Universal|Alfa|Mix|Beat|La Z|Radio Centro|Joya',
+  GR: 'ERA 1|Second Programme|Third Programme|Kosmos|Skai|Real FM|Athens 9.84|Sfera|Mellodia|Dromos|Rythmos|Love Radio|Pepper',
+};
+function normaR(x){ return x.toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]/gu, ''); }
+function radioNazionali(cc){
+  var voci = RADIO_NAZ[cc], tutte = perPaese[cc] || [];
+  if (!voci) return (paesiTop[cc] || []).map(function(u){ return perUuid[u]; }).filter(Boolean);
+  var out = [];
+  voci.split('|').forEach(function(v){
+    var n = normaR(v);
+    var c = tutte.filter(function(s){ return out.indexOf(s) < 0 && (normaR(s.nome) === n || normaR(s.nome).indexOf(n) === 0 && normaR(s.nome).length <= n.length + 6); })
+                 .sort(function(a,b){ return (normaR(a.nome) === n ? 0 : 1) - (normaR(b.nome) === n ? 0 : 1) || b.k - a.k; })[0];
+    if (c) out.push(c);
+  });
+  return out;
+}
 /* ---------- televisioni sul globo ---------- */
 var modo = 'radio', tvTutte = null, tvPerId = {}, tvQui = null, tvAttuale = null, tvHls = null, tvPaesi = null;
 var CASI_TV = {diretta: {nome: 'In diretta', c: '#8ff0a4'}, youtube: {nome: 'Su YouTube', c: '#ff7b7b'}, sito: {nome: 'Sul sito ufficiale', c: '#9cc3ff'}};
