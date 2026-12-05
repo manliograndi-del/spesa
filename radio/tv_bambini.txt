@@ -1,0 +1,114 @@
+# I canali per bambini più importanti di ogni paese (prima quelli pubblici o gratuiti, poi i grandi canali a pagamento).
+# Una riga per paese: codice: canale; canale; ...  (in ordine di importanza; "a|b" = nomi alternativi)
+# Vanno tutti nella voce "Canali per bambini" in cima all'elenco: prima quelli che si guardano in Etere,
+# in fondo quelli che si guardano solo sul loro sito o solo nel loro paese.
+# Scritto a mano da Claude per Etere (2026-12-05).
+IT: Rai Yoyo; Rai Gulp; Boing; Cartoonito; K2; Frisbee; Super!; DeA Kids; DeA Junior; Boomerang; Cartoon Network; Nickelodeon; Nick Jr.
+SM:
+FR: France 4|Okoo; Gulli; Canal J; TiJi; Piwi+; Boomerang; Cartoon Network; Disney Channel; Nickelodeon; Nickelodeon Junior; Canal+ Kids; Mangas
+DE: KiKA; Toggo Plus; RiC; Nickelodeon; Disney Channel; Nick Jr.; Cartoonito; Boomerang
+AT: ORF Kids; Nickelodeon Austria; Disney Channel
+CH: Nick Schweiz
+ES: Clan|Clan TVE; SX3|Super3; TVG Infantil; Boing; Disney Junior; Nickelodeon; Nick Jr.; DreamWorks Channel; Clan Internacional
+PT: Panda Kids|Canal Panda; Disney Channel; Disney Junior; Nickelodeon; Nick Jr.; Cartoon Network; Biggs
+UK: CBeebies; CBBC; Pop; Tiny Pop; Pop Up; Cartoon Network; Cartoonito; Nickelodeon; Nick Jr.; Sky Kids
+IE: Cula4; RTÉjr|RTE Jr
+BE: Ketnet; Ketnet Junior; OUFtivi; Nickelodeon Flanders; Nickelodeon Wallonia; Disney Channel
+NL: NPO Zapp|Zapp; NPO Zappelin|Zappelin; RTL Telekids; Nickelodeon; Nick Jr.; Disney Channel; Pebble TV
+LU:
+DK: DR Ramasjang; DR Ultra; Disney Channel; Nickelodeon; Cartoonito
+NO: NRK Super; Disney Channel; Nickelodeon
+SE: SVT Barn|SVTB; Disney Channel; Nickelodeon; Cartoon Network
+FI: MTV Juniori; Disney Junior
+IS:
+PL: TVP ABC; TVP ABC 2; MiniMini+; teleTOON+; Polsat JimJam; Disney Channel; Disney Junior; Nickelodeon; Nick Jr.; Cartoon Network; CBeebies
+CZ: CT Decko|ČT :D|CT :D|ČT Déčko; Disney Channel; Nickelodeon; Minimax CEE|Minimax
+SK: Lala TV; Tuki TV; TV RiK; Minimax; Disney Channel
+HU: M2|M2 Petőfi; Minimax; TV2 Kids; Disney Channel; Nickelodeon; Nick Jr.; JimJam
+SI: OTO; Minimax; Nickelodeon
+HR: Nickelodeon; Nick Jr.
+RS: Pink Kids; Pink Super Kids; Kazbuka; IDJKids; Dexy TV
+BA: TNT Kids TV
+ME:
+MK: M-Net Kids
+AL: RTSH Femije|RTSH Fëmijë; Bang Bang; Cufo; Junior TV; Bubble TV; Tring Kids
+XK: 21 Junior; TV Arberia 3 Femije
+BG: EKids; RING; Disney Channel; Nickelodeon; Nick Jr.
+RO: Minimax; Disney Channel; Disney Junior; Nickelodeon; Nick Jr.; Cartoon Network; JimJam; DeParinti.ro
+MD: Surprize TV
+GR: Keedoo; Smile TV; Disney Junior; Nickelodeon Plus
+CY: Smile TV Cyprus
+TR: TRT Çocuk|TRT Cocuk; Minika Çocuk|Minika Cocuk; Minika Go; Cartoon Network; Disney Channel; Nickelodeon; Nick Jr.; Spacetoon Turkey; TRT Diyanet Çocuk|TRT Diyanet Cocuk
+UA: PLUSPLUS|ПлюсПлюс; Niki Kids; Niki Junior; Pixel TV
+BY: 
+RU: Carousel|Karusel|Karusel'; Mult; O!|O; Multilandia; Smotrim 100% Detskoe; Ani; Detskiy Mir|Detski mir; Tlum HD; Gulli Girl; Nickelodeon; Disney Channel
+EE: ETV 2; Pingviin; KidZone Max; KidZone Mini
+LV: TV3 Mini; Pingviins; Multimania
+LT: Pingvinukas
+GE: Basti Bubu
+AM: ATV Khaghaliq TV
+AZ: ARB Gunes|ARB Günəş|ARB Gunesh
+KZ: Balapan; Balapan International
+KG: Balastan
+UZ: Bolajon; Aqlvoy; MiMi TV
+TJ: TV Bahoriston|Bahoriston
+MN: 902 Kids
+IL: Hop!; Arutz HaYeladim; Kan Educational|Kan Hinuchit; Zoom; Nickelodeon; Disney Channel
+EG: Koogi TV
+SA: Atfal & Mawaheb TV; Al-Majd Kids; Rotana Kids
+AE: Majid|Majid Kids TV; Spacetoon Arabic|Spacetoon; MBC 3; Cartoon Network Arabic; Nickelodeon Arabia; OSN Kids
+QA: Baraem; JeemTV|Jeem TV
+JO: Roya Kids; Tala Kids Club
+LB: Nour Kids
+IQ: Afarin TV; NRT 3 Kids; Afarin Baxcha
+IR: Pooya TV|IRIB Pooya|Pouya; Nahal TV|IRIB Nahal; IRIB Omid|Omid; HodHod Farsi TV
+DZ: 4Kids TV; Amou Yazid TV
+AF: Afghanistan Youth TV
+PK: Cartoon Network; Nickelodeon; Pogo
+IN: Pogo|Pogo TV; Hungama TV|Hungama; Sony Yay!|Sony Yay; Nickelodeon; Nick Jr.; Sonic|Nick Sonic; Chutti TV; Kochu TV; Discovery Kids; Cartoon Network; Disney Channel; Disney Junior; Kushi TV|Kids Kushi; ETV Bal Bharat; Green Gold TV
+BD: Duronto TV
+NP: DishHome Junior
+CN: CCTV-14|CCTV 14; BRTV Kaku Childrens Channel|Kaku; Golden Eagle Cartoon|Jinying Cartoon; Toonmax TV|Toonmax; JiaJia Cartoon|Jiajia Katon; Guangdong Children's Channel; Nanjing Children's Channel
+HK: Miao Mi; Hands Up Channel; Ani-One
+TW: EBC YOYO|YOYO TV; PTS 3|PTS Kids; MOMO Kids|momo親子台; Cartoon Network
+JP: NHK Educational TV|NHK E|NHK ETV; Kids Station; Animax; AT-X; Cartoon Network; Disney Channel; Disney Junior
+KR: EBS Kids; EBS 2TV|EBS 2|EBS2; KBS Kids; Tooniverse; Champ TV|Champ; Anibox; Carrie TV; Pinkfong; Nickelodeon; Cartoon Network
+VN: VTV7; ON Kids; ON BiBi; Happy Kids
+TH: ALTV|ALTV 4; Thai PBS Kids; Toonee; Boom
+KH: One TV Kids 5
+MY: TV Okey; Astro Ceria; Nickelodeon
+SG: ZooMoo; Nickelodeon Asia; Cartoon Network Asia
+ID: TVRI World|TVRI Kids; Biznet Kids; Horee!; My Kidz; Spacetoon Indonesia; Nick Jr. Indonesia
+PH: Knowledge Channel; HUB Junior; Cartoon Network; Nickelodeon
+AU: ABC Kids|ABC Kids/ABC TV Plus; 9Go!; 10 Shake|Nickelodeon (10 Shake); Nickelodeon; Nick Jr.; Cartoon Network; CBeebies
+NZ: HeiHei
+CA: TVOKids|TVO Kids; Knowledge Network|Knowledge Kids; CBC Kids; Télé-Québec|Tele-Quebec; Treehouse TV|Treehouse; YTV; Teletoon|Cartoon Network; Télétoon|Teletoon French; Family Channel
+US: PBS Kids; Nickelodeon; Cartoon Network; Disney Channel; Disney Junior; Nick Jr.; Universal Kids; Boomerang; Kartoon Channel!; Ryan and Friends; Super Simple Songs; Lego Channel; Smurf TV
+MX: Once Niñas y Niños|Once Ninas y Ninos; El Chavo TV; Discovery Kids; Cartoon Network; Nickelodeon
+GT:
+CR:
+PA: Recreo TV
+CU: 
+DO:
+PR: WIPM-TV 3.3
+CO: Mi Senal Colombia|Mi Señal Colombia; Tevekids; Discovery Kids; Cartoon Network
+VE:
+EC:
+PE: Chikitoonz
+BO: SEO TV 2 Kids
+CL: NTV; CNTV Infantil; Discovery Kids; Cartoon Network
+AR: Pakapaka; Plim Plim; Disney Junior Latin America|Disney Jr. Latin America; Disney Channel Latin America; Cartoon Network
+UY: Latino Kids TV
+PY:
+BR: TV Rá Tim Bum|TV Ra Tim Bum; Gloob; Gloobinho; SBT Kids; Cartoonito Live; Cartoon Network Live; Discovery Kids; Disney Channel; NickToons Brasil
+ZA: eToonz; Kiddiwinks; Nickelodeon Africa; Nick Jr. Africa; Disney Junior South Africa
+NG: Our Kiddies; Lovetoons TV; Branama TV
+KE: Akili Kids!|Akili Kids
+GH: Kids Arena
+ET: ETV Yelijochalem; OBN Gaammee
+AO: Kanuca TV; Cartoon TV
+MZ:
+ZM: Muvi Bakadoli
+BJ: Benin TV Junior
+TG: Ados TV
+GQ: Sol Junior

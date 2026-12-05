@@ -222,7 +222,7 @@ def main():
         yt = youtube.get(cid)
         if yt and yt.get("sito"):
             c["website"] = yt["sito"]
-        sito = c["website"] if c["website"].startswith("http") else ""
+        sito = c["website"] if c["website"].startswith("http") else SITI_MANCANTI.get(cid, "")
         if buoni and not (buoni[0][1] and yt and yt.get("embed", True)):  # YouTube vale più di una diretta bloccata fuori dal paese
             caso, dove = "diretta", buoni[0][0]
         elif yt and yt.get("embed", True):
@@ -247,6 +247,7 @@ def main():
             "gruppo": gruppo, "nazionale": paese == "IT" and bool(NAZIONALI_IT.search(gruppo + " " + c["owners"])),
         })
     segna_principali(per_paese, principali)
+    segna_bambini(per_paese)
 
     os.makedirs(USCITA, exist_ok=True)
     for vecchio in os.listdir(USCITA):
@@ -304,6 +305,50 @@ def segna_principali(per_paese, principali):
         json.dump(mancano, f, ensure_ascii=False, indent=0)
     print("canali principali trovati:", sum(1 for tv in per_paese.values() for t in tv if t.get("p")),
           "- non trovati:", sum(map(len, mancano.values())))
+
+
+# canali importanti che nell'archivio non hanno il sito
+SITI_MANCANTI = {"Pogo.in": "https://www.pogo.tv/", "ChuttiTV.in": "https://www.sunnxt.com/", "KochuTV.in": "https://www.sunnxt.com/",
+                 "KushiTV.in": "https://www.sunnxt.com/", "ETVBalBharat.in": "https://www.etvbalbharat.com/",
+                 "TVRaTimBum.br": "https://tvratimbum.com.br/", "Hop.il": "https://www.hop.co.il/"}
+
+
+def segna_bambini(per_paese):
+    """tv_bambini.txt: i canali per bambini più importanti di ogni paese -> kb = 1, 2, 3... (anche quelli solo sul loro sito).
+    Le copie di canali a pagamento che girano in rete (BAMBINI_NO) non valgono: si prende la versione sul loro sito."""
+    ordine = {"diretta": 0, "youtube": 1, "sito": 2}
+    trovati, mancano = 0, {}
+    for riga in open(os.path.join(QUI, "tv_bambini.txt"), encoding="utf-8"):
+        if ":" not in riga or riga.startswith("#"):
+            continue
+        paese, resto = riga.split(":", 1)
+        paese = "UK" if paese.strip() == "GB" else paese.strip()
+        tv = sorted(per_paese.get(paese, []), key=lambda t: ordine[t["caso"]])
+        nomi = {}
+        for t in tv:
+            if t["caso"] != "sito" and BAMBINI_NO.search(t["nome"]):
+                continue
+            for n in {norma(t["nome"]), norma(t["id"].split(".")[0])}:
+                nomi.setdefault(n, t)
+        presi = set()
+        voci = [[norma(a) for a in v.split("|") if a.strip()] for v in resto.split(";") if v.strip()]
+        for i, alias in enumerate(voci, 1):
+            t = next((nomi[a] for a in alias if a in nomi and nomi[a]["id"] not in presi), None)
+            if t:
+                t["kb"] = i
+                if "Bambini" not in t["cat"]:
+                    t["cat"].append("Bambini")
+                presi.add(t["id"])
+                trovati += 1
+            else:
+                mancano.setdefault(paese, []).append(alias[0])
+    with open(os.path.join(CACHE, "bambini_mancanti.json"), "w", encoding="utf-8") as f:
+        json.dump(mancano, f, ensure_ascii=False, indent=0)
+    print("canali per bambini principali trovati:", trovati, "- non trovati:", sum(map(len, mancano.values())))
+
+
+def cat_globo(t):
+    return ", ".join(c for c in t["cat"] if c != "Bambini" or t.get("kb") or not BAMBINI_NO.search(t["nome"]))
 
 
 REGIONI_IT = {"lombardia": "Milano", "piemonte": "Torino", "liguria": "Genova", "veneto": "Venezia", "friuli": "Udine",
@@ -389,21 +434,23 @@ def scrivi_globo(per_paese):
     for paese, tv in per_paese.items():
         # le TV locali stanno sulla loro città, quando il nome la dice
         for i, t in enumerate(tv):
-            if t.get("p") or t["caso"] == "sito" or NON_LOCALI.search(t["nome"]):
+            if t.get("p") or t.get("kb") or t["caso"] == "sito" or NON_LOCALI.search(t["nome"]):
                 continue
             c = (CITTA_FISSE.get(paese, {}).get(norma(t["nome"]).replace("tv", "")) or trova_citta(t, paese, citta))
             if c:
                 a = i * 2.399963
-                out.append([t["id"], t["nome"], paese, t["caso"], t["dove"], t["logo"], t["sito"], ", ".join(c for c in t["cat"] if c != "Bambini" or not BAMBINI_NO.search(t["nome"])),
+                out.append([t["id"], t["nome"], paese, t["caso"], t["dove"], t["logo"], t["sito"], cat_globo(t),
                             int(t["geo"]), int(t["a_tratti"]), t["variante"], round(c[0] + 0.05 * math.sin(a), 3),
-                            round(c[1] + 0.05 * math.cos(a), 3), -1])
+                            round(c[1] + 0.05 * math.cos(a), 3), -1, 0])
                 t["locale"] = True
                 locali += 1
         # dove c'è l'elenco dei canali principali, sul globo vanno solo quelli (anche se si guardano solo sul sito)
         qui = [t for t in tv if t.get("p")] or [t for t in tv if t["caso"] != "sito" and not t.get("locale")]
         # i canali per bambini che si guardano in Etere ci vanno sempre (in cima all'elenco c'è la voce "Bambini")
+        # prima i principali di tv_bambini.txt (anche quelli solo sul loro sito: vanno in fondo alla lista), poi altri che si guardano qui
+        qui += [t for t in tv if t.get("kb") and t not in qui]
         qui += [t for t in tv if "Bambini" in t["cat"] and t["caso"] != "sito" and not t.get("locale") and t not in qui
-                and not BAMBINI_NO.search(t["nome"])][:12]
+                and not BAMBINI_NO.search(t["nome"])][:10]
         if not qui:
             continue
         p = pos.get("GB" if paese == "UK" else paese)
@@ -420,10 +467,10 @@ def scrivi_globo(per_paese):
             r, a = R * math.sqrt((i + 0.5) / len(qui)), i * 2.399963
             lat = lat0 + r * math.sin(a)
             lng = lng0 + r * math.cos(a) / max(0.25, math.cos(math.radians(lat0)))
-            out.append([t["id"], t["nome"], paese, t["caso"], t["dove"], t["logo"], t["sito"], ", ".join(c for c in t["cat"] if c != "Bambini" or not BAMBINI_NO.search(t["nome"])),
-                        int(t["geo"]), int(t["a_tratti"]), t["variante"], round(lat, 3), round(lng, 3), t.get("p", 0)])
+            out.append([t["id"], t["nome"], paese, t["caso"], t["dove"], t["logo"], t["sito"], cat_globo(t),
+                        int(t["geo"]), int(t["a_tratti"]), t["variante"], round(lat, 3), round(lng, 3), t.get("p", 0), t.get("kb", 0)])
     with open(os.path.join(USCITA, "globo.json"), "w", encoding="utf-8") as f:
-        json.dump({"campi": ["id", "nome", "paese", "caso", "dove", "logo", "sito", "cat", "geo", "a_tratti", "variante", "lat", "lng", "p"],
+        json.dump({"campi": ["id", "nome", "paese", "caso", "dove", "logo", "sito", "cat", "geo", "a_tratti", "variante", "lat", "lng", "p", "kb"],
                    "tv": out}, f, ensure_ascii=False, separators=(",", ":"))
     print(len(out), "TV sul globo,", locali, "locali sulla loro città,", senza, "senza un paese sul globo")
 

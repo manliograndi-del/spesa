@@ -757,15 +757,22 @@ function disegnaElenco(){
     salto.onclick = function(e){ var b = e.target.closest('.salto'); if (!b) return; var t = document.getElementById(b.dataset.a); if (t) { var el = $('elenco'); el.scrollTop += t.getBoundingClientRect().top - el.getBoundingClientRect().top - 4; } };
     frag.appendChild(salto);
     // in cima a tutto: i canali per bambini di tutto il mondo che si guardano dentro Etere (Manlio, 5/12)
-    var bimbi = tvTutte.map(function(p){ return p.tv; }).filter(function(t){ return /Bambini/.test(t.cat || '') && t.caso !== 'sito' && !t.geo && t.p >= 0; })
-      .sort(function(a, b){ var mio = paeseSpettatore(); return (b.paese === mio) - (a.paese === mio) || nomePaese(a.paese).localeCompare(nomePaese(b.paese), 'it') || (a.p || 999) - (b.p || 999); });
+    // prima quelli che si guardano dentro Etere, in fondo quelli solo sul loro sito o solo nel loro paese; il paese di chi guarda per primo
+    var mio = paeseSpettatore(), siVede = function(t){ return t.caso !== 'sito' && !t.geo; };
+    var bimbi = tvTutte.map(function(p){ return p.tv; }).filter(function(t){ return t.kb > 0 || (/Bambini/.test(t.cat || '') && siVede(t) && t.p >= 0); })
+      .sort(function(a, b){ return siVede(b) - siVede(a) || (b.paese === mio) - (a.paese === mio) || nomePaese(a.paese).localeCompare(nomePaese(b.paese), 'it') || (a.kb || 999) - (b.kb || 999) || (a.p || 999) - (b.p || 999); });
+    var bimbiQui = bimbi.filter(siVede).length;
     if (bimbi.length) {
       var bb = document.createElement('button'); bb.type = 'button'; bb.className = 'riga tutte gruppo-tv bimbi-tv';
       bb.innerHTML = '<div class="ico">🧸</div><div class="testi"><div class="nome"></div><div class="sotto">da tutto il mondo, con il programma in onda</div></div><span class="freccia"></span>';
-      bb.querySelector('.nome').textContent = bimbi.length + ' canali per bambini';
+      bb.querySelector('.nome').textContent = bimbiQui + ' canali per bambini';
+      if (bimbi.length > bimbiQui) bb.querySelector('.sotto').textContent = 'da tutto il mondo, e altri ' + (bimbi.length - bimbiQui) + ' sul loro sito';
       bb.querySelector('.freccia').textContent = gruppiAperti.bimbi ? '▴' : '▾';
       var bx = document.createElement('div'); bx.className = 'gruppo-dentro'; bx.hidden = !gruppiAperti.bimbi;
-      bimbi.forEach(function(t){ bx.appendChild(rigaTV(t, true)); });
+      bimbi.forEach(function(t, i){
+        if (i === bimbiQui) { var hs = document.createElement('div'); hs.className = 'sezione'; hs.textContent = 'Si guardano sul loro sito o solo nel loro paese'; bx.appendChild(hs); }
+        bx.appendChild(rigaTV(t, true));
+      });
       bb.onclick = function(){ gruppiAperti.bimbi = bx.hidden; bx.hidden = !bx.hidden; bb.querySelector('.freccia').textContent = bx.hidden ? '▾' : '▴'; };
       frag.appendChild(bb); frag.appendChild(bx);
     }
