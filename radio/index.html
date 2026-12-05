@@ -530,7 +530,12 @@ fetch('stazioni.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).
   var h = location.hash.match(/r=([\w-]+)/);
   var s = h && perUuid[h[1]];
   if (s) { selezionaLuogo(s.luogo); vola(s.lat, s.lng, 1.2); preparaRadio(s); }
-  else { globo.pointOfView({lat: 43.5, lng: 11.5, altitude: 1.9}, 1600); }
+  else {
+    // ogni volta un paese a caso (tra quelli con almeno 5 radio sul globo)
+    var paesi = Object.keys(perPaese).filter(function(cc){ return perPaese[cc].filter(function(s){ return s.lat != null; }).length >= 5; });
+    var c = paesi.length && centroPaese(paesi[Math.floor(Math.random() * paesi.length)]);
+    globo.pointOfView(c ? {lat: c.lat, lng: c.lng, altitude: 1.9} : {lat: 43.5, lng: 11.5, altitude: 1.9}, 1600);
+  }
 
   // poi, con calma, le radio senza posizione esatta
   // altre.json dall'archivio; aggiunte.json: radio aggiunte a mano per l'enciclopedia
@@ -558,6 +563,39 @@ function distanza(a1, o1, a2, o2){
   var x = Math.sin(dA/2)*Math.sin(dA/2) + Math.cos(a1*r)*Math.cos(a2*r)*Math.sin(dO/2)*Math.sin(dO/2);
   return 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1-x)) / r;
 }
+// il paese sotto il mirino si capisce dai confini veri (Natural Earth), non dalle radio vicine,
+// che a volte hanno la posizione sbagliata (radio turche in mezzo al Sahara...)
+var confini = null;
+fetch('https://cdn.jsdelivr.net/npm/globe.gl@2.46.1/example/datasets/ne_110m_admin_0_countries.geojson').then(function(r){ return r.json(); }).then(function(d){
+  confini = d.features.map(function(f){
+    var p = f.properties, cc = p.ISO_A2 !== '-99' ? p.ISO_A2 : p.WB_A2 !== '-99' ? p.WB_A2 : ({France: 'FR', Norway: 'NO'})[p.NAME];
+    var poli = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+    var b = [180, 90, -180, -90];
+    poli.forEach(function(pl){ pl[0].forEach(function(c){ b[0] = Math.min(b[0], c[0]); b[1] = Math.min(b[1], c[1]); b[2] = Math.max(b[2], c[0]); b[3] = Math.max(b[3], c[1]); }); });
+    return {cc: cc, b: b, poli: poli};
+  }).filter(function(c){ return c.cc; });
+  if (luoghi.length) scegliAlCentro();
+}).catch(function(){});
+function dentroAnello(x, y, an){
+  var su = false;
+  for (var i = 0, j = an.length - 1; i < an.length; j = i++) {
+    var xi = an[i][0], yi = an[i][1], xj = an[j][0], yj = an[j][1];
+    if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) su = !su;
+  }
+  return su;
+}
+function paeseSotto(lat, lng){
+  if (!confini) return null;
+  for (var k = 0; k < confini.length; k++) {
+    var c = confini[k];
+    if (lng < c.b[0] || lng > c.b[2] || lat < c.b[1] || lat > c.b[3]) continue;
+    for (var m = 0; m < c.poli.length; m++) {
+      var pl = c.poli[m];
+      if (dentroAnello(lng, lat, pl[0]) && !pl.slice(1).some(function(h){ return dentroAnello(lng, lat, h); })) return c.cc;
+    }
+  }
+  return null;
+}
 function scegliAlCentro(){
   $('mirino').classList.remove('cerca');
   if (modo === 'tv') { scegliTV(); return; }
@@ -566,14 +604,15 @@ function scegliAlCentro(){
   var raggio = Math.max(0.35, pov.altitude * 2.4), soglia = Math.max(0.6, pov.altitude * 4.5);
   luoghi.forEach(function(l){ var d = distanza(pov.lat, pov.lng, l.lat, l.lng); if (d <= soglia) vicini.push({l:l, d:d}); });
   vicini.sort(function(a,b){ return a.d - b.d; });
-  if (!vicini.length) { selezionaLuogo(null); return; }
+  var ccSotto = paeseSotto(pov.lat, pov.lng);
+  if (!vicini.length) { selezionaLuogo(ccSotto ? {chiave: 'p:' + ccSotto, paese: ccSotto, radio: [], totale: 0} : null); return; }
   var dentro = vicini.filter(function(v){ return v.d <= raggio; });
   if (!dentro.length) dentro = [vicini[0]];
   var lista = [];
   dentro.forEach(function(v){ lista = lista.concat(v.l.radio); });
   lista.sort(function(a,b){ return b.k - a.k; });
-  selezionaLuogo({chiave: dentro.map(function(v){ return v.l.lat + ':' + v.l.lng; }).join('|'),
-                  paese: dentro[0].l.paese, radio: lista.slice(0, 250), totale: lista.length});
+  selezionaLuogo({chiave: (ccSotto || '') + '|' + dentro.map(function(v){ return v.l.lat + ':' + v.l.lng; }).join('|'),
+                  paese: ccSotto || dentro[0].l.paese, radio: lista.slice(0, 250), totale: lista.length});
 }
 function selezionaLuogo(l){
   if (l && luogoAttuale && l.chiave && l.chiave === luogoAttuale.chiave) return;
@@ -1506,6 +1545,20 @@ function guardaTV(t){
   var p = v.play(); if (p && p.catch) p.catch(function(){});
 }
 $('tvf-globo').onclick = function(){ $('tvf-chiudi').click(); };
+// un clic fuori dalla finestra della TV la chiude (non se tocchi un'altra TV, i pulsanti dell'elenco o se stai trascinando il globo)
+(function(){
+  var x0 = 0, y0 = 0;
+  document.addEventListener('pointerdown', function(e){ x0 = e.clientX; y0 = e.clientY; }, true);
+  document.addEventListener('click', function(e){
+    if ($('tvf').hidden || !tvAttuale) return;
+    if (Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0) > 8) return;
+    var t = e.target;
+    if (t.closest('#tvf') || t.closest('.salti') || t.closest('.cerca-box')) return;
+    var r = t.closest('.riga'); if (r && r._t) return;
+    if (matchMedia('(max-width:720px)').matches && t.closest('#pannello') && !(r && r._s)) return;
+    $('tvf-chiudi').click();
+  });
+})();
 $('tvf-chiudi').onclick = function(){ document.body.classList.remove('guardando'); spegniTV(); tvAttuale = null; $('tvf').hidden = true; globo.ringsData([]); history.replaceState(null, '', location.pathname); };
 $('tvf-misura').onclick = function(){ $('tvf').classList.toggle('piccola'); };
 audio.addEventListener('play', function(){ if (tvAttuale) $('tvf-chiudi').click(); });
