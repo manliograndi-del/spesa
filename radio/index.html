@@ -530,7 +530,12 @@ fetch('stazioni.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).
   var h = location.hash.match(/r=([\w-]+)/);
   var s = h && perUuid[h[1]];
   if (s) { selezionaLuogo(s.luogo); vola(s.lat, s.lng, 1.2); preparaRadio(s); }
-  else { globo.pointOfView({lat: 43.5, lng: 11.5, altitude: 1.9}, 1600); }
+  else {
+    // ogni volta un paese a caso (tra quelli con almeno 5 radio sul globo)
+    var paesi = Object.keys(perPaese).filter(function(cc){ return perPaese[cc].filter(function(s){ return s.lat != null; }).length >= 5; });
+    var c = paesi.length && centroPaese(paesi[Math.floor(Math.random() * paesi.length)]);
+    globo.pointOfView(c ? {lat: c.lat, lng: c.lng, altitude: 1.9} : {lat: 43.5, lng: 11.5, altitude: 1.9}, 1600);
+  }
 
   // poi, con calma, le radio senza posizione esatta
   // altre.json dall'archivio; aggiunte.json: radio aggiunte a mano per l'enciclopedia
