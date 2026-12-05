@@ -547,11 +547,15 @@ fetch('stazioni.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).
   var s = h && perUuid[h[1]];
   if (s) { selezionaLuogo(s.luogo); vola(s.lat, s.lng, 1.2); preparaRadio(s); }
   else {
-    // ogni volta un paese a caso (tra quelli con almeno 5 radio sul globo)
+    // il paese di partenza (tra quelli con almeno 5 radio sul globo)
     var paesi = Object.keys(perPaese).filter(function(cc){ return perPaese[cc].filter(function(s){ return s.lat != null; }).length >= 5; });
     (function(){
       if (location.hash.match(/tv=/)) return;
-      var cc = paesi.length && paesi[Math.floor(Math.random() * paesi.length)], c = cc && centroPaese(cc);
+      // si parte dall'Italia; chi ha il browser impostato su un altro paese (e non è sul fuso di Roma) parte dal suo
+      var fuso = ''; try { fuso = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e){}
+      var suo = (navigator.languages || [navigator.language || '']).map(function(l){ return ((l || '').split('-')[1] || '').toUpperCase(); })
+        .filter(function(r){ return r && paesi.indexOf(r) >= 0; })[0];
+      var cc = (suo && fuso !== 'Europe/Rome') ? suo : (paesi.indexOf('IT') >= 0 ? 'IT' : paesi[0]), c = cc && centroPaese(cc);
       var meta = c ? {lat: c.lat, lng: c.lng, altitude: 1.9} : {lat: 43.5, lng: 11.5, altitude: 1.9};
       globo.pointOfView(meta, 1600);
       // a volte il volo iniziale viene interrotto mentre la pagina si sistema: se non siamo arrivati, ci si va
