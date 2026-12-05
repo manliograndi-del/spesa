@@ -7,70 +7,39 @@
    "nome": null,
    "live": true,
    "titolo": "276",
-   "video": "1N4nqgW80XQ",
+   "video": "5Lab41Dzxvk",
+   "embed": false,
+   "lingua": "it-IT",
    "verificato": true
-  },
-  "@PocoyoEspanol": {
-   "canale": "UCmmTidQn2bJT8n-ErYCR8fg",
-   "nome": "PocoyoEspanol",
-   "live": false,
-   "titolo": "Home",
-   "video": null,
-   "verificato": false
-  },
-  "@PocoyoenEspanol": {
-   "errore": "HTTP Error 404: Not Found"
   },
   "@PocoyoItaliano": {
    "canale": "UCwQ-5RSINDVfzfxyTtQPSww",
    "nome": null,
    "live": true,
    "titolo": "Non mi piace",
-   "video": "w634CCWjN_E",
+   "video": "rKwBTfcakT0",
+   "embed": false,
+   "lingua": "it-IT",
    "verificato": true
-  },
-  "@PocoyoItalia": {
-   "errore": "HTTP Error 404: Not Found"
   },
   "@PocoyoEnglish": {
    "canale": "UCdknlZNiH-2VWrvjXkx9dJA",
    "nome": null,
    "live": true,
    "titolo": "102",
-   "video": "-UiUqdcypLU",
+   "video": "AaR4s_72w6g",
+   "embed": false,
+   "lingua": "it-IT",
    "verificato": true
-  },
-  "@CleoyCuquin": {
-   "canale": "UChlTeveFUK6bvHrmCb8J99w",
-   "nome": "Cleo y Cuquin - Canciones infantiles",
-   "live": false,
-   "titolo": "Home",
-   "video": "dlf2C9es4jg",
-   "verificato": false
-  },
-  "@PeppaPigEspanol": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@PeppaPigenEspanolOficial": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@PeppaPigItaliano": {
-   "errore": "HTTP Error 404: Not Found"
   },
   "@PeppaPigOfficial": {
    "canale": "UCAOtE1V7Ots4DjM8JLlrYgg",
    "nome": null,
    "live": true,
    "titolo": "301",
-   "video": "h_py6S7FQvw",
-   "verificato": true
-  },
-  "@SuperSimpleEspanol": {
-   "canale": "UCyY3Wd5x85o8AKXjYSoxFAQ",
-   "nome": "Super Simple Español - Canciones Infantiles Y Más",
-   "live": false,
-   "titolo": "Home",
-   "video": "idSsZhecmDM",
+   "video": "QqdiqMqAuMQ",
+   "embed": false,
+   "lingua": "it-IT",
    "verificato": true
   },
   "@SuperSimpleSongs": {
@@ -78,161 +47,19 @@
    "nome": null,
    "live": true,
    "titolo": "462",
-   "video": "-uhOONQ3B84",
+   "video": "DbiKrRUNFuE",
+   "embed": false,
+   "lingua": "it-IT",
    "verificato": true
-  },
-  "@Cocomelon": {
-   "canale": "UCbCmjCuTUZos6Inko4u57UQ",
-   "nome": "Cocomelon - Nursery Rhymes",
-   "live": false,
-   "titolo": "Home",
-   "video": "JciwN7x6mB8",
-   "verificato": true
-  },
-  "@CocomelonEspanol": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@CoComelonItaliano": {
-   "canale": "UCx1j2WcHMRotdFvBBSr8hAg",
-   "nome": "CoComelon Italiano - Canzoni per Bambini",
-   "live": false,
-   "titolo": "Home",
-   "video": "FXr9WpD1cVk",
-   "verificato": true
-  },
-  "@LittleBabyBumEspanol": {
-   "canale": "UCHicabXz9rUMWLcdMqBtbxQ",
-   "nome": "Little Baby Bum en Español",
-   "live": false,
-   "titolo": "Home",
-   "video": "sMt8U7pVRuA",
-   "verificato": false
-  },
-  "@MashaandTheBear": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@MashayelOso": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@MashaeOrso": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@MashaEOrsoItalia": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@Blippi": {
-   "canale": "UC5PYHgAzJ1wLEidB58SK6Xw",
-   "nome": "Blippi - Educational Videos for Kids",
-   "live": false,
-   "titolo": "Home",
-   "video": "RH9qr5iXpIA",
-   "verificato": true
-  },
-  "@BlippiEspanol": {
-   "canale": "UC4YImPQT-_0kCh5joATwyhw",
-   "nome": "Blippi en Español",
-   "live": false,
-   "titolo": "Home",
-   "video": "XVtJZ0FNIs8",
-   "verificato": false
-  },
-  "@BlippiItaliano": {
-   "canale": "UCgtBbyKtmVROZcQKjZlXb9Q",
-   "nome": "Blippi in Italiano",
-   "live": false,
-   "titolo": "Home",
-   "video": "VGnDSNJzLSY",
-   "verificato": true
-  },
-  "@ElReinoInfantil": {
-   "canale": "UCK1i2UviaXLUNrZlAFpw_jA",
-   "nome": "El Reino Infantil",
-   "live": false,
-   "titolo": "Home",
-   "video": "4YEPwYbvfes",
-   "verificato": true
-  },
-  "@Pakapaka": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@pakapakaok": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@OnceNinasyNinos": {
-   "canale": "UC0zvIM2UXP8tgBzAlW2ffCQ",
-   "nome": "Once Niñas y Niños",
-   "live": false,
-   "titolo": "Home",
-   "video": "uFB59l8jIM4",
-   "verificato": false
-  },
-  "@canalonce": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@clantve": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@ClanTVE": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@TVNChile": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@ntvchile": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@senalcolombia": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@MiSenal": {
-   "canale": "UClEhSQXiqY8D1IM2VPzl_hg",
-   "nome": "MISENAL",
-   "live": false,
-   "titolo": "Home",
-   "video": "gQAGh3JViyI",
-   "verificato": false
-  },
-  "@misenaltv": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@CantaJuego": {
-   "canale": "UCH9vKhxo_9a7_koetebs39g",
-   "nome": "cantajuego",
-   "live": false,
-   "titolo": "Home",
-   "video": null,
-   "verificato": false
-  },
-  "@ToyCantando": {
-   "canale": "UC2xjgvWb9cx5F637XjsUNxw",
-   "nome": "toycantando",
-   "live": false,
-   "titolo": "Home",
-   "video": "Rgq4EqNFVvQ",
-   "verificato": true
-  },
-  "@DiscoveryKidsLA": {
-   "canale": "UC_wmlpoQX-R_nnCPYCE5B6w",
-   "nome": "discoverykidslat",
-   "live": false,
-   "titolo": "Home",
-   "video": null,
-   "verificato": false
-  },
-  "@CartoonitoLA": {
-   "canale": "UCIeYwAT_L1ky3yD2J2XuRbQ",
-   "nome": "Luis David Duron h",
-   "live": false,
-   "titolo": "Home",
-   "video": null,
-   "verificato": false
   },
   "@PBSKIDS": {
    "canale": "UCrNnk0wFBnCS1awGjq_ijGQ",
    "nome": null,
    "live": true,
    "titolo": "178",
-   "video": "ufk0_UwrkbA",
+   "video": "aIWPanpc_fU",
+   "embed": false,
+   "lingua": "it-IT",
    "verificato": true
   },
   "@CBeebies": {
@@ -241,6 +68,8 @@
    "live": true,
    "titolo": "7,1K",
    "video": "wBDD9nSzDHY",
+   "embed": false,
+   "lingua": "it-IT",
    "verificato": true
   },
   "@Teletubbies": {
@@ -248,33 +77,30 @@
    "nome": null,
    "live": true,
    "titolo": "Non mi piace",
-   "video": "lnxig6XotiI",
+   "video": "aB1jJ4LZRaY",
+   "embed": false,
+   "lingua": "it-IT",
    "verificato": true
-  },
-  "@TeletubbiesItaliano": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@TeletubbiesEspanol": {
-   "errore": "HTTP Error 404: Not Found"
   },
   "@BlueyOfficialChannel": {
    "canale": "UCVzLLZkDuFGAE2BGdBuBNBg",
    "nome": null,
    "live": true,
    "titolo": "27K",
-   "video": "McoOlV6izZ8",
+   "video": "z12vsGF2sqA",
+   "embed": false,
+   "lingua": "it-IT",
    "verificato": true
   },
   "@SesameStreet": {
    "canale": "UCoookXUzPciGrEZEXmh4Jjg",
    "nome": null,
    "live": true,
-   "titolo": "628",
-   "video": "IMk39Yw3o7U",
+   "titolo": "629",
+   "video": "_ZfN5G6DAhY",
+   "embed": false,
+   "lingua": "it-IT",
    "verificato": true
-  },
-  "@SesameStreetinSpanish": {
-   "errore": "HTTP Error 404: Not Found"
   },
   "@PlazaSesamo": {
    "canale": "UC2H_ikinZV8cHVGawVENHpg",
@@ -282,42 +108,19 @@
    "live": true,
    "titolo": "Plaza Sésamo: ¡Disfruta de tus vacaciones junto a Elmo y sus amigos! |  1 HORA DE ELMO",
    "video": "vAYStC6xc1Q",
+   "embed": true,
+   "lingua": "it-IT",
    "verificato": true
-  },
-  "@HeyDuggee": {
-   "canale": "UC574PCE8QOIoXsOGAyL3obQ",
-   "nome": "Hey Duggee",
-   "live": false,
-   "titolo": "Home",
-   "video": null,
-   "verificato": false
   },
   "@Numberblocks": {
    "canale": "UCPlwvN0w4qFSP1FllALB92w",
    "nome": null,
    "live": true,
    "titolo": "4,5K",
-   "video": "u3PSHfOWN38",
+   "video": "-dKDf6im0C4",
+   "embed": false,
+   "lingua": "it-IT",
    "verificato": true
-  },
-  "@abckids": {
-   "canale": "UCAul0b-ESub7TrUCQ01gUsQ",
-   "nome": "ABC Kids",
-   "live": false,
-   "titolo": "Home",
-   "video": "APEVYuDedeE",
-   "verificato": false
-  },
-  "@ABCKidsAU": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@TVOkids": {
-   "canale": "UCGPPdIn67ZCLhhHABoQpNUw",
-   "nome": "TVOkids",
-   "live": false,
-   "titolo": "Home",
-   "video": null,
-   "verificato": false
   },
   "@CBCKids": {
    "canale": "UCWCOoCApFUtccYENOYeL1uw",
@@ -325,93 +128,19 @@
    "live": true,
    "titolo": "🔴 Mittens \\u0026 Pants, True and the Rainbow Kingdom, and more | CBC Kids Full Episodes 24/7 Livestream",
    "video": "O5p3SJK21eI",
+   "embed": false,
+   "lingua": "it-IT",
    "verificato": true
-  },
-  "@KnowledgeKids": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@RTEjr": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@heihei": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@AkiliKids": {
-   "canale": "UCK5U3x_yCjBBtVFOaLxeT5A",
-   "nome": "Akili kids",
-   "live": false,
-   "titolo": "Home",
-   "video": null,
-   "verificato": false
-  },
-  "@CoccoleSonore": {
-   "canale": "UCfEcBFEBd8DutdOo8NXpj_w",
-   "nome": "CoccoleSonore",
-   "live": false,
-   "titolo": "Home",
-   "video": "qKPNF343WfY",
-   "verificato": false
-  },
-  "@RaiYoyo": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@raiyoyo": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@RaiGulp": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@CartoonitoItalia": {
-   "canale": "UCkqBd5jHbk3E5N5fp1Z7a2A",
-   "nome": "Cartoonito Italia",
-   "live": false,
-   "titolo": "Home",
-   "video": null,
-   "verificato": false
-  },
-  "@DeAKids": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@ZecchinoDoro": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@44Gatti": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@BingItaliano": {
-   "canale": "UC2vF6YEhaKAh1uMUc58lqdg",
-   "nome": "Bing Italiano - Canale Ufficiale",
-   "live": false,
-   "titolo": "Home",
-   "video": "dO53cg37hVs",
-   "verificato": true
-  },
-  "@BingEspanol": {
-   "canale": "UCVUGeNIusG_cVqiIeQbvSLA",
-   "nome": "Bing Español - Canal Oficial",
-   "live": false,
-   "titolo": "Home",
-   "video": "Jp8JkzE7crM",
-   "verificato": true
-  },
-  "@Bing": {
-   "canale": "UCXOhwSygMaNt5_VIAAo-49g",
-   "nome": "Bing",
-   "live": false,
-   "titolo": "Home",
-   "video": "kF1evgyjwM4",
-   "verificato": false
   },
   "@PJMasksOfficial": {
    "canale": "UCY2jUnU118sVkdj2xafiJ0g",
    "nome": null,
    "live": true,
    "titolo": "Non mi piace",
-   "video": "A00hKP2t4T0",
+   "video": "LEZp1NyPtZU",
+   "embed": false,
+   "lingua": "it-IT",
    "verificato": true
-  },
-  "@PJMasksEspanol": {
-   "errore": "HTTP Error 404: Not Found"
   },
   "@PJMasksItaliano": {
    "canale": "UCd5bEFlK6AwebK3At50uDUA",
@@ -419,150 +148,368 @@
    "live": true,
    "titolo": "4,7K",
    "video": "i9UQkNl5o4o",
+   "embed": false,
+   "lingua": "it-IT",
    "verificato": true
-  },
-  "@PawPatrol": {
-   "canale": "UCQo5fWt17vXB7gaTBTt9I_A",
-   "nome": "Mischievous Kittens",
-   "live": false,
-   "titolo": "Home",
-   "video": "X6RWv9kN1vg",
-   "verificato": false
   },
   "@PawPatrolEspanol": {
    "canale": "UCJNBZaQWMIHACqvHT_k2cWw",
    "nome": null,
    "live": true,
    "titolo": "2,3K",
-   "video": "6xN_xDpsGHU",
+   "video": "7sKX39_3lQE",
+   "embed": false,
+   "lingua": "it-IT",
    "verificato": true
-  },
-  "@PawPatrolItaliano": {
-   "canale": "UCobG0ZMbLF4MvkZ3DZkTBJg",
-   "nome": "Paw Patrol – Italiano Canale Ufficiale",
-   "live": false,
-   "titolo": "Home",
-   "video": "rS-3YfYK-Tk",
-   "verificato": true
-  },
-  "@MoonbugKids": {
-   "canale": "UCu4cNrTmBrUQr3btblQTWsA",
-   "nome": "abbey kennedy",
-   "live": false,
-   "titolo": "Home",
-   "video": "-tJos_Kqrmw",
-   "verificato": false
-  },
-  "@MoonbugKidsEspanol": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@MoonbugKidsItaliano": {
-   "canale": "UC_Nkg72S_7oXGLrvSzULkjg",
-   "nome": "Cartoni Animati e Canzoni per Bambini ⭐",
-   "live": false,
-   "titolo": "Home",
-   "video": "EiJDuZJ5_wQ",
-   "verificato": false
-  },
-  "@ToonGoggles": {
-   "canale": "UCePisZOQMTvL3NiQdJUPj9g",
-   "nome": "Toon Goggles",
-   "live": false,
-   "titolo": "Home",
-   "video": "Lw__vanxnbA",
-   "verificato": false
   },
   "@BabyFirstTV": {
    "canale": "UCmJ6eP-7_6gqm8moQukzd4A",
    "nome": null,
    "live": true,
    "titolo": "Non mi piace",
-   "video": "U3MpxcdXyMA",
+   "video": "kqrpfYF-i-g",
+   "embed": false,
+   "lingua": "it-IT",
    "verificato": true
-  },
-  "@LittleAngel": {
-   "canale": "UCvksjnr7kInzcIjMpJpqF2A",
-   "nome": "Little Angel: Nursery Rhymes &amp; Kids Songs",
-   "live": false,
-   "titolo": "Home",
-   "video": "RXUAMa3q6d8",
-   "verificato": false
-  },
-  "@LittleAngelEspanol": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@LittleAngelItaliano": {
-   "canale": "UCSKMTnvDepWI3OEaz-u1TXw",
-   "nome": "Little Angel Italiano - Canzoni per Bambini",
-   "live": false,
-   "titolo": "Home",
-   "video": "1SvE4tQqVB0",
-   "verificato": true
-  },
-  "@SuperJojo": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@HeyBearSensory": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@Zamba": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@PlimPlim": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@PlimPlimOficial": {
-   "canale": "UC_fObSMXwhaYHDFVAPIjViQ",
-   "nome": "El payaso PlimPlim ",
-   "live": false,
-   "titolo": "Home",
-   "video": null,
-   "verificato": false
-  },
-  "@ElChavoAnimado": {
-   "canale": "UC0mt9LQqAQRAftgaNNRuEvQ",
-   "nome": "Elchavoanimado",
-   "live": false,
-   "titolo": "Home",
-   "video": null,
-   "verificato": false
-  },
-  "@MundoBitaTV": {
-   "errore": "HTTP Error 404: Not Found"
-  },
-  "@Canticuentos": {
-   "canale": "UCAAsAKrzGz8Ev6SLvwyrq4A",
-   "nome": "aprende y juega  con canti cuentos",
-   "live": false,
-   "titolo": "Short",
-   "video": "IjF2VKDbtFU",
-   "verificato": false
-  },
-  "@DinoPaws": {
-   "canale": "UCaWWxMerRoOhbRsRPQVkLQQ",
-   "nome": "dinopaws",
-   "live": false,
-   "titolo": "Video",
-   "video": "mdqx4WZRltA",
-   "verificato": false
   },
   "@Babybus": {
    "canale": "UCpYye8D5fFMUPf9nSfgd4bA",
    "nome": null,
    "live": true,
    "titolo": "592",
-   "video": "v_u4EJQC4DM",
+   "video": "I9GZgb-04n4",
+   "embed": false,
+   "lingua": "it-IT",
    "verificato": true
   },
-  "@BabyBusEspanol": {
-   "canale": "UCXyU6aejMMVOgT0Mdc2wc5g",
-   "nome": "Baby Bus Español",
+  "@PeppaPigEnEspanol": {
+   "errore": "HTTP Error 404: Not Found"
+  },
+  "@PeppaPigItaliana": {
+   "errore": "HTTP Error 404: Not Found"
+  },
+  "@peppapigitalia": {
+   "errore": "HTTP Error 404: Not Found"
+  },
+  "@PeppaPigItalianoUfficiale": {
+   "canale": "UCS1SHyxP0UhAg84AKamy3jA",
+   "nome": null,
+   "live": true,
+   "titolo": "Non mi piace",
+   "video": "vyg2e586ZZM",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true
+  },
+  "@MashaYElOso": {
+   "errore": "HTTP Error 404: Not Found"
+  },
+  "@MashaYElOsoOficial": {
+   "canale": "UCGm6K-C-Y3hdfELK4f1ZfQA",
+   "nome": "Masha y el oso oficial",
+   "live": false,
+   "titolo": "Video",
+   "video": null,
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": false
+  },
+  "@MashaEOrsoOfficial": {
+   "errore": "HTTP Error 404: Not Found"
+  },
+  "@MashaeOrsoUfficiale": {
+   "errore": "HTTP Error 404: Not Found"
+  },
+  "@MashaAndTheBearOfficial": {
+   "canale": "UCKyktVt07QDhjILWOrN2eag",
+   "nome": "Maneco64",
    "live": false,
    "titolo": "Home",
    "video": null,
+   "embed": false,
+   "lingua": "it-IT",
    "verificato": false
   },
-  "@BabyBusItaliano": {
+  "@BlueyEspanol": {
+   "canale": "UCYvpkMpzo1S_rmcj2Axmbig",
+   "nome": null,
+   "live": true,
+   "titolo": "6,3K",
+   "video": "vTRSaeOtLv0",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true
+  },
+  "@BlueyItaliano": {
+   "canale": "UC4WGeitAQn7thhXxkr5jO3A",
+   "nome": "learn italian",
+   "live": false,
+   "titolo": "Video",
+   "video": "hMgmG7boQzM",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": false
+  },
+  "@NumberblocksEspanol": {
+   "errore": "HTTP Error 404: Not Found"
+  },
+  "@TeletubbiesEnEspanol": {
+   "canale": "UCRsCSfBZcDXOjzulWP-lloQ",
+   "nome": "Teletubbies (En Español)",
+   "live": false,
+   "titolo": "Video",
+   "video": "Q6COiVEYTOo",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": false
+  },
+  "@TeletubbiesInItaliano": {
+   "errore": "HTTP Error 404: Not Found"
+  },
+  "@SuperSimpleItaliano": {
+   "errore": "HTTP Error 404: Not Found"
+  },
+  "@PJMasksEnEspanol": {
+   "canale": "UCBADRkYmnh1FF_YVQut9X1w",
+   "nome": "PJ Masks en Español - Dibujos Animados",
+   "live": false,
+   "titolo": "Home",
+   "video": "NwOKnTmVPLA",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true
+  },
+  "@PawPatrolItalia": {
+   "errore": "HTTP Error 404: Not Found"
+  },
+  "@PawPatrolOfficial": {
+   "canale": "UCSVSJ1OCSv5ClFgKFTHIDew",
+   "nome": null,
+   "live": true,
+   "titolo": "264",
+   "video": "U8O8DpC0kvQ",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true
+  },
+  "@PocoyoPortugues": {
+   "errore": "HTTP Error 404: Not Found"
+  },
+  "@CleoCuquin": {
+   "canale": "UCYAgIgrvHkPT9449nM3noIg",
+   "nome": "Cleo &amp; Cuquin",
+   "live": false,
+   "titolo": "Home",
+   "video": "2hocpGdqhgk",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": false
+  },
+  "@PeppaPigEspanolOficial": {
+   "canale": "UCBErs5AlvBpzKfVRNj9ogAQ",
+   "nome": "Peppa Pig Español - Canal Oficial",
+   "live": false,
+   "titolo": "Home",
+   "video": "8EtuM5xgpno",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true
+  },
+  "@PeppaPig": {
+   "canale": null,
+   "nome": null,
+   "live": false,
+   "titolo": null,
+   "video": null,
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": false
+  },
+  "@Masha": {
+   "errore": "HTTP Error 404: Not Found"
+  },
+  "@KidsTVEspanol": {
+   "canale": "UCLTYVQrvtb-wEdCjeyzJUlg",
+   "nome": "Kids TV Español ",
+   "live": false,
+   "titolo": "Home",
+   "video": null,
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": false
+  },
+  "@CaillouEspanol": {
+   "canale": "UCCzR0RTeFKJr-kcwADUlSnw",
+   "nome": "Caillou Español - WildBrain",
+   "live": false,
+   "titolo": "Home",
+   "video": "JSvNMab96fs",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true
+  },
+  "@CaillouOfficial": {
+   "errore": "HTTP Error 404: Not Found"
+  },
+  "@Caillou": {
+   "canale": "UC4yQCVlLhTmOqX5kUkAGr0g",
+   "nome": null,
+   "live": true,
+   "titolo": "2,9K",
+   "video": "RjGoO__JthQ",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true
+  },
+  "@CaillouItaliano": {
+   "canale": "UCm2UZj5zy__YO5lR7x1Ghzw",
+   "nome": "Caillou Italiano - WildBrain",
+   "live": false,
+   "titolo": "Home",
+   "video": "rPeSRExCBxQ",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true
+  },
+  "@BarneyEspanol": {
+   "errore": "HTTP Error 404: Not Found"
+  },
+  "@StrawberryShortcake": {
+   "canale": "UCURCSaXYhIsnsiK-jFFZg3w",
+   "nome": null,
+   "live": true,
+   "titolo": "170",
+   "video": "J2GAAN24TUc",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true
+  },
+  "@Doraemon": {
+   "canale": "UCY0bLYX0RMPDlBw-u16u0WQ",
+   "nome": "Doraemon",
+   "live": false,
+   "titolo": "Home",
+   "video": "JqSRYmKg9v4",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true
+  },
+  "@PopularMMOs": {
+   "canale": "UCpGdL9Sn3Q5YWUH2DVUW1Ug",
+   "nome": "PopularMMOs",
+   "live": false,
+   "titolo": "Home",
+   "video": "Z-GvYzDI5Xs",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": false
+  },
+  "@MiniBeat": {
+   "canale": "UCoXJblIbm5-WUCnGCVONF5A",
+   "nome": "Minibeat",
+   "live": false,
+   "titolo": "Home",
+   "video": "sl670OnOUkk",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": false
+  },
+  "@PinkfongEspanol": {
+   "errore": "HTTP Error 404: Not Found"
+  },
+  "@Pinkfong": {
+   "canale": "UCcdwLMPsaU2ezNSJU1nFoBQ",
+   "nome": null,
+   "live": true,
+   "titolo": "679",
+   "video": "whhtqz4Stww",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true
+  },
+  "@BabySharkOfficial": {
+   "errore": "HTTP Error 404: Not Found"
+  },
+  "@PinkfongItaliano": {
+   "errore": "HTTP Error 404: Not Found"
+  },
+  "@ChuChuTVEspanol": {
+   "canale": "UCBbsyG0o_cWlyY46ZRSdYJg",
+   "nome": "ChuChuTV Español",
+   "live": false,
+   "titolo": "Home",
+   "video": "6HTk4ogZeMo",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": false
+  },
+  "@ChuChuTV": {
+   "canale": "UCBnZ16ahKA2DZ_T5W0FPUXg",
+   "nome": "ChuChu TV Nursery Rhymes &amp; Kids Songs",
+   "live": false,
+   "titolo": "Home",
+   "video": "cr-zFhn5S-U",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true
+  },
+  "@LooLooKidsEspanol": {
+   "canale": "UC5WwPdvAHvdS1ZK_v6AE90A",
+   "nome": "Canciones Infantiles - LooLoo",
+   "live": false,
+   "titolo": "Home",
+   "video": "_pap5Wx5DzY",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true
+  },
+  "@LooLooKids": {
+   "canale": "UC4NALVCmcmL5ntpV0thoH6w",
+   "nome": "LooLoo Kids - Nursery Rhymes and Children&#39;s Songs",
+   "live": false,
+   "titolo": "Home",
+   "video": "D4HSVeGyyRY",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true
+  },
+  "@HeyBear": {
+   "canale": "UCtf9cFBJkHVAf2qMqF01xYg",
+   "nome": null,
+   "live": true,
+   "titolo": "2,9K",
+   "video": "nw5UTodA1Ro",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true
+  },
+  "@TomandJerry": {
+   "errore": "HTTP Error 404: Not Found"
+  },
+  "@MrBean": {
+   "canale": "UCkAGrHCLFmlK3H2kd6isipg",
+   "nome": null,
+   "live": true,
+   "titolo": "13K",
+   "video": "UJ-p5O801oo",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": true
+  },
+  "@MrBeanCartoon": {
+   "errore": "HTTP Error 404: Not Found"
+  },
+  "@MrBeanEspanol": {
+   "canale": "UCpvsRMf4MquvGgo2JFa9Xuw",
+   "nome": "Mr. Bean Español 2017",
+   "live": false,
+   "titolo": "Home",
+   "video": "cDjmoGwtITI",
+   "embed": false,
+   "lingua": "it-IT",
+   "verificato": false
+  },
+  "@MrBeanItaliano": {
    "errore": "HTTP Error 404: Not Found"
   }
  }
