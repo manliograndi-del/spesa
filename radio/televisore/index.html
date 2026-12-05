@@ -266,6 +266,14 @@ function spegniTV(){
   $('video').innerHTML = ''; $('msg').classList.remove('si'); tvOra = -1;
 }
 function messaggio(t, s){ var m = $('msg'); m.querySelector('b').textContent = t; m.querySelector('span').textContent = s; m.classList.add('si'); }
+var ultimoErrore = '';
+// nell'app: sotto il messaggio, i dettagli tecnici per capire perché il canale non parte
+function dettagli(){
+  if (!(window.EtereApp && EtereApp.diario)) return;
+  var p = document.createElement('pre'); p.style.cssText = 'font-size:16px;color:#8a93a8;margin-top:24px;white-space:pre-wrap;text-align:left;max-width:1500px';
+  try { p.textContent = ultimoErrore + '\n' + EtereApp.diario(); } catch (e) {}
+  $('msg').appendChild(p);
+}
 function guarda(i){
   var t = tvs[i]; if (!t) return;
   if (livello === 'paesi') entra('tv');
@@ -280,9 +288,9 @@ function guarda(i){
   messaggio('Sintonizzando…', t.nome);
   v.addEventListener('playing', function(){ $('msg').classList.remove('si'); });
   if (t.referer && window.EtereApp) try { EtereApp.referer(new URL(t.dove).hostname, t.referer); } catch (e) {}
-  var guasto = function(){ if (tvOra === i) { if (hlsT) { hlsT.destroy(); hlsT = null; } messaggio('Questo canale ora non risponde', 'Prova il canale successivo con ▼, oppure premi Indietro per tornare all\'elenco.'); } };
+  var guasto = function(){ if (tvOra === i) { if (hlsT) { hlsT.destroy(); hlsT = null; } messaggio('Questo canale ora non risponde', 'Prova il canale successivo con ▼, oppure premi Indietro per tornare all\'elenco.'); dettagli(); } };
   if (window.Hls && Hls.isSupported()) {
-    hlsT = new Hls({enableWorker: true}); hlsT.on(Hls.Events.ERROR, function(e, d){ if (d.fatal) guasto(); });
+    hlsT = new Hls({enableWorker: true}); hlsT.on(Hls.Events.ERROR, function(e, d){ if (d.fatal) { ultimoErrore = d.details + (d.response && d.response.code ? ' ' + d.response.code : ''); guasto(); } });
     hlsT.loadSource(t.dove); hlsT.attachMedia(v);
   } else if (v.canPlayType('application/vnd.apple.mpegurl')) { v.src = t.dove; v.onerror = guasto; }
   else { guasto(); return; }
@@ -335,7 +343,7 @@ document.addEventListener('keydown', function(e){
 /* ---------- avvio ---------- */
 var perApp = null;
 var datiPronti = fetch('dati.json').then(function(r){ return r.json(); });
-if (window.EtereApp) datiPronti = Promise.all([datiPronti, fetch('../tv_app.json').then(function(r){ return r.json(); }).catch(function(){ return null; })])
+if (window.EtereApp) datiPronti = Promise.all([datiPronti, fetch('../tv_app.json?v=' + Date.now()).then(function(r){ return r.json(); }).catch(function(){ return null; })])
   .then(function(x){ perApp = x[1]; return x[0]; });
 datiPronti.then(function(d){
   dati = d.paesi;
