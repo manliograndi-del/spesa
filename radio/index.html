@@ -799,6 +799,26 @@ function disegnaElenco(){
       linkAltre.innerHTML = '<div class="ico">+</div><div class="testi"><div class="nome"></div><div class="sotto">tutte le altre, in una pagina a parte</div></div>';
       linkAltre.querySelector('.nome').textContent = 'Altre TV di ' + nomePaese(paeseQui);
     }
+    // i canali gratuiti delle smart TV (Samsung TV Plus, Rakuten TV): una voce sola che si apre, divisi per genere (Manlio, 6/12)
+    var smart = tvTutte.filter(function(x){ return x.tv.paese === paeseQui && x.tv.p === -2; }).map(function(x){ return x.tv; });
+    if (smart.length) {
+      var GEN = ['Notizie', 'Cinema e serie', 'Intrattenimento', 'Sport', 'Cultura e documentari', 'Stile di vita', 'Musica'];
+      var gen = function(t){ var c = (t.cat || '').split(', ')[0]; return GEN.indexOf(c) < 0 ? GEN.length : GEN.indexOf(c); };
+      smart.sort(function(a, b){ return gen(a) - gen(b) || a.nome.localeCompare(b.nome, 'it'); });
+      var sb = document.createElement('button'); sb.type = 'button'; sb.className = 'riga tutte gruppo-tv';
+      sb.innerHTML = '<div class="ico">📡</div><div class="testi"><div class="nome"></div><div class="sotto">Samsung TV Plus e Rakuten TV, si guardano qui</div></div><span class="freccia"></span>';
+      sb.querySelector('.nome').textContent = smart.length + ' canali gratis delle smart TV';
+      sb.querySelector('.freccia').textContent = gruppiAperti.smart ? '▴' : '▾';
+      var sx = document.createElement('div'); sx.className = 'gruppo-dentro'; sx.hidden = !gruppiAperti.smart;
+      var ultimo = -1;
+      smart.forEach(function(t){
+        var g = gen(t);
+        if (g !== ultimo) { var h = document.createElement('div'); h.className = 'sezione piccola-sez'; h.textContent = GEN[g] || 'Altro'; sx.appendChild(h); ultimo = g; }
+        sx.appendChild(rigaTV(t, false));
+      });
+      sb.onclick = function(){ gruppiAperti.smart = sx.hidden; sx.hidden = !sx.hidden; sb.querySelector('.freccia').textContent = sx.hidden ? '▾' : '▴'; };
+      frag.appendChild(sb); frag.appendChild(sx);
+    }
     [['youtube', '▶', 'su YouTube', 'si guardano qui, dalla diretta YouTube'], ['sito', '🌐', 'sul loro sito', 'si aprono sul sito della TV']].forEach(function(g){
       var elenco = gruppi[g[0]], extra = g[0] === 'sito' ? linkAltre : null;
       if (!elenco.length) { if (extra) frag.appendChild(extra); return; }
@@ -1504,7 +1524,7 @@ function radioNazionali(cc){
 var modo = 'radio', tvTutte = null, tvPerId = {}, tvQui = null, tvAttuale = null, tvHls = null, tvPaesi = null;
 var CASI_TV = {diretta: {nome: 'In diretta', c: '#8ff0a4'}, youtube: {nome: 'Su YouTube', c: '#ff7b7b'}, sito: {nome: 'Sul sito ufficiale', c: '#9cc3ff'}};
 var tvPromessa = null;
-function aggiornaPunti(){ globo.pointsData(tvTutte ? luoghi.concat(tvTutte) : luoghi); }
+function aggiornaPunti(){ globo.pointsData(tvTutte ? luoghi.concat(tvTutte.filter(function(x){ return x.tv.p !== -2; })) : luoghi); }  // i canali delle smart TV non hanno un posto sul globo
 // dentro l'app Etere per Android si vedono anche le TV che i siti non possono mostrare (Rai, Cuba...): vanno per prime
 function aggiungiTVApp(d){
   var n = function(x){ return (x || '').toLowerCase().replace(/[^a-z0-9]/g, ''); };

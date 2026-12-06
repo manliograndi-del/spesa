@@ -209,7 +209,7 @@ def main():
     for cid, v in carica("tv_mano.json").get("nuovi", {}).items():
         canali = [c for c in canali if c["id"] != cid]
         canali.append({"id": cid, "name": v["nome"], "website": v.get("sito", ""), "categories": "", "country": v["paese"],
-                       "network": "", "owners": "", "_cat": v.get("cat", ["Bambini"])})
+                       "network": "", "owners": "", "_cat": v.get("cat", ["Bambini"]), "_smart": bool(v.get("smart"))})
         flussi[cid] = [(v["dove"], False, False, "")]
         ok.add(v["dove"])
         if v.get("logo"):
@@ -256,6 +256,8 @@ def main():
             "verificata": cid in freetv,
             "gruppo": gruppo, "nazionale": paese == "IT" and bool(NAZIONALI_IT.search(gruppo + " " + c["owners"])),
         })
+        if c.get("_smart"):
+            per_paese[paese][-1]["smart"] = True
     segna_principali(per_paese, principali)
     segna_bambini(per_paese)
 
@@ -461,6 +463,9 @@ def scrivi_globo(per_paese):
         qui += [t for t in tv if t.get("kb") and t not in qui]
         qui += [t for t in tv if "Bambini" in t["cat"] and t["caso"] != "sito" and not t.get("locale") and t not in qui
                 and not BAMBINI_NO.search(t["nome"])][:10]
+        # i canali gratuiti delle smart TV (Samsung TV Plus, Rakuten TV): nella lista stanno in una voce a parte (p = -2),
+        # quelli per bambini vanno nella voce dei bambini (p = 0)
+        qui += [t for t in tv if t.get("smart") and t not in qui]
         if not qui:
             continue
         p = pos.get("GB" if paese == "UK" else paese)
@@ -478,7 +483,8 @@ def scrivi_globo(per_paese):
             lat = lat0 + r * math.sin(a)
             lng = lng0 + r * math.cos(a) / max(0.25, math.cos(math.radians(lat0)))
             out.append([t["id"], t["nome"], paese, t["caso"], t["dove"], t["logo"], t["sito"], cat_globo(t),
-                        int(t["geo"]), int(t["a_tratti"]), t["variante"], round(lat, 3), round(lng, 3), t.get("p", 0), t.get("kb", 0)])
+                        int(t["geo"]), int(t["a_tratti"]), t["variante"], round(lat, 3), round(lng, 3),
+                        -2 if t.get("smart") and "Bambini" not in t["cat"] and not t.get("p") else t.get("p", 0), t.get("kb", 0)])
     with open(os.path.join(USCITA, "globo.json"), "w", encoding="utf-8") as f:
         json.dump({"campi": ["id", "nome", "paese", "caso", "dove", "logo", "sito", "cat", "geo", "a_tratti", "variante", "lat", "lng", "p", "kb"],
                    "tv": out}, f, ensure_ascii=False, separators=(",", ":"))
