@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="it" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05070d">
+<title>Etere · guida TV</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --notte:#05070d; --carta:#0b1020; --carta2:#10172b; --carta3:#151d36; --bordo:rgba(255,255,255,.09); --bordo-forte:rgba(255,255,255,.18);
+  --testo:#eef0f6; --tenue:#9aa1b5; --fioco:#6b7186; --ambra:#ffb547; --ambra-buio:rgba(255,181,71,.16); --rosso:#ff5d5d;
+  --f-titolo:'Fraunces',Georgia,serif; --f-testo:'Manrope',ui-sans-serif,system-ui,'Segoe UI',sans-serif;
+  --ora:240px; --col:190px; --alta:64px;
+  color-scheme:dark;
+}
+@media(max-width:720px){:root{--ora:170px;--col:112px;--alta:60px}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--notte);color:var(--testo);font-family:var(--f-testo);font-size:15px;line-height:1.4}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ambra);outline-offset:2px;border-radius:8px}
+.pagina{max-width:1400px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px 40px}
+.testata{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.marchio{text-decoration:none;font-family:var(--f-titolo);font-weight:600;font-size:26px}
+.marchio i{font-style:normal;color:var(--ambra)}
+.testata span{color:var(--tenue)}
+.testata a.l{margin-left:auto;color:var(--tenue);font-size:14px;text-decoration:none}
+h1{font-family:var(--f-titolo);font-weight:500;font-size:clamp(24px,4vw,34px);margin:14px 0 10px;line-height:1.1}
+.comandi{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+select{height:38px;border-radius:999px;border:1px solid var(--bordo-forte);background:var(--carta);padding:0 12px}
+.chip{height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--bordo-forte);font-weight:600;font-size:13.5px;white-space:nowrap;flex:none}
+.chip[aria-pressed=true]{background:var(--ambra);border-color:var(--ambra);color:#1a1205}
+.giorni,.momenti{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 6px}
+.giorni::-webkit-scrollbar,.momenti::-webkit-scrollbar{display:none}
+.nota{color:var(--fioco);font-size:12.5px;margin:4px 0 8px}
+
+/* il televisore, in alto quando si guarda un canale */
+.schermo{position:sticky;top:0;z-index:30;background:var(--notte);padding:6px 0 10px;display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:14px;align-items:start}
+.video{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+.video video,.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .avviso{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:var(--tenue)}
+.schermo h2{font-family:var(--f-titolo);font-weight:500;font-size:22px;margin:2px 0 4px}
+.schermo p{margin:0 0 8px;color:var(--tenue);font-size:14px}
+.pul{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;font-weight:700;font-size:13.5px;border:1px solid var(--bordo-forte);text-decoration:none}
+.pul.pieno{background:var(--ambra);border-color:var(--ambra);color:#1a1205}
+@media(max-width:720px){.schermo{grid-template-columns:1fr;gap:6px}.schermo h2{font-size:18px}}
+
+/* la griglia: canali a sinistra, ore in orizzontale */
+.griglia{position:relative;overflow:auto;border:1px solid var(--bordo);border-radius:14px;background:var(--carta);max-height:calc(100vh - 210px);overscroll-behavior:contain}
+.dentro{position:relative}
+.ore{position:sticky;top:0;z-index:20;display:flex;height:30px;background:var(--carta2);border-bottom:1px solid var(--bordo)}
+.ore .angolo{position:sticky;left:0;z-index:2;width:var(--col);flex:none;background:var(--carta2);border-right:1px solid var(--bordo)}
+.ore .h{position:absolute;top:0;height:30px;line-height:30px;padding-left:6px;font-size:12.5px;color:var(--tenue);border-left:1px solid var(--bordo)}
+.riga{display:flex;height:var(--alta);border-bottom:1px solid var(--bordo)}
+.canale{position:sticky;left:0;z-index:10;width:var(--col);flex:none;display:flex;align-items:center;gap:8px;padding:0 8px;background:var(--carta2);border-right:1px solid var(--bordo);text-align:left}
+.canale:hover{background:var(--carta3)}
+.canale .lg{width:38px;height:38px;flex:none;border-radius:9px;background:#fff center/contain no-repeat;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#1a1f33}
+.canale .lg.vuoto{background:var(--carta3);color:var(--tenue)}
+.canale .n{font-weight:600;font-size:13.5px;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.canale .s{font-size:11px;color:var(--fioco)}
+@media(max-width:720px){.canale .lg{display:none}}
+.linea{position:relative;flex:none}
+.pr{position:absolute;top:5px;bottom:5px;border-radius:9px;background:var(--carta2);border:1px solid var(--bordo);padding:5px 8px;overflow:hidden;text-align:left;font-size:13px}
+.pr:hover{border-color:var(--bordo-forte);background:var(--carta3)}
+.pr b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr span{color:var(--tenue);font-size:11.5px}
+.pr.ora{background:var(--ambra-buio);border-color:rgba(255,181,71,.5)}
+.pr.passato{opacity:.5}
+.adesso{position:absolute;top:0;bottom:0;width:2px;background:var(--rosso);z-index:15;pointer-events:none}
+.sez{position:sticky;left:0;display:block;padding:8px 10px 4px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ambra);background:var(--carta);border-bottom:1px solid var(--bordo);width:max-content}
+.vuota{padding:30px;color:var(--tenue);text-align:center}
+
+/* la scheda del programma */
+.scheda{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+.scheda .foglio{background:var(--carta2);border:1px solid var(--bordo-forte);border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));width:100%;max-width:560px}
+@media(min-width:721px){.scheda{align-items:center}.scheda .foglio{border-radius:18px}}
+.foglio .q{color:var(--ambra);font-weight:700;font-size:13px}
+.foglio h3{font-family:var(--f-titolo);font-weight:500;font-size:22px;margin:4px 0 8px;line-height:1.2}
+.foglio p{color:var(--tenue);margin:0 0 14px}
+.foglio .az{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="pagina">
+  <div class="testata"><a class="marchio" href="./">Et<i>e</i>re</a><span>la guida TV</span><a class="l" href="./">← torna al globo</a></div>
+  <h1 id="titolo">Guida TV</h1>
+  <div class="comandi">
+    <select id="paese" aria-label="Paese"></select>
+    <select id="quali" aria-label="Quali canali">
+      <option value="tutti">Tutti i canali</option>
+      <option value="principali">Canali principali</option>
+      <option value="smart">Canali gratis delle smart TV</option>
+      <option value="bimbi">Per bambini</option>
+    </select>
+  </div>
+  <div class="giorni" id="giorni"></div>
+  <div class="momenti" id="momenti"></div>
+  <section class="schermo" id="schermo" hidden>
+    <div class="video" id="video"></div>
+    <div><h2 id="s-nome"></h2><p id="s-ora"></p><button class="pul" id="s-chiudi" type="button">✕ Chiudi</button></div>
+  </section>
+  <div class="griglia" id="griglia"><div class="vuota">Carico la guida…</div></div>
+  <p class="nota" id="nota"></p>
+</div>
+<div class="scheda" id="scheda" hidden><div class="foglio" role="dialog" aria-modal="true">
+  <div class="q" id="p-quando"></div><h3 id="p-titolo"></h3><p id="p-desc"></p>
+  <div class="az"><button class="pul pieno" id="p-guarda" type="button">▶ Guarda il canale</button><button class="pul" id="p-chiudi" type="button">Chiudi</button></div>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.2/dist/hls.min.js"></script>
+<script>
+var $ = function(id){ return document.getElementById(id); };
+var GUIDA = 'https://raw.githubusercontent.com/manliograndi-del/spesa/epg/guida/';
+var nomi = null; try { nomi = new Intl.DisplayNames(['it'], {type: 'region'}); } catch(e){}
+function nomePaese(cc){ var c = cc === 'UK' ? 'GB' : cc; try { return (nomi && nomi.of(c)) || cc; } catch(e){ return cc; } }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function iniziali(n){ return (n || '?').replace(/[^\p{L}\p{N} ]/gu, '').split(' ').filter(Boolean).slice(0, 2).map(function(w){ return w[0]; }).join('').toUpperCase() || '?'; }
+function hhmm(s){ var d = new Date(s * 1000); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+function paeseSpettatore(){
+  var fuso = ''; try { fuso = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e){}
+  var r = (navigator.languages || [navigator.language || '']).map(function(l){ return ((l || '').split('-')[1] || '').toUpperCase(); }).filter(Boolean)[0];
+  if (!r || fuso === 'Europe/Rome') r = 'IT';
+  return r === 'GB' ? 'UK' : r;
+}
+function oraPx(){ return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ora')) || 240; }
+
+var notaPaese = '', tvPer = {}, indice = {}, paese = null, giorno = 0, cache = {}, hls = null;
+var a = new URLSearchParams(location.search);
+
+Promise.all([
+  fetch('tv/globo.json').then(function(r){ return r.json(); }),
+  fetch(GUIDA + 'indice.json?' + Math.floor(Date.now() / 600000)).then(function(r){ return r.json(); })
+]).then(function(dd){
+  var c = dd[0].campi;
+  dd[0].tv.forEach(function(r){ var t = {}; c.forEach(function(k, i){ t[k] = r[i]; }); tvPer[t.id] = t; });
+  indice = dd[1].paesi;
+  var codici = Object.keys(indice).sort(function(x, y){ return nomePaese(x).localeCompare(nomePaese(y), 'it'); });
+  $('paese').innerHTML = codici.map(function(cc){ return '<option value="' + cc + '">' + esc(nomePaese(cc)) + '</option>'; }).join('');
+  var mio = a.get('p') || paeseSpettatore();
+  var manca = !indice[mio] && a.get('p') ? mio : null;
+  if (!indice[mio]) mio = indice.IT ? 'IT' : codici[0];
+  if (manca) notaPaese = 'Per ' + nomePaese(manca) + ' non c\'è ancora una guida dei programmi. ';
+  $('paese').value = mio;
+  if (a.get('quali')) $('quali').value = a.get('quali');
+  scegliPaese(mio);
+}).catch(function(){ $('griglia').innerHTML = '<div class="vuota">Non riesco a caricare la guida. Riprova fra poco.</div>'; });
+
+$('paese').onchange = function(){ scegliPaese(this.value); };
+$('quali').onchange = function(){ disegna(); };
+
+function inizioGiorno(n){ var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return d.getTime() / 1000; }
+function scegliPaese(cc){
+  paese = cc; giorno = 0;
+  $('titolo').textContent = 'Guida TV · ' + nomePaese(cc);
+  var oggi = new Date(); oggi.setHours(12, 0, 0, 0);
+  var g = '';
+  for (var i = 0; i < 8; i++) {
+    var d = new Date(oggi.getTime() + i * 86400000), k = d.toISOString().slice(0, 10);
+    var ieri = new Date(d.getTime() - 86400000).toISOString().slice(0, 10);
+    if (i > 1 && !indice[cc][k] && !indice[cc][ieri]) break;
+    var et = i === 0 ? 'Oggi' : i === 1 ? 'Domani' : d.toLocaleDateString('it-IT', {weekday: 'short', day: 'numeric'});
+    g += '<button class="chip" type="button" data-g="' + i + '" aria-pressed="' + (i === 0) + '">' + et + '</button>';
+  }
+  $('giorni').innerHTML = g;
+  disegna();
+}
+$('giorni').onclick = function(e){
+  var b = e.target.closest('.chip'); if (!b) return;
+  giorno = +b.dataset.g;
+  [].forEach.call(this.children, function(x){ x.setAttribute('aria-pressed', x === b); });
+  disegna(giorno ? 20 : null);
+};
+$('momenti').innerHTML = [['adesso', 'Adesso'], [7, 'Mattina'], [13, 'Pranzo'], [17, 'Pomeriggio'], [20.5, 'Prima serata'], [23, 'Notte']].map(function(m){
+  return '<button class="chip" type="button" data-m="' + m[0] + '">' + m[1] + '</button>';
+}).join('');
+$('momenti').onclick = function(e){
+  var b = e.target.closest('.chip'); if (!b) return;
+  if (b.dataset.m === 'adesso') { if (giorno) { giorno = 0; [].forEach.call($('giorni').children, function(x, i){ x.setAttribute('aria-pressed', i === 0); }); disegna(); } else vaiA(null); return; }
+  vaiA(+b.dataset.m);
+};
+
+function giorniFile(da, a){
+  var out = [];
+  for (var t = da - 86400; t < a + 86400; t += 86400) { var k = new Date(t * 1000).toISOString().slice(0, 10); if (out.indexOf(k) < 0) out.push(k); }
+  return out;
+}
+function carica(cc, k){
+  var key = cc + '/' + k;
+  if (!cache[key]) cache[key] = (indice[cc] && indice[cc][k]) ? fetch(GUIDA + key + '.json?' + Math.floor(Date.now() / 600000)).then(function(r){ return r.json(); }).catch(function(){ return {}; }) : Promise.resolve({});
+  return cache[key];
+}
+function gruppo(t){
+  if (!t) return 9;
+  if (t.p > 0) return 0;
+  if (t.kb > 0 || /Bambini/.test(t.cat || '')) return 2;
+  if (t.p === -2) return 3;
+  return 1;
+}
+var NOMI_GR = ['Canali principali', 'Altri canali', 'Per bambini', 'Canali gratis delle smart TV'];
+function disegna(scorriA){
+  var cc = paese, g = giorno, da = inizioGiorno(g), a = da + 86400;
+  $('griglia').innerHTML = '<div class="vuota">Carico la guida…</div>';
+  Promise.all(giorniFile(da, a).map(function(k){ return carica(cc, k); })).then(function(parti){
+    if (cc !== paese || g !== giorno) return;
+    var per = {};
+    parti.forEach(function(p){ Object.keys(p).forEach(function(id){ (per[id] = per[id] || []).push.apply(per[id], p[id]); }); });
+    var quali = $('quali').value;
+    var ids = Object.keys(per).filter(function(id){
+      var t = tvPer[id], gr = gruppo(t);
+      if (!t) return false;
+      if (quali === 'principali') return gr === 0;
+      if (quali === 'smart') return gr === 3;
+      if (quali === 'bimbi') return gr === 2;
+      return true;
+    }).map(function(id){
+      return {id: id, t: tvPer[id], pr: per[id].filter(function(p){ return p[1] > da && p[0] < a; }).sort(function(x, y){ return x[0] - y[0]; })};
+    }).filter(function(c){ return c.pr.length; });
+    ids.sort(function(x, y){
+      var gx = gruppo(x.t), gy = gruppo(y.t);
+      return gx - gy || (gx === 0 ? x.t.p - y.t.p : gx === 2 ? (x.t.kb || 99) - (y.t.kb || 99) : 0) || x.t.nome.localeCompare(y.t.nome, 'it');
+    });
+    if (!ids.length) { $('griglia').innerHTML = '<div class="vuota">Per questo giorno non ci sono ancora programmi.</div>'; return; }
+    var px = oraPx() / 3600, larga = 24 * oraPx(), ora = Date.now() / 1000;
+    var h = '<div class="dentro" style="width:calc(var(--col) + ' + larga + 'px)"><div class="ore"><div class="angolo"></div><div style="position:relative;flex:none;width:' + larga + 'px">';
+    for (var i = 0; i < 24; i++) h += '<div class="h" style="left:' + (i * oraPx()) + 'px">' + String(i).padStart(2, '0') + ':00</div>';
+    h += '</div></div>';
+    var ultimo = -1;
+    ids.forEach(function(c){
+      var gr = gruppo(c.t);
+      if (gr !== ultimo && quali === 'tutti') { h += '<div class="sez">' + NOMI_GR[gr] + '</div>'; ultimo = gr; }
+      h += '<div class="riga"><button class="canale" type="button" data-id="' + esc(c.id) + '" title="Guarda ' + esc(c.t.nome) + '">' +
+        (c.t.logo ? '<span class="lg" style="background-image:url(&quot;' + esc(c.t.logo) + '&quot;)"></span>' : '<span class="lg vuoto">' + esc(iniziali(c.t.nome)) + '</span>') +
+        '<span><span class="n">' + esc(c.t.nome) + '</span>' + (c.t.caso === 'sito' ? '<span class="s">sul loro sito</span>' : '') + '</span></button><div class="linea" style="width:' + larga + 'px">';
+      c.pr.forEach(function(p, j){
+        var x0 = Math.max(p[0], da), x1 = Math.min(p[1], a);
+        var cl = p[0] <= ora && ora < p[1] ? ' ora' : p[1] <= ora ? ' passato' : '';
+        h += '<button class="pr' + cl + '" type="button" data-id="' + esc(c.id) + '" data-j="' + j + '" style="left:' + ((x0 - da) * px + 1) + 'px;width:' + Math.max(4, (x1 - x0) * px - 3) + 'px">' +
+          '<b>' + esc(p[2]) + '</b><span>' + hhmm(p[0]) + '</span></button>';
+      });
+      h += '</div></div>';
+    });
+    if (ora > da && ora < a) h += '<div class="adesso" style="left:calc(var(--col) + ' + ((ora - da) * px) + 'px)"></div>';
+    h += '</div>';
+    $('griglia').innerHTML = h;
+    $('griglia').programmi = ids;
+    $('nota').textContent = notaPaese + ids.length + ' canali con i programmi. La guida si aggiorna due volte al giorno; gli orari sono quelli del tuo fuso orario.';
+    vaiA(scorriA);
+  });
+}
+function vaiA(oraDelGiorno){
+  var gr = $('griglia');
+  var s = oraDelGiorno == null ? (Date.now() / 1000 - inizioGiorno(0)) / 3600 - 0.5 : oraDelGiorno;
+  if (giorno && oraDelGiorno == null) s = 20;
+  gr.scrollLeft = Math.max(0, s * oraPx());
+}
+$('griglia').onclick = function(e){
+  var b = e.target.closest('.pr, .canale'); if (!b) return;
+  var t = tvPer[b.dataset.id]; if (!t) return;
+  if (b.classList.contains('canale')) { guarda(t); return; }
+  var c = this.programmi.filter(function(x){ return x.id === b.dataset.id; })[0], p = c.pr[+b.dataset.j];
+  var d = new Date(p[0] * 1000);
+  $('p-quando').textContent = t.nome + ' · ' + d.toLocaleDateString('it-IT', {weekday: 'long', day: 'numeric', month: 'long'}) + ', ' + hhmm(p[0]) + '–' + hhmm(p[1]);
+  $('p-titolo').textContent = p[2];
+  $('p-desc').textContent = p[3] || '';
+  $('p-desc').hidden = !p[3];
+  $('p-guarda').textContent = t.caso === 'sito' ? '↗ Apri il sito del canale' : '▶ Guarda il canale';
+  $('p-guarda').onclick = function(){ $('scheda').hidden = true; guarda(t); };
+  $('scheda').hidden = false;
+};
+$('p-chiudi').onclick = function(){ $('scheda').hidden = true; };
+$('scheda').onclick = function(e){ if (e.target === this) this.hidden = true; };
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') $('scheda').hidden = true; });
+
+/* guardare un canale qui, sopra la griglia */
+function ferma(){ if (hls) { hls.destroy(); hls = null; } $('video').innerHTML = ''; }
+function guarda(t){
+  if (t.caso === 'sito' || (t.geo && t.paese !== paeseSpettatore())) { if (t.sito) window.open(t.sito, '_blank', 'noopener'); return; }
+  ferma();
+  $('schermo').hidden = false; $('s-nome').textContent = t.nome; $('s-ora').textContent = '';
+  var c = ($('griglia').programmi || []).filter(function(x){ return x.id === t.id; })[0], ora = Date.now() / 1000;
+  var p = c && c.pr.filter(function(x){ return x[0] <= ora && ora < x[1]; })[0];
+  if (p) $('s-ora').textContent = 'Ora: ' + p[2];
+  if (t.caso === 'youtube') {
+    $('video').innerHTML = '<iframe allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen src="https://www.youtube.com/embed/live_stream?autoplay=1&channel=' + encodeURIComponent(t.dove) + '"></iframe>';
+  } else {
+    var v = document.createElement('video'); v.controls = true; v.autoplay = true; v.playsInline = true; $('video').appendChild(v);
+    var u = t.dove.replace(/^http:/, 'https:');
+    if (window.Hls && Hls.isSupported()) { hls = new Hls(); hls.loadSource(u); hls.attachMedia(v); hls.on(Hls.Events.ERROR, function(_, d){ if (d.fatal) avviso(); }); }
+    else { v.src = u; v.onerror = avviso; }
+    v.play && v.play().catch(function(){});
+  }
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+function avviso(){ ferma(); $('video').innerHTML = '<div class="avviso">In questo momento il canale non si riesce a vedere.</div>'; }
+$('s-chiudi').onclick = function(){ ferma(); $('schermo').hidden = true; };
+</script>
+</body>
+</html>
