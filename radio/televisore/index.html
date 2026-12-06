@@ -315,7 +315,8 @@ function dettagli(){
 /* ---------- dirette YouTube: molte non sono sempre in onda, o non si lasciano mostrare fuori da YouTube.
    Le si prova di nascosto (senza audio) e quelle che non partono spariscono dall'elenco per un'ora. ---------- */
 var YT_ORA = 3600000;
-function esitoYT(canale){ var m = leggi('etere.yt.' + canale); if (!m) return ''; var x = m.split('|'); return Date.now() - (+x[1]) < YT_ORA ? x[0] : ''; }
+// stesso formato della pagina principale ({ok, t}): le due pagine si scambiano i risultati
+function esitoYT(canale){ var e = leggi('etere.yt.' + canale); if (!e || typeof e !== 'object' || !(Date.now() - e.t < YT_ORA)) return ''; return e.ok ? 'va' : 'no'; }
 function rigaYT(canale, muto){
   var f = document.createElement('iframe'); f.tabIndex = -1; f.setAttribute('allow', 'autoplay; encrypted-media');
   f.src = 'https://www.youtube.com/embed/live_stream?channel=' + encodeURIComponent(canale) + '&autoplay=1&rel=0&controls=0&enablejsapi=1' + (muto ? '&mute=1' : '') + '&origin=' + encodeURIComponent(location.origin);
@@ -332,7 +333,7 @@ function caricaApiYT(){
 }
 // fine(true) appena la diretta parte, fine(false) se YouTube dà errore o non parte entro "attesa"
 function seguiYT(f, canale, attesa, fine){
-  var fatto = false, esito = function(va){ if (fatto) return; fatto = true; scrivi('etere.yt.' + canale, (va ? 'va' : 'no') + '|' + Date.now()); fine(va); };
+  var fatto = false, esito = function(va){ if (fatto) return; fatto = true; scrivi('etere.yt.' + canale, {ok: va, t: Date.now()}); fine(va); };
   setTimeout(function(){ esito(false); }, attesa);
   caricaApiYT().then(function(){ try { new YT.Player(f, {events: {
     onStateChange: function(e){ if (e.data === 1) esito(true); },
