@@ -19,19 +19,21 @@ for k, u in FONTI.items():
         json.dump(dati[k], open(f'fast/{k}.json', 'w'), ensure_ascii=False)
     except Exception as e:
         open(f'fast/{k}.errore', 'w').write(str(e))
-# risolvi i rinvii jmp2.uk dei canali Samsung (tutte le regioni)
+# risolvi i rinvii jmp2.uk dei canali Samsung: tutta l'Italia + i bambini di ogni regione
+KIDS = {'Kids','Bambini','Niños','Jeunesse','어린이'}
 ris = {}
 def risolvi(cid):
     try:
-        u, b = get(f'https://jmp2.uk/sam-{cid}.m3u8', 3000)
-        return cid, u, b.decode('utf-8', 'replace')[:200]
+        u, b = get(f'https://jmp2.uk/stvp-{cid}', 3000)
+        return cid, u, b.decode('utf-8', 'replace')[:300]
     except Exception as e:
-        return cid, None, str(e)[:100]
+        return cid, getattr(e, 'url', None), str(e)[:100]
 try:
     ids = set()
-    for reg, r in dati['samsung'].get('regions', {}).items():
-        ids.update(r.get('channels', {}).keys())
-    with cf.ThreadPoolExecutor(24) as ex:
+    for reg, r in dati['samsung']['regions'].items():
+        for cid, c in r['channels'].items():
+            if reg == 'it' or c.get('group') in KIDS: ids.add(cid)
+    with cf.ThreadPoolExecutor(16) as ex:
         for cid, u, t in ex.map(risolvi, sorted(ids)):
             ris[cid] = {'url': u, 'testa': t}
 except Exception as e:
