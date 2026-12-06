@@ -20,8 +20,10 @@ for c in canali:
         p = prendi('https://www.youtube.com/channel/%s/live' % c)
         m = re.search(r'<link rel="canonical" href="https://www\.youtube\.com/watch\?v=([\w-]{11})"', p)
         dal_vivo = '"isLiveNow":true' in p and '"isUpcoming":true' not in p
-        robot = 'not a bot' in p or 'consent.youtube' in p
+        robot = 'not a bot' in p
         incorporabile = '"playableInEmbed":false' not in p
+        if m:
+            i = p.find('liveBroadcastDetails'); print(c, 'DETTAGLI', p[i:i+220] if i >= 0 else 'nessun liveBroadcastDetails', '| upcoming' if '"isUpcoming":true' in p else '', '| status', re.findall(r'"playabilityStatus":\{"status":"(\w+)"', p)[:1])
         if m and dal_vivo and incorporabile:
             vivi[c] = m.group(1)
         diario.append('%s %s %s %d' % (c, m.group(1) if m else '-', 'IN DIRETTA' if c in vivi else ('BLOCCATO' if robot else 'spento'), len(p)))
