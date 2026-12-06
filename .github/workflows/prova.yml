@@ -6,8 +6,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: python3 fast.py || true
       - run: python3 prova.py
       - run: |
-          git -c user.name=etere -c user.email=etere@users.noreply.github.com add esito.json
+          git -c user.name=etere -c user.email=etere@users.noreply.github.com add esito.json fast
           git -c user.name=etere -c user.email=etere@users.noreply.github.com commit -qm esito
           git push -q origin HEAD:prove-flussi
