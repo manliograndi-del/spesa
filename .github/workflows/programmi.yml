@@ -28,14 +28,21 @@ jobs:
           git clone -q --depth 1 https://github.com/iptv-org/epg.git epg-src
           cd epg-src
           npm install --no-audit --no-fund
-          npm run grab --- --channels=../canali.xml --days=2 --maxConnections=10 --output=../guide.xml || true
+          npm run grab --- --channels=../canali.xml --days=7 --maxConnections=10 --output=../guide.xml || true
           ls -la ../guide.xml || true
-      - name: Prepara programmi.json
-        run: python3 programmi.py guide.xml programmi.json
+      - name: Guide dei canali Samsung TV Plus (i.mjh.nz)
+        run: |
+          for r in $(python3 -c "import json; print(' '.join(json.load(open('samsung.json'))))"); do
+            curl -sSfL --max-time 120 -o samsung-$r.xml.gz https://i.mjh.nz/SamsungTVPlus/$r.xml.gz && gunzip -f samsung-$r.xml.gz || echo "manca $r"
+          done
+      - name: Prepara programmi.json e la guida della settimana
+        run: |
+          rm -rf guida
+          python3 programmi.py programmi.json guida guide.xml samsung-*.xml
       - name: Salva
         run: |
           git config user.name "etere-bot"
           git config user.email "etere-bot@users.noreply.github.com"
-          git add programmi.json
+          git add -A programmi.json guida
           git commit -q -m "Programmi aggiornati [skip ci]" || exit 0
           git pull -q --rebase origin epg && git push -q
