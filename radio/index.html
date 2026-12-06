@@ -339,6 +339,7 @@ body:not(.radio-scelta) #player{display:none!important}
 .sezione.piccola-sez{font-size:10px;letter-spacing:.06em;opacity:.8}
 .sezione{margin:10px 6px 4px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--tenue)}
 .riga .segno-tv{font-size:11.5px;font-weight:700;color:var(--c)}
+.riga.yt-no{opacity:.6}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -764,7 +765,7 @@ function disegnaElenco(){
     frag.appendChild(salto);
     // in cima a tutto: i canali per bambini di tutto il mondo che si guardano dentro Etere (Manlio, 5/12)
     // prima quelli che si guardano dentro Etere, in fondo quelli solo sul loro sito o solo nel loro paese; il paese di chi guarda per primo
-    var mio = paeseSpettatore(), siVede = function(t){ return t.caso !== 'sito' && (!t.geo || t.paese === mio); };  // chi sta in Svezia vede anche quelli solo in Svezia
+    var mio = paeseSpettatore(), siVede = function(t){ return t.caso !== 'sito' && (!t.geo || t.paese === mio) && !(t.caso === 'youtube' && esitoYT(t.dove) === false); };  // chi sta in Svezia vede anche quelli solo in Svezia
     var bimbi = tvTutte.map(function(p){ return p.tv; }).filter(function(t){ return t.kb > 0 || (/Bambini/.test(t.cat || '') && siVede(t) && t.p >= 0); })
       .sort(function(a, b){ return siVede(b) - siVede(a) || (b.paese === mio) - (a.paese === mio) || nomePaese(a.paese).localeCompare(nomePaese(b.paese), 'it') || (a.kb || 999) - (b.kb || 999) || (a.p || 999) - (b.p || 999); });
     var bimbiQui = bimbi.filter(siVede).length;
@@ -1606,6 +1607,59 @@ function aggiornaOra(){
 }
 caricaProgrammi(); setInterval(aggiornaOra, 60000); setInterval(caricaProgrammi, 3 * 3600000);
 
+/* Dirette YouTube: molte non si lasciano guardare dentro altri siti (errore 150) o non sono in onda.
+   Ogni riga YouTube che appare sullo schermo si prova in silenzio (lettore nascosto e muto); l'esito vale un'ora.
+   Quelle che non partono si aprono fuori, su YouTube (Manlio, 6/12). */
+function urlYT(t){ return 'https://www.youtube.com/channel/' + t.dove + '/live'; }
+function esitoYT(ch){ try { var e = JSON.parse(localStorage.getItem('etere.yt.' + ch) || 'null'); if (e && Date.now() - e.t < 3600e3) return e.ok; } catch(x){} return null; }
+function segnaYT(ch, ok){
+  try { localStorage.setItem('etere.yt.' + ch, JSON.stringify({ok: ok, t: Date.now()})); } catch(x){}
+  document.querySelectorAll('.riga').forEach(function(r){ if (r._t && r._t.caso === 'youtube' && r._t.dove === ch) aspettoYT(r); });
+}
+var apiYT = null;
+function caricaApiYT(){
+  if (apiYT) return apiYT;
+  return apiYT = new Promise(function(ok){
+    if (window.YT && YT.Player) return ok();
+    var prima = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function(){ if (prima) try { prima(); } catch(x){} ok(); };
+    var sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(sc);
+  });
+}
+function iframeYT(ch, muto){
+  var f = document.createElement('iframe');
+  f.src = 'https://www.youtube.com/embed/live_stream?channel=' + encodeURIComponent(ch) + '&autoplay=1&rel=0&enablejsapi=1' + (muto ? '&mute=1' : '') + '&origin=' + encodeURIComponent(location.origin);
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  return f;
+}
+var codaYT = [], provaYTInCorso = 0;
+function provaYT(ch){ if (esitoYT(ch) !== null || codaYT.indexOf(ch) >= 0) return; codaYT.push(ch); prossimaYT(); }
+function prossimaYT(){
+  if (provaYTInCorso >= 2 || !codaYT.length) return;
+  var ch = codaYT.shift();
+  if (esitoYT(ch) !== null) return prossimaYT();
+  provaYTInCorso++;
+  caricaApiYT().then(function(){
+    var box = document.createElement('div'); box.setAttribute('aria-hidden', 'true');
+    box.style.cssText = 'position:fixed;left:-1000px;top:0;width:320px;height:180px;opacity:0;pointer-events:none';
+    var f = iframeYT(ch, true); f.tabIndex = -1; box.appendChild(f); document.body.appendChild(box);
+    var fatto = false, pl = null, tm = setTimeout(function(){ fine(false); }, 15000);
+    function fine(ok){ if (fatto) return; fatto = true; clearTimeout(tm); try { pl && pl.destroy(); } catch(x){} box.remove(); segnaYT(ch, ok); provaYTInCorso--; prossimaYT(); }
+    pl = new YT.Player(f, {events: {
+      onReady: function(e){ try { e.target.mute(); e.target.playVideo(); } catch(x){} },
+      onStateChange: function(e){ if (e.data === 1) fine(true); },
+      onError: function(){ fine(false); }
+    }});
+  });
+}
+var guardaYT = window.IntersectionObserver ? new IntersectionObserver(function(voci){
+  voci.forEach(function(v){ if (v.isIntersecting) { guardaYT.unobserve(v.target); provaYT(v.target._t.dove); } });
+}) : null;
+function aspettoYT(r){
+  var no = esitoYT(r._t.dove) === false, k = r.querySelector('.segno-tv');
+  r.classList.toggle('yt-no', no);
+  if (k) k.textContent = '● ' + (no ? 'Ora non si vede qui · si apre su YouTube ↗' : CASI_TV.youtube.nome);
+}
 function rigaTV(t, conPaese){
   var b = document.createElement('button'); b.className = 'riga'; b.type = 'button';
   if (tvAttuale === t) b.classList.add('in-onda');
@@ -1622,8 +1676,9 @@ function rigaTV(t, conPaese){
   var k = document.createElement('div'); k.className = 'segno-tv'; k.style.setProperty('--c', CASI_TV[t.caso].c);
   k.textContent = '● ' + CASI_TV[t.caso].nome + (t.geo ? ' · solo in ' + nomePaese(t.paese) : t.a_tratti ? ' · non sempre in onda' : '');
   x.appendChild(n); x.appendChild(o); x.appendChild(g); x.appendChild(k); b.appendChild(x);
-  b.onclick = function(){ guardaTV(t); };
+  b.onclick = function(){ if (t.caso === 'youtube' && esitoYT(t.dove) === false) { window.open(urlYT(t), '_blank', 'noopener'); return; } guardaTV(t); };
   b._t = t;
+  if (t.caso === 'youtube') { aspettoYT(b); if (esitoYT(t.dove) === null) { if (guardaYT) guardaYT.observe(b); } }
   return b;
 }
 function disegnaTV(){
@@ -1679,10 +1734,18 @@ function guardaTV(t, muta){
   document.querySelectorAll('#elenco .riga').forEach(function(e){ if (e._t === t) e.classList.add('in-onda'); });
   if (t.caso === 'sito') { messaggioTV('Questa TV si guarda sul suo sito', 'La diretta non si può mettere dentro Etere: si apre sul sito ufficiale della TV.', t); return; }
   if (t.caso === 'youtube') {
-    var f = document.createElement('iframe');
-    f.src = 'https://www.youtube.com/embed/live_stream?channel=' + encodeURIComponent(t.dove) + '&autoplay=1&rel=0';
-    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = t.nome;
-    $('tvf-video').appendChild(f); sintonia(t, f); return;
+    var f = iframeYT(t.dove, false); f.allowFullscreen = true; f.title = t.nome;
+    $('tvf-video').appendChild(f); sintonia(t, f);
+    // se YouTube non la lascia guardare qui (o non è in onda) lo si dice e si offre il link a YouTube
+    caricaApiYT().then(function(){
+      if (tvAttuale !== t || !f.isConnected) return;
+      var partita = false;
+      function no(){ if (tvAttuale !== t || partita) return; segnaYT(t.dove, false); spegniTV();
+        messaggioTV('Questa diretta non si può guardare dentro Etere', 'YouTube non la lascia mostrare su altri siti, oppure in questo momento non è in onda.', {sito: urlYT(t)});
+        var a = $('tvf-video').querySelector('.msg a'); if (a) a.textContent = 'Guardala su YouTube ↗'; }
+      new YT.Player(f, {events: {onStateChange: function(e){ if (e.data === 1 && !partita) { partita = true; segnaYT(t.dove, true); } }, onError: no}});
+    });
+    return;
   }
   var v = document.createElement('video');
   v.controls = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', '');
