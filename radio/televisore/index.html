@@ -234,8 +234,9 @@ function mostraPaese(){
     // tutti i canali per bambini del mondo: prima quelli che si vedono da qui, poi quelli "solo nel loro paese"
     var k = bambiniApp().concat(bambini);
     k = k.filter(function(t){ return t.paese === paeseMio; }).concat(k.filter(function(t){ return t.paese !== paeseMio; }));
+    k = k.filter(function(t){ return t.caso !== 'youtube' || esitoYT(t.dove) !== 'no'; });
     tvs = k.filter(function(t){ return !t.geo || t.paese === paeseMio; }).concat(k.filter(function(t){ return t.geo && t.paese !== paeseMio; }));
-    disegnaTV(); fuoco(); return;
+    disegnaTV(); fuoco(); provaYT(k); return;
   }
   vola(dati[cc]);
   var n = ++richiesta;
@@ -311,6 +312,50 @@ function dettagli(){
   try { p.textContent = ultimoErrore + '\n' + EtereApp.diario(); } catch (e) {}
   $('msg').appendChild(p);
 }
+/* ---------- dirette YouTube: molte non sono sempre in onda, o non si lasciano mostrare fuori da YouTube.
+   Le si prova di nascosto (senza audio) e quelle che non partono spariscono dall'elenco per un'ora. ---------- */
+var YT_ORA = 3600000;
+function esitoYT(canale){ var m = leggi('etere.yt.' + canale); if (!m) return ''; var x = m.split('|'); return Date.now() - (+x[1]) < YT_ORA ? x[0] : ''; }
+function rigaYT(canale, muto){
+  var f = document.createElement('iframe'); f.tabIndex = -1; f.setAttribute('allow', 'autoplay; encrypted-media');
+  f.src = 'https://www.youtube.com/embed/live_stream?channel=' + encodeURIComponent(canale) + '&autoplay=1&rel=0&controls=0&enablejsapi=1' + (muto ? '&mute=1' : '') + '&origin=' + encodeURIComponent(location.origin);
+  return f;
+}
+var apiYT = null;
+function caricaApiYT(){
+  if (!apiYT) apiYT = new Promise(function(ok){
+    if (window.YT && YT.Player) return ok();
+    window.onYouTubeIframeAPIReady = function(){ ok(); };
+    var sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(sc);
+  });
+  return apiYT;
+}
+// fine(true) appena la diretta parte, fine(false) se YouTube dà errore o non parte entro "attesa"
+function seguiYT(f, canale, attesa, fine){
+  var fatto = false, esito = function(va){ if (fatto) return; fatto = true; scrivi('etere.yt.' + canale, (va ? 'va' : 'no') + '|' + Date.now()); fine(va); };
+  setTimeout(function(){ esito(false); }, attesa);
+  caricaApiYT().then(function(){ try { new YT.Player(f, {events: {
+    onStateChange: function(e){ if (e.data === 1) esito(true); },
+    onError: function(){ esito(false); }}}); } catch (e) {} });
+}
+var provandoYT = false;
+function provaYT(lista){
+  if (provandoYT) return;
+  var da = lista.filter(function(t){ return t.caso === 'youtube' && !esitoYT(t.dove); });
+  if (!da.length) return;
+  provandoYT = true;
+  var box = document.createElement('div'); box.style.cssText = 'position:fixed;left:-2000px;top:0;width:400px;height:240px;overflow:hidden;opacity:0;pointer-events:none';
+  document.body.appendChild(box);
+  var tolti = 0, prossimo = function(){
+    // mai mentre si guarda un canale: il televisore ha poca forza
+    if (livello === 'schermo') { setTimeout(prossimo, 5000); return; }
+    var t = da.shift();
+    if (!t) { box.remove(); provandoYT = false; if (tolti && cc === 'BAMBINI' && livello !== 'schermo') { var resta = iTv; cc = null; mostraPaese(); iTv = Math.max(0, Math.min(resta, tvs.length - 1)); fuoco(); } return; }
+    var f = rigaYT(t.dove, true); f.width = 400; f.height = 225; box.appendChild(f);
+    seguiYT(f, t.dove, 15000, function(va){ f.remove(); if (!va) tolti++; prossimo(); });
+  };
+  caricaApiYT().then(prossimo);
+}
 function guarda(i){
   var t = tvs[i]; if (!t) return;
   if (livello === 'paesi') entra('tv');
@@ -325,11 +370,15 @@ function guarda(i){
   if (t.caso === 'youtube') {
     // diretta ufficiale su YouTube: il riquadro non prende mai il fuoco, così il telecomando resta a Etere
     $('b-info').textContent = [dati[paeseDi(t)] ? dati[paeseDi(t)].n : '', 'diretta su YouTube'].filter(Boolean).join(' · ');
-    var f = document.createElement('iframe'); f.tabIndex = -1; f.setAttribute('allow', 'autoplay; encrypted-media');
+    messaggio('Sintonizzando…', t.nome);
+    var f = rigaYT(t.dove, false);
     f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none';
-    f.src = 'https://www.youtube.com/embed/live_stream?channel=' + encodeURIComponent(t.dove) + '&autoplay=1&rel=0&controls=0';
-    f.onload = function(){ if (tvOra === i) { $('msg').classList.remove('si'); try { window.focus(); } catch (e) {} } };
-    $('video').appendChild(f); messaggio('Sintonizzando…', t.nome);
+    $('video').appendChild(f);
+    seguiYT(f, t.dove, 20000, function(va){
+      if (tvOra !== i) return;
+      if (va) { $('msg').classList.remove('si'); try { window.focus(); } catch (e) {} }
+      else { f.remove(); messaggio('Questo canale YouTube ora non è in diretta', 'Prova il canale successivo con ▼, oppure premi Indietro per tornare all\'elenco.'); }
+    });
     return;
   }
   var v = document.createElement('video'); v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.disablePictureInPicture = true;
