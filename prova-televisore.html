@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Etere · televisore</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05070d">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icone/icona-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+/* Etere per il televisore: a sinistra i paesi, a destra le TV del paese.
+   Si usa solo con il telecomando: quattro frecce, OK e Indietro. Disegnata a 1920×1080 e scalata sullo schermo. */
+:root{--oro:#ffc061;--testo:#f4efe6;--fioco:#a9b0c0;--fondo:#05070d;--carta:rgba(14,18,30,.88)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--fondo);color:var(--testo);font-family:Manrope,ui-sans-serif,system-ui,'Segoe UI',sans-serif;cursor:default}
+#globo{position:fixed;z-index:0;top:0;left:30%;width:100%;height:100%;filter:brightness(.45)}
+#ui{position:fixed;z-index:1;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.velo{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,7,13,.96) 0,rgba(5,7,13,.85) 34%,rgba(5,7,13,.55) 100%)}
+.logo{position:absolute;left:96px;top:48px;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:52px}
+.logo b{color:var(--oro);font-weight:600}
+.logo small{font-family:Manrope,sans-serif;font-size:22px;color:var(--fioco);margin-left:14px;font-weight:500}
+.ora{position:absolute;right:96px;top:58px;font-size:34px;font-weight:600;color:var(--fioco)}
+
+.colonna{position:absolute;top:150px;bottom:110px;border-radius:26px;background:var(--carta);border:2px solid rgba(255,255,255,.07);overflow:hidden;display:flex;flex-direction:column;transition:opacity .25s}
+#c-paesi{left:96px;width:540px}
+#c-tv{left:676px;right:96px}
+.colonna h2{padding:24px 28px 14px;font-size:24px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--fioco);flex:none;display:flex;align-items:baseline;gap:16px;white-space:nowrap;overflow:hidden}
+.colonna h2 b{font-family:Fraunces,Georgia,serif;font-size:40px;letter-spacing:0;text-transform:none;color:var(--testo);font-weight:600}
+.finestra{position:relative;flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:6px 16px 16px}
+.finestra::-webkit-scrollbar{display:none}
+.lista{display:flex;flex-direction:column}
+button.voce{width:100%;background:none;color:inherit;font-family:inherit;text-align:left;outline:none;cursor:pointer;-webkit-appearance:none;appearance:none}
+.voce{display:flex;align-items:center;gap:18px;height:76px;padding:0 18px;border-radius:16px;font-size:30px;font-weight:600;white-space:nowrap;border:3px solid transparent}
+.voce .bandiera{width:48px;height:34px;border-radius:5px;object-fit:cover;flex:none;background:rgba(255,255,255,.08)}
+.voce .n{flex:1;overflow:hidden;text-overflow:ellipsis}
+.voce .n .prog{display:block;line-height:1.2;font-size:21px;font-weight:500;color:#ffd479;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.voce:focus .n .prog,.voce.fuoco .n .prog{color:#9a5b00}
+.banner p.prog{color:#ffd479;font-size:28px}
+.voce .quante{font-size:22px;color:var(--fioco);font-weight:600}
+.voce.scelto{background:rgba(255,192,97,.14);border-color:rgba(255,192,97,.45)}
+.voce.fuoco,.voce:focus{background:#fff6e4;color:#1b1206;border-color:var(--oro);box-shadow:0 0 0 5px rgba(255,192,97,.3)}
+.voce:focus .quante,.voce.fuoco .quante{color:#5b4a33}
+#c-tv .voce{height:96px;gap:22px}
+.num{width:56px;text-align:right;font-family:Fraunces,Georgia,serif;font-size:32px;color:var(--oro);flex:none}
+.voce:focus .num,.voce.fuoco .num{color:#9a5b00}
+.sig{width:112px;height:72px;border-radius:12px;display:grid;place-items:center;font-family:Fraunces,Georgia,serif;font-size:30px;color:#fff;flex:none;background-size:contain;background-position:center;background-repeat:no-repeat}
+.sig.img{background-color:#f4f1ea;background-origin:content-box;padding:6px}
+.voce .cat{font-size:22px;color:var(--fioco);font-weight:500;padding-left:20px;flex:none}
+.voce:focus .cat,.voce.fuoco .cat{color:#5b4a33}
+.vuota{padding:30px 34px;font-size:28px;color:var(--fioco)}
+body.in-paesi #c-tv{opacity:.72}
+body.in-tv #c-paesi{opacity:.6}
+.aiuto{position:absolute;left:96px;right:96px;bottom:34px;display:flex;gap:44px;font-size:24px;color:var(--fioco);align-items:center}
+.tasto{display:inline-grid;place-items:center;min-width:46px;height:46px;padding:0 12px;border-radius:12px;background:rgba(255,255,255,.12);color:var(--testo);font-weight:700;font-size:22px;margin-right:10px}
+.tondo{border-radius:23px}
+
+/* TV a tutto schermo */
+#schermo{position:fixed;inset:0;z-index:5;background:#000;display:none}
+body.schermo #schermo{display:block}
+body.schermo #globo, body.schermo #ui{visibility:hidden}
+#video{position:absolute;inset:0}
+#video video{width:100%;height:100%;border:0;object-fit:contain;background:#000}
+#sopra{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;pointer-events:none}
+.banner{position:absolute;left:96px;right:96px;bottom:70px;height:180px;border-radius:26px;background:rgba(8,10,18,.88);display:flex;align-items:center;gap:34px;padding:0 40px;border:2px solid rgba(255,255,255,.08);transition:opacity .5s,transform .5s}
+.banner.via{opacity:0;transform:translateY(40px)}
+.banner .num{font-size:80px;min-width:110px;text-align:center;width:auto}
+.banner .sig{width:160px;height:110px;font-size:50px}
+.banner h3{font-size:48px;font-weight:800}
+.banner p{font-size:26px;color:var(--fioco);margin-top:6px}
+.banner .dx{margin-left:auto;display:flex;flex-direction:column;gap:12px;font-size:22px;color:var(--fioco);flex:none}
+.messaggio{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:200px}
+.messaggio.si{display:grid}
+.messaggio b{display:block;font-size:46px;margin-bottom:16px}
+.messaggio span{font-size:28px;color:var(--fioco)}
+#carica{position:fixed;inset:0;display:grid;place-items:center;background:var(--fondo);z-index:9;transition:opacity .6s}
+#carica.via{opacity:0;pointer-events:none}
+#carica div{font-family:Fraunces,Georgia,serif;font-size:72px}
+#carica div b{color:var(--oro);font-weight:600}
+#carica span{display:block;font-family:Manrope,sans-serif;font-size:24px;color:var(--fioco);text-align:center;margin-top:10px}
+</style>
+</head>
+<body class="in-paesi">
+<div id="globo"></div>
+<div id="ui">
+  <div class="velo"></div>
+  <div class="logo">Et<b>e</b>re<small>le televisioni del mondo</small></div>
+  <div class="ora" id="ora"></div>
+  <div class="colonna" id="c-paesi"><h2>Paesi</h2><div class="finestra"><div class="lista" id="l-paesi"></div></div></div>
+  <div class="colonna" id="c-tv"><h2 id="h-tv"></h2><div class="finestra"><div class="lista" id="l-tv"></div></div></div>
+  <div class="aiuto" id="aiuto"></div>
+</div>
+<div id="schermo">
+  <div id="video"></div>
+  <div id="sopra">
+    <div class="messaggio" id="msg"><div><b></b><span></span></div></div>
+    <div class="banner" id="banner"><div class="num" id="b-num"></div><div class="sig" id="b-sig"></div><div><h3 id="b-nome"></h3><p id="b-info"></p><p id="b-ora" class="prog" hidden></p></div>
+      <div class="dx"><span><span class="tasto">▲</span><span class="tasto">▼</span>canale precedente / successivo</span><span><span class="tasto">◀</span><span class="tasto tondo">OK</span>torna all'elenco dei canali</span></div></div>
+  </div>
+</div>
+<div id="carica"><div>Et<b>e</b>re<span>Sintonizzando…</span></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.1/dist/globe.gl.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.2/dist/hls.min.js"></script>
+<script>
+var $ = function(id){ return document.getElementById(id); };
+var IMG = 'https://cdn.jsdelivr.net/npm/three-globe@2.45.3/example/img/';
+function leggi(k, d){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }
+function scrivi(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+
+/* ---------- scala: l'interfaccia è disegnata a 1920×1080 ---------- */
+var globo = null;
+function scala(){
+  var s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  $('ui').style.transform = 'scale(' + s + ')';
+  $('sopra').style.transform = 'scale(' + s + ')';
+  if (globo) globo.width($('globo').clientWidth).height($('globo').clientHeight);
+}
+addEventListener('resize', scala);
+function orologio(){ var d = new Date(); $('ora').textContent = d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2); }
+orologio(); setInterval(orologio, 20000);
+
+/* ---------- globo sullo sfondo: gira verso il paese scelto ---------- */
+try {
+  globo = new Globe($('globo'), {animateIn: false})
+    .globeImageUrl(IMG + 'earth-blue-marble.jpg').backgroundImageUrl(IMG + 'night-sky.png').backgroundColor('#05070d')
+    .showAtmosphere(true).atmosphereColor('#8ec5ff').atmosphereAltitude(0.15)
+    .ringColor(function(){ return function(t){ return 'rgba(255,210,122,' + (1 - t) + ')'; }; })
+    .ringMaxRadius(4).ringPropagationSpeed(2.5).ringRepeatPeriod(1100);
+  try { globo.renderer().setPixelRatio(1); } catch(e){}
+  globo.controls().enableZoom = false;
+  fetch('../confini.json').then(function(r){ return r.ok ? r.json() : []; }).then(function(c){
+    globo.pathsData(c).pathPoints(function(d){ return d; }).pathPointLat(function(p){ return p[0]; }).pathPointLng(function(p){ return p[1]; })
+      .pathPointAlt(0.0008).pathColor(function(){ return 'rgba(255,255,255,0.7)'; }).pathStroke(null).pathTransitionDuration(0);
+  }).catch(function(){});
+} catch(e) { globo = null; }
+scala();
+var tVola = null;
+function vola(p){ if (!globo || !p) return; clearTimeout(tVola); tVola = setTimeout(function(){ globo.pointOfView({lat: p.lat, lng: p.lng, altitude: 1.6}, 900); globo.ringsData([{lat: p.lat, lng: p.lng}]); }, 1000); }
+
+/* ---------- stato ---------- */
+var dati = null, paesi = [], iPaese = 0, cc = null, tvs = [], iTv = 0, tvOra = -1, hlsT = null;
+var livello = 'paesi';   // paesi, tv, schermo
+
+function paeseDi(t){ return t.paese || cc; }
+function bandiera(c){ if (c === 'BAMBINI') return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 34"><text x="24" y="27" font-size="26" text-anchor="middle">🧸</text></svg>'); return 'https://flagcdn.com/w80/' + c.toLowerCase() + '.png'; }
+function iniziali(n){ return (n.replace(/[^\p{L}\p{N} ]/gu, '').split(' ').filter(Boolean).slice(0, 2).map(function(p){ return p[0]; }).join('') || '·').toUpperCase(); }
+function tinta(t){ var h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 360; return 'linear-gradient(135deg,hsl(' + h + ',55%,42%),hsl(' + ((h + 40) % 360) + ',60%,28%))'; }
+// logo del canale; passa da un servizio di immagini con certificato valido, perché alcuni siti delle TV
+// hanno certificati scaduti e certi browser dei televisori allora mostrano un avviso a tutta pagina
+function segno(el, nome, logo){
+  el.textContent = iniziali(nome); el.style.background = tinta(nome); el.classList.remove('img');
+  if (!logo) return;
+  var im = new Image();
+  im.onload = function(){ if (im.naturalWidth < 8) return; el.textContent = ''; el.style.background = ''; el.classList.add('img'); el.style.backgroundImage = 'url("' + im.src + '")'; };
+  im.src = 'https://wsrv.nl/?url=' + encodeURIComponent(logo) + '&w=240&h=160&fit=inside&we';
+}
+
+/* ---------- disegno ---------- */
+var ALTO_P = 82, ALTO_T = 102;   // altezza di una riga (con lo spazio)
+function scorri(lista, i){
+  var fin = lista.parentNode, el = lista.children[i]; if (!el) { fin.scrollTop = 0; return; }
+  var y = Math.max(0, el.offsetTop - fin.clientHeight / 2 + el.offsetHeight / 2);
+  try { fin.scrollTo({top: y, behavior: 'smooth'}); } catch(e) { fin.scrollTop = y; }
+}
+function disegnaPaesi(){
+  var l = $('l-paesi'); l.innerHTML = '';
+  paesi.forEach(function(c, i){
+    var p = dati[c], d = document.createElement('button'); d.type = 'button'; d.className = 'voce'; d.style.marginBottom = (ALTO_P - 76) + 'px';
+    d.innerHTML = '<img class="bandiera" alt=""><span class="n"></span><span class="quante"></span>';
+    d.children[0].src = bandiera(c); d.children[0].onerror = function(){ this.style.visibility = 'hidden'; };
+    d.children[1].textContent = p.n; d.children[2].textContent = p.tv;
+    // il browser del televisore può spostarsi da solo tra i pulsanti: si segue dove va
+    d.onfocus = function(){ if (sposto) return; if (livello === 'tv') { iPaese = i; history.back(); return; } if (livello !== 'paesi') return; iPaese = i; mostraPaese(); };
+    d.onmouseenter = function(){ if (document.activeElement !== d) d.focus(); };
+    d.onclick = function(){ iPaese = i; mostraPaese(); if (tvs.length || tvs.caricando) { iTv = 0; entra('tv'); } };
+    l.appendChild(d);
+  });
+}
+function disegnaTV(){
+  var l = $('l-tv'); l.innerHTML = '';
+  var p = dati[cc];
+  $('h-tv').innerHTML = '<b></b><span></span>';
+  $('h-tv').children[0].textContent = p.n;
+  $('h-tv').children[1].textContent = tvs.caricando ? '' : tvs.length + (tvs.length === 1 ? ' canale' : ' canali');
+  if (!tvs.length) { l.innerHTML = '<div class="vuota">' + (tvs.caricando ? 'Carico i canali…' : 'Nessun canale da vedere qui') + '</div>'; return; }
+  tvs.forEach(function(t, i){
+    var d = document.createElement('button'); d.type = 'button'; d.className = 'voce'; d.style.marginBottom = (ALTO_T - 96) + 'px';
+    d.innerHTML = '<span class="num">' + (i + 1) + '</span><div class="sig"></div><div class="n"></div><span class="cat"></span>';
+    segno(d.children[1], t.nome, t.logo);
+    d.children[2].textContent = t.nome;
+    var o = inOnda(t.id);
+    if (o) { var q = document.createElement('small'); q.className = 'prog'; q.textContent = '▶ ' + o.titolo; d.children[2].appendChild(q); d.children[2].style.lineHeight = '1.15'; }
+    var pt = paeseDi(t);
+    d.children[3].textContent = t.geo && pt !== paeseMio ? 'solo in ' + dati[pt].n : cc === 'BAMBINI' ? dati[pt].n : ((t.cat || [])[0] || '');
+    d.onfocus = function(){ if (sposto) return; iTv = i; if (livello === 'paesi') entra('tv'); else if (livello === 'tv') fuoco(); };
+    d.onmouseenter = function(){ if (livello !== "schermo" && document.activeElement !== d) d.focus(); };
+    d.onclick = function(){ iTv = i; guarda(i); };
+    l.appendChild(d);
+  });
+}
+var AIUTI = {
+  paesi: [['▲','▼'], 'scegli il paese', ['▶'], 'oppure', ['OK'], 'vai ai canali'],
+  tv: [['▲','▼'], 'scegli il canale', ['OK'], 'guarda a tutto schermo', ['◀'], 'oppure', ['↩'], 'torna ai paesi']
+};
+var sposto = false;
+function fuoco(){
+  document.body.classList.toggle('in-paesi', livello === 'paesi');
+  document.body.classList.toggle('in-tv', livello === 'tv');
+  var lp = $('l-paesi').children;
+  for (var i = 0; i < lp.length; i++) { lp[i].classList.toggle('fuoco', livello === 'paesi' && i === iPaese); lp[i].classList.toggle('scelto', livello !== 'paesi' && i === iPaese); }
+  scorri($('l-paesi'), iPaese);
+  var lt = $('l-tv').children;
+  for (var j = 0; j < lt.length; j++) lt[j].classList.toggle('fuoco', livello === 'tv' && j === iTv);
+  scorri($('l-tv'), livello === 'paesi' ? 0 : iTv);
+  // il pulsante scelto riceve anche il fuoco vero del browser
+  var bersaglio = livello === 'paesi' ? lp[iPaese] : livello === 'tv' ? lt[iTv] : null;
+  if (bersaglio && bersaglio.tagName === 'BUTTON' && document.activeElement !== bersaglio) { sposto = true; try { bersaglio.focus({preventScroll: true}); } catch(e) { bersaglio.focus(); } sposto = false; }
+  var a = AIUTI[livello] || AIUTI.tv, h = '';
+  for (var k = 0; k < a.length; k += 2) h += '<span>' + a[k].map(function(x){ return '<span class="tasto' + (x === 'OK' ? ' tondo' : '') + '">' + x + '</span>'; }).join('') + a[k + 1] + '</span>';
+  $('aiuto').innerHTML = h;
+}
+
+/* ---------- paese: quando ci passi sopra, a destra compaiono i suoi canali ---------- */
+var richiesta = 0, tPaese = null;
+function mostraPaese(){
+  var c = paesi[iPaese]; if (!c) return;
+  if (c === cc) { fuoco(); return; }
+  cc = c; scrivi('etere.tv.paese', cc); iTv = 0;
+  tvs = []; tvs.caricando = true; disegnaTV(); fuoco();
+  if (cc === 'BAMBINI') {
+    // tutti i canali per bambini del mondo: prima quelli che si vedono da qui, poi quelli "solo nel loro paese"
+    var k = bambiniApp().concat(bambini);
+    k = k.filter(function(t){ return t.paese === paeseMio; }).concat(k.filter(function(t){ return t.paese !== paeseMio; }));
+    k = k.filter(function(t){ return t.caso !== 'youtube' || esitoYT(t.dove) !== 'no'; });
+    tvs = k.filter(function(t){ return !t.geo || t.paese === paeseMio; }).concat(k.filter(function(t){ return t.geo && t.paese !== paeseMio; }));
+    disegnaTV(); fuoco(); provaYT(k); return;
+  }
+  vola(dati[cc]);
+  var n = ++richiesta;
+  // si aspetta un attimo: scorrendo veloce non si scaricano tutti i paesi di passaggio
+  clearTimeout(tPaese);
+  tPaese = setTimeout(function(){
+    fetch('../tv/' + (cc === 'GB' ? 'UK' : cc) + '.json').then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(lista){
+      if (n !== richiesta) return;
+      tvs = lista.filter(function(t){ return t.caso === 'diretta'; });
+      // nell'app Etere per Android si vedono anche i canali che un sito non può mostrare (Rai, Cuba...)
+      var extra = (perApp && perApp[cc]) || [];
+      if (extra.length) {
+        // il canale dell'app prende il posto (e la posizione in classifica) di quello del sito con lo stesso nome
+        var chiave = function(t){ return (t.nome || '').toLowerCase(); };
+        var nomi = extra.map(chiave), ids = extra.map(function(t){ return t.id; });
+        var tutti = {}; lista.forEach(function(t){ tutti[t.id] = t; tutti[chiave(t)] = t; });
+        var agg = extra.map(function(t){ var b = tutti[t.id] || tutti[chiave(t)]; return Object.assign({}, t, {p: b && b.p != null ? b.p : t.p}); });
+        tvs = tvs.filter(function(t){ return nomi.indexOf(chiave(t)) < 0 && ids.indexOf(t.id) < 0; }).concat(agg);
+        tvs = tvs.map(function(t, i){ return [t, i]; })
+          .sort(function(a, b){ return ((a[0].p != null ? a[0].p : 999) - (b[0].p != null ? b[0].p : 999)) || a[1] - b[1]; })
+          .map(function(x){ return x[0]; });
+      }
+      // i canali che il loro paese fa vedere solo dentro i suoi confini vanno in fondo, per chi guarda da fuori
+      if (cc !== paeseMio) tvs = tvs.filter(function(t){ return !t.geo; }).concat(tvs.filter(function(t){ return t.geo; }));
+      disegnaTV(); fuoco();
+    }).catch(function(){ if (n === richiesta) { tvs = []; disegnaTV(); fuoco(); } });
+  }, 200);
+}
+
+/* ---------- livelli e tasto Indietro ----------
+   Ogni passo in avanti lascia un segno nella cronologia: così il tasto Indietro del telecomando
+   (che su molti televisori fa "pagina precedente") torna un passo indietro dentro Etere. */
+function entra(l){ if (l === livello) return; history.pushState({l: l}, ''); mostra(l); }
+function mostra(l){
+  livello = l;
+  document.body.classList.toggle('schermo', l === 'schermo');
+  if (l !== 'schermo') spegniTV();
+  if (l === 'paesi' && dati) mostraPaese(); else fuoco();
+}
+addEventListener('popstate', function(e){ mostra(e.state && e.state.l || 'paesi'); });
+history.replaceState({l: 'paesi'}, '');
+// con il cursore del browser: un clic sul video a tutto schermo torna all'elenco
+document.getElementById('schermo').addEventListener('click', function(){ if (livello === 'schermo') indietro(); });
+function indietro(){ if (livello !== 'paesi') history.back(); }
+
+/* ---------- TV a tutto schermo ---------- */
+var tBanner;
+function mostraBanner(){ $('banner').classList.remove('via'); clearTimeout(tBanner); tBanner = setTimeout(function(){ $('banner').classList.add('via'); }, 5000); }
+function spegniTV(){
+  if (hlsT) { hlsT.destroy(); hlsT = null; }
+  $('video').innerHTML = ''; $('msg').classList.remove('si'); tvOra = -1;
+}
+function messaggio(t, s){ var m = $('msg'); m.querySelectorAll('pre').forEach(function(x){ x.remove(); }); m.querySelector('b').textContent = t; m.querySelector('span').textContent = s; m.classList.add('si'); }
+/* guida dei programmi: GitHub la prepara due volte al giorno (ramo epg) */
+var programmi = null;
+function caricaProgrammi(){
+  fetch('https://raw.githubusercontent.com/manliograndi-del/spesa/epg/programmi.json?o=' + Math.floor(Date.now() / 1800000))
+    .then(function(r){ return r.json(); }).then(function(d){ programmi = d.canali || {}; if (dati && cc && livello !== 'schermo') { disegnaTV(); fuoco(); } }).catch(function(){});
+}
+function inOnda(id){
+  var l = programmi && programmi[id]; if (!l) return null;
+  var s = Date.now() / 1000;
+  for (var i = 0; i < l.length; i++) if (l[i][0] <= s && s < l[i][1]) return {titolo: l[i][2], fine: l[i][1], dopo: l[i + 1] && l[i + 1][0] - l[i][1] < 600 ? l[i + 1][2] : ''};
+  return null;
+}
+function ora2(sec){ var d = new Date(sec * 1000); return d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2); }
+caricaProgrammi(); setInterval(caricaProgrammi, 3 * 3600000);
+var ultimoErrore = '';
+// nell'app: sotto il messaggio, i dettagli tecnici per capire perché il canale non parte
+function dettagli(){
+  if (!(window.EtereApp && EtereApp.diario)) return;
+  var p = document.createElement('pre'); p.style.cssText = 'font-size:16px;color:#8a93a8;margin-top:24px;white-space:pre-wrap;text-align:left;max-width:1500px';
+  try { p.textContent = ultimoErrore + '\n' + EtereApp.diario(); } catch (e) {}
+  $('msg').appendChild(p);
+}
+/* ---------- dirette YouTube: molte non sono sempre in onda, o non si lasciano mostrare fuori da YouTube.
+   Le si prova di nascosto (senza audio) e quelle che non partono spariscono dall'elenco per un'ora. ---------- */
+var YT_ORA = 3600000;
+function esitoYT(canale){ var m = leggi('etere.yt.' + canale); if (!m) return ''; var x = m.split('|'); return Date.now() - (+x[1]) < YT_ORA ? x[0] : ''; }
+function rigaYT(canale, muto){
+  var f = document.createElement('iframe'); f.tabIndex = -1; f.setAttribute('allow', 'autoplay; encrypted-media');
+  f.src = 'https://www.youtube.com/embed/live_stream?channel=' + encodeURIComponent(canale) + '&autoplay=1&rel=0&controls=0&enablejsapi=1' + (muto ? '&mute=1' : '') + '&origin=' + encodeURIComponent(location.origin);
+  return f;
+}
+var apiYT = null;
+function caricaApiYT(){
+  if (!apiYT) apiYT = new Promise(function(ok){
+    if (window.YT && YT.Player) return ok();
+    window.onYouTubeIframeAPIReady = function(){ ok(); };
+    var sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(sc);
+  });
+  return apiYT;
+}
+// fine(true) appena la diretta parte, fine(false) se YouTube dà errore o non parte entro "attesa"
+function seguiYT(f, canale, attesa, fine){
+  var fatto = false, esito = function(va){ if (fatto) return; fatto = true; scrivi('etere.yt.' + canale, (va ? 'va' : 'no') + '|' + Date.now()); fine(va); };
+  setTimeout(function(){ esito(false); }, attesa);
+  caricaApiYT().then(function(){ try { new YT.Player(f, {events: {
+    onStateChange: function(e){ if (e.data === 1) esito(true); },
+    onError: function(){ esito(false); }}}); } catch (e) {} });
+}
+var provandoYT = false;
+function provaYT(lista){
+  if (provandoYT) return;
+  var da = lista.filter(function(t){ return t.caso === 'youtube' && !esitoYT(t.dove); });
+  if (!da.length) return;
+  provandoYT = true;
+  var box = document.createElement('div'); box.style.cssText = 'position:fixed;left:-2000px;top:0;width:400px;height:240px;overflow:hidden;opacity:0;pointer-events:none';
+  document.body.appendChild(box);
+  var tolti = 0, prossimo = function(){
+    // mai mentre si guarda un canale: il televisore ha poca forza
+    if (livello === 'schermo') { setTimeout(prossimo, 5000); return; }
+    var t = da.shift();
+    if (!t) { box.remove(); provandoYT = false; if (tolti && cc === 'BAMBINI' && livello !== 'schermo') { var resta = iTv; cc = null; mostraPaese(); iTv = Math.max(0, Math.min(resta, tvs.length - 1)); fuoco(); } return; }
+    var f = rigaYT(t.dove, true); f.width = 400; f.height = 225; box.appendChild(f);
+    seguiYT(f, t.dove, 15000, function(va){ f.remove(); if (!va) tolti++; prossimo(); });
+  };
+  caricaApiYT().then(prossimo);
+}
+function guarda(i){
+  var t = tvs[i]; if (!t) return;
+  if (livello === 'paesi') entra('tv');
+  if (livello !== 'schermo') entra('schermo');
+  spegniTV(); tvOra = i; iTv = i;
+  $('b-num').textContent = i + 1; segno($('b-sig'), t.nome, t.logo);
+  $('b-nome').textContent = t.nome;
+  $('b-info').textContent = [dati[paeseDi(t)].n, 'in diretta', t.a_tratti ? 'non sempre in onda' : ''].filter(Boolean).join(' · ');
+  var o = inOnda(t.id); $('b-ora').hidden = !o;
+  if (o) $('b-ora').textContent = 'Ora: ' + o.titolo + ' (fino alle ' + ora2(o.fine) + ')' + (o.dopo ? ' · Poi: ' + o.dopo : '');
+  mostraBanner();
+  if (t.caso === 'youtube') {
+    // diretta ufficiale su YouTube: il riquadro non prende mai il fuoco, così il telecomando resta a Etere
+    $('b-info').textContent = [dati[paeseDi(t)] ? dati[paeseDi(t)].n : '', 'diretta su YouTube'].filter(Boolean).join(' · ');
+    messaggio('Sintonizzando…', t.nome);
+    var f = rigaYT(t.dove, false);
+    f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none';
+    $('video').appendChild(f);
+    seguiYT(f, t.dove, 20000, function(va){
+      if (tvOra !== i) return;
+      if (va) { $('msg').classList.remove('si'); try { window.focus(); } catch (e) {} }
+      else { f.remove(); messaggio('Questo canale YouTube ora non è in diretta', 'Prova il canale successivo con ▼, oppure premi Indietro per tornare all\'elenco.'); }
+    });
+    return;
+  }
+  var v = document.createElement('video'); v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.disablePictureInPicture = true;
+  $('video').appendChild(v);
+  messaggio('Sintonizzando…', t.nome);
+  v.addEventListener('playing', function(){ $('msg').classList.remove('si'); });
+  if (t.referer && window.EtereApp) try { EtereApp.referer(new URL(t.dove).hostname, t.referer); } catch (e) {}
+  if (t.user_agent && window.EtereApp && EtereApp.agente) try { EtereApp.agente(new URL(t.dove).hostname, t.user_agent); } catch (e) {}
+  var guasto = function(){ if (tvOra === i) { if (hlsT) { hlsT.destroy(); hlsT = null; } if (t.geo && paeseDi(t) !== paeseMio) messaggio('Questa diretta si vede solo in ' + dati[paeseDi(t)].n, 'Prova il canale successivo con ▼, oppure premi Indietro per tornare all\'elenco.'); else messaggio('Questo canale ora non risponde', 'Prova il canale successivo con ▼, oppure premi Indietro per tornare all\'elenco.'); dettagli(); } };
+  if (window.Hls && Hls.isSupported()) {
+    hlsT = new Hls({enableWorker: true}); hlsT.on(Hls.Events.ERROR, function(e, d){ if (d.fatal) { ultimoErrore = d.details + (d.response && d.response.code ? ' ' + d.response.code : ''); guasto(); } });
+    hlsT.loadSource(t.dove); hlsT.attachMedia(v);
+  } else if (v.canPlayType('application/vnd.apple.mpegurl')) { v.src = t.dove; v.onerror = guasto; }
+  else { guasto(); return; }
+  var pr = v.play(); if (pr && pr.catch) pr.catch(function(){});
+}
+
+/* ---------- telecomando: quattro frecce, OK e Indietro ---------- */
+var INDIETRO = {Backspace:1, Escape:1, GoBack:1, BrowserBack:1, Back:1, XF86Back:1};
+var CODICI = {4:'Back', 166:'Back', 37:'ArrowLeft', 38:'ArrowUp', 39:'ArrowRight', 40:'ArrowDown', 13:'Enter', 23:'Enter', 461:'Back', 10009:'Back', 8:'Backspace', 27:'Escape'};
+var schermoIntero = false, ultimoIndietro = 0;
+// su alcuni televisori il tasto Indietro fa solo uscire dal tutto schermo del browser: lo si tratta come Indietro
+['fullscreenchange', 'webkitfullscreenchange'].forEach(function(ev){ document.addEventListener(ev, function(){
+  if (document.fullscreenElement || document.webkitFullscreenElement) return;
+  schermoIntero = false;
+  if (livello !== 'paesi' && Date.now() - ultimoIndietro > 400) indietro();
+}); });
+document.addEventListener('keydown', function(e){
+  if (!dati) return;
+  var k = e.key && e.key !== 'Unidentified' ? e.key : CODICI[e.keyCode];
+  if (k === 'OK' || k === 'Select' || k === ' ') k = 'Enter';
+  if (!k) return;
+  // al primo tasto si prova il tutto schermo, per nascondere le barre del browser del televisore
+  if (!schermoIntero) { schermoIntero = true; try { var de = document.documentElement; (de.requestFullscreen || de.webkitRequestFullscreen || function(){}).call(de); } catch(err){} }
+  var fatto = true;
+  if (INDIETRO[k]) { ultimoIndietro = Date.now(); indietro(); }
+  else if (livello === 'schermo') {
+    mostraBanner();
+    if (k === 'ArrowUp') guarda((tvOra - 1 + tvs.length) % tvs.length);
+    else if (k === 'ArrowDown') guarda((tvOra + 1) % tvs.length);
+    // alcuni browser dei televisori usano Indietro per la loro barra: ◀ e OK riportano all'elenco
+    else if (k === 'ArrowLeft' || k === 'Enter') indietro();
+    else if (k !== 'ArrowRight') fatto = false;
+  }
+  else if (livello === 'tv') {
+    if (k === 'ArrowUp') { iTv = Math.max(0, iTv - 1); fuoco(); }
+    else if (k === 'ArrowDown') { iTv = Math.min(tvs.length - 1, iTv + 1); fuoco(); }
+    else if (k === 'Enter' || k === 'ArrowRight') guarda(iTv);
+    else if (k === 'ArrowLeft') indietro();
+    else fatto = false;
+  }
+  else {
+    if (k === 'ArrowUp') { iPaese = Math.max(0, iPaese - 1); mostraPaese(); }
+    else if (k === 'ArrowDown') { iPaese = Math.min(paesi.length - 1, iPaese + 1); mostraPaese(); }
+    else if (k === 'Enter' || k === 'ArrowRight') { if (tvs.length || tvs.caricando) { iTv = 0; entra('tv'); } }
+    else if (k !== 'ArrowLeft') fatto = false;
+  }
+  if (fatto) { e.preventDefault(); e.stopPropagation(); }
+}, true);
+
+/* ---------- avvio ---------- */
+var perApp = null, paeseMio = 'IT', bambini = [];
+function bambiniApp(){
+  var a = [];
+  if (perApp) Object.keys(perApp).forEach(function(c){ if (Array.isArray(perApp[c])) perApp[c].forEach(function(t){ if ((t.cat || []).indexOf('Bambini') >= 0) a.push(Object.assign({paese: c}, t)); }); });
+  var nomi = a.map(function(t){ return t.nome.toLowerCase(); });
+  bambini = bambini.filter(function(t){ return nomi.indexOf(t.nome.toLowerCase()) < 0; });
+  return a;
+}
+fetch('bambini.json').then(function(r){ return r.json(); }).then(function(d){ bambini = d.canali || []; if (dati && dati.BAMBINI) { dati.BAMBINI.tv = bambini.length; disegnaPaesi(); fuoco(); } }).catch(function(){});
+var datiPronti = fetch('dati.json').then(function(r){ return r.json(); });
+if (window.EtereApp) datiPronti = Promise.all([datiPronti, fetch('../tv_app.json?v=' + Date.now()).then(function(r){ return r.json(); }).catch(function(){ return null; })])
+  .then(function(x){ perApp = x[1]; return x[0]; });
+datiPronti.then(function(d){
+  dati = d.paesi;
+  if (perApp) Object.keys(perApp).forEach(function(c){ if (dati[c] && Array.isArray(perApp[c])) dati[c].tv += perApp[c].length; });
+  // solo i paesi con canali che si vedono direttamente; prima il paese di chi guarda, poi i più conosciuti
+  // Italia se l'orologio è su Roma, altrimenti il paese della lingua del browser
+  var fuso = ''; try { fuso = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e) {}
+  var mio = fuso === 'Europe/Rome' ? 'IT' : ((navigator.language || 'it-IT').split('-')[1] || 'IT');
+  paeseMio = mio.toUpperCase();
+  if (!dati[mio] || !dati[mio].tv) mio = 'IT';
+  paesi = Object.keys(dati).filter(function(c){ return dati[c].tv > 0; })
+    .sort(function(a, b){ return dati[a].n.localeCompare(dati[b].n, 'it'); });
+  // il paese di chi guarda sta in cima e anche al suo posto in ordine alfabetico
+  paesi.unshift(mio);
+  // in cima a tutto, i canali per bambini di tutto il mondo
+  dati.BAMBINI = {n: 'Bambini', tv: bambini.length || '', lat: dati[mio].lat, lng: dati[mio].lng};
+  paesi.unshift('BAMBINI');
+  iPaese = 1; // si parte sempre dal paese di chi guarda (l'Italia, se non si capisce)
+  disegnaPaesi(); mostraPaese();
+  if (globo) globo.pointOfView({lat: dati[paesi[iPaese]].lat, lng: dati[paesi[iPaese]].lng, altitude: 1.6}, 0);
+  $('carica').classList.add('via');
+}).catch(function(){ $('carica').querySelector('span').textContent = 'Non riesco a caricare i dati. Riprova tra poco.'; });
+if ('serviceWorker' in navigator && !window.EtereApp) navigator.serviceWorker.register('../sw.js').catch(function(){});
+</script>
+</body>
+</html>
