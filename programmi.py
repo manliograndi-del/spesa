@@ -34,7 +34,7 @@ for f in sys.argv[3:]:
             cid = el.get("channel", "")
             cid = samsung.get(cid, cid.split("@")[0])
             if tit and "." in cid and b > ora - 6 * 3600 and a < ora + 8 * 86400:
-                if b > ora - 3 * 3600 and a < ora + 30 * 3600:
+                if b > ora - 3 * 3600 and a < ora + 30 * 3600 and not os.path.basename(f).startswith("altri"):  # "adesso" solo per i canali della lista principale
                     breve.setdefault(cid, []).append([a, b, tit])
                 sub = (el.findtext("sub-title") or "").strip()
                 desc = (el.findtext("desc") or "").strip().replace("\n", " ")

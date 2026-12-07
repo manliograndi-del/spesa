@@ -11,7 +11,7 @@ concurrency: guida
 jobs:
   guida:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,7 +22,7 @@ jobs:
           curl -sSfL -o guides.json https://iptv-org.github.io/api/guides.json
           git clone -q --depth 1 --branch gh-pages --filter=blob:none --sparse https://github.com/${{ github.repository }}.git sito
           git -C sito sparse-checkout set radio/tv
-          python3 scegli.py guides.json sito/radio/tv canali.xml
+          python3 scegli.py guides.json sito/radio/tv canali.xml altri.xml
       - name: Scarica le guide (iptv-org/epg)
         run: |
           git clone -q --depth 1 https://github.com/iptv-org/epg.git epg-src
@@ -30,6 +30,9 @@ jobs:
           npm install --no-audit --no-fund
           npm run grab --- --channels=../canali.xml --days=7 --maxConnections=10 --output=../guide.xml || true
           ls -la ../guide.xml || true
+          # tutti gli altri canali che si guardano in Etere: 3 giorni, al massimo due ore e mezza
+          timeout 150m npm run grab --- --channels=../altri.xml --days=3 --maxConnections=10 --output=../altri-guide.xml || true
+          ls -la ../altri-guide.xml || true
       - name: Guide dei canali Samsung TV Plus (i.mjh.nz)
         run: |
           for r in $(python3 -c "import json; print(' '.join(json.load(open('samsung.json'))))"); do
@@ -38,7 +41,7 @@ jobs:
       - name: Prepara programmi.json e la guida della settimana
         run: |
           rm -rf guida
-          python3 programmi.py programmi.json guida guide.xml samsung-*.xml
+          python3 programmi.py programmi.json guida guide.xml altri-guide.xml samsung-*.xml
       - name: Salva
         run: |
           git config user.name "etere-bot"
