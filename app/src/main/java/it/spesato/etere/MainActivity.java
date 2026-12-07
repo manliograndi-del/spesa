@@ -69,7 +69,7 @@ public class MainActivity extends Activity {
     }
 
     static final Pattern MEDIA = Pattern.compile("\\.(m3u8|m3u|ts|m4s|aac|mp3|mp4|m4a|key|vtt|webvtt|mpd)(\\?|$)", Pattern.CASE_INSENSITIVE);
-    static final Pattern NON_TOCCARE = Pattern.compile("(^|\\.)(jsdelivr\\.net|unpkg\\.com|wsrv\\.nl|flagcdn\\.com|googleapis\\.com|gstatic\\.com|wikimedia\\.org|wikipedia\\.org|youtube\\.com|youtube-nocookie\\.com|ytimg\\.com|github\\.io|githubusercontent\\.com)$");
+    static final Pattern NON_TOCCARE = Pattern.compile("(^|\\.)(jsdelivr\\.net|unpkg\\.com|wsrv\\.nl|flagcdn\\.com|googleapis\\.com|gstatic\\.com|wikimedia\\.org|wikipedia\\.org|youtube\\.com|youtube-nocookie\\.com|ytimg\\.com|googlevideo\\.com|ggpht\\.com|doubleclick\\.net|github\\.io|githubusercontent\\.com)$");
 
     @Override
     protected void onCreate(Bundle stato) {
@@ -172,7 +172,7 @@ public class MainActivity extends Activity {
         // solo le pagine di Etere possono usare questi comandi, non i siti delle TV aperti dentro l'app
         boolean nostra() { String h = paginaHost; return h.equals(CASA) || h.endsWith("." + CASA); }
         @JavascriptInterface public boolean tv() { return televisore; }
-        @JavascriptInterface public int versione() { return 5; }
+        @JavascriptInterface public int versione() { return 6; }
         @JavascriptInterface public String diario() {
             if (!nostra()) return "";
             synchronized (diario) { return String.join("\n", diario); }
@@ -228,6 +228,8 @@ public class MainActivity extends Activity {
             Uri u = r.getUrl();
             String h = u.getHost() == null ? "" : u.getHost();
             if (h.equals(CASA) || h.endsWith("." + CASA)) return false;
+            // il lettore YouTube dentro la pagina (iframe) resta dentro Etere: fuori va solo chi apre YouTube a tutta pagina
+            if (!r.isForMainFrame()) return false;
             // i siti delle TV si aprono dentro Etere, a tutto schermo; con Indietro si torna all'elenco.
             // Fuori da Etere solo YouTube (meglio la sua app) e i link speciali (WhatsApp, email...)
             String sc = u.getScheme() == null ? "" : u.getScheme();
