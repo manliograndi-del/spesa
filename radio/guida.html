@@ -78,14 +78,6 @@ select{height:38px;border-radius:999px;border:1px solid var(--bordo-forte);backg
 .sez{position:sticky;left:0;display:block;padding:8px 10px 4px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ambra);background:var(--carta);border-bottom:1px solid var(--bordo);width:max-content}
 .vuota{padding:30px;color:var(--tenue);text-align:center}
 
-/* la scheda del programma */
-.scheda{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
-.scheda .foglio{background:var(--carta2);border:1px solid var(--bordo-forte);border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));width:100%;max-width:560px}
-@media(min-width:721px){.scheda{align-items:center}.scheda .foglio{border-radius:18px}}
-.foglio .q{color:var(--ambra);font-weight:700;font-size:13px}
-.foglio h3{font-family:var(--f-titolo);font-weight:500;font-size:22px;margin:4px 0 8px;line-height:1.2}
-.foglio p{color:var(--tenue);margin:0 0 14px}
-.foglio .az{display:flex;gap:8px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -110,10 +102,6 @@ select{height:38px;border-radius:999px;border:1px solid var(--bordo-forte);backg
   <div class="griglia" id="griglia"><div class="vuota">Carico la guida…</div></div>
   <p class="nota" id="nota"></p>
 </div>
-<div class="scheda" id="scheda" hidden><div class="foglio" role="dialog" aria-modal="true">
-  <div class="q" id="p-quando"></div><h3 id="p-titolo"></h3><p id="p-desc"></p>
-  <div class="az"><button class="pul pieno" id="p-guarda" type="button">▶ Guarda il canale</button><button class="pul" id="p-chiudi" type="button">Chiudi</button></div>
-</div></div>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.2/dist/hls.min.js"></script>
 <script>
 var $ = function(id){ return document.getElementById(id); };
@@ -169,7 +157,10 @@ function scegliPaese(cc){
     g += '<button class="chip" type="button" data-g="' + i + '" aria-pressed="' + (i === 0) + '">' + et + '</button>';
   }
   $('giorni').innerHTML = g;
-  disegna();
+  // anche i canali che non stanno sul globo (tutti quelli del paese, dalla pagina "Tutte le TV")
+  fetch('tv/' + cc + '.json').then(function(r){ return r.json(); }).then(function(l){
+    l.forEach(function(t){ if (!tvPer[t.id]) { t.paese = cc; t.cat = (t.cat || []).join(', '); if (t.smart && !/Bambini/.test(t.cat)) t.p = -2; tvPer[t.id] = t; } });
+  }).catch(function(){}).then(function(){ if (paese === cc) disegna(); });
 }
 $('giorni').onclick = function(e){
   var b = e.target.closest('.chip'); if (!b) return;
@@ -221,7 +212,11 @@ function disegna(scorriA){
       return true;
     }).map(function(id){
       return {id: id, t: tvPer[id], pr: per[id].filter(function(p){ return p[1] > da && p[0] < a; }).sort(function(x, y){ return x[0] - y[0]; })};
-    }).filter(function(c){ return c.pr.length; });
+    }).filter(function(c){
+      // senza programmi veri (tutto il giorno un solo titolo, di solito il nome del canale) il canale non serve nella guida
+      var titoli = {}; c.pr.forEach(function(x){ titoli[x[2]] = 1; });
+      return Object.keys(titoli).length > 1;
+    });
     ids.sort(function(x, y){
       var gx = gruppo(x.t), gy = gruppo(y.t);
       return gx - gy || (gx === 0 ? x.t.p - y.t.p : gx === 2 ? (x.t.kb || 99) - (y.t.kb || 99) : 0) || x.t.nome.localeCompare(y.t.nome, 'it');
@@ -249,40 +244,51 @@ function disegna(scorriA){
     if (ora > da && ora < a) h += '<div class="adesso" style="left:calc(var(--col) + ' + ((ora - da) * px) + 'px)"></div>';
     h += '</div>';
     $('griglia').innerHTML = h;
+    titoliVisibili = [].map.call($('griglia').querySelectorAll('.pr'), function(e){ return {e: e, l: parseFloat(e.style.left), w: parseFloat(e.style.width)}; });
     $('griglia').programmi = ids;
     $('nota').textContent = notaPaese + ids.length + ' canali con i programmi. La guida si aggiorna due volte al giorno; gli orari sono quelli del tuo fuso orario.';
     vaiA(scorriA);
   });
 }
+/* il titolo di un programma lungo resta visibile anche quando il suo inizio è fuori a sinistra */
+var titoliVisibili = [], inAttesa = false;
+function spostaTitoli(){
+  inAttesa = false;
+  var x = $('griglia').scrollLeft;
+  titoliVisibili.forEach(function(o){
+    var pad = Math.max(0, Math.min(x - o.l, o.w - 90));
+    var v = pad > 0 ? (pad + 8) + 'px' : '';
+    if (o.e.style.paddingLeft !== v) o.e.style.paddingLeft = v;
+  });
+}
+$('griglia').addEventListener('scroll', function(){ if (!inAttesa) { inAttesa = true; requestAnimationFrame(spostaTitoli); } }, {passive: true});
 function vaiA(oraDelGiorno){
   var gr = $('griglia');
   var s = oraDelGiorno == null ? (Date.now() / 1000 - inizioGiorno(0)) / 3600 - 0.5 : oraDelGiorno;
   if (giorno && oraDelGiorno == null) s = 20;
   gr.scrollLeft = Math.max(0, s * oraPx());
+  spostaTitoli();
 }
 $('griglia').onclick = function(e){
   var b = e.target.closest('.pr, .canale'); if (!b) return;
   var t = tvPer[b.dataset.id]; if (!t) return;
   if (b.classList.contains('canale')) { guarda(t); return; }
+  // toccare un programma fa partire subito il canale (Manlio, 7/12); sotto il video l'orario e la trama del programma toccato
   var c = this.programmi.filter(function(x){ return x.id === b.dataset.id; })[0], p = c.pr[+b.dataset.j];
-  var d = new Date(p[0] * 1000);
-  $('p-quando').textContent = t.nome + ' · ' + d.toLocaleDateString('it-IT', {weekday: 'long', day: 'numeric', month: 'long'}) + ', ' + hhmm(p[0]) + '–' + hhmm(p[1]);
-  $('p-titolo').textContent = p[2];
-  $('p-desc').textContent = p[3] || '';
-  $('p-desc').hidden = !p[3];
-  $('p-guarda').textContent = t.caso === 'sito' ? '↗ Apri il sito del canale' : '▶ Guarda il canale';
-  $('p-guarda').onclick = function(){ $('scheda').hidden = true; guarda(t); };
-  $('scheda').hidden = false;
+  guarda(t);
+  if (t.caso === 'sito' || (t.geo && t.paese !== paeseSpettatore())) return;
+  var ora = Date.now() / 1000, d = new Date(p[0] * 1000);
+  var quando = p[0] <= ora && ora < p[1] ? 'Ora in onda' : d.toLocaleDateString('it-IT', {weekday: 'long', day: 'numeric', month: 'long'});
+  $('s-ora').textContent = quando + ', ' + hhmm(p[0]) + '–' + hhmm(p[1]) + ': ' + p[2] + (p[3] ? '. ' + p[3] : '');
 };
-$('p-chiudi').onclick = function(){ $('scheda').hidden = true; };
-$('scheda').onclick = function(e){ if (e.target === this) this.hidden = true; };
-document.addEventListener('keydown', function(e){ if (e.key === 'Escape') $('scheda').hidden = true; });
 
 /* guardare un canale qui, sopra la griglia */
-function ferma(){ if (hls) { hls.destroy(); hls = null; } $('video').innerHTML = ''; }
+var inVisione = null;
+function ferma(){ inVisione = null; if (hls) { hls.destroy(); hls = null; } $('video').innerHTML = ''; }
 function guarda(t){
   if (t.caso === 'sito' || (t.geo && t.paese !== paeseSpettatore())) { if (t.sito) window.open(t.sito, '_blank', 'noopener'); return; }
-  ferma();
+  if (inVisione === t.id && !$('schermo').hidden) return;  // stesso canale: non si ricomincia da capo
+  ferma(); inVisione = t.id;
   $('schermo').hidden = false; $('s-nome').textContent = t.nome; $('s-ora').textContent = '';
   var c = ($('griglia').programmi || []).filter(function(x){ return x.id === t.id; })[0], ora = Date.now() / 1000;
   var p = c && c.pr.filter(function(x){ return x[0] <= ora && ora < x[1]; })[0];
