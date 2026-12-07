@@ -224,7 +224,11 @@ function disegna(scorriA){
       return true;
     }).map(function(id){
       return {id: id, t: tvPer[id], pr: per[id].filter(function(p){ return p[1] > da && p[0] < a; }).sort(function(x, y){ return x[0] - y[0]; })};
-    }).filter(function(c){ return c.pr.length; });
+    }).filter(function(c){
+      // senza programmi veri (tutto il giorno un solo titolo, di solito il nome del canale) il canale non serve nella guida
+      var titoli = {}; c.pr.forEach(function(x){ titoli[x[2]] = 1; });
+      return Object.keys(titoli).length > 1;
+    });
     ids.sort(function(x, y){
       var gx = gruppo(x.t), gy = gruppo(y.t);
       return gx - gy || (gx === 0 ? x.t.p - y.t.p : gx === 2 ? (x.t.kb || 99) - (y.t.kb || 99) : 0) || x.t.nome.localeCompare(y.t.nome, 'it');
@@ -252,16 +256,30 @@ function disegna(scorriA){
     if (ora > da && ora < a) h += '<div class="adesso" style="left:calc(var(--col) + ' + ((ora - da) * px) + 'px)"></div>';
     h += '</div>';
     $('griglia').innerHTML = h;
+    titoliVisibili = [].map.call($('griglia').querySelectorAll('.pr'), function(e){ return {e: e, l: parseFloat(e.style.left), w: parseFloat(e.style.width)}; });
     $('griglia').programmi = ids;
     $('nota').textContent = notaPaese + ids.length + ' canali con i programmi. La guida si aggiorna due volte al giorno; gli orari sono quelli del tuo fuso orario.';
     vaiA(scorriA);
   });
 }
+/* il titolo di un programma lungo resta visibile anche quando il suo inizio è fuori a sinistra */
+var titoliVisibili = [], inAttesa = false;
+function spostaTitoli(){
+  inAttesa = false;
+  var x = $('griglia').scrollLeft;
+  titoliVisibili.forEach(function(o){
+    var pad = Math.max(0, Math.min(x - o.l, o.w - 90));
+    var v = pad > 0 ? (pad + 8) + 'px' : '';
+    if (o.e.style.paddingLeft !== v) o.e.style.paddingLeft = v;
+  });
+}
+$('griglia').addEventListener('scroll', function(){ if (!inAttesa) { inAttesa = true; requestAnimationFrame(spostaTitoli); } }, {passive: true});
 function vaiA(oraDelGiorno){
   var gr = $('griglia');
   var s = oraDelGiorno == null ? (Date.now() / 1000 - inizioGiorno(0)) / 3600 - 0.5 : oraDelGiorno;
   if (giorno && oraDelGiorno == null) s = 20;
   gr.scrollLeft = Math.max(0, s * oraPx());
+  spostaTitoli();
 }
 $('griglia').onclick = function(e){
   var b = e.target.closest('.pr, .canale'); if (!b) return;
