@@ -411,7 +411,7 @@ body:not(.radio-scelta) #player{display:none!important}
   </div>
   <div class="luogo" id="luogo"><h3 id="luogo-nome">—</h3><span id="luogo-info"></span></div>
   <div class="elenco" id="elenco"></div>
-  <div class="piede corto"><a href="enciclopedia.html">Enciclopedia</a> · <a href="generi.html">Generi</a> · <a href="tv.html">Tutte le TV</a> · <details><summary>Fonti</summary>Radio da <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">radio-browser.info</a>, TV da <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">iptv-org</a> e Free-TV. I flussi sono delle singole emittenti. Mappa: NASA Blue Marble, confini Natural Earth; disegni dei monumenti originali di Etere.</details></div>
+  <div class="piede corto"><a href="enciclopedia.html">Enciclopedia</a> · <a href="generi.html">Generi</a> · <a href="tv.html">Tutte le TV</a> · <a href="guida.html">Guida TV</a> · <details><summary>Fonti</summary>Radio da <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">radio-browser.info</a>, TV da <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">iptv-org</a> e Free-TV. I flussi sono delle singole emittenti. Mappa: NASA Blue Marble, confini Natural Earth; disegni dei monumenti originali di Etere.</details></div>
 </section>
 
 <div class="velo" id="velo" role="dialog" aria-modal="true" aria-label="Scheda della radio">
@@ -799,6 +799,10 @@ function disegnaElenco(){
       linkAltre.innerHTML = '<div class="ico">+</div><div class="testi"><div class="nome"></div><div class="sotto">tutte le altre, in una pagina a parte</div></div>';
       linkAltre.querySelector('.nome').textContent = 'Altre TV di ' + nomePaese(paeseQui);
     }
+    // la guida TV della settimana, in una pagina a parte (Manlio, 6/12)
+    var gl = document.createElement('a'); gl.className = 'riga tutte gruppo-tv'; gl.href = 'guida.html?p=' + paeseQui;
+    gl.innerHTML = '<div class="ico">📅</div><div class="testi"><div class="nome">Guida TV della settimana</div><div class="sotto">cosa va in onda, giorno per giorno</div></div><span class="freccia">›</span>';
+    frag.appendChild(gl);
     // i canali gratuiti delle smart TV (Samsung TV Plus, Rakuten TV): una voce sola che si apre, divisi per genere (Manlio, 6/12)
     var smart = tvTutte.filter(function(x){ return x.tv.paese === paeseQui && x.tv.p === -2; }).map(function(x){ return x.tv; });
     if (smart.length) {
