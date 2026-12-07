@@ -1819,7 +1819,7 @@ function guardaTV(t, muta){
     } catch(e){}
   } };
   if (window.Hls && Hls.isSupported()) {
-    tvHls = new Hls({enableWorker: true});
+    tvHls = new Hls({enableWorker: true, capLevelToPlayerSize: true});  // qualità adatta alla finestra: meno fatica per telefoni e TV (7/12)
     tvHls.on(Hls.Events.ERROR, function(e, d){ if (d.fatal) guasto(d); });
     if (t.referer && window.EtereApp && EtereApp.referer) try { EtereApp.referer(new URL(t.dove).hostname, t.referer); } catch(e){}
     if (t.user_agent && window.EtereApp && EtereApp.agente) try { EtereApp.agente(new URL(t.dove).hostname, t.user_agent); } catch(e){}
