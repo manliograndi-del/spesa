@@ -502,6 +502,32 @@ var ctr = globo.controls();
 ctr.enableDamping = true; ctr.dampingFactor = 0.12; ctr.rotateSpeed = 0.55; ctr.zoomSpeed = 0.9;
 ctr.minDistance = 101.5 + 12; ctr.maxDistance = 650;
 
+/* Il globo si ridisegna 60 volte al secondo anche quando nessuno lo tocca: sui telefoni e sui computer
+   meno potenti questo rubava forza alle TV e all'elenco, che andavano a scatti (Manlio, 7/12).
+   Ora il globo si ferma dopo qualche secondo di calma e riparte appena lo tocchi o cambia qualcosa. */
+var globoFermo = false, globoPronto = false, attesaFermo = null;
+function svegliaGlobo(ms){
+  if (globoFermo) { globoFermo = false; globo.resumeAnimation(); }
+  clearTimeout(attesaFermo);
+  attesaFermo = setTimeout(fermaGlobo, (ms || 0) + 3000);
+}
+function fermaGlobo(){
+  if (!globoPronto || document.hidden) { attesaFermo = setTimeout(fermaGlobo, 3000); return; }
+  globoFermo = true; globo.pauseAnimation();
+}
+globo.onGlobeReady(function(){ setTimeout(function(){ globoPronto = true; svegliaGlobo(); }, 6000); });
+setTimeout(function(){ globoPronto = true; }, 30000);
+// ogni cambiamento del globo lo risveglia per il tempo che serve a mostrarlo
+['pointOfView', 'pointsData', 'ringsData', 'pathsData', 'htmlElementsData', 'pointRadius', 'pointAltitude', 'pointColor', 'width', 'height'].forEach(function(k){
+  var f = globo[k];
+  globo[k] = function(){ if (arguments.length) svegliaGlobo(k === 'pointOfView' ? (arguments[1] || 0) : 1500); return f.apply(globo, arguments); };
+});
+['pointerdown', 'pointermove', 'wheel', 'touchstart', 'touchmove', 'keydown'].forEach(function(ev){
+  el.addEventListener(ev, function(e){ if (ev !== 'pointermove' || e.buttons) svegliaGlobo(); }, {passive: true, capture: true});
+});
+ctr.addEventListener('change', function(){ svegliaGlobo(); });
+svegliaGlobo();
+
 function adatta(){ globo.width(el.clientWidth).height(el.clientHeight); }
 adatta();
 if (window.ResizeObserver) new ResizeObserver(adatta).observe(el); else addEventListener('resize', adatta);
@@ -1660,6 +1686,8 @@ var codaYT = [], provaYTInCorso = 0;
 function provaYT(ch){ if (esitoYT(ch) !== null || codaYT.indexOf(ch) >= 0) return; codaYT.push(ch); prossimaYT(); }
 function prossimaYT(){
   if (provaYTInCorso >= 2 || !codaYT.length) return;
+  // mentre guardi una TV niente prove in sottofondo: rubano forza al video (riprendono quando la chiudi)
+  if (tvAttuale) { clearTimeout(prossimaYT.t); prossimaYT.t = setTimeout(prossimaYT, 10000); return; }
   var ch = codaYT.shift();
   if (esitoYT(ch) !== null) return prossimaYT();
   provaYTInCorso++;
