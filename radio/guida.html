@@ -119,7 +119,7 @@ function paeseSpettatore(){
 }
 function oraPx(){ return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ora')) || 240; }
 
-var notaPaese = '', tvPer = {}, indice = {}, paese = null, giorno = 0, cache = {}, hls = null;
+var tvApp = null, notaPaese = '', tvPer = {}, indice = {}, paese = null, giorno = 0, cache = {}, hls = null;
 var a = new URLSearchParams(location.search);
 
 Promise.all([
@@ -129,6 +129,8 @@ Promise.all([
   var c = dd[0].campi;
   dd[0].tv.forEach(function(r){ var t = {}; c.forEach(function(k, i){ t[k] = r[i]; }); tvPer[t.id] = t; });
   indice = dd[1].paesi;
+  return window.EtereApp ? fetch('tv_app.json?v=' + Date.now(), {cache: 'no-store'}).then(function(r){ return r.json(); }).then(function(d){ tvApp = d; }).catch(function(){}).then(function(){ return dd; }) : dd;
+}).then(function(dd){
   var codici = Object.keys(indice).sort(function(x, y){ return nomePaese(x).localeCompare(nomePaese(y), 'it'); });
   $('paese').innerHTML = codici.map(function(cc){ return '<option value="' + cc + '">' + esc(nomePaese(cc)) + '</option>'; }).join('');
   var mio = a.get('p') || paeseSpettatore();
@@ -143,6 +145,14 @@ Promise.all([
 $('paese').onchange = function(){ scegliPaese(this.value); };
 $('quali').onchange = function(){ disegna(); };
 
+// dentro l'app Etere (telefono, televisore, computer) si guardano anche le TV che il sito non può mostrare, come la Rai: come nella pagina principale
+function appTV(cc){
+  var l = tvApp && tvApp[cc === 'GB' ? 'UK' : cc]; if (!Array.isArray(l)) return;
+  l.forEach(function(a){
+    var t = tvPer[a.id]; if (!t) return;
+    t.caso = 'diretta'; t.dove = a.dove; t.referer = a.referer || ''; t.user_agent = a.user_agent || ''; t.geo = false;
+  });
+}
 function inizioGiorno(n){ var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return d.getTime() / 1000; }
 function scegliPaese(cc){
   paese = cc; giorno = 0;
@@ -160,7 +170,7 @@ function scegliPaese(cc){
   // anche i canali che non stanno sul globo (tutti quelli del paese, dalla pagina "Tutte le TV")
   fetch('tv/' + cc + '.json').then(function(r){ return r.json(); }).then(function(l){
     l.forEach(function(t){ if (!tvPer[t.id]) { t.paese = cc; t.cat = (t.cat || []).join(', '); if (t.smart && !/Bambini/.test(t.cat)) t.p = -2; tvPer[t.id] = t; } });
-  }).catch(function(){}).then(function(){ if (paese === cc) disegna(); });
+  }).catch(function(){}).then(function(){ appTV(cc); if (paese === cc) disegna(); });
 }
 $('giorni').onclick = function(e){
   var b = e.target.closest('.chip'); if (!b) return;
@@ -296,6 +306,8 @@ function guarda(t){
   if (t.caso === 'youtube') {
     $('video').innerHTML = '<iframe allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen src="https://www.youtube.com/embed/live_stream?autoplay=1&channel=' + encodeURIComponent(t.dove) + '"></iframe>';
   } else {
+    if (t.referer && window.EtereApp && EtereApp.referer) try { EtereApp.referer(new URL(t.dove).hostname, t.referer); } catch(e){}
+    if (t.user_agent && window.EtereApp && EtereApp.agente) try { EtereApp.agente(new URL(t.dove).hostname, t.user_agent); } catch(e){}
     var v = document.createElement('video'); v.controls = true; v.autoplay = true; v.playsInline = true; $('video').appendChild(v);
     var u = t.dove.replace(/^http:/, 'https:');
     if (window.Hls && Hls.isSupported()) { hls = new Hls(); hls.loadSource(u); hls.attachMedia(v); hls.on(Hls.Events.ERROR, function(_, d){ if (d.fatal) avviso(); }); }
