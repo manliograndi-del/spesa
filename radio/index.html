@@ -506,26 +506,28 @@ ctr.minDistance = 101.5 + 12; ctr.maxDistance = 650;
    meno potenti questo rubava forza alle TV e all'elenco, che andavano a scatti (Manlio, 7/12).
    Ora il globo si ferma dopo qualche secondo di calma e riparte appena lo tocchi o cambia qualcosa. */
 var globoFermo = false, globoPronto = false, attesaFermo = null;
-function svegliaGlobo(ms){
+// Manlio 7/12: fermo subito, e mentre c'è una TV aperta si risveglia solo se lo tocchi tu
+function svegliaGlobo(ms, tocco){
+  if (globoPronto && !tocco && document.body.classList.contains('guardando')) return;
   if (globoFermo) { globoFermo = false; globo.resumeAnimation(); }
   clearTimeout(attesaFermo);
-  attesaFermo = setTimeout(fermaGlobo, (ms || 0) + 3000);
+  attesaFermo = setTimeout(fermaGlobo, (ms || 0) + 400);
 }
 function fermaGlobo(){
-  if (!globoPronto || document.hidden) { attesaFermo = setTimeout(fermaGlobo, 3000); return; }
+  if (!globoPronto) { attesaFermo = setTimeout(fermaGlobo, 1000); return; }
   globoFermo = true; globo.pauseAnimation();
 }
-globo.onGlobeReady(function(){ setTimeout(function(){ globoPronto = true; svegliaGlobo(); }, 6000); });
+globo.onGlobeReady(function(){ setTimeout(function(){ globoPronto = true; svegliaGlobo(); }, 3000); });
 setTimeout(function(){ globoPronto = true; }, 30000);
 // ogni cambiamento del globo lo risveglia per il tempo che serve a mostrarlo
 ['pointOfView', 'pointsData', 'ringsData', 'pathsData', 'htmlElementsData', 'pointRadius', 'pointAltitude', 'pointColor', 'width', 'height'].forEach(function(k){
   var f = globo[k];
-  globo[k] = function(){ if (arguments.length) svegliaGlobo(k === 'pointOfView' ? (arguments[1] || 0) : 1500); return f.apply(globo, arguments); };
+  globo[k] = function(){ if (arguments.length) svegliaGlobo(k === 'pointOfView' ? (arguments[1] || 0) : 1200); return f.apply(globo, arguments); };
 });
 ['pointerdown', 'pointermove', 'wheel', 'touchstart', 'touchmove', 'keydown'].forEach(function(ev){
-  el.addEventListener(ev, function(e){ if (ev !== 'pointermove' || e.buttons) svegliaGlobo(); }, {passive: true, capture: true});
+  el.addEventListener(ev, function(e){ if (ev !== 'pointermove' || e.buttons) svegliaGlobo(0, true); }, {passive: true, capture: true});
 });
-ctr.addEventListener('change', function(){ svegliaGlobo(); });
+ctr.addEventListener('change', function(){ if (!globoFermo) svegliaGlobo(0, true); });
 svegliaGlobo();
 
 function adatta(){ globo.width(el.clientWidth).height(el.clientHeight); }
