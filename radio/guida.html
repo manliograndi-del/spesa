@@ -169,7 +169,10 @@ function scegliPaese(cc){
     g += '<button class="chip" type="button" data-g="' + i + '" aria-pressed="' + (i === 0) + '">' + et + '</button>';
   }
   $('giorni').innerHTML = g;
-  disegna();
+  // anche i canali che non stanno sul globo (tutti quelli del paese, dalla pagina "Tutte le TV")
+  fetch('tv/' + cc + '.json').then(function(r){ return r.json(); }).then(function(l){
+    l.forEach(function(t){ if (!tvPer[t.id]) { t.paese = cc; t.cat = (t.cat || []).join(', '); if (t.smart && !/Bambini/.test(t.cat)) t.p = -2; tvPer[t.id] = t; } });
+  }).catch(function(){}).then(function(){ if (paese === cc) disegna(); });
 }
 $('giorni').onclick = function(e){
   var b = e.target.closest('.chip'); if (!b) return;
