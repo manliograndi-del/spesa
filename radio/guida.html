@@ -310,7 +310,7 @@ function guarda(t){
     if (t.user_agent && window.EtereApp && EtereApp.agente) try { EtereApp.agente(new URL(t.dove).hostname, t.user_agent); } catch(e){}
     var v = document.createElement('video'); v.controls = true; v.autoplay = true; v.playsInline = true; $('video').appendChild(v);
     var u = t.dove.replace(/^http:/, 'https:');
-    if (window.Hls && Hls.isSupported()) { hls = new Hls(); hls.loadSource(u); hls.attachMedia(v); hls.on(Hls.Events.ERROR, function(_, d){ if (d.fatal) avviso(); }); }
+    if (window.Hls && Hls.isSupported()) { hls = new Hls({capLevelToPlayerSize: true}); hls.loadSource(u); hls.attachMedia(v); hls.on(Hls.Events.ERROR, function(_, d){ if (d.fatal) avviso(); }); }
     else { v.src = u; v.onerror = avviso; }
     v.play && v.play().catch(function(){});
   }
