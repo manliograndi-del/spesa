@@ -1,0 +1,40 @@
+{
+  "name": "etere-casa",
+  "productName": "Etere Casa",
+  "version": "1.0.0",
+  "description": "Etere Casa: guida ai canali",
+  "main": "main.js",
+  "author": "Etere",
+  "license": "UNLICENSED",
+  "scripts": {
+    "dist": "electron-builder --win portable nsis --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "it.spesato.eterecasa",
+    "productName": "Etere Casa",
+    "files": [
+      "main.js",
+      "preload.js",
+      "build/icon.png",
+      "casa/**"
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "artifactName": "Etere-Casa-PC-${version}-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Etere-Casa-PC.exe"
+    },
+    "nsis": {
+      "artifactName": "Etere-Casa-PC-installa.exe",
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "Etere Casa"
+    }
+  }
+}
