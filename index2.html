@@ -1007,13 +1007,14 @@ Qui c'è cosa si può fare adesso che prima non si poteva.</p>
 .vt-dots{display:flex;gap:6px;flex:none}.vt-dots i{width:8px;height:8px;border-radius:50%;background:var(--linea);transition:background .3s,transform .3s}
 .vt-dots i.on{background:var(--inchiostro);transform:scale(1.25)}
 .vt-stage{flex:1;position:relative;overflow:hidden;min-height:0}
-.vt-sch{position:absolute;inset:0;padding:2px 2px 0;display:flex;flex-direction:column;gap:10px;transform:translateX(105%);will-change:transform}
+.vt-sch{position:absolute;inset:0;padding:16px 0 0;display:flex;flex-direction:column;gap:20px;transform:translateX(105%);will-change:transform}
 .vt-sch.in{transform:none;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .vt-sch.out{transform:translateX(-105%);transition:transform .8s ease-in}
-.vt-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:center;background:var(--carta);border:1.5px solid var(--linea);border-radius:16px;padding:10px 13px;box-shadow:0 1px 2px rgba(0,0,0,.1),0 2px 4px rgba(0,0,0,.06);opacity:0;transform:translateY(-46px);color:var(--inchiostro)}
+.vt-w{opacity:0;transform:translateY(-46px)}
+.vt-w>*{margin:0}
 .vt-card.mia{border-color:var(--b);border-width:2px}
-.vt-sch.in .vt-card{opacity:1;transform:none;transition:transform .8s cubic-bezier(.2,.9,.3,1.1),opacity .6s;transition-delay:calc(var(--k)*420ms + 500ms)}
-.vt-sch.out .vt-card{transition:none}
+.vt-sch.in .vt-w{opacity:1;transform:none;transition:transform .8s cubic-bezier(.2,.9,.3,1.1),opacity .6s;transition-delay:calc(var(--k)*420ms + 500ms)}
+.vt-sch.out .vt-w{transition:none}
 .vt-r1{grid-column:1/-1;display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
 .vt-ins{display:inline-flex;align-items:center;height:24px;padding:0 11px;border-radius:99px;border:1px solid var(--linea);font-weight:700;font-size:13px}
 .vt-per{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:99px;background:var(--t);color:var(--su-tinta);font-weight:700;font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1030,7 +1031,7 @@ Qui c'è cosa si può fare adesso che prima non si poteva.</p>
 .vt-nota{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:12px;color:var(--tenue);pointer-events:none}
 .vt-qui{outline:3px solid var(--inchiostro);outline-offset:3px;transition:outline-color 1.5s ease .8s}.vt-qui.via{outline-color:transparent}
 .sotto-marca.vt-torna{display:inline-flex;align-items:center;gap:4px;margin-top:3px;padding:2px 12px;border:1.5px solid var(--rosso);border-radius:99px;color:var(--rosso);font-weight:700;font-size:14px;line-height:1.4}
-@media (prefers-reduced-motion:reduce){.vt-sch,.vt-sch.in,.vt-sch.out{transition:opacity .4s!important;transform:none!important;opacity:0}.vt-sch.in{opacity:1}.vt-card{transform:none!important;opacity:1!important}}
+@media (prefers-reduced-motion:reduce){.vt-sch,.vt-sch.in,.vt-sch.out{transition:opacity .4s!important;transform:none!important;opacity:0}.vt-sch.in{opacity:1}.vt-w{transform:none!important;opacity:1!important}}
 </style>
 <script>
 (function () {
@@ -1077,26 +1078,20 @@ Qui c'è cosa si può fare adesso che prima non si poteva.</p>
   }
   function unitaDi(c) { var u = (DATI.unita && DATI.unita[c]) || 'al kg', m = u.match(/^al(?:l'|lo |la | )(.*)$/); return m ? '/' + m[1] : ' ' + u; }
   function prezzo(n) { return n.toFixed(2).replace('.', ','); }
+  /* La scheda è quella vera del sito (rigaPrezzo), col prezzo al chilo in
+     grande; in cima, accanto al marchio, perché è lì. */
   function scheda(x, k) {
-    var o = x.o, e = document.createElement('div');
-    e.className = 'vt-card' + (x.p ? ' mia' : ''); e.style.setProperty('--k', k);
-    if (x.p) { var per = !!x.dove.lista; e.style.setProperty('--t', per ? 'var(--t-per)' : 'var(--t-pro)'); e.style.setProperty('--b', per ? 'var(--b-per)' : 'var(--b-pro)'); }
-    e.innerHTML = '<div class="vt-r1"></div><div class="vt-dati"><div class="vt-nome"></div><div class="vt-fm"></div></div><div class="vt-val"><span class="n"></span><span class="v"></span></div>';
-    var r = e.querySelector('.vt-r1');
-    function pill(c, t) { var s = document.createElement('span'); s.className = c; s.textContent = t; r.appendChild(s); }
-    if (x.p) pill('vt-per', x.p);
-    pill('vt-ins', o.ins);
-    if (o.sconto) pill('vt-sc', '−' + o.sconto + '%');
-    var cond = (o.bolli || []).filter(function (b) { return /tessera|app|soci|card|plus|f[iì]daty|family/i.test(b) && !/^Senza tessera/.test(b); })[0];
-    if (cond) pill('vt-cond', cond);
-    var nm = e.querySelector('.vt-nome'), marca = o.marca || o.propria;
-    if (marca) { var s = document.createElement('span'); s.className = 'vt-mk'; s.textContent = marca; nm.appendChild(s); }
-    nm.appendChild(document.createTextNode(o.nome || o.pro));
-    e.querySelector('.vt-fm').textContent = o.fmt + ' · ' + eur(o.unitario) + ' €' + unitaDi(o.cat);
-    e.querySelector('.n').textContent = prezzo(o.prezzo) + ' €';
-    if (o.prima) { var v = e.querySelector('.v'); v.textContent = 'prima'; var st = document.createElement('s'); st.textContent = o.prima; v.appendChild(st); }
-    e.vtDove = x.dove; e.vtOff = o;
-    return e;
+    var o = x.o, w = document.createElement('div');
+    w.className = 'vt-w'; w.style.setProperty('--k', k);
+    var c = schedaVera(o, !!x.p && x.p !== 'Salvata');
+    if (x.p) {
+      var per = document.createElement('span'); per.className = 'vt-per'; per.textContent = x.p;
+      per.style.setProperty('--t', x.dove.lista ? 'var(--t-per)' : 'var(--t-pro)');
+      var coda = c.querySelector('.coda'); if (coda) coda.insertBefore(per, coda.firstChild);
+    }
+    w.appendChild(c);
+    w.vtDove = x.dove; w.vtOff = o;
+    return w;
   }
   /* Un tocco porta all'elenco vero del sito. */
   /* Ogni scheda vera del sito si ricorda la sua offerta: così si può
@@ -1177,7 +1172,7 @@ Qui c'è cosa si può fare adesso che prima non si poteva.</p>
     stage.addEventListener('pointerup', function (ev) {
       if (!tp) { fermo = false; return; }
       clearTimeout(tp); tp = null;
-      var c = ev.target.closest && ev.target.closest('.vt-card');
+      var c = ev.target.closest && ev.target.closest('.vt-w');
       if (c && c.vtDove) { ev.preventDefault(); vai(c.vtDove, c.vtOff); } else avanti();
     });
     stage.addEventListener('pointercancel', function () { clearTimeout(tp); fermo = false; });
