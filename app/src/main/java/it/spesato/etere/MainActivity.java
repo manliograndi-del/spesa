@@ -173,7 +173,7 @@ public class MainActivity extends Activity {
         // solo le pagine di Etere possono usare questi comandi, non i siti delle TV aperti dentro l'app
         boolean nostra() { String h = paginaHost; return h.equals(CASA) || h.endsWith("." + CASA); }
         @JavascriptInterface public boolean tv() { return televisore; }
-        @JavascriptInterface public int versione() { return 1; }
+        @JavascriptInterface public int versione() { return 2; }
         /** legge un indirizzo come farebbe un'app (per chiedere a Pluto TV il flusso del canale) */
         @JavascriptInterface public String scarica(String indirizzo) {
             if (!nostra() || indirizzo == null || !indirizzo.startsWith("https://")) return "";
