@@ -69,6 +69,8 @@ public class MainActivity extends Activity {
     PlayerView schermo;
     ExoPlayer lettore;
     int giroVideo = 0;
+    /** riquadro dell'anteprima, in pixel della pagina (null = tutto schermo) */
+    float[] riquadro = null;
     FrameLayout radice;
     View schermoIntero;
     WebChromeClient.CustomViewCallback chiudiSchermo;
@@ -181,7 +183,13 @@ public class MainActivity extends Activity {
         if (schermo == null) return;
         boolean verticale = !televisore && getResources().getConfiguration().orientation == Configuration.ORIENTATION_PORTRAIT;
         FrameLayout.LayoutParams lp;
-        if (verticale) {
+        if (riquadro != null) {
+            float d = web.getScale() > 0 ? web.getScale() : getResources().getDisplayMetrics().density;
+            lp = new FrameLayout.LayoutParams(Math.round(riquadro[2] * d), Math.round(riquadro[3] * d), Gravity.TOP | Gravity.START);
+            lp.leftMargin = Math.round(riquadro[0] * d);
+            lp.topMargin = Math.round(riquadro[1] * d);
+            verticale = true; // le barre restano come sono
+        } else if (verticale) {
             int w = radice.getWidth() > 0 ? radice.getWidth() : getResources().getDisplayMetrics().widthPixels;
             lp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, w * 9 / 16, Gravity.TOP);
         } else lp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
@@ -279,13 +287,17 @@ public class MainActivity extends Activity {
         // solo le pagine di Etere possono usare questi comandi, non i siti delle TV aperti dentro l'app
         boolean nostra() { String h = paginaHost; return h.equals(CASA) || h.endsWith("." + CASA); }
         @JavascriptInterface public boolean tv() { return televisore; }
-        @JavascriptInterface public int versione() { return 9; }
+        @JavascriptInterface public int versione() { return 10; }
         /** la pagina chiede all'app di mostrare il video (sotto la pagina) */
         @JavascriptInterface public void video(String url) {
             if (!nostra() || url == null) return;
             final int mio;
             synchronized (MainActivity.this) { mio = ++giroVideo; }
             new Thread(() -> { String vero = risolvi(url); runOnUiThread(() -> avviaVideo(vero, mio)); }).start();
+        }
+        @JavascriptInterface public void riquadro(float x, float y, float w, float h) {
+            if (!nostra()) return;
+            runOnUiThread(() -> { riquadro = w > 0 ? new float[]{x, y, w, h} : null; disponi(); });
         }
         @JavascriptInterface public void esci() { if (nostra()) runOnUiThread(() -> finish()); }
         @JavascriptInterface public void fermaVideo() {

@@ -61,6 +61,22 @@ button:focus,.canale:focus{outline:none;border-color:var(--oro);box-shadow:0 0 0
 .canale .info:empty{display:none}
 .canale.ko{opacity:.35}
 #lettore{position:fixed;inset:0;background:#000;display:none;z-index:10}
+/* anteprima (televisore e PC): il canale parte in un riquadro a destra; OK di nuovo = tutto schermo */
+#lettore.piccolo{display:block;left:auto;bottom:auto;top:1.2em;right:1.2em;width:36vw;height:20.25vw;border-radius:.6em;overflow:hidden}
+#lettore.piccolo.su{inset:0;width:auto;height:auto;border-radius:0}
+#lettore.piccolo:not(.su) #banda{display:none}
+#lettore.piccolo:not(.su) #avviso{font-size:.85em}
+body.anteprima:not(.guardo){padding-right:calc(36vw + 2.6em)}
+#dettagli{display:none;position:fixed;right:1.2em;top:calc(20.25vw + 2em);width:36vw;bottom:1.2em;background:var(--carta);border-radius:.8em;padding:1em 1.2em;overflow:hidden;z-index:9}
+body.anteprima:not(.guardo) #dettagli{display:block}
+#dettagli h2{margin:0 0 .5em;font-size:1.4em}
+#dettagli .adesso{font-size:1.15em;font-weight:600}
+#dettagli .tempi{color:var(--oro);margin:.2em 0 .4em}
+#dettagli .barra{height:.3em;background:#ffffff1a;border-radius:1em;overflow:hidden;margin-bottom:.7em}
+#dettagli .barra i{display:block;height:100%;background:var(--oro)}
+#dettagli .descr{color:#cfd4e0;line-height:1.35;max-height:9.5em;overflow:hidden}
+#dettagli .dopo{color:var(--tenue);margin-top:.9em}
+#dettagli .ok{color:var(--tenue);font-size:.85em;margin-top:1.2em}
 body.guardo header,body.guardo .riga,body.guardo #conta,body.guardo #griglia,body.guardo #aiuto{visibility:hidden}
 #schermo{position:absolute;inset:0}
 html.nativo,html.nativo body,html.nativo #lettore{background:transparent!important}
@@ -114,6 +130,7 @@ html.nativo,html.nativo body,html.nativo #lettore{background:transparent!importa
 <p id="aiuto">Frecce per muoversi, OK per guardare. Nel palinsesto, OK su un programma in onda lo fa vedere. Mentre guardi: ▲ ▼ cambiano canale, OK mostra il nome, Indietro torna alla guida.</p>
 
 <div id="uscita"><div><p>Vuoi uscire da Etere Casa?</p><button id="esciSi">Sì, esci</button><button id="esciNo">No</button></div></div>
+<div id="dettagli"></div>
 <div id="lettore">
   <div id="schermo"></div>
   <div id="yt"></div>
@@ -129,6 +146,7 @@ const FONTE={samsung:'Samsung TV Plus',pluto:'Pluto TV',rakuten:'Rakuten TV',tv:
 const ORDINE_BIMBI=['Italiano','Inglese','Spagnolo','Francese','Altre lingue'];
 const app=window.EtereApp;
 if(!(app&&app.tv&&app.tv())&&matchMedia('(pointer:coarse)').matches)document.body.classList.add('tel');
+let anteprimaI=-1,lista_prima=[];
 let DATI=null, GEN=[], scelta={paese:'IT',genere:'',sotto:''}, lista=[], attuale=-1, hls=null, ytP=null, nascondi=null;
 try{Object.assign(scelta,JSON.parse(localStorage.getItem('casa.scelta')||'{}'))}catch(e){}
 const $=id=>document.getElementById(id);
@@ -161,6 +179,8 @@ function costruisci(){
   }
   lista=DATI.filter(c=>(scelta.paese==='TUTTI'||c.zona===scelta.paese)&&(!scelta.genere||c.genere===scelta.genere)&&(!scelta.sotto||c.sotto===scelta.sotto)&&(c.caso!=='pluto'||app));
   lista.sort((a,b)=>a.o-b.o);
+  if(anteprimaI>=0){const id=(lista_prima[anteprimaI]||{}).id,n=lista.findIndex(c=>c.id===id);if(n<0)chiudiAnteprima();else{anteprimaI=n;attuale=n}}
+  lista_prima=lista;
   $('conta').textContent=lista.length+(lista.length===1?' canale':' canali');
   const gr=$('griglia');gr.innerHTML='';
   lista.forEach((c,i)=>{
@@ -170,8 +190,8 @@ function costruisci(){
     d.querySelector('.nome').textContent=c.nome;
     d.querySelector('.info').textContent=c.zona==='IT'?'':(NOMI_PAESE[c.paese]||c.paese);
     const im=d.querySelector('img');if(im)im.onerror=()=>{im.replaceWith(Object.assign(document.createElement('span'),{className:'iniz',textContent:iniz}))};
-    d.onclick=()=>guarda(i);
-    d.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();guarda(i)}};
+    d.onclick=()=>scegli(i);
+    d.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();scegli(i)}};
     gr.append(d);
   });
   scriviProgrammi();caricaGuide();
@@ -218,14 +238,53 @@ $('esciSi').onclick=()=>{if(app&&app.esci)app.esci();else chiudiUscita()};
 window.indietro=function(){
   if($('uscita').classList.contains('su')){chiudiUscita();return 'ok'}
   if($('lettore').classList.contains('su')){history.back();return 'ok'}
+  if(anteprimaI>=0){chiudiAnteprima();return 'ok'}
   const a=document.activeElement;
   if(!a||!a.closest||!a.closest('#viste')){const b=document.querySelector('#viste button.si')||document.querySelector('#viste button');scrollTo({top:0,behavior:'smooth'});if(b)b.focus();return 'ok'}
   $('uscita').classList.add('su');$('esciNo').focus();return 'ok';
 };
 /* ---- il lettore ---- */
+const TEL=document.body.classList.contains('tel');
+
+function scegli(i){
+  if(TEL)return guarda(i);
+  if(anteprimaI===i)return guarda(i);
+  anteprima(i);
+}
+function anteprima(i){
+  const nuovo=anteprimaI!==i;anteprimaI=i;attuale=i;
+  document.body.classList.add('anteprima');$('lettore').classList.add('piccolo');
+  requestAnimationFrame(()=>{riquadro();const t=document.querySelectorAll('.canale')[i];if(t)t.scrollIntoView({block:'nearest'})});
+  if(nuovo)suona(lista[i]);dettagli(lista[i]);
+}
+function riquadro(){
+  if(!(app&&app.riquadro))return;
+  const l=$('lettore');
+  if(l.classList.contains('piccolo')&&!l.classList.contains('su')){const r=l.getBoundingClientRect();app.riquadro(r.left,r.top,r.width,r.height)}
+  else app.riquadro(0,0,0,0);
+}
+function chiudiAnteprima(){
+  anteprimaI=-1;giro++;ferma();document.body.classList.remove('anteprima');$('lettore').classList.remove('piccolo');
+  if(app&&app.riquadro)app.riquadro(0,0,0,0);
+}
+function dettagli(c){
+  const g=inOnda(c.id),d=$('dettagli');d.innerHTML='';
+  const h=document.createElement('h2');h.textContent=c.nome;d.append(h);
+  if(g&&g.o){const a=document.createElement('div');a.className='adesso';a.textContent=g.o[2];
+    const t=document.createElement('div');t.className='tempi';t.textContent='In onda dalle '+hm(g.o[0])+' alle '+hm(g.o[1]);
+    const b=document.createElement('div');b.className='barra';b.innerHTML='<i></i>';b.firstChild.style.width=Math.min(100,(Date.now()-g.o[0])/(g.o[1]-g.o[0])*100)+'%';
+    d.append(a,t,b);
+    const desc=(guida[c.id]||[]).find(x=>x[0]===g.o[0]&&x[3]);if(desc){const p=document.createElement('div');p.className='descr';p.textContent=desc[3];d.append(p)}}
+  else{const a=document.createElement('div');a.className='tempi';a.textContent=[NOMI_PAESE[c.paese]||c.paese,c.genere].join(' · ');d.append(a)}
+  if(g&&g.p){const p=document.createElement('div');p.className='dopo';p.textContent='Dopo, alle '+hm(g.p[0])+': '+g.p[2];d.append(p)}
+  const ok=document.createElement('div');ok.className='ok';ok.textContent='Premi di nuovo OK per vederlo a tutto schermo.';d.append(ok);
+}
 function guarda(i){
+  if(anteprimaI===i&&!$('lettore').classList.contains('su')){
+    $('lettore').classList.add('su');document.body.classList.add('guardo');history.pushState({tv:1},'');attuale=i;riquadro();banda();return;
+  }
   if(!$('lettore').classList.contains('su')){$('lettore').classList.add('su');document.body.classList.add('guardo');history.pushState({tv:1},'')}
-  attuale=i;suona(lista[i]);
+  attuale=i;riquadro();suona(lista[i]);
 }
 function cambia(d){if(!lista.length)return;attuale=(attuale+d+lista.length)%lista.length;suona(lista[attuale])}
 function banda(){const c=lista[attuale];if(!c)return;$('bNome').textContent=c.nome+((x=>x&&x.o?'  ·  '+hm(x.o[0])+' '+x.o[2]:'')(inOnda(c.id)));$('bLogo').src=c.logo||'';$('bLogo').style.display=c.logo?'':'none';
@@ -372,7 +431,9 @@ async function youtube(c,mio){
     videoId:'live_stream',host:'https://www.youtube-nocookie.com',
     events:{onReady:e=>{e.target.playVideo()},onError:()=>{if(mio===giro)guasto(c)}}});
 }
-window.addEventListener('popstate',()=>{if($('lettore').classList.contains('su')){giro++;ferma();$('lettore').classList.remove('su');document.body.classList.remove('guardo');
+window.addEventListener('popstate',()=>{if($('lettore').classList.contains('su')&&anteprimaI>=0){$('lettore').classList.remove('su');document.body.classList.remove('guardo');anteprimaI=attuale;riquadro();dettagli(lista[attuale]);
+  const t=document.querySelectorAll('.canale')[attuale];if(t){t.focus();t.scrollIntoView({block:'center'})}return}
+  if($('lettore').classList.contains('su')){giro++;ferma();$('lettore').classList.remove('su');document.body.classList.remove('guardo');
   const t=document.querySelectorAll('.canale')[attuale];if(t){t.classList.toggle('ko',!!ko[lista[attuale].id]);t.focus();t.scrollIntoView({block:'center'})}}});
 window.addEventListener('load',()=>setTimeout(()=>{const t=document.querySelector('.canale');if(t)t.focus()},400));
 </script>
