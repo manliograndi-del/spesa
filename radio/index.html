@@ -736,6 +736,8 @@ function riga(s, conPaese){
   return b;
 }
 var gruppiAperti = { youtube: false, sito: false, bimbi: false };
+// canali per bambini: in cima solo al primo elenco dopo l'apertura, poi in fondo alle TV; sempre chiusi quando cambi paese (Manlio, 8/12)
+var bimbiPaese = null, bimbiInCima = true;
 function disegnaElenco(){
   if (modo === 'tv') { disegnaTV(); return; }
   var el = $('elenco'); el.textContent = '';
@@ -796,7 +798,8 @@ function disegnaElenco(){
     var mio = paeseSpettatore(), siVede = function(t){ return t.caso !== 'sito' && (!t.geo || t.paese === mio) && !(t.caso === 'youtube' && esitoYT(t.dove) === false); };  // chi sta in Svezia vede anche quelli solo in Svezia
     var bimbi = tvTutte.map(function(p){ return p.tv; }).filter(function(t){ return t.kb > 0 || (/Bambini/.test(t.cat || '') && siVede(t) && t.p >= 0); })
       .sort(function(a, b){ return siVede(b) - siVede(a) || (b.paese === mio) - (a.paese === mio) || nomePaese(a.paese).localeCompare(nomePaese(b.paese), 'it') || (a.kb || 999) - (b.kb || 999) || (a.p || 999) - (b.p || 999); });
-    var bimbiQui = bimbi.filter(siVede).length;
+    var bimbiQui = bimbi.filter(siVede).length, bimbiBox = null;
+    if (bimbiPaese !== paeseQui) { if (bimbiPaese !== null) bimbiInCima = false; bimbiPaese = paeseQui; gruppiAperti.bimbi = false; }
     if (bimbi.length) {
       var bb = document.createElement('button'); bb.type = 'button'; bb.className = 'riga tutte gruppo-tv bimbi-tv';
       bb.innerHTML = '<div class="ico">🧸</div><div class="testi"><div class="nome"></div><div class="sotto">da tutto il mondo, con il programma in onda</div></div><span class="freccia"></span>';
@@ -809,7 +812,8 @@ function disegnaElenco(){
         bx.appendChild(rigaTV(t, true));
       });
       bb.onclick = function(){ gruppiAperti.bimbi = bx.hidden; bx.hidden = !bx.hidden; bb.querySelector('.freccia').textContent = bx.hidden ? '▾' : '▴'; };
-      frag.appendChild(bb); frag.appendChild(bx);
+      bimbiBox = document.createDocumentFragment(); bimbiBox.appendChild(bb); bimbiBox.appendChild(bx);
+      if (bimbiInCima) { frag.appendChild(bimbiBox); bimbiBox = null; }
     }
     sez('📺 Televisioni · ' + nomePaese(paeseQui), 'sez-tv');
     // prima le TV che si guardano dentro Etere; quelle su YouTube e quelle sul loro sito raccolte in una voce sola che si apre
@@ -867,6 +871,7 @@ function disegnaElenco(){
       b.onclick = function(){ gruppiAperti[g[0]] = box.hidden; box.hidden = !box.hidden; b.querySelector('.freccia').textContent = box.hidden ? '▾' : '▴'; };
       frag.appendChild(b); frag.appendChild(box);
     });
+    if (bimbiBox) frag.appendChild(bimbiBox);  // negli altri paesi i canali per bambini stanno in fondo alle TV
     sez('📻 Radio · ' + nomePaese(paeseQui), 'sez-radio');
     if (radioNaz.length) {
       var hn = document.createElement('div'); hn.className = 'sezione piccola-sez'; hn.textContent = 'Nazionali'; frag.appendChild(hn);
