@@ -1,0 +1,53 @@
+{
+ "pluto_boot": {
+  "keys": [
+   "servers",
+   "features",
+   "session",
+   "EPG",
+   "ratings",
+   "ratingDescriptors",
+   "startingChannel",
+   "stitcherParams",
+   "serverTime",
+   "refreshInSec",
+   "isSuspicious",
+   "sessionToken"
+  ],
+  "servers": {
+   "api": "https://api.pluto.tv",
+   "channels": "https://service-channels.clusters.pluto.tv",
+   "vod": "https://service-vod.clusters.pluto.tv",
+   "stitcher": "https://cfd-v4-service-channel-stitcher-use1-1.prd.pluto.tv",
+   "analytics": "https://sp.pluto.tv",
+   "watchlist": "https://service-watchlist-use1-1.prd.pluto.tv",
+   "search": "https://service-media-search.clusters.pluto.tv",
+   "concierge": "https://service-concierge.clusters.pluto.tv",
+   "preferences": "",
+   "campaigns": "https://service-campaigns-use1-1.prd.pluto.tv",
+   "users": "https://service-users.clusters.pluto.tv",
+   "recommender": "https://service-recommender.clusters.pluto.tv",
+   "catalog": "https://service-media-catalog.clusters.pluto.tv",
+   "stitcherDash": "https://cfd-v4-service-stitcher-dash-use1-1.prd.pluto.tv",
+   "pause": "https://service-ad-image.prd.pluto.tv",
+   "carousel": "https://service-carousel-builder-use1-1.prd.pluto.tv",
+   "features": "https://service-features-use1-1.prd.pluto.tv",
+   "hub": "https://service-hub-builder-use1-1.prd.pluto.tv"
+  },
+  "params": "advertisingId=&appName=web&appVersion=9.0.0&app_name=web&clientDeviceType=0&clientID=9f7caadf-1f88-45f1-ab7c-b6361c42e798&clientModelNumber=1.0.0&country=US&deviceDNT=false&deviceId=9f7caadf-1f88-45f1-ab7c-b6361c42e798&deviceLat=37.7200&deviceLon=-122.4400&deviceMake=chrome&deviceModel=web&deviceType=web&deviceVersion=122.0.0&marketingRegion=US&serverSideAds=false&sessionID=5da9c9c7-f30f-11f1-a94b-26098328e30f&sid=5da9c9c7-f30f-11f1-a94b-26098328e30f&userId=",
+  "tok": 2065
+ },
+ "pluto_master": [
+  200,
+  "#EXTM3U\n#EXT-X-VERSION:5\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"English\",DEFAULT=NO,FORCED=NO,URI=\"subtitle/subs/en/playlist.m3u8?sid=5da9c9c7-f30f-11f1-a94b-26098328e30f&deviceId=9f7caadf-1f88-45f1-ab7c-b6361c42e798&appName=web&deviceMake=chrome&jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6ImEzYzkxNDBmLWY0OTAtNDc5MS05NTdlLTFhYzE4MGU0ODk5ZiIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSUQiOiI1ZGE5YzljNy1mMzBmLTExZjEtYTk0Yi0yNjA5ODMyOGUzMGYiLCJjbGllbnRJUCI6IjUyLjE1OS4yMjcuNSIsImNpdHkiOiJTYW4gRnJhbmNpc2NvIiwicG9zd"
+ ],
+ "pluto_canali": [
+  200,
+  "{\"data\":[{\"id\":\"673247127d5da5000817b4d6\",\"slug\":\"pluto-tv-trending-now\",\"name\":\"Pluto TV Trending Now\",\"hash\":\"#PlutoTVTrending Now\",\"number\":5,\"summary\":\"The buzziest and most popular movies on Pluto TV can now be found in one place: Pluto TV Trending Now. From recent Hollywood hits to the titles everyone is talking about, there’s always a film you’ll be excited to see whenever you tune in.\",\"pl"
+ ],
+ "rk_cat": [
+  200,
+  "{\"data\":[{\"type\":\"live_channel_categories\",\"id\":1,\"name\":\"Film\",\"icon_svg\":\"https://images-2.rakuten.tv/storage/live-channel-category/icon_svg/e6fe0dc1-d01e-4ef7-ae8a-5c85d4af8f6d-live_channel_category-1636724377.svg\",\"icon_img\":\"https://images-2.rakuten.tv/storage/live-channel-category/icon_img/aea"
+ ],
+ "rk_err": "eth(req, response)\n  File \"/usr/lib/python3.14/urllib/request.py\", line 602, in http_response\n    response = self.parent.error(\n        'http', request, response, code, msg, hdrs)\n  File \"/usr/lib/python3.14/urllib/request.py\", line 531, in error\n    return self._call_chain(*args)\n           ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/usr/lib/python3.14/urllib/request.py\", line 464, in _call_chain\n    result = func(*args)\n  File \"/usr/lib/python3.14/urllib/request.py\", line 611, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 404: Not Found\n{\"errors\":[{\"field\":\"base\",\"code\":\"error.not_found\",\"message\":\"Ci dispiace, c'è stato un errore interno: non abbiamo trovato quello che stavamo cercando\"}]}"
+}
