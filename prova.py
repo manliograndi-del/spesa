@@ -29,7 +29,7 @@ def pagina(url):
         u, b = prendi(op, url); s = html.unescape(b.decode('utf-8', 'replace')).replace('\\u002F', '/').replace('\\/', '/')
         trovati = sorted(set(PAT.findall(s)))[:40]
         ifr = sorted(set(re.findall(r'<iframe[^>]+src=["\']([^"\']+)', s, re.I)))[:8]
-        return {'finale': u, 'n': len(s), 'link': trovati, 'iframe': ifr}
+        return {'finale': u, 'n': len(s), 'link': trovati, 'iframe': ifr, 'testo': s[:1500] if len(s) < 5000 else ''}
     except Exception as e:
         return {'errore': str(e)[:120]}
 esito = {}
