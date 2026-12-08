@@ -1,22 +1,59 @@
 {
- "lista": [
-  200,
-  "{\"data\":[{\"type\":\"live_channels\",\"id\":\"france-24-en\",\"numerical_id\":6310,\"title\":\"France 24 FAST English\",\"channel_number\":910,\"content_aggregator_id\":\"Amagi\",\"classification\":{\"type\":\"classifications\",\"id\":\"33\",\"numerical_id\":33,\"name\":\"6\",\"age\":6,\"adult\":false,\"description\":\"Non adatte ai minori di anni 6\",\"default\":false,\"background_color\":\"#333333\",\"text_color\":\"#C6C5C5\"},\"images\":{\"artwork\":\"https://images-3.rakuten.tv/storage/global-live-channel/translation/artwork/b4e13e24-5808-4dbb-8239-bf72c9611650.jpeg\",\"artwork_webp\":\"https://images-3.rakuten.tv/storage/global-live-channel/translation/artwork/b4e13e24-5808-4dbb-8239-bf72c9611650/variants/49f6b89bd291722c227e312eaa7d04e4380b4c0b7611bf68a82c328d2c00fcb9.webp\",\"artwork_negative\":\"https://images-0.rakuten.tv/storage/global-live-channel/translation/artwork-negative/0fe0be21-9f4b-4c4a-96f7-9a0767278a66.png\",\"artwork_negative_webp\":\"https://images-1.rakuten.tv/storage/global-live-channel/translation/artwork-negative/0fe0be21-9f4b-4c4a-96f7-9a0767278a66/variants/49f6b89bd291722c227e312eaa7d04e4380b4c0b7611bf68a82c328d2c00fcb9.webp\",\"has_sponsored_snapshot\":true,\"snapshot\":\"https://images-1.rakuten.tv/storage/snapshot/shot/aac891fc-4e17-45f6-8a26-77aee38e2784.jpeg\",\"snapshot_webp\":\"https://images-3.rakuten.tv/storage/snapshot/shot/aac891fc-4e17-45f6-8a26-77aee38e2784/variants/49f6b89bd291722c227e312eaa7d04e4380b4c0b7611bf68a82c328d2c00fcb9.webp\"},\"labels\":{\"tags\":[{\"type\":\"tags\",\"id\":\"46\",\"numerical_id\":46,\"name\":\"Notizie\"}"
+ "labels": {
+  "tags": [
+   {
+    "type": "tags",
+    "id": "47",
+    "numerical_id": 47,
+    "name": "Film"
+   }
+  ],
+  "languages": [
+   {
+    "type": "languages",
+    "id": "ITA",
+    "numerical_id": 32,
+    "name": "Italiano"
+   }
+  ]
+ },
+ "keys": [
+  "type",
+  "id",
+  "numerical_id",
+  "title",
+  "original_title",
+  "preroll_ad_server_router_id",
+  "midroll_ad_server_router_id",
+  "channel_number",
+  "content_aggregator_id",
+  "images",
+  "classification",
+  "labels",
+  "view_options"
  ],
- "cinema-italiano web:HLS-NONE:NONE": [
+ "a/v3/avod/streamings": [
   422,
   "{\"errors\":[{\"field\":\"base\",\"message\":\"undefined method 'name' for nil\"}]}"
  ],
- "cinema-italiano web:DASH-CENC:WVM": [
+ "a/v3/me/streamings": [
+  400,
+  "{\"errors\":[{\"field\":\"session_uuid\",\"code\":\"exception.missing_session_uuid\",\"message\":\"Ci dispiace, c'è stato un errore interno con alcuni parametri\"}]}"
+ ],
+ "b/v3/avod/streamings": [
+  400,
+  "{\"errors\":[{\"field\":\"audio_language\",\"code\":\"exception.invalid_audio_language\",\"message\":\"Ci dispiace, c'era un errore interno al protocollo\"}]}"
+ ],
+ "b/v3/me/streamings": [
+  400,
+  "{\"errors\":[{\"field\":\"session_uuid\",\"code\":\"exception.missing_session_uuid\",\"message\":\"Ci dispiace, c'è stato un errore interno con alcuni parametri\"}]}"
+ ],
+ "c/v3/avod/streamings": [
   422,
   "{\"errors\":[{\"field\":\"base\",\"message\":\"undefined method 'name' for nil\"}]}"
  ],
- "euronews-live-ita web:HLS-NONE:NONE": [
-  422,
-  "{\"errors\":[{\"field\":\"base\",\"message\":\"undefined method 'name' for nil\"}]}"
- ],
- "euronews-live-ita web:DASH-CENC:WVM": [
-  422,
-  "{\"errors\":[{\"field\":\"base\",\"message\":\"undefined method 'name' for nil\"}]}"
+ "c/v3/me/streamings": [
+  400,
+  "{\"errors\":[{\"field\":\"session_uuid\",\"code\":\"exception.missing_session_uuid\",\"message\":\"Ci dispiace, c'è stato un errore interno con alcuni parametri\"}]}"
  ]
 }
