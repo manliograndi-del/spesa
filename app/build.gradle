@@ -18,7 +18,7 @@ android {
         }
     }
     buildTypes {
-        release { minifyEnabled false; if (System.getenv('CHIAVE_PASSWORD')) signingConfig signingConfigs.firma }
+        release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'; if (System.getenv('CHIAVE_PASSWORD')) signingConfig signingConfigs.firma }
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
