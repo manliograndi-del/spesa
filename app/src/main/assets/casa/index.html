@@ -19,6 +19,31 @@ button{font:inherit;color:inherit;background:var(--carta);border:2px solid trans
 button.si{background:#2a3350;border-color:#46527a}
 button:focus,.canale:focus{outline:none;border-color:var(--oro);box-shadow:0 0 0 3px rgba(233,196,106,.35);transform:scale(1.06)}
 #sotto:empty{display:none}
+#viste{margin-bottom:.6em}
+#viste button{font-size:1.1em;padding:.4em 1.1em}
+.nascosto{display:none!important}
+#giorni{margin:.6em 0}
+#descr{min-height:3.4em;background:var(--carta);border-radius:.7em;padding:.6em .9em;margin:.5em 0;color:#dfe3ee}
+#descr b{color:var(--oro)}
+#descr small{display:block;color:var(--tenue);margin-top:.2em;max-height:2.6em;overflow:hidden}
+.fila{display:flex;align-items:stretch;gap:.5em;margin:.35em 0}
+.fila .chi{flex:none;width:11em;background:var(--carta);border-radius:.6em;padding:.4em .6em;display:flex;align-items:center;gap:.5em;font-weight:700;border:2px solid transparent;cursor:pointer}
+.fila .chi img{width:3em;height:2.2em;object-fit:contain}
+.fila .chi span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fila .progs{display:flex;gap:.4em;overflow-x:auto;scrollbar-width:none;flex:1;min-height:3.2em}
+.prog{border-radius:.6em;text-align:left;min-width:11em;max-width:16em;white-space:normal;line-height:1.2;padding:.35em .7em}
+.prog b{display:block;color:var(--oro);font-weight:600;font-size:.85em}
+.prog span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.prog.adesso{background:#2b3a2e;border-color:#4d7a55}
+.prog.passato{opacity:.5}
+#cercaTesto{font:inherit;font-size:1.3em;width:min(36em,90%);padding:.5em .9em;border-radius:2em;border:2px solid #46527a;background:#0f1320;color:#fff}
+#cercaTesto:focus{outline:none;border-color:var(--oro)}
+#risultati{display:flex;flex-direction:column;gap:.4em;margin-top:.8em}
+.risultato{text-align:left;border-radius:.7em;white-space:normal;display:flex;gap:1em;align-items:center}
+.risultato .q{color:var(--oro);min-width:9.5em}
+.risultato .c{color:var(--tenue);margin-left:auto}
+.risultato.adesso{background:#2b3a2e}
+.fila .chi:focus{outline:none;border-color:var(--oro)}
 #conta{color:var(--tenue);margin:.9em 0 .5em}
 #griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(21em,1fr));gap:.9em}
 .canale{background:var(--carta);border:2px solid transparent;border-radius:.9em;padding:.7em;display:flex;align-items:center;gap:.9em;cursor:pointer;transition:transform .12s;min-height:8.6em}
@@ -55,12 +80,15 @@ html.nativo,html.nativo body,html.nativo #lettore{background:transparent!importa
 </head>
 <body>
 <header><h1>Etere <b>Casa</b></h1><span id="ora"></span></header>
+<div class="riga" id="viste"></div>
 <div class="riga" id="paesi"><span class="titolo">Paese</span></div>
 <div class="riga" id="generi"><span class="titolo">Genere</span></div>
 <div class="riga" id="sotto"></div>
 <div id="conta"></div>
 <div id="griglia"></div>
-<p id="aiuto">Frecce per muoversi, OK per guardare. Mentre guardi: ▲ ▼ cambiano canale, OK mostra il nome, Indietro torna alla guida.</p>
+<div id="palinsesto" class="nascosto"><div class="riga" id="giorni"></div><div id="descr">Scegli un programma per leggere di cosa parla.</div><div id="file"></div></div>
+<div id="cerca" class="nascosto"><input id="cercaTesto" type="search" placeholder="Cerca un programma, per esempio Derrick" autocomplete="off"><div id="conta2"></div><div id="risultati"></div></div>
+<p id="aiuto">Frecce per muoversi, OK per guardare. Nel palinsesto, OK su un programma in onda lo fa vedere. Mentre guardi: ▲ ▼ cambiano canale, OK mostra il nome, Indietro torna alla guida.</p>
 
 <div id="lettore">
   <div id="schermo"></div>
@@ -88,6 +116,8 @@ fetch('canali.json').then(r=>r.json()).then(d=>{DATI=d.canali;GEN=d.generi;costr
 
 function bottone(testo,si,fa){const b=document.createElement('button');b.textContent=testo;if(si)b.className='si';b.onclick=fa;return b}
 function costruisci(){
+  const vv=$('viste');vv.innerHTML='';
+  [['canali','📺 Canali'],['palinsesto','📅 Palinsesto'],['cerca','🔍 Cerca']].forEach(([k,t])=>vv.append(bottone(t,(scelta.vista||'canali')===k,()=>{scelta.vista=k;aggiorna('viste',k)})));
   const p=$('paesi');p.querySelectorAll('button').forEach(b=>b.remove());
   PAESI.forEach(([k,t])=>p.append(bottone(t,scelta.paese===k,()=>{scelta.paese=k;scelta.sotto='';aggiorna('paesi',k)})));
   const g=$('generi');g.querySelectorAll('button').forEach(b=>b.remove());
@@ -120,12 +150,15 @@ function costruisci(){
     gr.append(d);
   });
   scriviProgrammi();caricaGuide();
+  const vista=scelta.vista||'canali';
+  gr.classList.toggle('nascosto',vista!=='canali');$('palinsesto').classList.toggle('nascosto',vista!=='palinsesto');$('cerca').classList.toggle('nascosto',vista!=='cerca');
+  if(vista!=='canali'){$('conta').textContent='';caricaSettimana().then(()=>{if(vista==='palinsesto')palinsesto();else cerca()})}
   localStorage.setItem('casa.scelta',JSON.stringify(scelta));
 }
 function aggiorna(riga,val){costruisci();const b=[...$(riga).querySelectorAll('button')].find(x=>x.classList.contains('si'));(b||$(riga).querySelector('button')).focus()}
 
 /* ---- muoversi con le frecce del telecomando ---- */
-function focusabili(){return [...document.querySelectorAll('#paesi button,#generi button,#sotto button,.canale')]}
+function focusabili(){return [...document.querySelectorAll('#viste button,#paesi button,#generi button,#sotto button,.canale,#giorni button,.fila .chi,.prog,#cercaTesto,.risultato')].filter(e=>e.offsetParent!==null)}
 function sposta(dir){
   const els=focusabili();const a=document.activeElement;
   if(!els.includes(a)){(document.querySelector('.canale')||els[0]).focus();return}
@@ -135,7 +168,7 @@ function sposta(dir){
     let ok=dir==='su'?dy<-5:dir==='giu'?dy>5:dir==='sx'?dx<-5&&Math.abs(dy)<r.height/2:dx>5&&Math.abs(dy)<r.height/2;
     if(!ok)continue;const d=(dir==='su'||dir==='giu')?Math.abs(dy)*1+Math.abs(dx)*2:Math.abs(dx)+Math.abs(dy)*4;
     if(d<bd){bd=d;best=e}}
-  if(best){best.focus();best.scrollIntoView({block:'nearest',behavior:'smooth'});if(best.closest('#paesi'))scrollTo({top:0,behavior:'smooth'})}
+  if(best){best.focus();best.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});if(best.closest('#viste,#paesi'))scrollTo({top:0,behavior:'smooth'})}
 }
 document.addEventListener('keydown',e=>{
   const k=e.key;
@@ -146,6 +179,7 @@ document.addEventListener('keydown',e=>{
     else if(k==='Escape'||k==='Backspace'||k==='GoBack'){e.preventDefault();history.back()}
     return;
   }
+  if(document.activeElement&&document.activeElement.id==='cercaTesto'&&(k==='ArrowLeft'||k==='ArrowRight'))return;
   const m={ArrowUp:'su',ArrowDown:'giu',ArrowLeft:'sx',ArrowRight:'dx'}[k];
   if(m){e.preventDefault();sposta(m)}
 });
@@ -191,10 +225,7 @@ function giornoUTC(t){return new Date(t).toISOString().slice(0,10)}
 function caricaGuide(){
   const paesi=[...new Set(lista.filter(c=>c.caso!=='pluto').map(c=>c.paese==='GB'?'UK':c.paese))];
   const giorni=[giornoUTC(Date.now()-864e5),giornoUTC(Date.now()),giornoUTC(Date.now()+6*3600e3)];
-  paesi.forEach(cc=>[...new Set(giorni)].forEach(g=>{const k=cc+g;if(giaChiesti[k])return;giaChiesti[k]=1;
-    fetch('https://raw.githubusercontent.com/manliograndi-del/spesa/epg/guida/'+cc+'/'+g+'.json').then(r=>r.ok?r.json():{}).then(d=>{
-      for(const id in d){const v=d[id];guida[id]=(guida[id]||[]).concat(v.map(x=>[x[0]*(x[0]<1e12?1000:1),x[1]*(x[1]<1e12?1000:1),x[2]]))}
-      scriviProgrammi()}).catch(()=>{})}));
+  paesi.forEach(cc=>[...new Set(giorni)].forEach(g=>{const k=cc+g;const n=!giaChiesti[k];const pr=scaricaGuida(cc,g);if(n)pr.then(scriviProgrammi)}));
   if(app&&app.scaricaCon&&lista.some(c=>c.caso==='pluto')&&!giaChiesti.pluto){giaChiesti.pluto=1;setTimeout(guidaPluto,50)}
 }
 async function guidaPluto(){
@@ -202,7 +233,7 @@ async function guidaPluto(){
     await pluto(DATI.find(c=>c.caso==='pluto').dove);
     const ids=DATI.filter(c=>c.caso==='pluto').map(c=>c.dove);const ini=new Date(Date.now()-3600e3).toISOString();
     for(let i=0;i<ids.length;i+=40){
-      const t=app.scaricaCon('https://service-channels.clusters.pluto.tv/v2/guide/timelines?start='+encodeURIComponent(ini)+'&channelIds='+ids.slice(i,i+40).join(',')+'&duration=360','Bearer '+plutoSess.t);
+      const t=app.scaricaCon('https://service-channels.clusters.pluto.tv/v2/guide/timelines?start='+encodeURIComponent(ini)+'&channelIds='+ids.slice(i,i+40).join(',')+'&duration=720','Bearer '+plutoSess.t);
       const j=JSON.parse(t||'{}');(j.data||[]).forEach(ch=>{guida['pluto-'+ch.channelId]=(ch.timelines||[]).map(x=>[Date.parse(x.start),Date.parse(x.stop),x.title||(x.episode&&x.episode.name)||''])});
     }
     scriviProgrammi();
@@ -222,6 +253,65 @@ function scriviProgrammi(){
   });
 }
 setInterval(scriviProgrammi,60e3);
+/* ---- palinsesto della settimana ---- */
+let indice=null;
+function scaricaGuida(cc,g){const k=cc+g;if(giaChiesti[k])return giaChiesti[k];
+  return giaChiesti[k]=fetch('https://raw.githubusercontent.com/manliograndi-del/spesa/epg/guida/'+cc+'/'+g+'.json').then(r=>r.ok?r.json():{}).then(d=>{
+    for(const id in d){guida[id]=(guida[id]||[]).concat(d[id].map(x=>[x[0]*(x[0]<1e12?1000:1),x[1]*(x[1]<1e12?1000:1),x[2],x[3]||'']))}}).catch(()=>{})}
+async function caricaSettimana(){
+  if(!indice)indice=await fetch('https://raw.githubusercontent.com/manliograndi-del/spesa/epg/guida/indice.json').then(r=>r.json()).catch(()=>({paesi:{}}));
+  const paesi=[...new Set(lista.filter(c=>c.caso!=='pluto').map(c=>c.paese==='GB'?'UK':c.paese))];
+  const oggi=giornoUTC(Date.now()-864e5);
+  await Promise.all(paesi.flatMap(cc=>Object.keys((indice.paesi||{})[cc]||{}).filter(g=>g>=oggi).map(g=>scaricaGuida(cc,g))));
+}
+function programmi(id){const v=guida[id]||[],visti=new Set(),o=[];
+  for(const x of v){const k=x[0]+x[2];if(visti.has(k))continue;visti.add(k);o.push(x)}return o.sort((a,b)=>a[0]-b[0])}
+const GIORNI=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
+function nomeGiorno(t){const d=new Date(t),o=new Date();o.setHours(0,0,0,0);const n=Math.round((new Date(d).setHours(0,0,0,0)-o)/864e5);
+  return n===0?'Oggi':n===1?'Domani':n===-1?'Ieri':GIORNI[d.getDay()]+' '+d.getDate()}
+function mostraDescr(c,x){$('descr').innerHTML='';const b=document.createElement('b');b.textContent=x[2];
+  $('descr').append(b,' · '+c.nome+' · '+nomeGiorno(x[0])+' '+hm(x[0])+'–'+hm(x[1]));
+  if(x[3]){const s=document.createElement('small');s.textContent=x[3];$('descr').append(s)}}
+let osservatore=null;
+function palinsesto(){
+  const gg=$('giorni');gg.innerHTML='';const g0=scelta.giorno||0;
+  for(let n=0;n<7;n++){const t=Date.now()+n*864e5;gg.append(bottone(nomeGiorno(t),g0===n,()=>{scelta.giorno=n;localStorage.setItem('casa.scelta',JSON.stringify(scelta));palinsesto();gg.querySelectorAll('button')[n].focus()}))}
+  const ini=new Date();ini.setHours(0,0,0,0);ini.setDate(ini.getDate()+g0);const da=+ini,a=da+864e5,ora=Date.now();
+  const file=$('file');file.innerHTML='';if(osservatore)osservatore.disconnect();
+  osservatore=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!e.target.dataset.pronta){e.target.dataset.pronta=1;riempi(e.target)}}),{rootMargin:'400px'});
+  let n=0;
+  lista.forEach((c,i)=>{const pr=programmi(c.id).filter(x=>x[1]>da&&x[0]<a);if(!pr.length)return;n++;
+    const f=document.createElement('div');f.className='fila';f.dataset.i=i;
+    const chi=document.createElement('div');chi.className='chi';chi.tabIndex=0;chi.innerHTML=(c.logo?'<img src="'+c.logo+'" alt="">':'')+'<span></span>';chi.querySelector('span').textContent=c.nome;
+    const im=chi.querySelector('img');if(im)im.onerror=()=>im.remove();
+    chi.onclick=()=>guarda(i);chi.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();guarda(i)}};
+    const ps=document.createElement('div');ps.className='progs';f.append(chi,ps);file.append(f);osservatore.observe(f);
+    f._pr=pr;f._c=c;});
+  $('conta').textContent=n?n+' canali con il palinsesto':'Palinsesto non disponibile per questi canali';
+  function riempi(f){const c=f._c,i=+f.dataset.i;let primo=null;
+    f._pr.forEach(x=>{const b=document.createElement('button');b.className='prog'+(x[0]<=ora&&ora<x[1]?' adesso':x[1]<=ora?' passato':'');
+      b.innerHTML='<b></b><span></span>';b.querySelector('b').textContent=hm(x[0]);b.querySelector('span').textContent=x[2];
+      b.onfocus=()=>mostraDescr(c,x);b.onclick=()=>{if(x[0]<=Date.now()&&Date.now()<x[1])guarda(i);else mostraDescr(c,x)};
+      f.querySelector('.progs').append(b);if(!primo&&x[1]>ora)primo=b});
+    if(primo&&g0===0)f.querySelector('.progs').scrollLeft=primo.offsetLeft-f.querySelector('.progs').offsetLeft;}
+}
+/* ---- cerca ---- */
+let attesa=null;
+function senzaAccenti(t){return (t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function cerca(){
+  const inp=$('cercaTesto');inp.oninput=()=>{clearTimeout(attesa);attesa=setTimeout(cerca,400)};
+  inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();cerca()}};
+  const q=senzaAccenti(inp.value.trim()),r=$('risultati');r.innerHTML='';$('conta2').textContent='';
+  if(q.length<3){$('conta2').textContent='Scrivi almeno 3 lettere. Si cerca nel palinsesto dei canali scelti con i pulsanti qui sopra.';return}
+  const ora=Date.now(),tr=[];
+  lista.forEach((c,i)=>programmi(c.id).forEach(x=>{if(x[1]>ora&&senzaAccenti(x[2]).includes(q))tr.push([x,c,i])}));
+  tr.sort((a,b)=>a[0][0]-b[0][0]);
+  $('conta2').textContent=tr.length?(tr.length>300?'Più di 300 risultati, ecco i primi 300':tr.length+(tr.length===1?' risultato':' risultati')):'Nessun programma trovato nei prossimi giorni';
+  tr.slice(0,300).forEach(([x,c,i])=>{const b=document.createElement('button');const su=x[0]<=ora;b.className='risultato'+(su?' adesso':'');
+    b.innerHTML='<span class="q"></span><span class="t"></span><span class="c"></span>';
+    b.querySelector('.q').textContent=su?'In onda ora':nomeGiorno(x[0])+' '+hm(x[0]);b.querySelector('.t').textContent=x[2];b.querySelector('.c').textContent=c.nome;
+    b.onclick=()=>{if(x[0]<=Date.now()&&Date.now()<x[1])guarda(i)};r.append(b)});
+}
 window.videoGuasto=codice=>{const c=lista[attuale];if(c)guasto(c)};
 window.videoParte=()=>avviso('');
 /* Pluto TV: il flusso si chiede a Pluto al momento, come fa la sua app */
