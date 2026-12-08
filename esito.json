@@ -1,86 +1,28 @@
 {
  "flussi": {
-  "RTSInfo": "errore HTTP Error 403: Forbidden",
-  "Couleur3": "errore HTTP Error 403: Forbidden",
-  "LemanBleuS": "errore HTTP Error 403: Forbidden",
-  "TeleZuri": "errore HTTP Error 502: Bad Gateway",
-  "TeleTicino": "ok"
+  "TeleZuriK1": "errore HTTP Error 403: Forbidden",
+  "TeleZuriK2": "errore HTTP Error 403: Forbidden"
  },
  "pagine": {
-  "SRF1": {
-   "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:srf:video:c4927fcf-e1a0-0001-7edd-1ef01d441651.json": {
-    "finale": "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:srf:video:c4927fcf-e1a0-0001-7edd-1ef01d441651.json",
-    "n": 2562,
-    "link": [],
-    "iframe": []
-   }
-  },
-  "SRFzwei": {
-   "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:srf:video:c49c1d64-9f60-0001-1c36-43c288c01a10.json": {
-    "finale": "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:srf:video:c49c1d64-9f60-0001-1c36-43c288c01a10.json",
-    "n": 2576,
-    "link": [],
-    "iframe": []
-   }
-  },
-  "SRFinfo": {
-   "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:srf:video:c49c8d2e-3b20-0001-3c3c-b81e1d1fd3e0.json": {
-    "errore": "HTTP Error 404: Not Found"
-   }
-  },
-  "RTS1": {
-   "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:rts:video:3608506.json": {
-    "finale": "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:rts:video:3608506.json",
-    "n": 2628,
-    "link": [],
-    "iframe": []
-   }
-  },
-  "RTS2": {
-   "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:rts:video:3608517.json": {
-    "finale": "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:rts:video:3608517.json",
-    "n": 2619,
-    "link": [],
-    "iframe": []
-   }
-  },
-  "RSILa1": {
-   "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:rsi:video:livestream_La1.json": {
-    "finale": "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:rsi:video:livestream_La1.json",
-    "n": 2034,
-    "link": [],
-    "iframe": []
-   }
-  },
-  "RSILa2": {
-   "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:rsi:video:livestream_La2.json": {
-    "finale": "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:rsi:video:livestream_La2.json",
-    "n": 2016,
-    "link": [],
-    "iframe": []
-   }
-  },
   "LemanBleu": {
    "https://www.lemanbleu.ch/fr/Direct.html": {
     "finale": "https://www.lemanbleu.ch/fr/Direct/Direct.html",
     "n": 119587,
     "link": [],
-    "iframe": []
+    "iframe": [],
+    "testo": ""
+   },
+   "https://www.lemanbleu.ch/fr/direct": {
+    "errore": "HTTP Error 404: Not Found"
    }
   },
-  "TeleZuri": {
-   "https://www.telezueri.ch/live": {
-    "finale": "https://www.telezueri.ch/live",
-    "n": 230685,
-    "link": [
-     "https://cdnapisec.kaltura.com/p/1719221/sp/1719221/playManifest/entryId/1_nq1zb0nz/deliveryProfileId/672/protocol/https/format/applehttp/a.m3u8",
-     "https://cdnapisec.kaltura.com/p/1719221/sp/171922100/playManifest/entryId/1_nq1zb0nz/format/applehttp/protocol/https/a.m3u8",
-     "https://secure.adnxs.com/ptv?id=13537948&gdpr=1&gdpr_consent={{TC}}&referrer=telezueri.ch&kw_position=instream,pre-roll",
-     "https://secure.adnxs.com/ptv?id=14996774&gdpr=1&gdpr_consent={{TC}}&referrer=telezueri.ch&kw_position=instream,mid-roll"
-    ],
-    "iframe": [
-     "https://www.googletagmanager.com/ns.html?id=GTM-NNZDZL7"
-    ]
+  "SRF1json": {
+   "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:srf:video:c4927fcf-e1a0-0001-7edd-1ef01d441651.json": {
+    "finale": "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:srf:video:c4927fcf-e1a0-0001-7edd-1ef01d441651.json",
+    "n": 2562,
+    "link": [],
+    "iframe": [],
+    "testo": "{\"chapterUrn\":\"urn:srf:video:c4927fcf-e1a0-0001-7edd-1ef01d441651\",\"episode\":{\"id\":\"c4927fcf-e1a0-0001-7edd-1ef01d441651\",\"imageUrl\":\"https://il.srgssr.ch/image-service/dynamic/43d4ab0.jpg\",\"imageTitle\":\"SRF 1 Live\",\"title\":\"SRF 1 Live\",\"description\":\"SRF Live - E1/CH\"},\"channel\":{\"id\":\"23ffbe1b-65ce-4188-add2-c724186c2c9f\",\"vendor\":\"SRF\",\"urn\":\"urn:srf:channel:tv:23ffbe1b-65ce-4188-add2-c724186c2c9f\",\"title\":\"SRF 1\",\"imageUrl\":\"https://download-media.srf.ch/world/image/audio/2020/04/a50b000793254bc78f6cc5504db5cf2d.png\",\"imageUrlRaw\":\"https://il.srgssr.ch/image-service/dynamic/536ef7.svg\",\"imageTitle\":\"SRF 1\",\"transmission\":\"TV\"},\"chapterList\":[{\"id\":\"c4927fcf-e1a0-0001-7edd-1ef01d441651\",\"mediaType\":\"VIDEO\",\"vendor\":\"SRF\",\"urn\":\"urn:srf:video:c4927fcf-e1a0-0001-7edd-1ef01d441651\",\"title\":\"SRF 1 Live\",\"description\":\"SRF Live - E1/CH\",\"imageUrl\":\"https://download-media.srf.ch/world/image/audio/2020/04/a50b000793254bc78f6cc5504db5cf2d.png\",\"imageTitle\":\"SRF 1 Live\",\"blockReason\":\"GEOBLOCK\",\"type\":\"LIVESTREAM\",\"date\":\"2026-11-11T09:23:00+01:00\",\"duration\":0,\"playableAbroad\":false,\"displayable\":true,\"position\":-1,\"noEmbed\":false,\"analyticsData\":{\"ns_st_ep\":\"Livestream\",\"ns_st_ci\":\"c4927fcf-e1a0-0001-7edd-1ef01d441651\",\"ns_st_cl\":\"0\",\"ns_st_ct\":\"vc13\"},\"analyticsMetadata\":{\"media_urn\":\"urn:srf:video:c4927fcf-e1a0-0001-7edd-1ef01d441651\",\"media_segment_length\":\"0\",\"media_episode_length\":\"0\",\"media_segment_id\":\"c4927fcf-e1a0-0001-7edd-1ef01d441651\",\"media_type\":\"Video\",\"media_durat"
    }
   }
  },
