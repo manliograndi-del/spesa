@@ -4,7 +4,7 @@
 IT: Rai 1; Rai 2; Rai 3; Canale 5; Italia 1; Rete 4; LA7; TV8; Nove; 20|Venti; Rai 4; Iris; Rai 5; Rai Movie; Rai Premium; Cielo; Twentyseven|27 Twentyseven; TV2000; LA7 Cinema|LA7d; Real Time; Cine34; Focus; Rai Storia; Giallo; Top Crime; Rai News 24; TGCom24; Sky TG24; Rai Sport; Rai Yoyo; Rai Gulp; Boing; DMAX; Italia 2; K2; Frisbee; Super!; La5; Food Network; HGTV; Motor Trend; Rai Scuola; Rai Italia
 SM: San Marino RTV|San Marino TV; San Marino RTV Sport
 VA: Vatican Media|Vatican News
-CH: SRF 1; SRF zwei; SRF info; RTS 1|RTS Un; RTS 2|RTS Deux; RSI LA 1|RSI La 1; RSI LA 2|RSI La 2; 3+; 4+; 5+; TeleZüri; Blue News|blue Zoom; Léman Bleu
+CH: SRF 1; SRF zwei; SRF info; RTS 1|RTS Un; RTS 2|RTS Deux; RSI LA 1|RSI La 1; RSI LA 2|RSI La 2; 3+; 4+; 5+; TeleTicino; TeleZüri; Blue News|blue Zoom; Léman Bleu
 FR: TF1; France 2; France 3; M6; France 5; TMC; CNews; BFM TV|BFMTV; Arte; W9; TFX; LCI; RMC Story; 6ter; RMC Découverte; Gulli; Franceinfo; France 4; Canal+; T18; Novo19; LCP; CStar; TF1 Séries Films; L'Équipe|La chaine L'Equipe; Chérie 25; France 24; TV5Monde; Paris Première
 DE: ZDF; Das Erste|ARD; RTL; WDR Fernsehen; NDR Fernsehen; Sat.1; VOX; BR Fernsehen; ProSieben; MDR Fernsehen; kabel eins; SWR Fernsehen; ZDFneo; RTL Zwei|RTL II; ZDFinfo; n-tv|ntv; Welt; hr-fernsehen; rbb Fernsehen; 3sat; Phoenix; Arte; Super RTL; ONE; tagesschau24; KiKA; Sixx; ProSieben Maxx; Nitro; Tele 5; DMAX; Sport1; Eurosport 1; Deutsche Welle|DW
 AT: ORF 1|ORF eins; ORF 2; ORF III; ORF Sport+; ServusTV; ATV; ATV 2; Puls 4; Puls 24; oe24 TV; W24; 3sat
