@@ -76,6 +76,11 @@ html.nativo,html.nativo body,html.nativo #lettore{background:transparent!importa
 #avviso{position:absolute;inset:0;display:none;place-items:center;text-align:center;font-size:1.3em;color:#ddd;padding:2em}
 #avviso.su{display:grid}
 #aiuto{color:var(--tenue);font-size:.8em;margin-top:2em}
+#uscita{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;place-items:center;z-index:20}
+#uscita.su{display:grid}
+#uscita div{background:var(--carta);padding:2em 2.5em;border-radius:1em;text-align:center;font-size:1.4em}
+#uscita p{margin:0 0 1em}
+#uscita button{margin:0 .4em;font-size:1em}
 </style>
 </head>
 <body>
@@ -90,6 +95,7 @@ html.nativo,html.nativo body,html.nativo #lettore{background:transparent!importa
 <div id="cerca" class="nascosto"><input id="cercaTesto" type="search" placeholder="Cerca un programma, per esempio Derrick" autocomplete="off"><div id="conta2"></div><div id="risultati"></div></div>
 <p id="aiuto">Frecce per muoversi, OK per guardare. Nel palinsesto, OK su un programma in onda lo fa vedere. Mentre guardi: ▲ ▼ cambiano canale, OK mostra il nome, Indietro torna alla guida.</p>
 
+<div id="uscita"><div><p>Vuoi uscire da Etere Casa?</p><button id="esciSi">Sì, esci</button><button id="esciNo">No</button></div></div>
 <div id="lettore">
   <div id="schermo"></div>
   <div id="yt"></div>
@@ -179,11 +185,24 @@ document.addEventListener('keydown',e=>{
     else if(k==='Escape'||k==='Backspace'||k==='GoBack'){e.preventDefault();history.back()}
     return;
   }
+  if($('uscita').classList.contains('su')){if(k==='ArrowLeft'||k==='ArrowRight'){e.preventDefault();(document.activeElement===$('esciSi')?$('esciNo'):$('esciSi')).focus()}else if(k==='Escape'){e.preventDefault();chiudiUscita()}return}
+  if((k==='Escape'||k==='GoBack')){e.preventDefault();indietro();return}
   if(document.activeElement&&document.activeElement.id==='cercaTesto'&&(k==='ArrowLeft'||k==='ArrowRight'))return;
   const m={ArrowUp:'su',ArrowDown:'giu',ArrowLeft:'sx',ArrowRight:'dx'}[k];
   if(m){e.preventDefault();sposta(m)}
 });
 
+/* ---- tasto Indietro: video -> menù in alto -> domanda per uscire ---- */
+function chiudiUscita(){$('uscita').classList.remove('su');const b=document.querySelector('#viste button.si')||document.querySelector('#viste button');if(b)b.focus()}
+$('esciNo').onclick=chiudiUscita;
+$('esciSi').onclick=()=>{if(app&&app.esci)app.esci();else chiudiUscita()};
+window.indietro=function(){
+  if($('uscita').classList.contains('su')){chiudiUscita();return 'ok'}
+  if($('lettore').classList.contains('su')){history.back();return 'ok'}
+  const a=document.activeElement;
+  if(!a||!a.closest||!a.closest('#viste')){const b=document.querySelector('#viste button.si')||document.querySelector('#viste button');scrollTo({top:0,behavior:'smooth'});if(b)b.focus();return 'ok'}
+  $('uscita').classList.add('su');$('esciNo').focus();return 'ok';
+};
 /* ---- il lettore ---- */
 function guarda(i){
   if(!$('lettore').classList.contains('su')){$('lettore').classList.add('su');document.body.classList.add('guardo');history.pushState({tv:1},'')}

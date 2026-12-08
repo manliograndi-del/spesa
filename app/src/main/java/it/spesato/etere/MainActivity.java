@@ -157,6 +157,14 @@ public class MainActivity extends Activity {
     @Override
     public void onBackPressed() {
         if (schermoIntero != null) { esciSchermoIntero(); return; }
+        // la pagina Casa decide lei: chiude il video, torna al menù in alto, oppure chiede se uscire
+        String u = web.getUrl();
+        if (u != null && u.startsWith(SITO)) {
+            web.evaluateJavascript("window.indietro?indietro():'no'", r -> {
+                if (r == null || r.contains("no")) { if (web.canGoBack()) web.goBack(); else moveTaskToBack(true); }
+            });
+            return;
+        }
         if (web.canGoBack()) { web.goBack(); return; }
         moveTaskToBack(true);
     }
@@ -250,7 +258,7 @@ public class MainActivity extends Activity {
         // solo le pagine di Etere possono usare questi comandi, non i siti delle TV aperti dentro l'app
         boolean nostra() { String h = paginaHost; return h.equals(CASA) || h.endsWith("." + CASA); }
         @JavascriptInterface public boolean tv() { return televisore; }
-        @JavascriptInterface public int versione() { return 6; }
+        @JavascriptInterface public int versione() { return 7; }
         /** la pagina chiede all'app di mostrare il video (sotto la pagina) */
         @JavascriptInterface public void video(String url) {
             if (!nostra() || url == null) return;
@@ -258,6 +266,7 @@ public class MainActivity extends Activity {
             synchronized (MainActivity.this) { mio = ++giroVideo; }
             new Thread(() -> { String vero = risolvi(url); runOnUiThread(() -> avviaVideo(vero, mio)); }).start();
         }
+        @JavascriptInterface public void esci() { if (nostra()) runOnUiThread(() -> finish()); }
         @JavascriptInterface public void fermaVideo() {
             synchronized (MainActivity.this) { giroVideo++; }
             runOnUiThread(() -> {
