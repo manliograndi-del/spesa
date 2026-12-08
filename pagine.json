@@ -1,1 +1,29 @@
-{}
+{
+ "SRF1": [
+  "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:srf:video:c4927fcf-e1a0-0001-7edd-1ef01d441651.json"
+ ],
+ "SRFzwei": [
+  "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:srf:video:c49c1d64-9f60-0001-1c36-43c288c01a10.json"
+ ],
+ "SRFinfo": [
+  "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:srf:video:c49c8d2e-3b20-0001-3c3c-b81e1d1fd3e0.json"
+ ],
+ "RTS1": [
+  "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:rts:video:3608506.json"
+ ],
+ "RTS2": [
+  "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:rts:video:3608517.json"
+ ],
+ "RSILa1": [
+  "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:rsi:video:livestream_La1.json"
+ ],
+ "RSILa2": [
+  "https://il.srgssr.ch/integrationlayer/2.0/mediaComposition/byUrn/urn:rsi:video:livestream_La2.json"
+ ],
+ "LemanBleu": [
+  "https://www.lemanbleu.ch/fr/Direct.html"
+ ],
+ "TeleZuri": [
+  "https://www.telezueri.ch/live"
+ ]
+}
