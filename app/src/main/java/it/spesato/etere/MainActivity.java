@@ -9,6 +9,7 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
@@ -100,7 +101,7 @@ public class MainActivity extends Activity {
 
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         radice = new FrameLayout(this);
-        radice.setBackgroundColor(Color.BLACK);
+        radice.setBackgroundColor(Color.parseColor("#0b0e17"));
         schermo = new PlayerView(this);
         schermo.setUseController(false);
         schermo.setResizeMode(AspectRatioFrameLayout.RESIZE_MODE_FIT);
@@ -175,6 +176,25 @@ public class MainActivity extends Activity {
     @Override
     protected void onDestroy() { if (lettore != null) lettore.release(); super.onDestroy(); }
 
+    /** telefono in verticale: video in alto (16:9) e l'elenco sotto; girato: tutto schermo */
+    void disponi() {
+        if (schermo == null) return;
+        boolean verticale = !televisore && getResources().getConfiguration().orientation == Configuration.ORIENTATION_PORTRAIT;
+        FrameLayout.LayoutParams lp;
+        if (verticale) {
+            int w = radice.getWidth() > 0 ? radice.getWidth() : getResources().getDisplayMetrics().widthPixels;
+            lp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, w * 9 / 16, Gravity.TOP);
+        } else lp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+        schermo.setLayoutParams(lp);
+        if (!televisore) nascondiBarre(!verticale && schermo.getVisibility() == View.VISIBLE);
+    }
+
+    @Override
+    public void onConfigurationChanged(Configuration c) {
+        super.onConfigurationChanged(c);
+        radice.post(this::disponi);
+    }
+
     void allaPagina(String js) { runOnUiThread(() -> web.evaluateJavascript(js, null)); }
 
     /** il rinviatore Rai risponde con l'indirizzo vero: lo si cerca prima di dare il video al lettore */
@@ -222,6 +242,7 @@ public class MainActivity extends Activity {
         lettore.prepare();
         lettore.setPlayWhenReady(true);
         schermo.setVisibility(View.VISIBLE);
+        disponi();
         web.setBackgroundColor(Color.TRANSPARENT);
         web.requestFocus();
     }
@@ -258,7 +279,7 @@ public class MainActivity extends Activity {
         // solo le pagine di Etere possono usare questi comandi, non i siti delle TV aperti dentro l'app
         boolean nostra() { String h = paginaHost; return h.equals(CASA) || h.endsWith("." + CASA); }
         @JavascriptInterface public boolean tv() { return televisore; }
-        @JavascriptInterface public int versione() { return 8; }
+        @JavascriptInterface public int versione() { return 9; }
         /** la pagina chiede all'app di mostrare il video (sotto la pagina) */
         @JavascriptInterface public void video(String url) {
             if (!nostra() || url == null) return;
@@ -272,6 +293,7 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> {
                 if (lettore != null) { lettore.stop(); lettore.clearMediaItems(); }
                 schermo.setVisibility(View.GONE);
+                if (!televisore) nascondiBarre(false);
                 web.setBackgroundColor(Color.parseColor("#0b0e17"));
             });
         }

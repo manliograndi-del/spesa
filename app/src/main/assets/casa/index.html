@@ -64,6 +64,24 @@ button:focus,.canale:focus{outline:none;border-color:var(--oro);box-shadow:0 0 0
 body.guardo header,body.guardo .riga,body.guardo #conta,body.guardo #griglia,body.guardo #aiuto{visibility:hidden}
 #schermo{position:absolute;inset:0}
 html.nativo,html.nativo body,html.nativo #lettore{background:transparent!important}
+/* telefono in verticale: video in alto, elenco sotto */
+@media (orientation:portrait){
+ body.tel.guardo header,body.tel.guardo .riga,body.tel.guardo #conta,body.tel.guardo #griglia,body.tel.guardo #aiuto{visibility:visible}
+ body.tel.guardo #lettore{bottom:auto;height:56.25vw}
+ body.tel.guardo{position:fixed;top:56.25vw;left:0;right:0;bottom:0;overflow-y:auto;padding-top:.8em}
+ body.tel.guardo #banda{padding:.5em 1em}
+ body.tel.guardo #banda .n{font-size:1.1em}
+ body.tel.guardo #banda img{height:2em}
+ body.tel.guardo #avviso{font-size:1em}
+}
+@media (orientation:portrait) and (max-width:700px){
+ body.tel{padding:.8em .8em 3em;font-size:14px}
+ body.tel #griglia{grid-template-columns:minmax(0,1fr)}
+ body.tel .canale{min-width:0}
+ body.tel .canale{min-height:6.5em}
+ body.tel .canale .logo{width:6em;height:4.6em}
+ body.tel .riga .titolo{display:none}
+}
 #schermo video{width:100%;height:100%;border:0;object-fit:contain;background:#000}
 #lettore.su{display:block}
 #lettore iframe,#lettore #yt{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
@@ -110,6 +128,7 @@ const NOMI_PAESE={IT:'Italia',US:'USA',UK:'Regno Unito',GB:'Regno Unito',AU:'Aus
 const FONTE={samsung:'Samsung TV Plus',pluto:'Pluto TV',rakuten:'Rakuten TV',tv:''};
 const ORDINE_BIMBI=['Italiano','Inglese','Spagnolo','Francese','Altre lingue'];
 const app=window.EtereApp;
+if(!(app&&app.tv&&app.tv())&&matchMedia('(pointer:coarse)').matches)document.body.classList.add('tel');
 let DATI=null, GEN=[], scelta={paese:'IT',genere:'',sotto:''}, lista=[], attuale=-1, hls=null, ytP=null, nascondi=null;
 try{Object.assign(scelta,JSON.parse(localStorage.getItem('casa.scelta')||'{}'))}catch(e){}
 const $=id=>document.getElementById(id);
