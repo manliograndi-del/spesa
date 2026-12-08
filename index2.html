@@ -1028,6 +1028,7 @@ Qui c'è cosa si può fare adesso che prima non si poteva.</p>
 .vt-val .v s{margin-left:4px}
 .vt-dati{grid-column:1;min-width:0}
 .vt-nota{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:12px;color:var(--tenue);pointer-events:none}
+.vt-qui{outline:3px solid var(--inchiostro);outline-offset:3px;transition:outline-color 1.5s ease .8s}.vt-qui.via{outline-color:transparent}
 .sotto-marca.vt-torna{display:inline-flex;align-items:center;gap:4px;margin-top:3px;padding:2px 12px;border:1.5px solid var(--rosso);border-radius:99px;color:var(--rosso);font-weight:700;font-size:14px;line-height:1.4}
 @media (prefers-reduced-motion:reduce){.vt-sch,.vt-sch.in,.vt-sch.out{transition:opacity .4s!important;transform:none!important;opacity:0}.vt-sch.in{opacity:1}.vt-card{transform:none!important;opacity:1!important}}
 </style>
@@ -1094,19 +1095,40 @@ Qui c'è cosa si può fare adesso che prima non si poteva.</p>
     e.querySelector('.vt-fm').textContent = o.fmt + ' · ' + eur(o.unitario) + ' €' + unitaDi(o.cat);
     e.querySelector('.n').textContent = prezzo(o.prezzo) + ' €';
     if (o.prima) { var v = e.querySelector('.v'); v.textContent = 'prima'; var st = document.createElement('s'); st.textContent = o.prima; v.appendChild(st); }
-    e.vtDove = x.dove;
+    e.vtDove = x.dove; e.vtOff = o;
     return e;
   }
   /* Un tocco porta all'elenco vero del sito. */
-  function vai(dove) {
-    clearTimeout(timer);
-    if (dove.lista) { apriPersonale(true); suInCima(); return; }
+  /* Ogni scheda vera del sito si ricorda la sua offerta: così si può
+     scendere proprio a quella. */
+  var schedaVera = rigaPrezzo;
+  rigaPrezzo = function (o, meno) { var d = schedaVera(o, meno); try { d.vtOff = o; } catch (e) {} return d; };
+  function scendiA(o) {
+    setTimeout(function () {
+      var c = [].find.call(document.querySelectorAll('.apribile'), function (e) { return e.vtOff === o && e.offsetParent; });
+      if (!c) return;
+      c.scrollIntoView({ block: 'center' });
+      c.classList.add('vt-qui');
+      setTimeout(function () { c.classList.add('via'); }, 50);
+      setTimeout(function () { c.classList.remove('vt-qui', 'via'); }, 3000);
+    }, 120);
+  }
+  /* Il dito che ha toccato la vetrina non deve «cliccare» anche la scheda
+     vera che compare sotto di lui (aprirebbe il volantino). */
+  function ingoiaClic() {
+    var via = function (e) { e.preventDefault(); e.stopPropagation(); };
+    document.addEventListener('click', via, true);
+    setTimeout(function () { document.removeEventListener('click', via, true); }, 700);
+  }
+  function vai(dove, o) {
+    clearTimeout(timer); ingoiaClic();
+    if (dove.lista) { apriPersonale(true); suInCima(); scendiA(o); return; }
     var i = dove.prodotto;
     if (i == null && dove.cat) i = lista.findIndex(function (v) { return v.cat === dove.cat; });
-    if (i != null && i >= 0) { inizio = false; scelto = i; disegna(); inCima(); return; }
+    if (i != null && i >= 0) { inizio = false; scelto = i; disegna(); inCima(); scendiA(o); return; }
     vistaMarche = false; marcaScelta = null;
     document.getElementById('q').value = dove.cat;
-    apriRicerca(true, true); disegnaTrovati(); suInCima();
+    apriRicerca(true, true); disegnaTrovati(); suInCima(); scendiA(o);
   }
   function vetrina() {
     clearTimeout(timer);
@@ -1156,7 +1178,7 @@ Qui c'è cosa si può fare adesso che prima non si poteva.</p>
       if (!tp) { fermo = false; return; }
       clearTimeout(tp); tp = null;
       var c = ev.target.closest && ev.target.closest('.vt-card');
-      if (c && c.vtDove) vai(c.vtDove); else avanti();
+      if (c && c.vtDove) { ev.preventDefault(); vai(c.vtDove, c.vtOff); } else avanti();
     });
     stage.addEventListener('pointercancel', function () { clearTimeout(tp); fermo = false; });
     requestAnimationFrame(function () { requestAnimationFrame(costruisci); });
