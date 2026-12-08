@@ -258,7 +258,7 @@ public class MainActivity extends Activity {
         // solo le pagine di Etere possono usare questi comandi, non i siti delle TV aperti dentro l'app
         boolean nostra() { String h = paginaHost; return h.equals(CASA) || h.endsWith("." + CASA); }
         @JavascriptInterface public boolean tv() { return televisore; }
-        @JavascriptInterface public int versione() { return 7; }
+        @JavascriptInterface public int versione() { return 8; }
         /** la pagina chiede all'app di mostrare il video (sotto la pagina) */
         @JavascriptInterface public void video(String url) {
             if (!nostra() || url == null) return;
