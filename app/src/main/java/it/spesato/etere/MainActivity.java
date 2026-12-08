@@ -23,6 +23,16 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
+import androidx.media3.common.MediaItem;
+import androidx.media3.common.MimeTypes;
+import androidx.media3.common.PlaybackException;
+import androidx.media3.common.Player;
+import androidx.media3.common.VideoSize;
+import androidx.media3.datasource.DefaultHttpDataSource;
+import androidx.media3.exoplayer.ExoPlayer;
+import androidx.media3.exoplayer.hls.HlsMediaSource;
+import androidx.media3.ui.AspectRatioFrameLayout;
+import androidx.media3.ui.PlayerView;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -54,6 +64,10 @@ public class MainActivity extends Activity {
     volatile String paginaHost = CASA;
 
     WebView web;
+    /** il lettore video di Android: sta SOTTO la pagina, che diventa trasparente mentre si guarda */
+    PlayerView schermo;
+    ExoPlayer lettore;
+    int giroVideo = 0;
     FrameLayout radice;
     View schermoIntero;
     WebChromeClient.CustomViewCallback chiudiSchermo;
@@ -87,6 +101,13 @@ public class MainActivity extends Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         radice = new FrameLayout(this);
         radice.setBackgroundColor(Color.BLACK);
+        schermo = new PlayerView(this);
+        schermo.setUseController(false);
+        schermo.setResizeMode(AspectRatioFrameLayout.RESIZE_MODE_FIT);
+        schermo.setShutterBackgroundColor(Color.BLACK);
+        schermo.setFocusable(false);
+        schermo.setVisibility(View.GONE);
+        radice.addView(schermo, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         web = new WebView(this);
         radice.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(radice);
@@ -141,7 +162,63 @@ public class MainActivity extends Activity {
     }
 
     @Override
-    protected void onPause() { super.onPause(); web.onPause(); }
+    protected void onPause() { super.onPause(); web.onPause(); if (lettore != null) lettore.pause(); }
+
+    @Override
+    protected void onDestroy() { if (lettore != null) lettore.release(); super.onDestroy(); }
+
+    void allaPagina(String js) { runOnUiThread(() -> web.evaluateJavascript(js, null)); }
+
+    /** il rinviatore Rai risponde con l'indirizzo vero: lo si cerca prima di dare il video al lettore */
+    String risolvi(String url) {
+        if (!url.contains("relinkerServlet")) return url;
+        try {
+            HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+            c.setRequestProperty("User-Agent", agente);
+            c.setConnectTimeout(10000); c.setReadTimeout(15000);
+            InputStream in = c.getInputStream();
+            String fine = c.getURL().toString();
+            String t = leggi(in);
+            if (t.startsWith("#EXTM3U")) return fine;
+            Matcher m = Pattern.compile("(https?:(?:\\\\?/){2}[^\\s\"'<>\\]]+?\\.m3u8[^\\s\"'<>\\]]*)").matcher(t);
+            if (m.find()) return m.group(1).replace("\\/", "/").replace("&amp;", "&");
+            m = Pattern.compile("(https?://[^\\s\"<>\\]]+)").matcher(t);
+            if (m.find()) return m.group(1).replace("&amp;", "&");
+        } catch (Exception e) { annota("rinvio: " + e); }
+        return url;
+    }
+
+    void avviaVideo(String url, int mio) {
+        if (mio != giroVideo) return;
+        if (lettore == null) {
+            lettore = new ExoPlayer.Builder(this).build();
+            schermo.setPlayer(lettore);
+            lettore.addListener(new Player.Listener() {
+                @Override public void onPlayerError(PlaybackException e) {
+                    annota("lettore: " + e.getErrorCodeName());
+                    allaPagina("window.videoGuasto&&videoGuasto(" + JSONQ(e.getErrorCodeName()) + ")");
+                }
+                @Override public void onVideoSizeChanged(VideoSize v) {
+                    if (v.width > 0) allaPagina("window.videoParte&&videoParte(" + v.width + "," + v.height + ")");
+                }
+                @Override public void onIsPlayingChanged(boolean si) {
+                    if (si) allaPagina("window.videoParte&&videoParte(0,0)");
+                }
+            });
+        }
+        DefaultHttpDataSource.Factory rete = new DefaultHttpDataSource.Factory()
+                .setUserAgent(agente).setAllowCrossProtocolRedirects(true)
+                .setConnectTimeoutMs(10000).setReadTimeoutMs(20000);
+        MediaItem m = new MediaItem.Builder().setUri(url).setMimeType(MimeTypes.APPLICATION_M3U8).build();
+        lettore.setMediaSource(new HlsMediaSource.Factory(rete).setAllowChunklessPreparation(true).createMediaSource(m));
+        lettore.prepare();
+        lettore.setPlayWhenReady(true);
+        schermo.setVisibility(View.VISIBLE);
+        web.setBackgroundColor(Color.TRANSPARENT);
+        web.requestFocus();
+    }
+
+    static String JSONQ(String s) { return "'" + (s == null ? "" : s.replace("\\", "").replace("'", "")) + "'"; }
 
     @Override
     protected void onResume() { super.onResume(); web.onResume(); if (televisore || schermoIntero != null) nascondiBarre(true); }
@@ -173,7 +250,22 @@ public class MainActivity extends Activity {
         // solo le pagine di Etere possono usare questi comandi, non i siti delle TV aperti dentro l'app
         boolean nostra() { String h = paginaHost; return h.equals(CASA) || h.endsWith("." + CASA); }
         @JavascriptInterface public boolean tv() { return televisore; }
-        @JavascriptInterface public int versione() { return 2; }
+        @JavascriptInterface public int versione() { return 3; }
+        /** la pagina chiede all'app di mostrare il video (sotto la pagina) */
+        @JavascriptInterface public void video(String url) {
+            if (!nostra() || url == null) return;
+            final int mio;
+            synchronized (MainActivity.this) { mio = ++giroVideo; }
+            new Thread(() -> { String vero = risolvi(url); runOnUiThread(() -> avviaVideo(vero, mio)); }).start();
+        }
+        @JavascriptInterface public void fermaVideo() {
+            synchronized (MainActivity.this) { giroVideo++; }
+            runOnUiThread(() -> {
+                if (lettore != null) { lettore.stop(); lettore.clearMediaItems(); }
+                schermo.setVisibility(View.GONE);
+                web.setBackgroundColor(Color.parseColor("#0b0e17"));
+            });
+        }
         /** legge un indirizzo come farebbe un'app (per chiedere a Pluto TV il flusso del canale) */
         @JavascriptInterface public String scarica(String indirizzo) {
             if (!nostra() || indirizzo == null || !indirizzo.startsWith("https://")) return "";
