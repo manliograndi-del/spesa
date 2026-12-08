@@ -250,7 +250,7 @@ public class MainActivity extends Activity {
         // solo le pagine di Etere possono usare questi comandi, non i siti delle TV aperti dentro l'app
         boolean nostra() { String h = paginaHost; return h.equals(CASA) || h.endsWith("." + CASA); }
         @JavascriptInterface public boolean tv() { return televisore; }
-        @JavascriptInterface public int versione() { return 3; }
+        @JavascriptInterface public int versione() { return 4; }
         /** la pagina chiede all'app di mostrare il video (sotto la pagina) */
         @JavascriptInterface public void video(String url) {
             if (!nostra() || url == null) return;
@@ -267,10 +267,12 @@ public class MainActivity extends Activity {
             });
         }
         /** legge un indirizzo come farebbe un'app (per chiedere a Pluto TV il flusso del canale) */
-        @JavascriptInterface public String scarica(String indirizzo) {
+        @JavascriptInterface public String scarica(String indirizzo) { return scaricaCon(indirizzo, null); }
+        @JavascriptInterface public String scaricaCon(String indirizzo, String autorizzazione) {
             if (!nostra() || indirizzo == null || !indirizzo.startsWith("https://")) return "";
             try {
                 HttpURLConnection c = (HttpURLConnection) new URL(indirizzo).openConnection();
+                if (autorizzazione != null && !autorizzazione.isEmpty()) c.setRequestProperty("Authorization", autorizzazione);
                 c.setConnectTimeout(10000); c.setReadTimeout(15000);
                 c.setRequestProperty("User-Agent", agente);
                 InputStream in = c.getResponseCode() >= 400 ? c.getErrorStream() : c.getInputStream();
