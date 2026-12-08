@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Spesato · prova prima pagina animata</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asap:wght@400;600;700&family=Oswald:wght@600;700&display=swap">
+<style>
+:root{--rosso:#D40D2B;--ink:#1B1B1A;--tenue:#6E6C66;--linea:#E5E3DD;--carta:#fff;--pann:#F6F5F2;--verde:#1E7A4B;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:var(--carta);color:var(--ink);font:16px/1.4 Asap,system-ui,sans-serif;overflow:hidden}
+.app{height:100dvh;display:flex;flex-direction:column;max-width:560px;margin:0 auto}
+header{flex:none;padding:calc(12px + env(safe-area-inset-top)) 16px 6px;display:flex;align-items:baseline;justify-content:space-between}
+h1{font:700 27px/1 Oswald,sans-serif;margin:0}h1 b{color:var(--rosso)}
+.sub{font-size:13px;color:var(--tenue)}
+.titolo{flex:none;padding:6px 16px 4px;display:flex;justify-content:space-between;align-items:center;font:600 12px Oswald,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--tenue)}
+.dots{display:flex;gap:6px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--linea);transition:background .3s,transform .3s}
+.dots i.on{background:var(--rosso);transform:scale(1.25)}
+#stage{flex:1;position:relative;overflow:hidden;min-height:0}
+.sch{position:absolute;inset:0;padding:6px 14px 0;display:flex;flex-direction:column;gap:10px;transform:translateX(100%);will-change:transform}
+.sch.in{transform:none;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.sch.out{transform:translateX(-100%);transition:transform .5s ease-in}
+.card{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;background:var(--carta);border:1.5px solid var(--linea);border-radius:16px;padding:10px 13px;box-shadow:0 1px 2px rgba(0,0,0,.1),0 2px 4px rgba(0,0,0,.06);opacity:0;transform:translateY(-46px)}
+.sch.in .card{opacity:1;transform:none;transition:transform .5s cubic-bezier(.2,.9,.3,1.15),opacity .35s;transition-delay:calc(var(--k)*140ms + 250ms)}
+.sch.out .card{transition:none}
+.riga1{grid-column:1/-1;display:flex;align-items:center;gap:8px}
+.marchio{display:inline-flex;align-items:center;height:24px;padding:0 11px;border-radius:99px;border:1px solid var(--linea);font-weight:700;font-size:12.5px;letter-spacing:.02em}
+.sconto{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:99px;background:var(--ink);color:#fff;font:700 12.5px Oswald,sans-serif}
+.nome{font-weight:500;font-size:16px;line-height:1.25}
+.mk{display:block;font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.fm{color:var(--tenue);font-size:13.5px;margin-top:2px}
+.val{text-align:right;line-height:1;grid-row:2/4;grid-column:2}
+.val .n{font:700 28px Oswald,sans-serif;color:var(--rosso)}
+.val .v{display:block;margin-top:5px;font-size:12.5px;color:var(--tenue);text-decoration:line-through}
+.dati{grid-column:1}
+nav{flex:none;display:flex;gap:6px;padding:8px 15px calc(10px + env(safe-area-inset-bottom));border-top:1.5px solid var(--linea);background:var(--carta)}
+nav button{flex:1;min-height:44px;border:1.5px solid var(--rosso);border-radius:10px;background:var(--carta);color:var(--rosso);font:700 14px Asap,sans-serif}
+nav button:first-child{background:var(--rosso);color:#fff}
+.nota{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:11.5px;color:var(--tenue);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.sch,.sch.in,.sch.out{transition:opacity .4s!important;transform:none!important;opacity:0}.sch.in{opacity:1}.card{transform:none!important;opacity:1!important}}
+</style></head><body>
+<div class="app">
+<header><h1>Spesa<b>to</b></h1><span class="sub">Offerte a Torino</span></header>
+<div class="titolo"><span>Le più convenienti adesso</span><span class="dots" id="dots"></span></div>
+<div id="stage"><div class="nota">tocca per andare avanti · tieni premuto per fermare</div></div>
+<nav><button>Cerca fra i prezzi</button><button>Grandi marche</button><button>Lista spesa</button></nav>
+</div>
+<script>
+var OFF=[{"i": "Ekom", "n": "Minestrone con legumi", "m": "", "f": "1 kg", "p": 1.99, "s": 33, "b": 2.99}, {"i": "Bennet", "n": "Pasta fresca ripiena Sfogliagrezza", "m": "Giovanni Rana", "f": "250 g", "p": 2.27, "s": 40, "b": 3.79}, {"i": "Penny", "n": "Cornetto", "m": "Algida", "f": "6 pz, 450 g", "p": 3.99, "s": 27, "b": 5.49}, {"i": "Bennet", "n": "Nebbiolo d'Alba DOC", "m": "Le Terre Terre del Barolo", "f": "750 ml", "p": 5.49, "s": 30, "b": 7.85}, {"i": "Ekom", "n": "Fette di cotechino senza glutine", "m": "Salumeria Modenese", "f": "3 × 50 g", "p": 1.49, "s": 25, "b": 1.99}, {"i": "Bennet", "n": "Cipolline all'aceto balsamico di Modena IGP", "m": "Ponti", "f": "220 g", "p": 1.99, "s": 33, "b": 2.98}, {"i": "Ipercoop", "n": "Burro Fiore Bavarese", "m": "Meggle", "f": "250 g", "p": 2.95, "s": 30, "b": 4.22}, {"i": "Penny", "n": "Sovracosce di pollo", "m": "La Filiera in Tavola", "f": "al kg", "p": 3.49, "s": 32, "b": 5.19}, {"i": "Aldi", "n": "Straccetti di pollo", "m": "Il Podere", "f": "350 g", "p": 2.99, "s": 25, "b": 3.99}, {"i": "Ipercoop", "n": "Detersivo lavastoviglie 5in1", "m": "Pril", "f": "54 capsule", "p": 10.95, "s": 40, "b": 18.25}, {"i": "Ekom", "n": "Di girasole", "m": "Giglio Oro", "f": "1 l", "p": 1.99, "s": 33, "b": 2.99}, {"i": "Aldi", "n": "Prosecco DOC bio", "m": "", "f": "750 ml", "p": 3.99, "s": 27, "b": 5.49}, {"i": "Ipercoop", "n": "I Love Kefir gusti vari", "m": "Nestlé", "f": "500 g", "p": 1.29, "s": 30, "b": 1.85}, {"i": "Aldi", "n": "Olio EVO Classico", "m": "Monini", "f": "1 l", "p": 5.99, "s": 29, "b": 8.49}, {"i": "Penny", "n": "Tortellini al prosciutto crudo", "m": "Fior di Pasta", "f": "250 g", "p": 0.99, "s": 28, "b": 1.39}, {"i": "Lidl", "n": "Biscotti Fior di Grano", "m": "Realforno", "f": "700 g", "p": 1.19, "s": 25, "b": 1.59}, {"i": "Lidl", "n": "Salame ungherese", "m": "Dal Salumiere", "f": "150 g", "p": 0.99, "s": 33, "b": 1.49}, {"i": "Lidl", "n": "Petto di pollo disossato", "m": "", "f": "400 g", "p": 3.09, "s": 31, "b": 4.49}];
+var stage=document.getElementById('stage'),dots=document.getElementById('dots');
+var schermate=[],cur=-1,timer,fermo=false,riduci=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function eur(x){return x.toFixed(2).replace('.',',')}
+function card(o,k){var d=document.createElement('div');d.className='card';d.style.setProperty('--k',k);
+ d.innerHTML='<div class="riga1"><span class="marchio"></span><span class="sconto"></span></div><div class="dati"><div class="nome"></div><div class="fm"></div></div><div class="val"><span class="n"></span><span class="v"></span></div>';
+ d.querySelector('.marchio').textContent=o.i;d.querySelector('.sconto').textContent='−'+o.s+'%';
+ var nm=d.querySelector('.nome');if(o.m){var s=document.createElement('span');s.className='mk';s.textContent=o.m;nm.appendChild(s)}nm.appendChild(document.createTextNode(o.n));
+ d.querySelector('.fm').textContent=o.f;d.querySelector('.n').textContent=eur(o.p);d.querySelector('.v').textContent='prima '+eur(o.b);return d}
+function costruisci(){
+ clearTimeout(timer);schermate.forEach(function(s){s.remove()});schermate=[];cur=-1;dots.innerHTML='';
+ var prova=document.createElement('div');prova.className='sch';prova.style.visibility='hidden';prova.appendChild(card(OFF[0],0));stage.appendChild(prova);
+ var h=prova.firstChild.offsetHeight+10;prova.remove();
+ var n=Math.max(1,Math.floor((stage.clientHeight-22-6)/h));
+ var tot=Math.min(4,Math.floor(OFF.length/n)||1);
+ for(var s=0;s<tot;s++){var e=document.createElement('div');e.className='sch';
+  for(var k=0;k<n;k++)e.appendChild(card(OFF[(s*n+k)%OFF.length],k));
+  stage.appendChild(e);schermate.push(e);var p=document.createElement('i');dots.appendChild(p)}
+ avanti()}
+function avanti(){clearTimeout(timer);
+ var vec=schermate[cur];if(vec){vec.className='sch out';(function(v){setTimeout(function(){v.className='sch';v.style.transition='none';void v.offsetWidth;v.style.transition=''},600)})(vec)}
+ cur=(cur+1)%schermate.length;var nu=schermate[cur];
+ setTimeout(function(){nu.className='sch in'},vec?120:0);
+ [].forEach.call(dots.children,function(d,i){d.className=i==cur?'on':''});
+ var n=nu.children.length;timer=setTimeout(function(){if(fermo)ripianifica();else avanti()},900+n*140+2600)}
+function ripianifica(){timer=setTimeout(function(){fermo?ripianifica():avanti()},700)}
+var tp;stage.addEventListener('pointerdown',function(){tp=setTimeout(function(){fermo=true;tp=null},350)});
+stage.addEventListener('pointerup',function(){if(tp){clearTimeout(tp);tp=null;avanti()}else fermo=false});
+stage.addEventListener('pointercancel',function(){clearTimeout(tp);fermo=false});
+document.addEventListener('visibilitychange',function(){if(document.hidden)clearTimeout(timer);else avanti()});
+var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(costruisci,250)});
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(costruisci);
+</script></body></html>
