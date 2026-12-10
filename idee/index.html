@@ -1007,6 +1007,12 @@ Qui c'è cosa si può fare adesso che prima non si poteva.</p>
   background:var(--t);border:1.6px solid var(--b);border-radius:18px;padding:16px 16px;min-height:86px;cursor:pointer}
 .id4-p b{display:block;font-size:18px;line-height:1.2}
 .id4-p span{display:block;font-size:14.5px;line-height:1.3;margin-top:3px}
+.id4-p{flex-direction:column;align-items:stretch;gap:10px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.id4-capo{display:flex;gap:12px;align-items:center}
+.id4-som{font-size:15px;font-weight:700;margin:0 2px}
+.id4-p .prezzo-riga{background:var(--carta);text-align:left}
+.id4-p .id4-bp{color:var(--inchiostro)}
+.id4-vai{align-self:flex-end;font-weight:700;color:var(--rosso);font-size:15px}
 .id4-p i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;border:1.6px solid var(--b);font:700 19px var(--f-prezzo);font-style:normal}
 .id4-torna{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:99px;
   border:1.6px solid var(--rosso);color:var(--rosso);background:var(--carta);font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
@@ -1046,27 +1052,120 @@ Qui c'è cosa si può fare adesso che prima non si poteva.</p>
       .sort(function (a, b) { return a.unitario - b.unitario; });
   }
   function gruppi(v, off) { var g = gruppiDi(v, off); return g || [[null, off]]; }
-  function scheda(o, meno) { var c = rigaPrezzo(o, !!meno); return c; }
+  function scheda(o, meno) { return rigaPrezzo(o, !!meno); }
+  function box(d, righe) { var b = el('div', 'id4-box'); righe.forEach(function (r) { b.appendChild(el('p', '', r)); }); d.appendChild(b); return b; }
 
+  /* ---- I CONTI DELLE QUATTRO IDEE (servono alla pillola e alla pagina) ---- */
+  var rifSc = null, giornoScelto = 0;
+  function calcNuove() {
+    var da = rifSc || visita.prima, primaVolta = !da;
+    if (!da) da = piu(-3);
+    var tot = 0, blocchi = [];
+    prodotti().forEach(function (v) {
+      var off = offerteDi(v).filter(function (o) { return (D.arrivi[o.pdf] || '') > da; }).sort(function (a, b) { return a.unitario - b.unitario; });
+      if (off.length) { tot += off.length; blocchi.push([v, off]); }
+    });
+    return { da: da, primaVolta: primaVolta && !rifSc, tot: tot, blocchi: blocchi };
+  }
+  function calcBuone() {
+    var tutte = [], visti = {};
+    prodotti().forEach(function (v) {
+      offerteDi(v).forEach(function (o) { if (futuro(o)) return; var b = D.buoni[chiaveO(o)]; if (b && b[3] >= 0.05) tutte.push([v, o, b]); });
+    });
+    return tutte.filter(function (x) { var k = chiaveO(x[1]); if (visti[k]) return false; visti[k] = 1; return true; })
+      .sort(function (a, b) { return b[2][3] - a[2][3]; });
+  }
+  function rigaBuona(c, x) {
+    var b = x[2], u = (typeof unitaCorta === 'function') ? unitaCorta(DATI.unita[x[1].cat] || 'al kg') : '';
+    var p = el('p', 'id4-bp', (b[0] === 1 ? 'Il prezzo più basso visto da agosto' : 'Più basso di ' + b[2] + ' offerte su ' + b[1])
+      + ' · ' + soldi(b[3]) + ' in meno del solito (di solito ' + eur(b[4]) + u + ')');
+    var dove = c.querySelector('.dati'); if (dove) dove.appendChild(p); else c.appendChild(p);
+    return c;
+  }
+  function calcGiorno(n) {
+    var G = piu(n), cambi = 0, righe = [];
+    prodotti().forEach(function (v) {
+      var off = offerteDi(v), gg = gruppi(v, perData(off, G)), go = n ? gruppi(v, perData(off, OGGI)) : null;
+      gg.forEach(function (x) {
+        if (!x[1].length) return;
+        var o = x[1][0], diverso = false;
+        if (go) { var q = go.filter(function (y) { return y[0] === x[0]; })[0]; diverso = !q || !q[1].length || chiaveO(q[1][0]) !== chiaveO(o); }
+        if (diverso) cambi++;
+        righe.push([v, x[0], o, diverso]);
+      });
+    });
+    return { G: G, cambi: cambi, righe: righe };
+  }
+  function nomeGiorno(n) { return n === 0 ? 'oggi' : n === 1 ? 'domani' : quando(piu(n)); }
+  function schedaGiorno(o, n) {
+    var c = scheda(o, true); c.classList.remove('dopo');
+    var bm = c.querySelector('.bollo.meno'); if (bm && n) bm.textContent = 'meno caro ' + (n === 1 ? 'domani' : GIORNI[new Date(piu(n) + 'T12:00:00').getDay()]);
+    return c;
+  }
+  function calcFiniscono() {
+    var lim = piu(2), tutte = offerteSalvate();
+    var sal = tutte.filter(function (o) { return o.fino && o.fino <= lim && !futuro(o); })
+      .sort(function (a, b) { return a.fino < b.fino ? -1 : a.fino > b.fino ? 1 : a.unitario - b.unitario; });
+    var altri = [];
+    prodotti().forEach(function (v) {
+      var off = offerteDi(v).filter(function (o) { return !futuro(o) && o.fino && o.fino <= lim; }).sort(function (a, b) { return a.unitario - b.unitario; });
+      if (off.length) altri.push([v, off[0]]);
+    });
+    altri.sort(function (a, b) { return a[1].fino < b[1].fino ? -1 : a[1].fino > b[1].fino ? 1 : 0; });
+    return { lim: lim, salvate: tutte.length, sal: sal, altri: altri };
+  }
+  function finisce(o) { return o.fino === OGGI ? 'finisce oggi' : o.fino === piu(1) ? 'finisce domani' : 'finisce ' + quando(o.fino); }
+
+  /* ---- LE QUATTRO PILLOLE, OGNUNA CON LA SUA PRIMA OFFERTA ---- */
+  /* il primo sabato da oggi (se oggi è sabato, oggi) */
+  function nSabato() { var g = new Date().getDay(); return (6 - g + 7) % 7; }
   var IDEE4 = [
-    { t: 'Cosa è cambiato da quando sei passato', s: 'Le offerte nuove sui tuoi prodotti, dall’ultima volta che hai aperto il sito.', tinta: 'alto', f: nuove },
-    { t: 'È un buon prezzo?', s: 'Le offerte dei tuoi prodotti più basse del solito, e quanti euro risparmi.', tinta: 'pro', f: buone },
-    { t: 'Il giorno della spesa', s: 'Scegli il giorno in cui vai: il meno caro di quel giorno.', tinta: 'per', f: giornoSpesa },
-    { t: 'Le tue offerte che stanno per finire', s: 'Le offerte che hai salvato e che finiscono entro dopodomani.', tinta: 'cer', f: finiscono }
+    { t: 'Cosa è cambiato da quando sei passato', tinta: 'alto', f: nuove, primo: function () {
+      var c = calcNuove(); if (!c.blocchi.length) return { som: 'Niente di nuovo sui tuoi prodotti.' };
+      /* in vetrina la novità con lo sconto più forte */
+      var best = null;
+      c.blocchi.forEach(function (x) { x[1].forEach(function (o) { if (!best || (o.sconto || 0) > (best[1].sconto || 0)) best = [x[0], o]; }); });
+      return { som: c.tot + ' offerte nuove su ' + c.blocchi.length + ' dei tuoi prodotti' + (c.primaVolta ? ' (ultimi tre giorni)' : ' da ' + quando(c.da)) + '. Quella con lo sconto più forte, ' + nomeP(best[0]) + ':', c: scheda(best[1]) };
+    } },
+    { t: 'È un buon prezzo?', tinta: 'pro', f: buone, primo: function () {
+      var t = calcBuone(); if (!t.length) return { som: 'Oggi niente è più basso del solito.' };
+      return { som: t.length + ' offerte dei tuoi prodotti più basse del solito. La più conveniente:', c: rigaBuona(scheda(t[0][1]), t[0]) };
+    } },
+    { t: 'Il giorno della spesa', tinta: 'per', f: giornoSpesa, primo: function () {
+      var n = nSabato() || 0, g = calcGiorno(n), x = g.righe.filter(function (r) { return r[3]; })[0] || g.righe[0];
+      if (!x) return { som: 'Nessuna offerta per i tuoi prodotti.' };
+      return { som: 'Se vai ' + nomeGiorno(n) + ': ' + (g.cambi ? (g.cambi === 1 ? 'in un caso' : 'in ' + g.cambi + ' casi') + ' il meno caro è diverso da oggi. ' : '') + nomeP(x[0]) + (x[1] ? ', ' + x[1].toLowerCase() : '') + ':', c: schedaGiorno(x[2], n) };
+    } },
+    { t: 'Le tue offerte che stanno per finire', tinta: 'cer', f: finiscono, primo: function () {
+      var c = calcFiniscono();
+      if (c.sal.length) return { som: c.sal.length + ' delle offerte che hai salvato ' + (c.sal.length === 1 ? 'finisce' : 'finiscono') + ' entro ' + quando(c.lim) + '. La prima ' + finisce(c.sal[0]) + ':', c: scheda(c.sal[0]) };
+      if (!c.altri.length) return { som: 'Niente dei tuoi prodotti finisce entro ' + quando(c.lim) + '.' };
+      return { som: (c.salvate ? 'Nessuna salvata finisce presto. ' : 'Non hai salvato offerte: intanto, ') + 'le offerte dei tuoi prodotti in scadenza. ' + nomeP(c.altri[0][0]) + ', ' + finisce(c.altri[0][1]) + ':', c: scheda(c.altri[0][1]) };
+    } }
   ];
-  var aperta = -1, rifSc = null;
+  var aperta = -1;
+  function apriIdea(i) { aperta = i; disegna(); scrollTo(0, 0); }
 
   function quattro() {
     var d = el('div', 'id4');
     if (aperta >= 0) { apri(d, aperta); return d; }
     d.appendChild(el('p', 'id4-cap', 'Quattro idee da provare'));
-    d.appendChild(el('p', 'id4-sub', 'Tocca una pillola: vedi l’idea funzionare coi prezzi di oggi. Il tasto «Spesa» in alto riporta qui.'));
+    d.appendChild(el('p', 'id4-sub', 'Sotto ogni idea la sua prima offerta di oggi. Tocca il riquadro per vedere tutto; «Spesa» in alto riporta qui.'));
     IDEE4.forEach(function (x, i) {
-      var b = el('button', 'id4-p'); b.type = 'button';
+      var b = el('div', 'id4-p'); b.setAttribute('role', 'button'); b.tabIndex = 0;
       b.style.setProperty('--t', 'var(--t-' + x.tinta + ')'); b.style.setProperty('--b', 'var(--b-' + x.tinta + ')');
-      b.appendChild(el('i', '', String(i + 1)));
-      var w = el('div'); w.appendChild(el('b', '', x.t)); w.appendChild(el('span', '', x.s)); b.appendChild(w);
-      b.addEventListener('click', function () { aperta = i; disegna(); scrollTo(0, 0); });
+      var capo = el('div', 'id4-capo'); capo.appendChild(el('i', '', String(i + 1)));
+      var w = el('div'); w.appendChild(el('b', '', x.t)); capo.appendChild(w); b.appendChild(capo);
+      var p = {}; try { p = x.primo(); } catch (e) { p = { som: '' }; }
+      if (p.som) b.appendChild(el('p', 'id4-som', p.som));
+      if (p.c) b.appendChild(p.c);
+      b.appendChild(el('span', 'id4-vai', 'Vedi tutto ›'));
+      /* il tocco apre l'idea, non il volantino; «Salva» resta «Salva» */
+      b.addEventListener('click', function (ev) {
+        if (ev.target.closest && ev.target.closest('.salva')) return;
+        ev.preventDefault(); ev.stopPropagation(); apriIdea(i);
+      }, true);
+      b.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') apriIdea(i); });
       d.appendChild(b);
     });
     return d;
@@ -1080,20 +1179,12 @@ Qui c'è cosa si può fare adesso che prima non si poteva.</p>
     d.style.setProperty('--t', 'var(--t-' + x.tinta + ')'); d.style.setProperty('--b', 'var(--b-' + x.tinta + ')');
     x.f(d);
   }
-  function box(d, righe) { var b = el('div', 'id4-box'); righe.forEach(function (r) { b.appendChild(el('p', '', r)); }); d.appendChild(b); return b; }
 
   /* 1. LE NOVITÀ DALL'ULTIMA VISITA */
   function nuove(d) {
-    var da = rifSc || visita.prima, primaVolta = !da;
-    if (!da) da = piu(-3);
-    var arrivo = function (o) { return D.arrivi[o.pdf] || ''; };
-    var tot = 0, blocchi = [];
-    prodotti().forEach(function (v) {
-      var off = offerteDi(v).filter(function (o) { return arrivo(o) > da; }).sort(function (a, b) { return a.unitario - b.unitario; });
-      if (off.length) { tot += off.length; blocchi.push([v, off]); }
-    });
-    box(d, [primaVolta && !rifSc ? 'È la prima volta che passi da questa prova, quindi guardo gli ultimi tre giorni: ' + tot + ' offerte nuove su ' + blocchi.length + ' dei tuoi prodotti.'
-      : 'Dalla tua visita di ' + quando(da) + ': ' + (tot ? tot + ' offerte nuove su ' + blocchi.length + ' dei tuoi prodotti.' : 'niente di nuovo sui tuoi prodotti.'),
+    var c = calcNuove();
+    box(d, [c.primaVolta ? 'È la prima volta che passi da questa prova, quindi guardo gli ultimi tre giorni: ' + c.tot + ' offerte nuove su ' + c.blocchi.length + ' dei tuoi prodotti.'
+      : 'Dalla tua visita di ' + quando(c.da) + ': ' + (c.tot ? c.tot + ' offerte nuove su ' + c.blocchi.length + ' dei tuoi prodotti.' : 'niente di nuovo sui tuoi prodotti.'),
       'Sul sito vero sarebbe una riga sola in cima, che porta qui.']);
     var r = el('div', 'id4-riga');
     [['da ieri', -1], ['da 3 giorni', -3], ['da una settimana', -7]].forEach(function (p) {
@@ -1103,7 +1194,7 @@ Qui c'è cosa si può fare adesso che prima non si poteva.</p>
     });
     d.appendChild(el('p', 'id4-g', 'Per provare, confronta con un altro giorno:'));
     d.appendChild(r);
-    blocchi.forEach(function (x) {
+    c.blocchi.forEach(function (x) {
       d.appendChild(el('p', 'id4-h', nomeP(x[0]) + ' · ' + x[1].length + (x[1].length === 1 ? ' nuova' : ' nuove')));
       x[1].slice(0, 3).forEach(function (o) { d.appendChild(scheda(o)); });
       if (x[1].length > 3) d.appendChild(el('p', 'id4-g', 'e altre ' + (x[1].length - 3) + ' nel tasto ' + nomeP(x[0])));
@@ -1115,78 +1206,46 @@ Qui c'è cosa si può fare adesso che prima non si poteva.</p>
     box(d, ['Come si decide: per ogni offerta si guardano tutte le volte che lo stesso prodotto, stessa marca e stessa confezione, è stato in offerta da agosto, in tutti i supermercati.',
       '«Buon prezzo» se costa meno di almeno 6 di quelle offerte su 10; se non ci sono almeno due offerte di prima, non si dice niente.',
       'Gli euro sono quanto costa in meno la confezione rispetto al prezzo che ha di solito quando è in offerta.']);
-    var tutte = [];
-    prodotti().forEach(function (v) {
-      offerteDi(v).forEach(function (o) { if (futuro(o)) return; var b = D.buoni[chiaveO(o)]; if (b && b[3] >= 0.05) tutte.push([v, o, b]); });
-    });
-    var visti = {};
-    tutte = tutte.filter(function (x) { var k = chiaveO(x[1]); if (visti[k]) return false; visti[k] = 1; return true; })
-      .sort(function (a, b) { return b[2][3] - a[2][3]; });
+    var tutte = calcBuone();
     if (!tutte.length) { d.appendChild(el('p', 'id4-vuoto', 'Oggi nessuna offerta dei tuoi prodotti è più bassa del solito.')); return; }
     d.appendChild(el('p', 'id4-h', tutte.length + ' offerte dei tuoi prodotti a un buon prezzo, dal risparmio più grande'));
-    tutte.slice(0, 40).forEach(function (x) {
-      var c = scheda(x[1]), b = x[2];
-      var u = (typeof unitaCorta === 'function') ? unitaCorta(DATI.unita[x[1].cat] || 'al kg') : '';
-      var t = (b[0] === 1 ? 'Il prezzo più basso visto da agosto' : 'Più basso di ' + b[2] + ' offerte su ' + b[1])
-        + ' · ' + soldi(b[3]) + ' in meno del solito (di solito ' + eur(b[4]) + u + ')';
-      var p = el('p', 'id4-bp', t);
-      var dove = c.querySelector('.dati'); if (dove) dove.appendChild(p); else c.appendChild(p);
-      d.appendChild(c);
-    });
+    tutte.slice(0, 40).forEach(function (x) { d.appendChild(rigaBuona(scheda(x[1]), x)); });
   }
 
   /* 3. IL GIORNO DELLA SPESA */
-  var giornoScelto = 0;
   function giornoSpesa(d) {
     var r = el('div', 'id4-riga');
     for (var n = 0; n < 7; n++) (function (n) {
-      var g = piu(n), b = el('button', n === giornoScelto ? 'on' : '', n === 0 ? 'oggi' : n === 1 ? 'domani' : quando(g)); b.type = 'button';
+      var b = el('button', n === giornoScelto ? 'on' : '', nomeGiorno(n)); b.type = 'button';
       b.addEventListener('click', function () { giornoScelto = n; disegna(); });
       r.appendChild(b);
     })(n);
     d.appendChild(r);
-    var G = piu(giornoScelto), cambi = 0, righe = [];
-    prodotti().forEach(function (v) {
-      var off = offerteDi(v), gg = gruppi(v, perData(off, G)), go = giornoScelto ? gruppi(v, perData(off, OGGI)) : null;
-      gg.forEach(function (x) {
-        if (!x[1].length) return;
-        var o = x[1][0], diverso = false;
-        if (go) { var q = go.filter(function (y) { return y[0] === x[0]; })[0]; diverso = !q || !q[1].length || chiaveO(q[1][0]) !== chiaveO(o); }
-        if (diverso) cambi++;
-        righe.push([v, x[0], o, diverso]);
-      });
-    });
+    var g = calcGiorno(giornoScelto);
     box(d, [giornoScelto === 0 ? 'Oggi: il meno caro di ogni tuo prodotto, come sul sito.'
-      : 'Se vai ' + (giornoScelto === 1 ? 'domani' : quando(G)) + ': il meno caro di quel giorno. Le offerte finite prima spariscono, quelle che cominciano entro quel giorno contano. ' + (cambi ? (cambi === 1 ? 'In un caso cambia' : 'In ' + cambi + ' casi cambia') + ' rispetto a oggi (segnati «diverso da oggi»).' : 'Rispetto a oggi non cambia niente.')]);
+      : 'Se vai ' + nomeGiorno(giornoScelto) + ': il meno caro di quel giorno. Le offerte finite prima spariscono, quelle che cominciano entro quel giorno contano. ' + (g.cambi ? (g.cambi === 1 ? 'In un caso cambia' : 'In ' + g.cambi + ' casi cambia') + ' rispetto a oggi (segnati «diverso da oggi»).' : 'Rispetto a oggi non cambia niente.')]);
     var ultimo = null;
-    righe.forEach(function (x) {
+    g.righe.forEach(function (x) {
       if (x[0] !== ultimo) { d.appendChild(el('p', 'id4-h', nomeP(x[0]))); ultimo = x[0]; }
-      if (x[1]) { var g = el('p', 'id4-g', x[1]); if (x[3]) g.appendChild(el('span', 'id4-cambia', 'diverso da oggi')); d.appendChild(g); }
-      else if (x[3]) d.appendChild((function () { var g = el('p', 'id4-g', ''); g.appendChild(el('span', 'id4-cambia', 'diverso da oggi')); return g; })());
-      var c = scheda(x[2], true); c.classList.remove('dopo');
-      var bm = c.querySelector('.bollo.meno'); if (bm) bm.textContent = giornoScelto ? 'il meno caro ' + (giornoScelto === 1 ? 'domani' : quando(G)) : bm.textContent;
-      d.appendChild(c);
+      if (x[1] || x[3]) { var t = el('p', 'id4-g', x[1] || ''); if (x[3]) t.appendChild(el('span', 'id4-cambia', 'diverso da oggi')); d.appendChild(t); }
+      d.appendChild(schedaGiorno(x[2], giornoScelto));
     });
   }
 
   /* 4. LE SALVATE CHE STANNO PER FINIRE */
   function finiscono(d) {
-    var lim = piu(2), sal = offerteSalvate().filter(function (o) { return o.fino && o.fino <= lim && !futuro(o); })
-      .sort(function (a, b) { return a.fino < b.fino ? -1 : a.fino > b.fino ? 1 : a.unitario - b.unitario; });
-    var tutte = offerteSalvate().length;
-    if (sal.length) {
-      box(d, ['Delle ' + tutte + ' offerte che hai salvato, ' + sal.length + ' finiscono entro ' + quando(lim) + '. Sul sito vero starebbero in cima a Lista spesa.']);
-      sal.forEach(function (o) { d.appendChild(scheda(o)); });
+    var c = calcFiniscono();
+    if (c.sal.length) {
+      box(d, ['Delle ' + c.salvate + ' offerte che hai salvato, ' + c.sal.length + ' finiscono entro ' + quando(c.lim) + '. Sul sito vero starebbero in cima a Lista spesa.']);
+      c.sal.forEach(function (o) { d.appendChild(el('p', 'id4-h', finisce(o))); d.appendChild(scheda(o)); });
       return;
     }
-    box(d, [tutte ? 'Nessuna delle ' + tutte + ' offerte che hai salvato finisce entro ' + quando(lim) + '.'
+    box(d, [c.salvate ? 'Nessuna delle ' + c.salvate + ' offerte che hai salvato finisce entro ' + quando(c.lim) + '.'
       : 'Non hai ancora salvato offerte: si fa col tasto «Salva» in alto a destra di ogni scheda (anche qui sotto).',
-      'Per farti vedere com’è, qui sotto il meno caro dei tuoi prodotti fra le offerte che finiscono entro ' + quando(lim) + '.']);
-    prodotti().forEach(function (v) {
-      var off = offerteDi(v).filter(function (o) { return !futuro(o) && o.fino && o.fino <= lim; }).sort(function (a, b) { return a.unitario - b.unitario; });
-      if (!off.length) return;
-      d.appendChild(el('p', 'id4-h', nomeP(v) + ' · finisce ' + (off[0].fino === OGGI ? 'oggi' : quando(off[0].fino))));
-      d.appendChild(scheda(off[0]));
+      'Per farti vedere com’è, qui sotto il meno caro dei tuoi prodotti fra le offerte che finiscono entro ' + quando(c.lim) + '.']);
+    c.altri.forEach(function (x) {
+      d.appendChild(el('p', 'id4-h', nomeP(x[0]) + ' · ' + finisce(x[1])));
+      d.appendChild(scheda(x[1]));
     });
   }
 
