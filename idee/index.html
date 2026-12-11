@@ -1070,15 +1070,15 @@ Qui c'è cosa si può fare adesso che prima non si poteva.</p>
   function calcBuone() {
     var tutte = [], visti = {};
     prodotti().forEach(function (v) {
-      offerteDi(v).forEach(function (o) { if (futuro(o)) return; var b = D.buoni[chiaveO(o)]; if (b && b[3] >= 0.05) tutte.push([v, o, b]); });
+      offerteDi(v).forEach(function (o) { if (futuro(o)) return; var b = D.buoni[chiaveO(o)]; if (b && b[4] - o.unitario >= 0.05 * b[4]) tutte.push([v, o, b]); });
     });
     return tutte.filter(function (x) { var k = chiaveO(x[1]); if (visti[k]) return false; visti[k] = 1; return true; })
-      .sort(function (a, b) { return b[2][3] - a[2][3]; });
+      .sort(function (a, b) { return (1 - b[1].unitario / b[2][4]) - (1 - a[1].unitario / a[2][4]); });
   }
   function rigaBuona(c, x) {
     var b = x[2], u = (typeof unitaCorta === 'function') ? unitaCorta(DATI.unita[x[1].cat] || 'al kg') : '';
     var p = el('p', 'id4-bp', (b[0] === 1 ? 'Il prezzo più basso visto da agosto' : 'Più basso di ' + b[2] + ' offerte su ' + b[1])
-      + ' · ' + soldi(b[3]) + ' in meno del solito (di solito ' + eur(b[4]) + u + ')');
+      + ' · ' + eur(b[4] - x[1].unitario) + ' €' + u + ' in meno del solito (di solito ' + eur(b[4]) + ' €' + u + ', −' + Math.round((1 - x[1].unitario / b[4]) * 100) + '%)');
     var dove = c.querySelector('.dati'); if (dove) dove.appendChild(p); else c.appendChild(p);
     return c;
   }
@@ -1129,7 +1129,7 @@ Qui c'è cosa si può fare adesso che prima non si poteva.</p>
     } },
     { t: 'È un buon prezzo?', tinta: 'pro', f: buone, primo: function () {
       var t = calcBuone(); if (!t.length) return { som: 'Oggi niente è più basso del solito.' };
-      return { som: t.length + ' offerte dei tuoi prodotti più basse del solito. La più conveniente:', c: rigaBuona(scheda(t[0][1]), t[0]) };
+      return { som: t.length + ' offerte dei tuoi prodotti più basse del solito. Quella più sotto il suo solito prezzo:', c: rigaBuona(scheda(t[0][1]), t[0]) };
     } },
     { t: 'Il giorno della spesa', tinta: 'per', f: giornoSpesa, primo: function () {
       var n = nSabato() || 0, g = calcGiorno(n), x = g.righe.filter(function (r) { return r[3]; })[0] || g.righe[0];
@@ -1205,7 +1205,7 @@ Qui c'è cosa si può fare adesso che prima non si poteva.</p>
   function buone(d) {
     box(d, ['Come si decide: per ogni offerta si guardano tutte le volte che lo stesso prodotto, stessa marca e stessa confezione, è stato in offerta da agosto, in tutti i supermercati.',
       '«Buon prezzo» se costa meno di almeno 6 di quelle offerte su 10; se non ci sono almeno due offerte di prima, non si dice niente.',
-      'Gli euro sono quanto costa in meno la confezione rispetto al prezzo che ha di solito quando è in offerta.']);
+      'Il risparmio è al chilo (o al litro, al pezzo), come il prezzo grande: quanto costa in meno rispetto al prezzo che ha di solito quando è in offerta. In cima quelli con lo sconto più forte rispetto al solito.']);
     var tutte = calcBuone();
     if (!tutte.length) { d.appendChild(el('p', 'id4-vuoto', 'Oggi nessuna offerta dei tuoi prodotti è più bassa del solito.')); return; }
     d.appendChild(el('p', 'id4-h', tutte.length + ' offerte dei tuoi prodotti a un buon prezzo, dal risparmio più grande'));
