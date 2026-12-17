@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regolarità di tram e bus GTT</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-1: #ffffff; --page: #f9f9f9;
+  --text-primary: #191919; --text-secondary: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10);
+  --series-1: #257de0; --plan: #c2c2c2; --critical: #dc3c3d;
+  --q0: #e8f1fc; --q1: #b6d5f8; --q2: #84b9f3; --q3: #519ced; --q4: #2370cd; --q5: #0f4a96;
+  --nodata: #f0f0f0; --hatch: #d6d6d6; --hover: rgba(37,125,224,0.08);
+  --warning: #fbb315;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-1: #191919; --page: #0b0b0b;
+    --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+    --series-1: #338ced; --plan: #5a5a5a; --critical: #eb6263;
+    --q0: #16263a; --q1: #0e3d7e; --q2: #1757ac; --q3: #257de0; --q4: #6aabf1; --q5: #b6d5f8;
+    --nodata: #222222; --hatch: #333333; --hover: rgba(51,140,237,0.12); --warning: #fbb315;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --surface-1: #191919; --page: #0b0b0b;
+  --text-primary: #efefef; --text-secondary: #9c9c9c;
+  --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+  --series-1: #338ced; --plan: #5a5a5a; --critical: #eb6263;
+  --q0: #16263a; --q1: #0e3d7e; --q2: #1757ac; --q3: #257de0; --q4: #6aabf1; --q5: #b6d5f8;
+  --nodata: #222222; --hatch: #333333; --hover: rgba(51,140,237,0.12); --warning: #fbb315;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--page); color: var(--text-primary);
+  min-height: 100vh; padding: 24px; line-height: 1.45;
+}
+.wrap { max-width: 1180px; margin: 0 auto; }
+h1 { font-size: 24px; margin: 0 0 4px; font-weight: 600; }
+h2 { font-size: 18px; margin: 0 0 4px; font-weight: 600; }
+h3 { font-size: 15px; margin: 0 0 4px; font-weight: 600; }
+.sub { color: var(--text-secondary); margin: 0 0 16px; font-size: 14px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+.filters { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; margin: 16px 0 20px; }
+.filters label { display: flex; flex-direction: column; font-size: 12px; color: var(--text-secondary); gap: 4px; }
+select, button { font: inherit; font-size: 14px; color: var(--text-primary); background: var(--surface-1);
+  border: 1px solid var(--axis); border-radius: 6px; padding: 5px 8px; }
+button { cursor: pointer; }
+button[aria-pressed="true"] { border-color: var(--series-1); box-shadow: inset 0 0 0 1px var(--series-1); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { padding: 6px 8px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th { color: var(--text-secondary); font-weight: 500; font-size: 12px; cursor: pointer; user-select: none; vertical-align: bottom; white-space: normal; }
+th:first-child, td:first-child, th.l, td.l { text-align: left; }
+td { font-variant-numeric: tabular-nums; }
+tbody tr { cursor: pointer; }
+tbody tr:hover, tbody tr.sel { background: var(--hover); }
+th .dir { font-size: 10px; }
+.muted { color: var(--text-secondary); }
+.tiles { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0 20px; }
+.tile { flex: 1 1 150px; border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+.tile .lab { font-size: 12px; color: var(--text-secondary); }
+.tile .val { font-size: 26px; font-weight: 600; }
+.tile .note { font-size: 12px; color: var(--text-secondary); }
+.chart { overflow-x: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 12px; color: var(--text-secondary); margin: 6px 0 10px; }
+.legend .sw { display: inline-block; width: 14px; height: 10px; border-radius: 2px; vertical-align: middle; margin-right: 4px; }
+.legend .ln { display: inline-block; width: 18px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 4px; }
+.seg { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+#tip { position: fixed; pointer-events: none; z-index: 10; background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 13px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12); max-width: 300px; display: none; }
+#tip strong { font-size: 15px; }
+#tip .r { color: var(--text-secondary); }
+details { margin-top: 10px; font-size: 13px; }
+details summary { cursor: pointer; color: var(--text-secondary); }
+details .tab { max-height: 320px; overflow: auto; margin-top: 8px; }
+svg text { fill: var(--text-secondary); font-size: 11px; }
+.empty { color: var(--text-secondary); padding: 24px 0; }
+.help { font-size: 14px; }
+.help dt { font-weight: 600; margin-top: 8px; }
+.help dd { margin: 2px 0 0 0; color: var(--text-secondary); }
+footer { font-size: 12px; color: var(--text-secondary); margin-top: 8px; }
+a { color: var(--series-1); }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<div class="wrap">
+  <h1>Regolarità di tram e bus GTT</h1>
+  <p class="sub" id="periodo">Caricamento…</p>
+
+  <div class="filters">
+    <label>Dal giorno <select id="f-dal"></select></label>
+    <label>Al giorno <select id="f-al"></select></label>
+    <label>Tipo di giorno
+      <select id="f-tipo">
+        <option value="tutti">Tutti</option><option value="feriali">Feriali (lun-ven)</option>
+        <option value="sabato">Sabato</option><option value="festivi">Domeniche e festivi</option>
+      </select></label>
+    <label>Mezzi
+      <select id="f-mezzo"><option value="tutti">Tram e bus</option><option value="0">Solo tram</option><option value="3">Solo bus</option></select></label>
+    <label>Fascia oraria (classifica) <span class="seg"><select id="f-oda"></select><select id="f-oa"></select></span></label>
+    <label>Deviazioni <span><input type="checkbox" id="f-dev"> includi le ore in cui la linea era deviata</span></label>
+    <label>Tema <button id="tema" type="button">Chiaro / scuro</button></label>
+  </div>
+
+  <section class="card">
+    <h2>Classifica delle linee</h2>
+    <p class="sub">Clicca una riga per il dettaglio. Clicca un'intestazione per ordinare. Le righe con meno di 20 intervalli misurati non sono mostrate.</p>
+    <div class="chart"><table id="classifica"></table></div>
+  </section>
+
+  <section class="card" id="dettaglio">
+    <div class="filters" style="margin-top:0">
+      <label>Linea e verso <select id="f-linea"></select></label>
+    </div>
+    <div id="det-corpo"><p class="empty">Scegli una linea dalla classifica o dal menu.</p></div>
+  </section>
+
+  <section class="card help">
+    <h2>Come leggere i numeri</h2>
+    <dl>
+      <dt>Intervallo</dt><dd>Il tempo tra il passaggio di un mezzo e quello del successivo, alla stessa fermata, per la stessa linea e verso. Viene confrontato con l'intervallo programmato da GTT in quel momento.</dd>
+      <dt>Ravvicinati</dt><dd>Percentuale di mezzi arrivati a meno di 1/4 dell'intervallo programmato dal precedente (o entro 1 minuto): i mezzi "a grappolo".</dd>
+      <dt>Buchi</dt><dd>Percentuale di intervalli lunghi almeno il doppio del programmato e almeno 5 minuti in più.</dd>
+      <dt>Attesa in più</dt><dd>Quanti minuti in più aspetta in media chi arriva in fermata in un momento qualsiasi, rispetto a un servizio perfettamente regolare alla frequenza programmata. È la misura giusta per le linee frequenti: vale zero se i mezzi sono in ritardo ma ben distanziati, cresce quando arrivano a grappoli.</dd>
+      <dt>Puntualità</dt><dd>Percentuale di passaggi tra 1 minuto di anticipo e 5 minuti di ritardo sull'orario. È la misura giusta per le linee poco frequenti, dove si va in fermata guardando l'orario.</dd>
+      <dt>Copertura</dt><dd>Percentuale di passaggi programmati che abbiamo effettivamente visto nei dati. Se un mezzo manca dai dati, gli intervalli intorno sono considerati incerti e non contano per buchi e attese.</dd>
+      <dt>Ore</dt><dd>"7" vuol dire dalle 7:00 alle 7:59. Le ore dopo mezzanotte appartengono al giorno di servizio precedente.</dd>
+    </dl>
+  </section>
+  <footer>Dati: GTT S.p.A. – Gruppo Torinese Trasporti, <a href="https://www.gtt.to.it">www.gtt.to.it</a>. Licenza: solo uso non commerciale. Elaborazione indipendente, non ufficiale.</footer>
+</div>
+<div id="tip" role="tooltip"></div>
+</div>
+
+<script>
+"use strict";
+const $ = (s) => document.querySelector(s);
+const SVGNS = "http://www.w3.org/2000/svg";
+const MIN_CELLA = 5, MIN_RIGA = 20;
+let INFO = null, CLASSIFICA = [], ORDINE = { campo: "attesa_piu", disc: true }, LINEA = null;
+
+// ---------- utilità ----------
+function el(tag, attrs = {}, testo) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (testo !== undefined) e.textContent = testo;
+  return e;
+}
+function sv(tag, attrs = {}, testo) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (testo !== undefined) e.textContent = testo;
+  return e;
+}
+const nomeOra = (o) => String(o % 24).padStart(2, "0");
+const dataBella = (d) => {
+  const g = new Date(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8));
+  return g.toLocaleDateString("it-IT", { weekday: "short", day: "numeric", month: "short" });
+};
+const pulisciFermata = (n) => (n || "").replace(/^Fermata\s+\d+\s*-\s*/i, "");
+const fmt = (x, dec = 0) => (x === null || x === undefined || !isFinite(x)) ? "–" : x.toLocaleString("it-IT", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+const oraDa = (ts) => new Date(ts * 1000).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
+async function api(percorso, parametri) {
+  const r = await fetch(percorso + "?" + new URLSearchParams(parametri));
+  const j = await r.json();
+  if (j.errore) throw new Error(j.errore);
+  return j;
+}
+
+// Misure a partire dalle somme
+function misure(s) {
+  const m = {};
+  m.intervalli = s.intervalli; m.certi = s.certi;
+  m.ravv = s.intervalli ? 100 * s.ravvicinati / s.intervalli : null;
+  m.buchi = s.certi ? 100 * s.buchi / s.certi : null;
+  m.freq = s.somma_h ? s.somma_hp / s.somma_h / 60 : null;
+  m.attesa = s.somma_h ? s.somma_h2 / (2 * s.somma_h) / 60 : null;
+  m.attesa_prog = s.somma_h ? s.somma_hp / (2 * s.somma_h) / 60 : null;
+  m.attesa_piu = s.somma_h ? Math.max(0, m.attesa - m.attesa_prog) : null;
+  m.puntualita = s.misurati ? 100 * s.puntuali / s.misurati : null;
+  m.fuori = s.misurati ? 100 - m.puntualita : null;
+  m.copertura = s.prog ? 100 * s.oss / s.prog : null;
+  m.soppressi = (s.prog + s.soppressi) ? 100 * s.soppressi / (s.prog + s.soppressi) : null;
+  return m;
+}
+function somma(righe) {
+  const t = { intervalli: 0, certi: 0, ravvicinati: 0, buchi: 0, somma_h: 0, somma_h2: 0, somma_hp: 0, prog: 0, oss: 0, soppressi: 0, misurati: 0, puntuali: 0, anticipo: 0, ritardo: 0 };
+  for (const r of righe) for (const k in t) t[k] += r[k] || 0;
+  return t;
+}
+
+// Metriche disponibili nelle griglie: [chiave, etichetta, soglie delle classi, unità, campo per il minimo di dati]
+const METRICHE = {
+  attesa_piu: { nome: "Attesa in più", soglie: [0.5, 1, 2, 3, 5], unita: "min", dec: 1, base: "certi" },
+  ravv: { nome: "Ravvicinati", soglie: [5, 10, 15, 25, 35], unita: "%", dec: 0, base: "intervalli" },
+  buchi: { nome: "Buchi", soglie: [5, 10, 15, 25, 35], unita: "%", dec: 0, base: "certi" },
+  fuori: { nome: "Fuori orario", soglie: [10, 20, 30, 45, 60], unita: "%", dec: 0, base: "misurati" },
+};
+let METRICA = "attesa_piu";
+function classe(v, soglie) { let i = 0; while (i < soglie.length && v >= soglie[i]) i++; return i; }
+const coloreClasse = (i) => `var(--q${i})`;
+
+// ---------- tooltip ----------
+const tip = $("#tip");
+function mostraTip(ev, righe) {
+  tip.replaceChildren();
+  righe.forEach(([forte, resto], i) => {
+    const d = el("div");
+    if (forte) d.append(el("strong", {}, forte));
+    if (resto) d.append(el("span", { class: "r" }, (forte ? " " : "") + resto));
+    tip.append(d);
+  });
+  tip.style.display = "block";
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + w > innerWidth - 8) x = ev.clientX - w - 14;
+  if (y + h > innerHeight - 8) y = ev.clientY - h - 14;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+const nascondiTip = () => { tip.style.display = "none"; };
+
+// ---------- filtri ----------
+function parametri() {
+  return { dal: $("#f-dal").value, al: $("#f-al").value, tipo: $("#f-tipo").value, ora_da: $("#f-oda").value, ora_a: $("#f-oa").value, deviate: $("#f-dev").checked ? "1" : "0" };
+}
+function nomeLinea(linea, verso) {
+  const l = INFO.linee.find((x) => x.linea === linea);
+  const cap = pulisciFermata(INFO.capolinea[linea + "|" + verso]);
+  const mezzo = !l ? "" : l.tipo === 0 ? "tram" : l.tipo === 1 ? "metro" : "bus";
+  return { linea: l ? l.nome : linea, verso: cap ? "→ " + cap : "verso " + verso, mezzo, tipo: l ? l.tipo : null };
+}
+
+async function avvia() {
+  INFO = await api("/api/info", {});
+  const giorni = INFO.giorni.filter((g) => g.passaggi > 0);
+  if (!giorni.length) { $("#periodo").textContent = "Nessun dato elaborato: lascia girare raccolta.py e poi riavvia il sito."; return; }
+  for (const id of ["#f-dal", "#f-al"]) for (const g of giorni) $(id).append(el("option", { value: g.data }, dataBella(g.data) + " " + g.data.slice(0, 4)));
+  $("#f-dal").value = giorni[0].data; $("#f-al").value = giorni[giorni.length - 1].data;
+  for (let o = 4; o <= 27; o++) $("#f-oda").append(el("option", { value: o }, "dalle " + nomeOra(o)));
+  for (let o = 5; o <= 28; o++) $("#f-oa").append(el("option", { value: o }, "alle " + nomeOra(o)));
+  $("#f-oda").value = 6; $("#f-oa").value = 21;
+  $("#periodo").textContent = `${giorni.length} giorni di dati, dal ${dataBella(giorni[0].data)} al ${dataBella(giorni[giorni.length - 1].data)}.`;
+  $("#f-mezzo").addEventListener("change", disegnaClassifica);
+  for (const id of ["#f-dal", "#f-al", "#f-tipo", "#f-oda", "#f-oa", "#f-dev"]) $(id).addEventListener("change", aggiornaTutto);
+  $("#f-linea").addEventListener("change", () => { const [l, v] = $("#f-linea").value.split("|"); scegliLinea(l, +v); });
+  $("#tema").addEventListener("click", () => {
+    const scuro = getComputedStyle($(".viz-root")).colorScheme === "dark";
+    document.documentElement.dataset.theme = scuro ? "light" : "dark";
+    if (LINEA) disegnaDettaglio();
+  });
+  await aggiornaTutto();
+}
+
+async function aggiornaTutto() {
+  await caricaClassifica();
+  if (LINEA) await scegliLinea(LINEA.linea, LINEA.verso);
+}
+
+// ---------- classifica ----------
+const COLONNE = [
+  ["linea", "Linea", "l"], ["mezzo", "Mezzo", "l"], ["verso", "Verso", "l"], ["freq", "Ogni (min, programmato)"], ["ravv", "Ravvicinati %"],
+  ["buchi", "Buchi %"], ["attesa_piu", "Attesa in più (min)"], ["puntualita", "Puntualità %"],
+  ["copertura", "Copertura %"], ["giorni", "Giorni"],
+];
+async function caricaClassifica() {
+  const r = await api("/api/classifica", parametri());
+  CLASSIFICA = r.righe.filter((x) => x.intervalli >= MIN_RIGA).map((x) => ({ ...x, ...misure(x), nome: nomeLinea(x.linea, x.verso) }));
+  // menu linee: tutte quelle con dati, in ordine GTT
+  const ordine = Object.fromEntries(INFO.linee.map((l) => [l.linea, l.ordine]));
+  const sel = $("#f-linea"), prima = sel.value;
+  sel.replaceChildren(el("option", { value: "" }, "—"));
+  [...r.righe].sort((a, b) => (ordine[a.linea] ?? 999) - (ordine[b.linea] ?? 999) || a.verso - b.verso).forEach((x) => {
+    const n = nomeLinea(x.linea, x.verso);
+    sel.append(el("option", { value: x.linea + "|" + x.verso }, `${n.linea} ${n.verso}${n.mezzo === "tram" ? " (tram)" : ""}`));
+  });
+  sel.value = prima;
+  disegnaClassifica();
+}
+function disegnaClassifica() {
+  const t = $("#classifica"); t.replaceChildren();
+  if (!CLASSIFICA.length) { t.append(el("caption", { class: "empty" }, "Ancora troppo pochi dati per questa selezione.")); return; }
+  const thead = el("thead"), tr = el("tr");
+  for (const [k, nome, cls] of COLONNE) {
+    const th = el("th", cls ? { class: cls } : {}, nome);
+    if (ORDINE.campo === k) th.append(el("span", { class: "dir" }, ORDINE.disc ? " ▼" : " ▲"));
+    th.addEventListener("click", () => { ORDINE = { campo: k, disc: ORDINE.campo === k ? !ORDINE.disc : true }; disegnaClassifica(); });
+    tr.append(th);
+  }
+  thead.append(tr); t.append(thead);
+  const val = (x, k) => k === "linea" ? x.nome.linea : k === "verso" ? x.nome.verso : k === "mezzo" ? x.nome.mezzo : x[k];
+  const mezzo = $("#f-mezzo").value;
+  const righe = CLASSIFICA.filter((x) => mezzo === "tutti" || String(x.nome.tipo) === mezzo).sort((a, b) => {
+    const va = val(a, ORDINE.campo), vb = val(b, ORDINE.campo);
+    const c = typeof va === "string" ? va.localeCompare(vb, "it", { numeric: true }) : (va ?? -1) - (vb ?? -1);
+    return ORDINE.disc ? -c : c;
+  });
+  const tb = el("tbody");
+  for (const x of righe) {
+    const r = el("tr", { tabindex: 0 });
+    if (LINEA && LINEA.linea === x.linea && LINEA.verso === x.verso) r.classList.add("sel");
+    r.append(el("td", {}, x.nome.linea), el("td", { class: "l" }, x.nome.mezzo), el("td", { class: "l" }, x.nome.verso), el("td", {}, fmt(x.freq)),
+      el("td", {}, fmt(x.ravv)), el("td", {}, fmt(x.buchi)), el("td", {}, fmt(x.attesa_piu, 1)),
+      el("td", {}, fmt(x.puntualita)), el("td", {}, fmt(x.copertura)), el("td", {}, x.giorni));
+    const apri = () => { scegliLinea(x.linea, x.verso); $("#dettaglio").scrollIntoView({ behavior: "smooth" }); };
+    r.addEventListener("click", apri);
+    r.addEventListener("keydown", (e) => { if (e.key === "Enter") apri(); });
+    tb.append(r);
+  }
+  t.append(tb);
+}
+
+// ---------- dettaglio linea ----------
+let DATI_LINEA = null, SPAZIO = { data: null, dalle: 7, alle: 10 };
+async function scegliLinea(linea, verso) {
+  if (!linea) return;
+  LINEA = { linea, verso };
+  $("#f-linea").value = linea + "|" + verso;
+  disegnaClassifica();
+  DATI_LINEA = await api("/api/linea", { ...parametri(), linea, verso });
+  if (!SPAZIO.data || !DATI_LINEA.giorni.includes(SPAZIO.data)) {
+    // giorno piu' recente, attorno all'ora con piu' passaggi osservati (preferendo la mattina presto)
+    SPAZIO.data = DATI_LINEA.giorni[DATI_LINEA.giorni.length - 1];
+    const ore = DATI_LINEA.per_giorno.filter((r) => r.data === SPAZIO.data && r.oss > 0);
+    const conta = new Map(); ore.forEach((r) => conta.set(r.ora, (conta.get(r.ora) || 0) + r.oss));
+    const migliore = conta.has(7) || conta.has(8) ? 8 : [...conta.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? 8;
+    SPAZIO.dalle = Math.max(4, migliore - 1); SPAZIO.alle = Math.min(28, migliore + 2);
+  }
+  disegnaDettaglio();
+}
+
+function disegnaDettaglio() {
+  const corpo = $("#det-corpo"); corpo.replaceChildren();
+  const d = DATI_LINEA, n = nomeLinea(LINEA.linea, LINEA.verso);
+  corpo.append(el("h2", {}, `${n.mezzo === "tram" ? "Tram" : n.mezzo === "metro" ? "Metro" : "Linea"} ${n.linea} ${n.verso}`));
+  if (!d.per_giorno.length) { corpo.append(el("p", { class: "empty" }, "Nessun dato per questa linea nel periodo scelto.")); return; }
+
+  // riquadri riassuntivi nella fascia oraria scelta
+  const oda = +$("#f-oda").value, oa = +$("#f-oa").value;
+  const includi = $("#f-dev").checked;
+  const m = misure(somma(d.per_giorno.filter((r) => r.ora >= oda && r.ora < oa && (includi || !r.deviata))));
+  const basta = (n) => n >= MIN_RIGA;
+  corpo.append(el("p", { class: "sub" }, `Dalle ${nomeOra(oda)} alle ${nomeOra(oa)}, ${d.giorni.length} giorni. Frequenza programmata media: un mezzo ogni ${fmt(m.freq)} minuti.`));
+  const tiles = el("div", { class: "tiles" });
+  const tile = (lab, val, note) => { const t = el("div", { class: "tile" }); t.append(el("div", { class: "lab" }, lab), el("div", { class: "val" }, val), el("div", { class: "note" }, note)); tiles.append(t); };
+  const scarsi = "dati insufficienti";
+  tile("Attesa in più", basta(m.certi) ? fmt(m.attesa_piu, 1) + " min" : "–", basta(m.certi) ? `attesa media ${fmt(m.attesa, 1)} min invece di ${fmt(m.attesa_prog, 1)}` : scarsi);
+  tile("Mezzi ravvicinati", basta(m.intervalli) ? fmt(m.ravv) + "%" : "–", basta(m.intervalli) ? `su ${fmt(m.intervalli)} intervalli` : scarsi);
+  tile("Buchi", basta(m.certi) ? fmt(m.buchi) + "%" : "–", basta(m.certi) ? `intervalli almeno doppi del previsto` : scarsi);
+  tile("Puntualità", basta(m.misurati) ? fmt(m.puntualita) + "%" : "–", basta(m.misurati) ? `tra −1 e +5 min dall'orario` : scarsi);
+  tile("Copertura dati", fmt(m.copertura) + "%", `corse soppresse: ${fmt(m.soppressi, 1)}% dei passaggi`);
+  corpo.append(tiles);
+  const nDev = new Set(d.deviazioni.map((x) => x.data + x.corsa)).size;
+  const detour = d.avvisi.filter((a) => a.effetto === "DETOUR").length;
+  if (nDev || d.avvisi.length) corpo.append(el("p", { class: "sub" },
+    `Nel periodo: ${nDev} corse uscite dal percorso (rilevate dai dati)` + (includi ? "." : ", le loro ore sono escluse dai numeri.") +
+    ` Avvisi GTT per questa linea: ${d.avvisi.length}` + (detour ? `, di cui ${detour} di deviazione` : "") + ` (passa sul ⚠ accanto ai giorni).`));
+
+  // scelta della misura per le griglie
+  const scelta = el("div", { class: "legend" });
+  scelta.append(el("span", {}, "Misura nelle griglie:"));
+  for (const [k, v] of Object.entries(METRICHE)) {
+    const b = el("button", { type: "button", "aria-pressed": String(k === METRICA) }, v.nome);
+    b.addEventListener("click", () => { METRICA = k; disegnaDettaglio(); });
+    scelta.append(b);
+  }
+  corpo.append(scelta);
+
+  // griglia giorno x ora
+  corpo.append(el("h3", { style: "margin-top:16px" }, "Giorno per giorno: succede sempre alla stessa ora?"));
+  corpo.append(el("p", { class: "sub" }, "Ogni riga è un giorno, ogni colonna un'ora. Più scuro = peggio. Clicca una cella per vedere quel giorno nel diagramma qui sotto."));
+  const avvisiGiorno = (g) => {
+    const a = new Date(+g.slice(0, 4), +g.slice(4, 6) - 1, +g.slice(6, 8)).getTime() / 1000, b = a + 28 * 3600;
+    return d.avvisi.filter((x) => (x.inizio ?? x.visto_dal) <= b && (x.fine ?? x.visto_al) >= a);
+  };
+  const giorniRighe = d.giorni.map((g) => ({ chiave: g, etichetta: dataBella(g), avvisi: avvisiGiorno(g) }));
+  corpo.append(griglia(giorniRighe, d.per_giorno, "data", (g, o) => { SPAZIO = { data: g, dalle: Math.max(4, o - 1), alle: Math.min(28, o + 2) }; disegnaDettaglio(); $("#spazio").scrollIntoView({ behavior: "smooth" }); }));
+
+  // griglia fermata x ora
+  corpo.append(el("h3", { style: "margin-top:24px" }, "Lungo il percorso: dove si formano i grappoli?"));
+  corpo.append(el("p", { class: "sub" }, "Ogni riga è una fermata, dal capolinea di partenza (in alto) a quello di arrivo. Tutti i giorni scelti insieme."));
+  const fermateRighe = d.fermate.map((f) => ({ chiave: f.fermata, etichetta: pulisciFermata(f.nome) }));
+  corpo.append(griglia(fermateRighe, d.per_fermata, "fermata", null));
+
+  // diagramma spazio-tempo
+  const sp = el("div", { id: "spazio" });
+  sp.append(el("h3", { style: "margin-top:24px" }, "Diagramma spazio-tempo di un giorno"));
+  sp.append(el("p", { class: "sub" }, "Ogni linea è un mezzo che scende dal capolinea (in alto) verso l'arrivo (in basso). Linee che si avvicinano fino a toccarsi sono mezzi a grappolo; uno spazio largo tra due linee è un buco. In grigio l'orario programmato."));
+  const ctr = el("div", { class: "filters", style: "margin:8px 0" });
+  const sd = el("select"); d.giorni.forEach((g) => sd.append(el("option", { value: g }, dataBella(g)))); sd.value = SPAZIO.data;
+  const s1 = el("select"), s2 = el("select");
+  for (let o = 4; o <= 27; o++) s1.append(el("option", { value: o }, "dalle " + nomeOra(o)));
+  for (let o = 5; o <= 28; o++) s2.append(el("option", { value: o }, "alle " + nomeOra(o)));
+  s1.value = SPAZIO.dalle; s2.value = SPAZIO.alle;
+  const lab = (t, s) => { const l = el("label", {}, t); l.append(s); return l; };
+  ctr.append(lab("Giorno", sd), lab("Dalle", s1), lab("Alle", s2));
+  const ricarica = () => { SPAZIO = { data: sd.value, dalle: +s1.value, alle: Math.max(+s2.value, +s1.value + 1) }; disegnaSpazio(box); };
+  [sd, s1, s2].forEach((s) => s.addEventListener("change", ricarica));
+  sp.append(ctr);
+  const box = el("div", { class: "chart" });
+  sp.append(box);
+  corpo.append(sp);
+  disegnaSpazio(box);
+}
+
+function griglia(righe, dati, campo, alClic) {
+  const met = METRICHE[METRICA];
+  const contenitore = el("div");
+  const ore = [...new Set(dati.filter((r) => r.oss > 0 || r.intervalli > 0).map((r) => r.ora))].sort((a, b) => a - b);
+  if (!ore.length) { contenitore.append(el("p", { class: "empty" }, "Nessun dato.")); return contenitore; }
+  const oraMin = Math.max(4, ore[0]), oraMax = Math.min(28, ore[ore.length - 1] + 1);
+  const celle = new Map();
+  for (const r of dati) celle.set(r[campo] + "|" + r.ora, r);
+  const includi = $("#f-dev").checked;
+  const etichettaW = 170, cw = Math.max(22, Math.min(40, Math.floor((1100 - etichettaW) / (oraMax - oraMin)))), ch = 16, gap = 2;
+  const W = etichettaW + (oraMax - oraMin) * cw, H = 22 + righe.length * ch;
+  const svg = sv("svg", { width: W, height: H, role: "img", "aria-label": `${met.nome} per ${campo === "data" ? "giorno" : "fermata"} e ora` });
+  const defs = sv("defs"), pat = sv("pattern", { id: "trat-" + campo, width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" });
+  pat.append(sv("rect", { width: 6, height: 6, fill: "var(--nodata)" }), sv("line", { x1: 0, y1: 0, x2: 0, y2: 6, stroke: "var(--hatch)", "stroke-width": 2 }));
+  const patD = sv("pattern", { id: "dev-" + campo, width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(135)" });
+  patD.append(sv("rect", { width: 6, height: 6, fill: "var(--nodata)" }), sv("line", { x1: 0, y1: 0, x2: 0, y2: 6, stroke: "var(--warning)", "stroke-width": 2 }));
+  defs.append(pat, patD); svg.append(defs);
+  for (let o = oraMin; o < oraMax; o++) svg.append(sv("text", { x: etichettaW + (o - oraMin) * cw + cw / 2, y: 12, "text-anchor": "middle" }, nomeOra(o)));
+  const tabella = [];
+  righe.forEach((riga, i) => {
+    const y = 20 + i * ch;
+    const avv = riga.avvisi && riga.avvisi.length;
+    const testo = (riga.etichetta.length > 26 ? riga.etichetta.slice(0, 25) + "…" : riga.etichetta) + (avv ? " ⚠" : "");
+    const t = sv("text", { x: etichettaW - 6, y: y + ch / 2 + 4, "text-anchor": "end" }, testo);
+    if (avv) {
+      t.style.cursor = "help";
+      t.addEventListener("pointermove", (ev) => mostraTip(ev, [[`${riga.avvisi.length} avvisi GTT`, "per questa linea"],
+        ...riga.avvisi.slice(0, 6).map((a) => ["", (a.effetto === "DETOUR" ? "Deviazione: " : "") + a.titolo])]));
+      t.addEventListener("pointerleave", nascondiTip);
+    }
+    svg.append(t);
+    for (let o = oraMin; o < oraMax; o++) {
+      const r = celle.get(riga.chiave + "|" + o);
+      const x = etichettaW + (o - oraMin) * cw;
+      const mm = r ? misure(r) : null;
+      const esclusa = r && r.deviata && !includi;
+      const ok = r && !esclusa && r[met.base] >= MIN_CELLA && mm[METRICA] !== null;
+      const v = ok ? mm[METRICA] : null;
+      const parziale = r && (r.intervalli > 0 || r.oss > 0);
+      const rect = sv("rect", { x: x + gap / 2, y: y + gap / 2, width: cw - gap, height: ch - gap, rx: 2,
+        fill: esclusa ? `url(#dev-${campo})` : ok ? coloreClasse(classe(v, met.soglie)) : (parziale ? `url(#trat-${campo})` : "var(--nodata)") });
+      if (parziale) {
+        rect.addEventListener("pointermove", (ev) => mostraTip(ev, [
+          [esclusa ? "linea deviata" : ok ? `${fmt(v, met.dec)} ${met.unita}` : "dati insufficienti", esclusa ? "ora esclusa dai numeri" : met.nome.toLowerCase()],
+          ["", `${riga.etichetta}, ore ${nomeOra(o)}–${nomeOra(o + 1)}`],
+          ["", `${fmt(mm.intervalli)} intervalli · ogni ${fmt(mm.freq)} min programmato`],
+          ["", `ravvicinati ${fmt(mm.ravv)}% · buchi ${fmt(mm.buchi)}% · puntualità ${fmt(mm.puntualita)}%`],
+          ["", `copertura dati ${fmt(mm.copertura)}%`],
+        ]));
+        rect.addEventListener("pointerleave", nascondiTip);
+        if (alClic) { rect.style.cursor = "pointer"; rect.addEventListener("click", () => alClic(riga.chiave, o)); }
+        tabella.push([riga.etichetta, nomeOra(o), ok ? fmt(v, met.dec) : "–", fmt(mm.intervalli), fmt(mm.ravv), fmt(mm.buchi), fmt(mm.attesa_piu, 1), fmt(mm.puntualita), fmt(mm.copertura)]);
+      }
+      svg.append(rect);
+    }
+  });
+  const box = el("div", { class: "chart" }); box.append(svg); contenitore.append(box);
+
+  // legenda delle classi
+  const leg = el("div", { class: "legend" });
+  leg.append(el("span", {}, met.nome + ":"));
+  const s = met.soglie;
+  const etichette = [`< ${s[0]}`, ...s.slice(0, -1).map((a, i) => `${a}–${s[i + 1]}`), `≥ ${s[s.length - 1]}`];
+  etichette.forEach((t, i) => { const sp = el("span"); sp.append(el("span", { class: "sw", style: `background:var(--q${i})` }), document.createTextNode(`${t} ${met.unita}`)); leg.append(sp); });
+  const nd = el("span"); nd.append(el("span", { class: "sw", style: "background:var(--hatch)" }), document.createTextNode(`meno di ${MIN_CELLA} misure`)); leg.append(nd);
+  if (!includi && dati.some((r) => r.deviata)) { const dv = el("span"); dv.append(el("span", { class: "sw", style: "background:var(--warning)" }), document.createTextNode("⚠ linea deviata, esclusa")); leg.append(dv); }
+  contenitore.append(leg);
+
+  // vista tabellare
+  const det = el("details"); det.append(el("summary", {}, "Tabella dei dati"));
+  const tw = el("div", { class: "tab" }), t = el("table");
+  const h = el("tr"); [campo === "data" ? "Giorno" : "Fermata", "Ora", met.nome, "Intervalli", "Ravv. %", "Buchi %", "Attesa in più", "Puntualità %", "Copertura %"].forEach((x) => h.append(el("th", {}, x)));
+  t.append(el("thead")); t.tHead.append(h);
+  const tb = el("tbody"); tabella.forEach((r) => { const tr = el("tr"); r.forEach((c, i) => tr.append(el("td", i === 0 ? { class: "l" } : {}, c))); tb.append(tr); });
+  t.append(tb); tw.append(t); det.append(tw); contenitore.append(det);
+  return contenitore;
+}
+
+async function disegnaSpazio(box) {
+  box.replaceChildren(el("p", { class: "empty" }, "Caricamento…"));
+  const d = await api("/api/spaziotempo", { linea: LINEA.linea, verso: LINEA.verso, data: SPAZIO.data });
+  const fermate = DATI_LINEA.fermate;
+  const pos = new Map(fermate.map((f) => [f.fermata, f.ordine]));
+  const nomi = new Map(fermate.map((f) => [f.fermata, pulisciFermata(f.nome)]));
+  const t0 = d.base + SPAZIO.dalle * 3600, t1 = d.base + SPAZIO.alle * 3600;
+  const W = Math.max(700, Math.min(1130, box.clientWidth || 1100)), sx = 180, dx = 28, H = 520, top = 10, bottom = 28;
+  const X = (ts) => sx + (ts - t0) / (t1 - t0) * (W - sx - dx);
+  const Y = (o) => top + o * (H - top - bottom);
+  const svg = sv("svg", { width: W, height: H, role: "img", "aria-label": "Diagramma spazio-tempo dei mezzi" });
+  const clip = sv("clipPath", { id: "area-st" }); clip.append(sv("rect", { x: sx, y: 0, width: W - sx - dx, height: H }));
+  svg.append(sv("defs")); svg.firstChild.append(clip);
+  // griglia oraria ogni 15 minuti, etichette ogni ora
+  for (let ts = Math.ceil(t0 / 900) * 900; ts <= t1; ts += 900) {
+    const ora = (ts - d.base) % 3600 === 0;
+    svg.append(sv("line", { x1: X(ts), x2: X(ts), y1: top, y2: H - bottom, stroke: "var(--grid)", "stroke-width": 1 }));
+    if (ora) svg.append(sv("text", { x: X(ts), y: H - 10, "text-anchor": "middle" }, oraDa(ts)));
+  }
+  // etichette fermate senza sovrapposizioni
+  let ultimaY = -99;
+  for (const f of fermate) {
+    const y = Y(f.ordine);
+    if (y - ultimaY < 13) continue;
+    ultimaY = y;
+    const n = pulisciFermata(f.nome);
+    svg.append(sv("text", { x: sx - 6, y: y + 4, "text-anchor": "end" }, n.length > 24 ? n.slice(0, 23) + "…" : n));
+    svg.append(sv("line", { x1: sx, x2: W - dx, y1: y, y2: y, stroke: "var(--grid)", "stroke-width": 1, opacity: 0.6 }));
+  }
+  const area = sv("g", { "clip-path": "url(#area-st)" });
+  svg.append(area);
+  // fasce delle deviazioni dal percorso
+  for (const v of d.deviazioni) {
+    if (v.fine < t0 || v.inizio > t1) continue;
+    const fascia = sv("rect", { x: X(v.inizio) - 2, y: top, width: Math.max(4, X(v.fine) - X(v.inizio) + 4), height: H - top - bottom, fill: "var(--warning)", opacity: 0.18 });
+    fascia.addEventListener("pointermove", (ev) => mostraTip(ev, [["Fuori percorso", `mezzo ${v.veicolo}`], ["", `dalle ${oraDa(v.inizio)} alle ${oraDa(v.fine)}, fino a ${fmt(v.distanza)} m dal percorso`]]));
+    fascia.addEventListener("pointerleave", nascondiTip);
+    area.append(fascia);
+  }
+  const linea = (punti, attrs) => {
+    if (punti.length < 2) return null;
+    const p = sv("polyline", { points: punti.map(([ts, o]) => `${X(ts).toFixed(1)},${Y(o).toFixed(1)}`).join(" "), fill: "none", "stroke-linejoin": "round", "stroke-linecap": "round", ...attrs });
+    area.append(p); return p;
+  };
+  // programmato
+  const perCorsa = new Map();
+  for (const p of d.programmati) {
+    if (!pos.has(p.fermata)) continue;
+    if (!perCorsa.has(p.corsa)) perCorsa.set(p.corsa, { soppressa: p.soppressa, punti: [] });
+    perCorsa.get(p.corsa).punti.push([p.ts, pos.get(p.fermata)]);
+  }
+  let nSoppresse = 0;
+  for (const [, c] of perCorsa) {
+    if (c.punti.every(([ts]) => ts < t0 - 3600 || ts > t1 + 3600)) continue;
+    if (c.soppressa) nSoppresse++;
+    linea(c.punti, c.soppressa ? { stroke: "var(--critical)", "stroke-width": 1.5, "stroke-dasharray": "6 4" } : { stroke: "var(--plan)", "stroke-width": 1 });
+  }
+  // reale
+  const reali = new Map();
+  for (const p of d.reali) {
+    if (!pos.has(p.fermata)) continue;
+    const k = p.corsa + "|" + p.veicolo;
+    if (!reali.has(k)) reali.set(k, { corsa: p.corsa, veicolo: p.veicolo, punti: [] });
+    reali.get(k).punti.push([p.ts, pos.get(p.fermata), p.ts_prog, p.fermata]);
+  }
+  let nMezzi = 0;
+  for (const [, c] of reali) {
+    if (c.punti.every(([ts]) => ts < t0 - 1800 || ts > t1 + 1800)) continue;
+    nMezzi++;
+    const segno = linea(c.punti, { stroke: "var(--series-1)", "stroke-width": 2 });
+    const colpo = linea(c.punti, { stroke: "transparent", "stroke-width": 12 });
+    if (!colpo) continue;
+    const ritardi = c.punti.map(([ts, , tp]) => (ts - tp) / 60);
+    colpo.addEventListener("pointermove", (ev) => {
+      segno.setAttribute("stroke-width", 4);
+      // fermata più vicina al puntatore
+      const r = svg.getBoundingClientRect();
+      const px = ev.clientX - r.left, py = ev.clientY - r.top;
+      let best = c.punti[0], bd = 1e9;
+      for (const p of c.punti) { const dd = Math.hypot(X(p[0]) - px, Y(p[1]) - py); if (dd < bd) { bd = dd; best = p; } }
+      const rit = (best[0] - best[2]) / 60;
+      mostraTip(ev, [
+        [oraDa(best[0]), nomi.get(best[3]) || ""],
+        ["", `programmato ${oraDa(best[2])} · ${rit >= 0 ? "ritardo" : "anticipo"} ${fmt(Math.abs(rit), 1)} min`],
+        ["", `mezzo ${c.veicolo} · partenza programmata ${oraDa(c.punti[0][2])}`],
+        ["", `ritardo medio della corsa ${fmt(ritardi.reduce((a, b) => a + b, 0) / ritardi.length, 1)} min`],
+      ]);
+    });
+    colpo.addEventListener("pointerleave", () => { segno.setAttribute("stroke-width", 2); nascondiTip(); });
+  }
+  box.replaceChildren();
+  const leg = el("div", { class: "legend" });
+  const voce = (stile, testo) => { const s = el("span"); s.append(el("span", { class: "ln", style: stile }), document.createTextNode(testo)); leg.append(s); };
+  voce("border-color:var(--series-1)", `passaggi reali (${nMezzi} corse)`);
+  voce("border-color:var(--plan);border-top-width:1px", "orario programmato");
+  if (nSoppresse) voce("border-color:var(--critical);border-top-style:dashed", `corse soppresse (${nSoppresse})`);
+  if (d.deviazioni.some((v) => v.fine >= t0 && v.inizio <= t1)) { const s = el("span"); s.append(el("span", { class: "sw", style: "background:var(--warning);opacity:.5" }), document.createTextNode("⚠ mezzo fuori percorso")); leg.append(s); }
+  box.append(leg, svg);
+  if (!nMezzi) box.append(el("p", { class: "empty" }, "Nessun passaggio osservato in questa fascia oraria."));
+}
+
+avvia().catch((e) => { $("#periodo").textContent = "Errore: " + e.message; });
+</script>
+</body>
+</html>

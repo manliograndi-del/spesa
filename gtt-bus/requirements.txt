@@ -1,0 +1,3 @@
+gtfs-realtime-bindings>=1.0
+numpy>=1.24
+tzdata  # serve su Windows per il fuso orario Europe/Rome
