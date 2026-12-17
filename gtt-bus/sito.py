@@ -181,6 +181,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--porta", type=int, default=8000)
     parser.add_argument("--senza-elaborare", action="store_true", help="non elaborare i dati nuovi all'avvio")
+    parser.add_argument("--senza-browser", action="store_true", help="non aprire il browser")
     args = parser.parse_args()
     if not args.senza_elaborare:
         from elabora import da_elaborare, elabora
@@ -192,6 +193,9 @@ def main():
         db.close()
     server = ThreadingHTTPServer(("127.0.0.1", args.porta), Sito)
     print(f"Sito pronto: apri http://localhost:{args.porta} nel browser (Ctrl+C per fermarlo)")
+    if not args.senza_browser:
+        import webbrowser
+        webbrowser.open(f"http://localhost:{args.porta}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

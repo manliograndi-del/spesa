@@ -47,58 +47,58 @@ buchi e attese.
 | `elabora.py` | lancia passaggi + analisi a mano |
 | `sito.py` | sito locale per esplorare i risultati |
 | `orario.py` | lettura dell'orario programmato GTT (GTFS) |
+| `avvia_raccolta.bat`, `apri_sito.bat` | avvio con doppio clic su Windows |
 
 Tutto finisce nella cartella `dati/` (database SQLite `gtt.sqlite` e orari scaricati).
 
-## Installazione
+## Installazione e uso su Windows
 
-Serve Python 3.10 o più recente ([python.org](https://www.python.org/downloads/)).
-Dalla cartella `gtt-bus`:
+1. Installare Python da <https://www.python.org/downloads/> (nella prima schermata
+   dell'installazione spuntare **"Add python.exe to PATH"**).
+2. Scaricare questa cartella `gtt-bus` sul computer.
+3. **Doppio clic su `avvia_raccolta.bat`**: la prima volta installa da solo quello che
+   serve, poi parte la raccolta. Lasciare aperta la finestra nera: ogni 20 secondi
+   scrive quanti mezzi ha visto.
+4. Quando si vogliono vedere i risultati: **doppio clic su `apri_sito.bat`** (anche
+   mentre la raccolta continua nell'altra finestra). Si apre il browser su
+   <http://localhost:8000>.
+
+**Portatile:** la raccolta impedisce a Windows di andare in sospensione mentre gira,
+ma **non** la chiusura del coperchio. Tenere il portatile attaccato alla corrente e il
+coperchio aperto, oppure in Impostazioni → Sistema → Alimentazione → "Azione di chiusura
+del coperchio" scegliere "Non fare nulla" quando è collegato alla corrente.
+Se il computer si spegne o perde la rete, nei periodi di pausa mancano i dati; basta
+rilanciare `avvia_raccolta.bat` e riprende da dove era.
+
+**Avvio automatico (facoltativo):** premere Win+R, scrivere `shell:startup`, e nella
+cartella che si apre mettere un collegamento a `avvia_raccolta.bat`: partirà a ogni
+accensione.
+
+## Uso da riga di comando (Windows, Mac, Linux)
 
 ```
 python -m pip install -r requirements.txt
+python raccolta.py        # raccolta, da lasciare sempre in funzione
+python sito.py            # sito con i risultati su http://localhost:8000
 ```
 
-## Uso
+Su un Raspberry Pi / Linux si può far partire la raccolta da sola con un servizio
+systemd, ad esempio `/etc/systemd/system/gtt-raccolta.service`:
+```
+[Unit]
+Description=Raccolta posizioni GTT
+After=network-online.target
 
-1. **Avviare la raccolta** e lasciarla girare sempre:
-   ```
-   python raccolta.py
-   ```
-   Il computer deve restare acceso e connesso: va bene un PC sempre acceso, un
-   Raspberry Pi o un piccolo server. Se la raccolta si ferma, nei giorni di pausa
-   mancano i dati, ma il resto funziona.
+[Service]
+WorkingDirectory=/home/pi/gtt-bus
+ExecStart=/usr/bin/python3 raccolta.py
+Restart=always
+User=pi
 
-2. **Guardare i risultati**, quando si vuole, in un'altra finestra:
-   ```
-   python sito.py
-   ```
-   e aprire <http://localhost:8000> nel browser. All'avvio elabora anche il giorno in corso.
-
-### Farla partire da sola
-
-- **Windows**: Utilità di pianificazione → Crea attività → attivazione "All'avvio" →
-  azione "Avvia programma" `pythonw.exe` con argomento `raccolta.py` e cartella
-  iniziale la cartella `gtt-bus`. Nelle impostazioni di risparmio energia disattivare
-  la sospensione.
-- **Raspberry Pi / Linux**: un servizio systemd, ad esempio
-  `/etc/systemd/system/gtt-raccolta.service`:
-  ```
-  [Unit]
-  Description=Raccolta posizioni GTT
-  After=network-online.target
-
-  [Service]
-  WorkingDirectory=/home/pi/gtt-bus
-  ExecStart=/usr/bin/python3 raccolta.py
-  Restart=always
-  User=pi
-
-  [Install]
-  WantedBy=multi-user.target
-  ```
-  poi `sudo systemctl enable --now gtt-raccolta`.
-- **Mac**: lasciare aperto un Terminale con `caffeinate -i python3 raccolta.py`.
+[Install]
+WantedBy=multi-user.target
+```
+poi `sudo systemctl enable --now gtt-raccolta`. Su Mac: `caffeinate -i python3 raccolta.py`.
 
 ## Spazio su disco
 

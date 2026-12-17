@@ -20,6 +20,7 @@ import hashlib
 import sqlite3
 import time
 import io
+import sys
 import urllib.request
 import zipfile
 from datetime import datetime
@@ -87,6 +88,15 @@ CREATE TABLE IF NOT EXISTS orari (
     scaricato_ts INTEGER NOT NULL
 );
 """
+
+
+def tieni_sveglio():
+    """Su Windows impedisce che il computer vada in sospensione mentre la raccolta gira
+    (non vale per la chiusura del coperchio del portatile: vedi README)."""
+    if sys.platform == "win32":
+        import ctypes
+        ES_CONTINUOUS, ES_SYSTEM_REQUIRED = 0x80000000, 0x00000001
+        ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED)
 
 
 def adesso():
@@ -233,6 +243,7 @@ def main():
     args = parser.parse_args()
 
     db = apri_database()
+    tieni_sveglio()
     fine = time.time() + args.minuti * 60 if args.minuti else None
     ultimo_orario = 0
     ultime_soppressioni = 0
