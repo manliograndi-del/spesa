@@ -48,6 +48,7 @@ buchi e attese.
 | `sito.py` | sito locale per esplorare i risultati |
 | `orario.py` | lettura dell'orario programmato GTT (GTFS) |
 | `avvia_raccolta.bat`, `apri_sito.bat` | avvio con doppio clic su Windows |
+| `unisci.py` | unisce i dati raccolti su un altro computer: `python unisci.py cartella\\dati` |
 
 Tutto finisce nella cartella `dati/` (database SQLite `gtt.sqlite` e orari scaricati).
 
