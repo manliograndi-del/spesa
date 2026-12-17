@@ -3,7 +3,7 @@
 Ogni INTERVALLO secondi scarica il feed GTFS-Realtime delle posizioni dei mezzi.
 Ogni minuto scarica anche il feed delle corse soppresse, ogni 10 minuti gli
 avvisi di GTT (deviazioni, lavori, manifestazioni).
-Una volta al giorno scarica l'orario programmato (GTFS statico) e ne conserva una
+Una volta al giorno (e a ogni avvio) scarica l'orario programmato (GTFS statico) e ne conserva una
 copia per ogni versione, perche' l'analisi di un giorno va fatta con l'orario
 valido quel giorno.
 
@@ -254,14 +254,14 @@ def main():
     while fine is None or time.time() < fine:
         inizio = time.time()
 
-        if inizio - ultimo_orario > 6 * 3600:
+        if inizio - ultimo_orario > 24 * 3600:
             try:
                 nuovo = aggiorna_orario(db)
                 print(f"{adesso():%H:%M:%S} orario programmato: {'nuova versione ' + nuovo if nuovo else 'invariato'}", flush=True)
                 ultimo_orario = inizio
             except Exception as errore:  # riprova al giro successivo
                 print(f"{adesso():%H:%M:%S} orario programmato non scaricato: {errore}", flush=True)
-                ultimo_orario = inizio - 6 * 3600 + 600
+                ultimo_orario = inizio - 24 * 3600 + 600
 
         try:
             n = salva_posizioni(db, leggi_feed(scarica(URL_POSIZIONI)))

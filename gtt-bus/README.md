@@ -41,7 +41,7 @@ buchi e attese.
 
 | File | Cosa fa |
 |---|---|
-| `raccolta.py` | ogni 20 secondi scarica le posizioni dei mezzi; ogni minuto le corse soppresse; ogni 10 minuti gli avvisi; ogni 6 ore l'orario programmato. Ogni notte alle 4:30 elabora il giorno appena finito |
+| `raccolta.py` | ogni 20 secondi scarica le posizioni dei mezzi; ogni minuto le corse soppresse; ogni 10 minuti gli avvisi; una volta al giorno l'orario programmato. Ogni notte alle 4:30 elabora il giorno appena finito |
 | `passaggi.py` | proietta ogni posizione GPS sul percorso della linea e ricava l'ora di passaggio a ogni fermata; rileva le deviazioni |
 | `analisi.py` | calcola le statistiche per linea, verso, fermata e ora |
 | `elabora.py` | lancia passaggi + analisi a mano |
