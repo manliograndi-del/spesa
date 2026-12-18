@@ -109,6 +109,8 @@ public class MainActivity extends Activity {
         schermo.setResizeMode(AspectRatioFrameLayout.RESIZE_MODE_FIT);
         schermo.setShutterBackgroundColor(Color.BLACK);
         schermo.setFocusable(false);
+        // il lettore non deve mai prendersi i tasti del telecomando
+        schermo.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
         schermo.setVisibility(View.GONE);
         radice.addView(schermo, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         web = new WebView(this);
@@ -155,6 +157,13 @@ public class MainActivity extends Activity {
     protected void onSaveInstanceState(Bundle b) {
         super.onSaveInstanceState(b);
         web.saveState(b);
+    }
+
+    /** i tasti del telecomando vanno sempre alla pagina (se qualcosa le ha tolto il fuoco, glielo ridà) */
+    @Override
+    public boolean dispatchKeyEvent(android.view.KeyEvent e) {
+        if (schermoIntero == null && web != null && !web.hasFocus()) web.requestFocus();
+        return super.dispatchKeyEvent(e);
     }
 
     @Override
@@ -288,7 +297,7 @@ public class MainActivity extends Activity {
         // solo le pagine di Etere possono usare questi comandi, non i siti delle TV aperti dentro l'app
         boolean nostra() { String h = paginaHost; return h.equals(CASA) || h.endsWith("." + CASA); }
         @JavascriptInterface public boolean tv() { return televisore; }
-        @JavascriptInterface public int versione() { return 13; }
+        @JavascriptInterface public int versione() { return 14; }
         /** la pagina chiede all'app di mostrare il video (sotto la pagina) */
         @JavascriptInterface public void video(String url) {
             if (!nostra() || url == null) return;
