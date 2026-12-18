@@ -1,0 +1,52 @@
+name: Raccolta dati GTT
+# Raccoglie le posizioni di tram e bus GTT per quasi 6 ore (programma in gtt-bus/),
+# salva i dati del turno come file della release "gtt-dati" e intanto prenota il turno
+# successivo, cosi' la raccolta continua da sola giorno e notte.
+# Per fermarla: scheda Actions -> "Raccolta dati GTT" -> "..." -> Disable workflow.
+on:
+  push:
+    branches: [claude/charming-ptolemy-jbc8u1]
+    paths: [.github/workflows/gtt-raccolta.yml]
+  workflow_dispatch:
+    inputs:
+      minuti:
+        description: Minuti di raccolta
+        default: "345"
+permissions:
+  contents: write   # per salvare i file nella release
+  actions: write    # per prenotare il turno successivo
+concurrency:
+  group: gtt-raccolta
+  cancel-in-progress: false
+jobs:
+  raccolta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Prenota il turno successivo (parte appena finisce questo)
+        run: gh workflow run gtt-raccolta.yml --ref "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY"
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: gtt-bus
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r gtt-bus/requirements.txt
+      - name: Raccolta
+        working-directory: gtt-bus
+        # al primo avvio (push) un turno breve di prova, poi turni di quasi 6 ore
+        run: python raccolta.py --senza-elaborazione --minuti "${{ github.event_name == 'push' && '10' || inputs.minuti || '345' }}"
+      - name: Salva i dati del turno nella release gtt-dati
+        if: always()
+        working-directory: gtt-bus
+        run: |
+          if ! gh release view gtt-dati --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release create gtt-dati --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
+              --title "Dati GTT raccolti" \
+              --notes "Posizioni di tram e bus GTT raccolte ogni 20 secondi, un file ogni turno di circa 6 ore (programma in gtt-bus/, per scaricarli: gtt-bus/scarica_dati.py). Dati: GTT S.p.A. - Gruppo Torinese Trasporti, https://www.gtt.to.it - licenza: solo uso non commerciale."
+          fi
+          gia=$(gh release view gtt-dati --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')
+          python esporta_turno.py --uscita turno $gia
+          gh release upload gtt-dati --repo "$GITHUB_REPOSITORY" turno/*.zip

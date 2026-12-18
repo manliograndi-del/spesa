@@ -240,6 +240,8 @@ def main():
     parser.add_argument("--minuti", type=float, default=None, help="fermati dopo tanti minuti (default: mai)")
     parser.add_argument("--giorni-posizioni", type=int, default=14,
                         help="per quanti giorni tenere le posizioni grezze dopo l'elaborazione (default 14)")
+    parser.add_argument("--senza-elaborazione", action="store_true",
+                        help="non fare l'elaborazione notturna (usato dalla raccolta su GitHub)")
     args = parser.parse_args()
 
     db = apri_database()
@@ -290,7 +292,7 @@ def main():
         db.commit()
 
         ora = adesso()
-        if ora.hour == 4 and ora.minute >= 30 and ultima_elaborazione != ora.date():
+        if not args.senza_elaborazione and ora.hour == 4 and ora.minute >= 30 and ultima_elaborazione != ora.date():
             ultima_elaborazione = ora.date()
             try:
                 elaborazione_notturna(db, args.giorni_posizioni)

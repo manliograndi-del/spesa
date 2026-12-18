@@ -19,7 +19,7 @@ from pathlib import Path
 from raccolta import CARTELLA_ORARI, DATABASE, apri_database
 
 
-def unisci(altra_cartella):
+def unisci(altra_cartella, elabora_dopo=True):
     altra_cartella = Path(altra_cartella)
     altro_db = altra_cartella / "gtt.sqlite"
     if not altro_db.exists():
@@ -54,9 +54,10 @@ def unisci(altra_cartella):
     nuove = db.execute("SELECT COUNT(*) FROM posizioni").fetchone()[0] - prima
     db.execute("DETACH DATABASE altro")
     print(f"Aggiunte {nuove} posizioni e {copiati} versioni dell'orario. Giorni interessati: {', '.join(giorni) or 'nessuno'}")
-    if giorni:
+    if giorni and elabora_dopo:
         from elabora import elabora
         elabora(giorni, db)
+    return giorni
 
 
 def main():

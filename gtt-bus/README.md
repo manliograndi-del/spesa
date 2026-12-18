@@ -49,6 +49,8 @@ buchi e attese.
 | `orario.py` | lettura dell'orario programmato GTT (GTFS) |
 | `avvia_raccolta.bat`, `apri_sito.bat` | avvio con doppio clic su Windows |
 | `unisci.py` | unisce i dati raccolti su un altro computer: `python unisci.py cartella\\dati` |
+| `esporta_turno.py` | usato dalla raccolta su GitHub: impacchetta i dati di un turno |
+| `scarica_dati.py`, `scarica_dati.bat` | scarica da GitHub i dati raccolti lì e li unisce a quelli del computer |
 
 Tutto finisce nella cartella `dati/` (database SQLite `gtt.sqlite` e orari scaricati).
 
@@ -74,6 +76,21 @@ rilanciare `avvia_raccolta.bat` e riprende da dove era.
 **Avvio automatico (facoltativo):** premere Win+R, scrivere `shell:startup`, e nella
 cartella che si apre mettere un collegamento a `avvia_raccolta.bat`: partirà a ogni
 accensione.
+
+## Raccolta automatica su GitHub (senza tenere acceso il computer)
+
+Il file `.github/workflows/gtt-raccolta.yml` fa la stessa raccolta sui server di GitHub
+(gratis per i repository pubblici): ogni turno dura poco meno di 6 ore, alla fine salva
+i dati come file `posizioni_AAAAMMGG_HHMM.zip` nella release **gtt-dati** del repository
+e il turno successivo parte da solo. Tra un turno e l'altro possono mancare alcuni minuti.
+
+- **Portare i dati sul computer:** doppio clic su `scarica_dati.bat` (scarica solo i turni
+  nuovi, li unisce a `dati/gtt.sqlite` ed elabora i giorni), poi `apri_sito.bat`.
+- **Fermare la raccolta:** su GitHub, scheda *Actions* → *Raccolta dati GTT* → menu "…" →
+  *Disable workflow*. Per farla ripartire: *Enable workflow* e poi *Run workflow*
+  scegliendo il branch dove si trova il file.
+- I file della release sono pubblici (i dati GTT sono open data, con l'attribuzione
+  indicata sotto).
 
 ## Uso da riga di comando (Windows, Mac, Linux)
 
