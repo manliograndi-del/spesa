@@ -76,6 +76,8 @@ button.si:focus{background:linear-gradient(135deg,#ffe29a,#f0b46c);color:#161821
 #lettore.piccolo:not(.su) #banda{display:none}
 #lettore.piccolo:not(.su) #avviso{font-size:.85em;color:#aab}
 body.anteprima:not(.guardo){padding-right:calc(36vw + 2.6em)}
+body.anteprima .riga{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}body.anteprima .riga::-webkit-scrollbar{display:none}body.anteprima .riga>*{flex:none}body.anteprima #aiuto{display:none}
+#errore{position:fixed;left:0;right:0;bottom:0;background:#b3261e;color:#fff;padding:.4em 1em;font-size:.9em;z-index:30;display:none}
 #dettagli{display:none;position:fixed;right:1.2em;top:calc(20.25vw + 2em);width:36vw;bottom:1.2em;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:1.1em;padding:1em 1.2em;overflow:hidden;z-index:9}
 body.anteprima:not(.guardo) #dettagli{display:block}
 #dettagli h2{margin:0 0 .5em;font-size:1.4em}
@@ -149,6 +151,7 @@ html.nativo,html.nativo body,html.nativo #lettore{background:transparent!importa
 <div id="cerca" class="nascosto"><input id="cercaTesto" type="search" placeholder="Cerca un programma, per esempio Derrick" autocomplete="off"><div id="conta2"></div><div id="risultati"></div></div>
 <p id="aiuto">Frecce per scegliere: il canale su cui ti fermi parte nel riquadro a destra. OK lo mette a tutto schermo. Nel palinsesto, OK su un programma in onda lo fa vedere. Mentre guardi a tutto schermo: ▲ ▼ mostrano il programma prima e quello dopo, ◀ ▶ cambiano canale, OK mostra il nome, Indietro torna alla guida.</p>
 
+<div id="errore"></div>
 <div id="uscita"><div><p>Vuoi uscire da Etere Casa?</p><button id="esciSi">Sì, esci</button><button id="esciNo">No</button></div></div>
 <div id="dettagli"></div>
 <div id="lettore">
@@ -162,6 +165,7 @@ html.nativo,html.nativo body,html.nativo #lettore{background:transparent!importa
 
 <script src="hls.min.js"></script>
 <script>
+window.onerror=function(m,u,l,c){var e=document.getElementById('errore');if(e){e.style.display='block';e.textContent='Errore: '+m+' (riga '+l+')'}};
 const PAESI=[['TUTTI','Tutti'],['IT','🇮🇹 Italia'],['EU','🇪🇺 Europa'],['US','🇺🇸 USA'],['UK','🇬🇧 Regno Unito'],['AU','🇦🇺 Australia'],['MONDO','🌐 Resto del mondo']];
 const NOMI_PAESE={IT:'Italia',US:'USA',UK:'Regno Unito',GB:'Regno Unito',AU:'Australia',FR:'Francia',DE:'Germania',ES:'Spagna',AT:'Austria',CH:'Svizzera',PT:'Portogallo',NL:'Olanda',BE:'Belgio',IE:'Irlanda',GR:'Grecia',PL:'Polonia',FI:'Finlandia',UA:'Ucraina',CA:'Canada',JP:'Giappone',KR:'Corea del Sud',IN:'India',BR:'Brasile',MX:'Messico',AR:'Argentina',QA:'Qatar',TR:'Turchia',IL:'Israele',CN:'Cina'};
 const FONTE={samsung:'Samsung TV Plus',pluto:'Pluto TV',rakuten:'Rakuten TV',tv:''};
@@ -218,7 +222,7 @@ function costruisci(){
     d.querySelector('.info').textContent=c.zona==='IT'?'':(NOMI_PAESE[c.paese]||c.paese);
     const im=d.querySelector('img');if(im)im.onerror=()=>{im.replaceWith(Object.assign(document.createElement('span'),{className:'iniz',textContent:iniz}))};
     d.onclick=()=>scegli(i);
-    d.onfocus=()=>{if(TEL||$('lettore').classList.contains('su'))return;clearTimeout(tAnte);if(anteprimaI!==i){dettagli(c);tAnte=setTimeout(()=>{if(document.activeElement===d)anteprima(i)},700)}};
+    d.onfocus=()=>{if(TEL||$('lettore').classList.contains('su'))return;clearTimeout(tAnte);if(anteprimaI!==i){dettagli(c);if(usato)tAnte=setTimeout(()=>{if(document.activeElement===d)anteprima(i)},700)}};
     d.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();scegli(i)}};
     gr.append(d);
   });
@@ -239,7 +243,7 @@ function sposta(dir){
   let best=null,bd=1e9;
   for(const e of els){if(e===a)continue;const q=e.getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2,dx=x-cx,dy=y-cy;
     let ok=dir==='su'?dy<-5:dir==='giu'?dy>5:dir==='sx'?dx<-5&&Math.abs(dy)<r.height/2:dx>5&&Math.abs(dy)<r.height/2;
-    if(!ok)continue;const d=(dir==='su'||dir==='giu')?Math.abs(dy)*1+Math.abs(dx)*2:Math.abs(dx)+Math.abs(dy)*4;
+    if(!ok)continue;const d=(dir==='su'||dir==='giu')?Math.abs(dy)*6+Math.abs(dx):Math.abs(dx)+Math.abs(dy)*4;
     if(d<bd){bd=d;best=e}}
   if(best){best.focus();best.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});if(best.closest('#viste,#paesi'))scrollTo({top:0,behavior:'smooth'})}
 }
@@ -274,7 +278,8 @@ window.indietro=function(){
 };
 /* ---- il lettore ---- */
 const TEL=document.body.classList.contains('tel');
-let tAnte=0,ritorno=null;
+let tAnte=0,ritorno=null,usato=false;
+document.addEventListener('keydown',()=>{usato=true},true);
 /* OK su un canale = subito a tutto schermo (sul televisore l'anteprima parte da sola quando ti fermi su un canale) */
 function scegli(i){guarda(i)}
 function anteprima(i){
