@@ -184,11 +184,10 @@ public class MainActivity extends Activity {
         boolean verticale = !televisore && getResources().getConfiguration().orientation == Configuration.ORIENTATION_PORTRAIT;
         FrameLayout.LayoutParams lp;
         if (riquadro != null) {
-            // la pagina dà il riquadro in frazioni della sua finestra: così combacia qualunque sia lo zoom del televisore
-            int W = web.getWidth() > 0 ? web.getWidth() : radice.getWidth(), H = web.getHeight() > 0 ? web.getHeight() : radice.getHeight();
-            lp = new FrameLayout.LayoutParams(Math.round(riquadro[2] * W), Math.round(riquadro[3] * H), Gravity.TOP | Gravity.START);
-            lp.leftMargin = Math.round(riquadro[0] * W);
-            lp.topMargin = Math.round(riquadro[1] * H);
+            float d = web.getScale() > 0 ? web.getScale() : getResources().getDisplayMetrics().density;
+            lp = new FrameLayout.LayoutParams(Math.round(riquadro[2] * d), Math.round(riquadro[3] * d), Gravity.TOP | Gravity.START);
+            lp.leftMargin = Math.round(riquadro[0] * d);
+            lp.topMargin = Math.round(riquadro[1] * d);
             verticale = true; // le barre restano come sono
         } else if (verticale) {
             int w = radice.getWidth() > 0 ? radice.getWidth() : getResources().getDisplayMetrics().widthPixels;
@@ -288,7 +287,7 @@ public class MainActivity extends Activity {
         // solo le pagine di Etere possono usare questi comandi, non i siti delle TV aperti dentro l'app
         boolean nostra() { String h = paginaHost; return h.equals(CASA) || h.endsWith("." + CASA); }
         @JavascriptInterface public boolean tv() { return televisore; }
-        @JavascriptInterface public int versione() { return 13; }
+        @JavascriptInterface public int versione() { return 12; }
         /** la pagina chiede all'app di mostrare il video (sotto la pagina) */
         @JavascriptInterface public void video(String url) {
             if (!nostra() || url == null) return;

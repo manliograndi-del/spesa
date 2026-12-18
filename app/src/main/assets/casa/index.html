@@ -74,7 +74,7 @@ button.si:focus{background:linear-gradient(135deg,#ffe29a,#f0b46c);color:#161821
 #lettore.piccolo{display:block;left:auto;bottom:auto;top:1.2em;right:1.2em;width:36vw;height:20.25vw;border-radius:.6em;overflow:hidden}
 #lettore.piccolo.su{inset:0;width:auto;height:auto;border-radius:0}
 #lettore.piccolo:not(.su) #banda{display:none}
-#lettore.piccolo:not(.su) #avviso{font-size:.85em;color:#aab}
+#lettore.piccolo:not(.su) #avviso{font-size:.85em}
 body.anteprima:not(.guardo){padding-right:calc(36vw + 2.6em)}
 #dettagli{display:none;position:fixed;right:1.2em;top:calc(20.25vw + 2em);width:36vw;bottom:1.2em;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:1.1em;padding:1em 1.2em;overflow:hidden;z-index:9}
 body.anteprima:not(.guardo) #dettagli{display:block}
@@ -86,12 +86,12 @@ body.anteprima:not(.guardo) #dettagli{display:block}
 #dettagli .descr{color:#cfd4e0;line-height:1.35;max-height:9.5em;overflow:hidden}
 #dettagli .dopo{color:var(--tenue);margin-top:.9em}
 #dettagli .ok{color:var(--tenue);font-size:.85em;margin-top:1.2em}
-body.guardo>*:not(#lettore):not(#uscita){visibility:hidden!important}
+body.guardo header,body.guardo .riga,body.guardo #conta,body.guardo #griglia,body.guardo #aiuto{visibility:hidden}
 #schermo{position:absolute;inset:0}
 html.nativo,html.nativo body,html.nativo #lettore{background:transparent!important}
 /* telefono in verticale: video in alto, elenco sotto */
 @media (orientation:portrait){
- body.tel.guardo>*{visibility:visible!important}
+ body.tel.guardo header,body.tel.guardo .riga,body.tel.guardo #conta,body.tel.guardo #griglia,body.tel.guardo #aiuto{visibility:visible}
  body.tel.guardo #lettore{bottom:auto;height:56.25vw}
  body.tel.guardo{position:fixed;top:56.25vw;left:0;right:0;bottom:0;overflow-y:auto;padding-top:.8em}
  body.tel.guardo #banda{padding:.5em 1em}
@@ -147,7 +147,7 @@ html.nativo,html.nativo body,html.nativo #lettore{background:transparent!importa
 <div id="griglia"></div>
 <div id="palinsesto" class="nascosto"><div class="riga" id="giorni"></div><div id="descr">Scegli un programma per leggere di cosa parla.</div><div id="file"></div></div>
 <div id="cerca" class="nascosto"><input id="cercaTesto" type="search" placeholder="Cerca un programma, per esempio Derrick" autocomplete="off"><div id="conta2"></div><div id="risultati"></div></div>
-<p id="aiuto">Frecce per scegliere: il canale su cui ti fermi parte nel riquadro a destra. OK lo mette a tutto schermo. Nel palinsesto, OK su un programma in onda lo fa vedere. Mentre guardi a tutto schermo: ▲ ▼ mostrano il programma prima e quello dopo, ◀ ▶ cambiano canale, OK mostra il nome, Indietro torna alla guida.</p>
+<p id="aiuto">Frecce per muoversi, OK per guardare. Nel palinsesto, OK su un programma in onda lo fa vedere. Mentre guardi a tutto schermo: ▲ ▼ mostrano il programma prima e quello dopo, ◀ ▶ cambiano canale, OK mostra il nome, Indietro torna alla guida.</p>
 
 <div id="uscita"><div><p>Vuoi uscire da Etere Casa?</p><button id="esciSi">Sì, esci</button><button id="esciNo">No</button></div></div>
 <div id="dettagli"></div>
@@ -202,11 +202,6 @@ function costruisci(){
   lista.sort((a,b)=>a.o-b.o);
   if(anteprimaI>=0){const id=(lista_prima[anteprimaI]||{}).id,n=lista.findIndex(c=>c.id===id);if(n<0)chiudiAnteprima();else{anteprimaI=n;attuale=n}}
   lista_prima=lista;
-  const conRiquadro=!TEL&&(scelta.vista||'canali')==='canali';
-  if(!conRiquadro&&anteprimaI>=0)chiudiAnteprima();
-  document.body.classList.toggle('anteprima',conRiquadro);
-  if(!$('lettore').classList.contains('su'))$('lettore').classList.toggle('piccolo',conRiquadro);
-  if(conRiquadro&&anteprimaI<0){$('dettagli').innerHTML='<h2>Scegli un canale</h2><div class="ok">Muoviti con le frecce: il canale su cui ti fermi parte qui. Premi OK per vederlo a tutto schermo.</div>'}
   $('conta').textContent=lista.length+(lista.length===1?' canale':' canali');
   const gr=$('griglia');gr.innerHTML='';
   lista.forEach((c,i)=>{
@@ -217,7 +212,6 @@ function costruisci(){
     d.querySelector('.info').textContent=c.zona==='IT'?'':(NOMI_PAESE[c.paese]||c.paese);
     const im=d.querySelector('img');if(im)im.onerror=()=>{im.replaceWith(Object.assign(document.createElement('span'),{className:'iniz',textContent:iniz}))};
     d.onclick=()=>scegli(i);
-    d.onfocus=()=>{if(TEL||$('lettore').classList.contains('su'))return;clearTimeout(tAnte);if(anteprimaI!==i){dettagli(c);tAnte=setTimeout(()=>{if(document.activeElement===d)anteprima(i)},700)}};
     d.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();scegli(i)}};
     gr.append(d);
   });
@@ -233,7 +227,7 @@ function aggiorna(riga,val){costruisci();const b=[...$(riga).querySelectorAll('b
 function focusabili(){return [...document.querySelectorAll('#viste button,#paesi button,#generi button,#sotto button,.canale,#giorni button,.fila .chi,.prog,#cercaTesto,.risultato')].filter(e=>e.offsetParent!==null)}
 function sposta(dir){
   const els=focusabili();const a=document.activeElement;
-  if(!els.includes(a)){const p=els.find(e=>e.classList.contains('canale'))||els[0];if(p)p.focus();return}
+  if(!els.includes(a)){(document.querySelector('.canale')||els[0]).focus();return}
   const r=a.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
   let best=null,bd=1e9;
   for(const e of els){if(e===a)continue;const q=e.getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2,dx=x-cx,dy=y-cy;
@@ -267,29 +261,33 @@ $('esciSi').onclick=()=>{if(app&&app.esci)app.esci();else chiudiUscita()};
 window.indietro=function(){
   if($('uscita').classList.contains('su')){chiudiUscita();return 'ok'}
   if($('lettore').classList.contains('su')){history.back();return 'ok'}
+  if(anteprimaI>=0){chiudiAnteprima();return 'ok'}
   const a=document.activeElement;
   if(!a||!a.closest||!a.closest('#viste')){const b=document.querySelector('#viste button.si')||document.querySelector('#viste button');scrollTo({top:0,behavior:'smooth'});if(b)b.focus();return 'ok'}
   $('uscita').classList.add('su');$('esciNo').focus();return 'ok';
 };
 /* ---- il lettore ---- */
 const TEL=document.body.classList.contains('tel');
-let tAnte=0,ritorno=null;
-/* OK su un canale = subito a tutto schermo (sul televisore l'anteprima parte da sola quando ti fermi su un canale) */
-function scegli(i){guarda(i)}
+
+function scegli(i){
+  if(TEL)return guarda(i);
+  if(anteprimaI===i)return guarda(i);
+  anteprima(i);
+}
 function anteprima(i){
   const nuovo=anteprimaI!==i;anteprimaI=i;attuale=i;
-  $('lettore').classList.add('piccolo');
+  document.body.classList.add('anteprima');$('lettore').classList.add('piccolo');
   requestAnimationFrame(()=>{riquadro();const t=document.querySelectorAll('.canale')[i];if(t)t.scrollIntoView({block:'nearest'})});
   if(nuovo)suona(lista[i]);dettagli(lista[i]);
 }
 function riquadro(){
   if(!(app&&app.riquadro))return;
   const l=$('lettore');
-  if(l.classList.contains('piccolo')&&!l.classList.contains('su')){const r=l.getBoundingClientRect();app.riquadro(r.left/innerWidth,r.top/innerHeight,r.width/innerWidth,r.height/innerHeight)}
+  if(l.classList.contains('piccolo')&&!l.classList.contains('su')){const r=l.getBoundingClientRect();app.riquadro(r.left,r.top,r.width,r.height)}
   else app.riquadro(0,0,0,0);
 }
 function chiudiAnteprima(){
-  clearTimeout(tAnte);anteprimaI=-1;giro++;ferma();
+  anteprimaI=-1;giro++;ferma();document.body.classList.remove('anteprima');$('lettore').classList.remove('piccolo');
   if(app&&app.riquadro)app.riquadro(0,0,0,0);
 }
 function dettagli(c){
@@ -302,14 +300,14 @@ function dettagli(c){
     const desc=(guida[c.id]||[]).find(x=>x[0]===g.o[0]&&x[3]);if(desc){const p=document.createElement('div');p.className='descr';p.textContent=desc[3];d.append(p)}}
   else{const a=document.createElement('div');a.className='tempi';a.textContent=[NOMI_PAESE[c.paese]||c.paese,c.genere].join(' · ');d.append(a)}
   if(g&&g.p){const p=document.createElement('div');p.className='dopo';p.textContent='Dopo, alle '+hm(g.p[0])+': '+g.p[2];d.append(p)}
-  const ok=document.createElement('div');ok.className='ok';ok.textContent='Premi OK per vederlo a tutto schermo.';d.append(ok);
+  const ok=document.createElement('div');ok.className='ok';ok.textContent='Premi di nuovo OK per vederlo a tutto schermo.';d.append(ok);
 }
 function guarda(i){
-  clearTimeout(tAnte);
-  if(!$('lettore').classList.contains('su')){ritorno=document.activeElement;$('lettore').classList.add('su');document.body.classList.add('guardo');history.pushState({tv:1},'')}
-  const gia=anteprimaI===i&&attuale===i; // stava già andando nel riquadro: non si ricomincia
-  anteprimaI=-1;attuale=i;riquadro();
-  if(gia)banda();else suona(lista[i]);
+  if(anteprimaI===i&&!$('lettore').classList.contains('su')){
+    $('lettore').classList.add('su');document.body.classList.add('guardo');history.pushState({tv:1},'');attuale=i;riquadro();banda();return;
+  }
+  if(!$('lettore').classList.contains('su')){$('lettore').classList.add('su');document.body.classList.add('guardo');history.pushState({tv:1},'')}
+  attuale=i;riquadro();suona(lista[i]);
 }
 /* ---- scheda dei programmi: ▲ quello prima, ▼ quello dopo ---- */
 let progI=null,progC=null,tScheda=0;
@@ -479,18 +477,10 @@ async function youtube(c,mio){
     videoId:'live_stream',host:'https://www.youtube-nocookie.com',
     events:{onReady:e=>{e.target.playVideo()},onError:()=>{if(mio===giro)guasto(c)}}});
 }
-/* Indietro da tutto schermo: si torna esattamente dov'eri */
-window.addEventListener('popstate',()=>{nascondiScheda();
-  if(!$('lettore').classList.contains('su'))return;
-  $('lettore').classList.remove('su');document.body.classList.remove('guardo');
-  const c=lista[attuale],canali=(scelta.vista||'canali')==='canali',t=canali?document.querySelectorAll('.canale')[attuale]:null;
-  if(t&&c)t.classList.toggle('ko',!!ko[c.id]&&Date.now()-ko[c.id]<6*3600e3);
-  if(!TEL&&canali&&c){anteprimaI=attuale;riquadro();dettagli(c)} // sul televisore il canale continua nel riquadro
-  else{giro++;ferma();anteprimaI=-1}
-  const dove=t||(ritorno&&ritorno.isConnected&&ritorno.offsetParent!==null?ritorno:null)||focusabili().find(e=>!e.closest('#viste,#paesi,#generi,#sotto'))||focusabili()[0];
-  if(dove){dove.focus({preventScroll:true});dove.scrollIntoView({block:'center'})}
-  ritorno=null;});
-addEventListener('resize',()=>{if(anteprimaI>=0)riquadro()});
+window.addEventListener('popstate',()=>{nascondiScheda();if($('lettore').classList.contains('su')&&anteprimaI>=0){$('lettore').classList.remove('su');document.body.classList.remove('guardo');anteprimaI=attuale;riquadro();dettagli(lista[attuale]);
+  const t=document.querySelectorAll('.canale')[attuale];if(t){t.focus();t.scrollIntoView({block:'center'})}return}
+  if($('lettore').classList.contains('su')){giro++;ferma();$('lettore').classList.remove('su');document.body.classList.remove('guardo');
+  const t=document.querySelectorAll('.canale')[attuale];if(t){t.classList.toggle('ko',!!ko[lista[attuale].id]);t.focus();t.scrollIntoView({block:'center'})}}});
 window.addEventListener('load',()=>setTimeout(()=>{const t=document.querySelector('.canale');if(t)t.focus()},400));
 </script>
 </body>
