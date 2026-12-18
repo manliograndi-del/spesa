@@ -79,6 +79,8 @@ CREATE TABLE IF NOT EXISTS linee (
 
 def analizza_giorno(db, testo_data):
     db.executescript(SCHEMA)
+    if "tipo" not in {r[1] for r in db.execute("PRAGMA table_info(linee)")}:  # database delle prime versioni
+        db.execute("ALTER TABLE linee ADD COLUMN tipo INTEGER")
     giorno = data_da_testo(testo_data)
     orario = versione_per_giorno(db, CARTELLA_ORARI, giorno)
     base = inizio_giorno_servizio(giorno)

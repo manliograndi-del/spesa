@@ -45,6 +45,7 @@ buchi e attese.
 | `passaggi.py` | proietta ogni posizione GPS sul percorso della linea e ricava l'ora di passaggio a ogni fermata; rileva le deviazioni |
 | `analisi.py` | calcola le statistiche per linea, verso, fermata e ora |
 | `elabora.py` | lancia passaggi + analisi a mano |
+| `attaccati.py` | elenca i mezzi "attaccati" (stessa linea, a 3 minuti o meno per almeno 3 fermate): `python attaccati.py --minuti 3`; scrive anche `dati/attaccati.csv` |
 | `sito.py` | sito locale per esplorare i risultati |
 | `orario.py` | lettura dell'orario programmato GTT (GTFS) |
 | `avvia_raccolta.bat`, `apri_sito.bat` | avvio con doppio clic su Windows |
