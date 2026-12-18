@@ -20,20 +20,8 @@ from raccolta import CARTELLA_ORARI, adesso
 # Un gruppo e' una lista scritta a mano oppure un punto: in quel caso per ogni linea e
 # direzione si prende la fermata piu' vicina entro il raggio.
 GRUPPI = {
-    "pitagora": {"titolo": "Fermate Pitagora", "righe": [
-        {"linea": "2", "fermata": "137", "verso": "piazza Sofia", "breve": "Sofia"},
-        {"linea": "2", "fermata": "136", "verso": "via Corradino", "breve": "Corradino"},
-        {"linea": "5", "fermata": "311", "verso": "piazza Arbarello (centro)", "breve": "centro"},
-        {"linea": "5", "fermata": "312", "verso": "Orbassano", "breve": "Orbassano"},
-        {"linea": "5/", "fermata": "311", "verso": "piazza Arbarello (centro)", "breve": "centro"},
-        {"linea": "5/", "fermata": "312", "verso": "cimitero Parco", "breve": "cimitero Parco"},
-        {"linea": "12", "fermata": "3433", "verso": "Porta Nuova", "breve": "Porta Nuova"},
-        {"linea": "12", "fermata": "3434", "verso": "via Allason", "breve": "Allason"},
-        {"linea": "58", "fermata": "1658", "verso": "via Bertola (centro)", "breve": "centro"},
-        {"linea": "58", "fermata": "1657", "verso": "via Allason", "breve": "Allason"},
-        {"linea": "58/", "fermata": "3439", "verso": "via Bertola (centro)", "breve": "centro"},
-        {"linea": "58/", "fermata": "3440", "verso": "via Grosso", "breve": "via Grosso"},
-    ]},
+    "siracusa": {"titolo": "Corso Siracusa", "lat": 45.044337, "lon": 7.635098, "raggio": 500},
+    "novegno": {"titolo": "Via Monte Novegno", "lat": 45.040501, "lon": 7.631177, "raggio": 500},
 }
 CARTELLA = Path(__file__).resolve().parent / "web" / "bus"
 PICCOLE = {"di", "del", "della", "dei", "delle", "da", "e", "la", "le", "il", "lo", "a", "al", "in"}
@@ -116,6 +104,8 @@ def prepara(orario, giorni_avanti, id_gruppo, gruppo):
         giorno = oggi + timedelta(days=n)
         giorni[giorno.strftime("%Y%m%d")] = sorted(usati[s] for s in orario.servizi_attivi(giorno) if s in usati)
 
+    for r in righe:
+        r.pop("metri", None)
     dati = {"titolo": gruppo["titolo"], "orario": orario.nome, "generato": adesso().strftime("%Y-%m-%d %H:%M"),
             "righe": righe, "fermate": fermate, "giorni": giorni, "orari": orari}
     uscita = CARTELLA / f"{id_gruppo}.json"
