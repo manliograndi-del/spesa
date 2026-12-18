@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f3d3e">
+<title>Prossimi bus</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#071a1b);--ink:light-dark(#0b1f20,#eef6f5);--muted:light-dark(#5b6d6e,#9fb5b4);
+ --band:#0f3d3e;--acc:#ffb703;--line:light-dark(#e3ecec,#16302f);--live:#12a150;--warn:light-dark(#b3261e,#ff8a80)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:18px 16px 16px}
+header div{max-width:640px;margin:auto;display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:34px;line-height:1.05;font-weight:800}
+#stato{font-size:14px;opacity:.85}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:0;background:var(--acc);color:#1b1300;font-weight:600;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:640px;margin:auto;padding:8px 16px 24px}
+section{border-bottom:1px solid var(--line);padding:14px 0}
+.testa{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.num{flex:none;min-width:52px;height:40px;padding:0 8px;border-radius:8px;background:var(--band);color:#fff;font-weight:800;font-size:22px;display:grid;place-items:center}
+.testa b{font-size:17px}
+.riga{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:6px 0 6px 64px}
+@media(max-width:480px){.riga{padding-left:0}}
+.dest{color:var(--muted);font-size:15px}
+.dest small{display:block;font-size:13px}
+.tempi{display:flex;gap:10px;flex-wrap:wrap;justify-content:end}
+.t{font-weight:800;font-size:20px;white-space:nowrap}
+.t i{font-style:normal;font-weight:400;font-size:13px;color:var(--muted)}
+.t.live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--live);margin-right:5px;vertical-align:3px}
+.t.prog{color:var(--muted);font-weight:600}
+.attaccati{grid-column:1/-1;font-size:13px;color:var(--warn)}
+.vuoto{color:var(--muted);font-size:15px}
+details{margin-top:18px;color:var(--muted);font-size:14px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+label{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:8px;align-items:center;padding:4px 0}
+input{font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+footer{max-width:640px;margin:auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+a{color:inherit}
+@media(prefers-reduced-motion:no-preference){.t{transition:opacity .3s}}
+</style>
+</head>
+<body>
+<header><div><h1>Prossimi bus</h1><span id="stato">carico…</span><button id="aggiorna" type="button">Aggiorna</button></div></header>
+<main id="lista"></main>
+<footer>
+<p>Pallino verde: mezzo seguito in tempo reale. Grigio: solo orario programmato.
+Si aggiorna da sola ogni 30 secondi.</p>
+<details id="impostazioni"><summary>Cambia i numeri di fermata</summary><div id="campi"></div>
+<p>Il numero è quello scritto sul palo della fermata. Le modifiche restano su questo telefono.</p>
+<button id="ripristina" type="button">Torna alle fermate iniziali</button></details>
+<p>Dati in tempo reale: GTT S.p.A. – Gruppo Torinese Trasporti (<a href="https://www.gtt.to.it">gtt.to.it</a>), tramite il servizio gratuito <a href="https://gpa.madbob.org">GPA di madbob</a>. Non è un servizio ufficiale GTT.</p>
+</footer>
+<script>
+{
+// ogni riga: una linea in una direzione, alla fermata scelta
+const PREDEFINITE = [
+  {linea: "2",   fermata: "137",  nome: "Pitagora Sud", verso: "piazza Sofia"},
+  {linea: "2",   fermata: "136",  nome: "Pitagora Sud", verso: "via Corradino"},
+  {linea: "5",   fermata: "311",  nome: "Pitagora", verso: "piazza Arbarello (centro)"},
+  {linea: "5",   fermata: "312",  nome: "Pitagora", verso: "Orbassano"},
+  {linea: "5/",  fermata: "311",  nome: "Pitagora", verso: "piazza Arbarello (centro)"},
+  {linea: "5/",  fermata: "312",  nome: "Pitagora", verso: "cimitero Parco"},
+  {linea: "12",  fermata: "3433", nome: "Siracusa", verso: "Porta Nuova"},
+  {linea: "12",  fermata: "3434", nome: "Siracusa", verso: "via Allason"},
+  {linea: "58",  fermata: "1658", nome: "Pitagora", verso: "via Bertola (centro)"},
+  {linea: "58",  fermata: "1657", nome: "Pitagora", verso: "via Allason"},
+  {linea: "58/", fermata: "3439", nome: "Siracusa", verso: "via Bertola (centro)"},
+  {linea: "58/", fermata: "3440", nome: "Siracusa", verso: "via Grosso"},
+];
+const ORDINE = ["2", "5", "5/", "12", "58", "58/"];
+const CHIAVE = "prossimi-bus-fermate";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+
+let righe = PREDEFINITE.map(r => ({...r}));
+try {
+  const salvate = JSON.parse(localStorage.getItem(CHIAVE) || "{}");
+  righe.forEach((r, i) => { if (salvate[i]) { r.fermata = salvate[i]; if (salvate[i] !== PREDEFINITE[i].fermata) r.nome = ""; } });
+} catch (e) {}
+let arrivi = {}, errori = {}, ultimo = null;
+
+const ROMA = new Intl.DateTimeFormat("it-IT", {timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"});
+function secondiRoma(adesso) {  // secondi dalla mezzanotte, ora italiana
+  const p = Object.fromEntries(ROMA.formatToParts(adesso).map(x => [x.type, Number(x.value)]));
+  return p.hour * 3600 + p.minute * 60 + p.second;
+}
+function minuti(ora, adesso) {
+  const [h, m, s] = ora.split(":").map(Number);
+  let d = (h * 3600 + m * 60 + (s || 0) - secondiRoma(adesso)) / 60;
+  if (d < -720) d += 1440; else if (d > 720) d -= 1440;
+  return d;
+}
+
+function disegna() {
+  const adesso = new Date();
+  $("lista").innerHTML = ORDINE.map(linea => {
+    const mie = righe.filter(r => r.linea === linea);
+    return `<section><div class="testa"><span class="num">${esc(linea)}</span></div>` +
+      mie.map(r => {
+        const lista = (arrivi[r.fermata] || [])
+          .filter(a => a.line === linea)
+          .map(a => ({min: minuti(a.hour, adesso), live: a.realtime}))
+          .filter(a => a.min > -1).sort((a, b) => a.min - b.min).slice(0, 3);
+        let tempi;
+        if (errori[r.fermata]) tempi = `<span class="vuoto">non disponibile</span>`;
+        else if (!(r.fermata in arrivi)) tempi = `<span class="vuoto">…</span>`;
+        else if (!lista.length) tempi = `<span class="vuoto">nessun passaggio a breve</span>`;
+        else tempi = lista.map(a => `<span class="t ${a.live ? "live" : "prog"}">${a.min < 1 ? "ora" : Math.round(a.min) + "<i> min</i>"}</span>`).join("");
+        const vicini = lista.length > 1 && lista[1].min - lista[0].min <= 3;
+        return `<div class="riga"><span class="dest">verso ${esc(r.verso)}<small>fermata ${esc(r.fermata)}${r.nome ? " – " + esc(r.nome) : ""}</small></span>` +
+          `<span class="tempi">${tempi}</span>` +
+          (vicini ? `<span class="attaccati">I primi due arrivano attaccati: poi c'è un'attesa più lunga.</span>` : "") + `</div>`;
+      }).join("") + `</section>`;
+  }).join("");
+  $("stato").textContent = ultimo ? "aggiornato alle " + ultimo.toLocaleTimeString("it-IT", {timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit"}) : "carico…";
+}
+
+async function scarica() {
+  const fermate = [...new Set(righe.map(r => r.fermata).filter(Boolean))];
+  await Promise.all(fermate.map(async f => {
+    try {
+      const r = await fetch("https://gpa.madbob.org/query.php?stop=" + encodeURIComponent(f), {cache: "no-store"});
+      if (!r.ok) throw new Error(r.status);
+      arrivi[f] = await r.json(); delete errori[f];
+    } catch (e) { errori[f] = true; }
+  }));
+  ultimo = new Date();
+  disegna();
+}
+
+function campi() {
+  $("campi").innerHTML = righe.map((r, i) =>
+    `<label for="f${i}">Linea ${esc(r.linea)} verso ${esc(r.verso)}<input id="f${i}" inputmode="numeric" value="${esc(r.fermata)}"></label>`).join("");
+}
+
+$("campi").addEventListener("change", e => {
+  const i = Number(e.target.id.slice(1));
+  righe[i].fermata = e.target.value.trim();
+  righe[i].nome = righe[i].fermata === PREDEFINITE[i].fermata ? PREDEFINITE[i].nome : "";
+  try { localStorage.setItem(CHIAVE, JSON.stringify(righe.map(r => r.fermata))); } catch (err) {}
+  scarica();
+});
+$("ripristina").addEventListener("click", () => {
+  righe = PREDEFINITE.map(r => ({...r}));
+  try { localStorage.removeItem(CHIAVE); } catch (err) {}
+  campi(); scarica();
+});
+$("aggiorna").addEventListener("click", scarica);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) scarica(); });
+
+campi(); disegna(); scarica();
+setInterval(() => { if (!document.hidden) scarica(); }, 30000);
+setInterval(disegna, 15000);
+}
+</script>
+</body>
+</html>
