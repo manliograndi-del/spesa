@@ -76,7 +76,7 @@ a{color:inherit}
 <script>
 {
 // gruppi di fermate: ognuno ha il suo file <id>.json preparato da genera_arrivi.py
-const GRUPPI = [{id: "pitagora", nome: "Pitagora"}];
+const GRUPPI = [{id: "siracusa", nome: "Corso Siracusa"}, {id: "novegno", nome: "Via Monte Novegno"}];
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const ROMA = new Intl.DateTimeFormat("it-IT", {timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit",
@@ -160,7 +160,7 @@ function disegna() {
       else if (!lista.length) tempi = `<span class="vuoto">nessun passaggio a breve</span>`;
       else tempi = lista.map(tempo).join("");
       const vicini = lista.length > 1 && lista[1].min - lista[0].min <= 3;
-      return `<div class="riga"><span class="dest">verso ${esc(r.verso)}<small>fermata ${esc(r.fermata)}${r.nome ? " – " + esc(r.nome) : ""}${r.metri ? " · " + r.metri + " m" : ""}</small></span>` +
+      return `<div class="riga"><span class="dest">verso ${esc(r.verso)}<small>fermata ${esc(r.fermata)}${r.nome ? " – " + esc(r.nome) : ""}</small></span>` +
         `<span class="tempi">${tempi}</span>` +
         (vicini ? `<span class="attaccati">I primi due arrivano attaccati: poi c'è un'attesa più lunga.</span>` : "") + `</div>`;
     }).join("") + `</section>`).join("");
@@ -175,24 +175,25 @@ function piantina() {
     strato = L.layerGroup().addTo(mappa);
   }
   strato.clearLayers();
-  // fermate a meno di 80 m unite in un solo segno (i due lati della strada, la stessa piazza)
+  // fermate a meno di 120 m unite in un solo segno (i due lati della strada, la stessa piazza)
   const gruppi = [];
   righe.forEach(r => {
     const f = dati.fermate[r.fermata];
     if (!f) return;
-    let g = gruppi.find(g => Math.hypot((g.lat - f.lat) * 111000, (g.lon - f.lon) * 78600) < 80);
+    let g = gruppi.find(g => Math.hypot((g.lat - f.lat) * 111000, (g.lon - f.lon) * 78600) < 120);
     if (!g) gruppi.push(g = {lat: f.lat, lon: f.lon, righe: []});
     g.righe.push(r);
   });
-  const punti = [];
-  gruppi.forEach((g, k) => {
+  const punti = [], mezzo = gruppi.reduce((t, g) => t + g.lon, 0) / (gruppi.length || 1);
+  gruppi.forEach(g => {
+    const destra = g.lon <= mezzo;  // etichetta verso il centro, cosi' non esce dalla piantina
     const linee = [...new Set(g.righe.map(r => r.linea))];
     const perFermata = {};
     g.righe.forEach(r => (perFermata[r.fermata] ||= []).push(r));
     const dettaglio = Object.entries(perFermata).map(([codice, lista]) =>
       `fermata ${esc(codice)}: ` + lista.map(r => `<b>${esc(r.linea)}</b> → ${esc(r.breve || r.verso)}`).join(", ")).join("<br>");
     const m = L.circleMarker([g.lat, g.lon], {radius: 9, color: "#fff", weight: 2, fillColor: "#0f3d3e", fillOpacity: 1})
-      .bindTooltip(linee.map(esc).join(" · "), {permanent: true, direction: k % 2 ? "right" : "left", className: "et", offset: [k % 2 ? 8 : -8, 0]})
+      .bindTooltip(linee.map(esc).join(" · "), {permanent: true, direction: destra ? "right" : "left", className: "et", offset: [destra ? 8 : -8, 0]})
       .bindPopup(dettaglio)
       .on("click", () => document.getElementById("linea-" + linee[0].replace("/", "b"))?.scrollIntoView({behavior: "smooth"}));
     strato.addLayer(m); punti.push([g.lat, g.lon]);
