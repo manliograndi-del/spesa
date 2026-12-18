@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f3d3e">
+<title>Prossimi bus</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#071a1b);--ink:light-dark(#0b1f20,#eef6f5);--muted:light-dark(#5b6d6e,#9fb5b4);
+ --band:#0f3d3e;--acc:#ffb703;--line:light-dark(#e3ecec,#16302f);--late:light-dark(#c62828,#ff6b6b);--early:light-dark(#11823b,#4ade80);--warn:light-dark(#b3261e,#ff8a80)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:18px 16px 16px}
+header div{max-width:640px;margin:auto;display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:34px;line-height:1.05;font-weight:800}
+#stato{font-size:14px;opacity:.85}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:0;background:var(--acc);color:#1b1300;font-weight:600;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:640px;margin:auto;padding:8px 16px 24px}
+section{border-bottom:1px solid var(--line);padding:14px 0}
+.testa{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.num{flex:none;min-width:52px;height:40px;padding:0 8px;border-radius:8px;background:var(--band);color:#fff;font-weight:800;font-size:22px;display:grid;place-items:center}
+.testa b{font-size:17px}
+.riga{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:6px 0 6px 64px}
+@media(max-width:480px){.riga{padding-left:0}}
+.dest{color:var(--muted);font-size:15px}
+.dest small{display:block;font-size:13px}
+.tempi{display:flex;gap:10px;flex-wrap:wrap;justify-content:end}
+.t{font-weight:800;font-size:20px;white-space:nowrap}
+.t i{font-style:normal;font-weight:400;font-size:13px;color:var(--muted)}
+.t{display:inline-grid;justify-items:end;line-height:1.1}
+.t small{font-size:12px;font-weight:600}
+.t.ritardo{color:var(--late)}.t.anticipo{color:var(--early)}
+.t.prog{color:var(--muted);font-weight:600}
+.t.prog small{font-weight:400}
+.legenda{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted);padding:10px 0 0}
+.legenda b{font-weight:800}.legenda .r{color:var(--late)}.legenda .v{color:var(--early)}
+nav#gruppi{background:var(--band);padding:0 16px 12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+nav#gruppi:empty{display:none}
+nav#gruppi a{color:#fff;text-decoration:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #ffffff55;display:flex;align-items:center;font-weight:600}
+nav#gruppi a[aria-current]{background:#fff;color:var(--band)}
+#mappa{height:300px;background:var(--line)}
+#mappa:empty{display:none}
+.leaflet-tooltip.et{font:600 13px/1.25 "Schibsted Grotesk",system-ui,sans-serif;padding:3px 6px;border-radius:6px}
+.leaflet-container a{color:#0f3d3e}
+.attaccati{grid-column:1/-1;font-size:13px;color:var(--warn)}
+.vuoto{color:var(--muted);font-size:15px}
+details{margin-top:18px;color:var(--muted);font-size:14px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+label{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:8px;align-items:center;padding:4px 0}
+input{font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+footer{max-width:640px;margin:auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+a{color:inherit}
+@media(prefers-reduced-motion:no-preference){.t{transition:opacity .3s}}
+</style>
+</head>
+<body>
+<header><div><h1 id="titolo">Prossimi bus</h1><span id="stato">carico…</span><button id="aggiorna" type="button">Aggiorna</button></div></header>
+<nav id="gruppi"></nav>
+<div id="mappa" role="region" aria-label="Piantina delle fermate"></div>
+<main><div class="legenda"><span><b class="r">rosso</b> in ritardo</span><span><b class="v">verde</b> in anticipo</span><span><b>nero</b> in orario</span><span>grigio: solo orario, mezzo non ancora seguito</span></div>
+<div id="lista"></div></main>
+<footer>
+<p>Si aggiorna da sola ogni 30 secondi. Ritardo e anticipo sono calcolati confrontando l'arrivo previsto con l'orario GTT della fermata
+(in ritardo da 2 minuti in su, in anticipo da 1 minuto in su). <span id="info-orario"></span></p>
+<details id="impostazioni"><summary>Cambia i numeri di fermata</summary><div id="campi"></div>
+<p>Il numero è quello scritto sul palo della fermata. Le modifiche restano su questo telefono.</p>
+<button id="ripristina" type="button">Torna alle fermate iniziali</button></details>
+<p>Piantina © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. Dati in tempo reale: GTT S.p.A. – Gruppo Torinese Trasporti (<a href="https://www.gtt.to.it">gtt.to.it</a>), tramite il servizio gratuito <a href="https://gpa.madbob.org">GPA di madbob</a>. Non è un servizio ufficiale GTT.</p>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+// gruppi di fermate: ognuno ha il suo file <id>.json preparato da genera_arrivi.py
+const GRUPPI = [{id: "pitagora", nome: "Pitagora"}];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const ROMA = new Intl.DateTimeFormat("it-IT", {timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit",
+  hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"});
+
+let gruppo, dati, righe = [], arrivi = {}, errori = {}, ultimo = null, mappa = null, strato = null;
+
+function roma(d) {  // data e secondi dalla mezzanotte, ora italiana
+  const p = Object.fromEntries(ROMA.formatToParts(d).map(x => [x.type, x.value]));
+  return {giorno: p.year + p.month + p.day, sec: +p.hour * 3600 + +p.minute * 60 + +p.second};
+}
+function minuti(ora, adesso) {
+  const [h, m, s] = ora.split(":").map(Number);
+  let d = (h * 3600 + m * 60 + (s || 0) - roma(adesso).sec) / 60;
+  if (d < -720) d += 1440; else if (d > 720) d -= 1440;
+  return d;
+}
+
+// orari programmati di una linea a una fermata, in minuti da adesso (da -90 a +180)
+function programmati(linea, fermata, adesso) {
+  const o = dati?.orari[linea + "|" + fermata];
+  if (!o) return null;
+  const r = roma(adesso), fuori = [];
+  [[-1, -1440], [0, 0], [1, 1440]].forEach(([giorni, spost]) => {
+    const g = roma(new Date(adesso.getTime() + giorni * 86400000)).giorno;
+    (dati.giorni[g] || []).forEach(i => (o[i] || []).forEach(sec => {
+      const m = sec / 60 + spost - r.sec / 60;
+      if (m > -90 && m < 180) fuori.push(m);
+    }));
+  });
+  return fuori.sort((a, b) => a - b);
+}
+
+// abbina in ordine gli arrivi previsti agli orari (minimo scarto totale)
+function abbina(arr, prog) {
+  const n = arr.length, m = prog.length, SALTA = 12, MAX = 25;
+  const c = Array.from({length: n + 1}, () => new Array(m + 1).fill(Infinity));
+  const da = Array.from({length: n + 1}, () => new Array(m + 1).fill(null));
+  c[0].fill(0);
+  for (let i = 1; i <= n; i++) {
+    c[i][0] = c[i - 1][0] + SALTA; da[i][0] = "a";
+    for (let j = 1; j <= m; j++) {
+      const opz = [[c[i][j - 1], "p"], [c[i - 1][j] + SALTA, "a"]];
+      const d = Math.abs(arr[i - 1] - prog[j - 1]);
+      if (d <= MAX) opz.push([c[i - 1][j - 1] + d, "x"]);
+      [c[i][j], da[i][j]] = opz.reduce((x, y) => y[0] < x[0] ? y : x);
+    }
+  }
+  const out = new Array(n).fill(null);
+  for (let i = n, j = m; i > 0;) {
+    const k = da[i][j];
+    if (k === "x") { out[i - 1] = arr[i - 1] - prog[j - 1]; i--; j--; } else if (k === "a") i--; else j--;
+  }
+  return out;
+}
+
+function tempo(a) {
+  const testo = a.min < 1 ? "ora" : Math.round(a.min) + "<i> min</i>";
+  if (!a.live) return `<span class="t prog">${testo}<small>orario</small></span>`;
+  if (a.rit == null) return `<span class="t">${testo}<small>&nbsp;</small></span>`;
+  const r = Math.round(a.rit);
+  const cl = a.rit >= 2 ? "ritardo" : a.rit <= -1 ? "anticipo" : "";
+  const nota = r > 0 ? `+${r} min` : r < 0 ? `−${-r} min` : "in orario";
+  return `<span class="t ${cl}">${testo}<small>${cl ? nota : "in orario"}</small></span>`;
+}
+
+function disegna() {
+  if (!dati) return;
+  const adesso = new Date();
+  const linee = [...new Set(righe.map(r => r.linea))];
+  $("lista").innerHTML = linee.map(linea => `<section id="linea-${esc(linea.replace("/", "b"))}"><div class="testa"><span class="num">${esc(linea)}</span></div>` +
+    righe.filter(r => r.linea === linea).map(r => {
+      const tutti = (arrivi[r.fermata] || []).filter(a => a.line === linea)
+        .map(a => ({min: minuti(a.hour, adesso), live: a.realtime})).sort((a, b) => a.min - b.min);
+      const prog = programmati(linea, r.fermata, adesso);
+      if (prog) abbina(tutti.map(a => a.min), prog).forEach((x, i) => tutti[i].rit = x);
+      const lista = tutti.filter(a => a.min > -1).slice(0, 3);
+      let tempi;
+      if (errori[r.fermata]) tempi = `<span class="vuoto">non disponibile</span>`;
+      else if (!(r.fermata in arrivi)) tempi = `<span class="vuoto">…</span>`;
+      else if (!lista.length) tempi = `<span class="vuoto">nessun passaggio a breve</span>`;
+      else tempi = lista.map(tempo).join("");
+      const vicini = lista.length > 1 && lista[1].min - lista[0].min <= 3;
+      return `<div class="riga"><span class="dest">verso ${esc(r.verso)}<small>fermata ${esc(r.fermata)}${r.nome ? " – " + esc(r.nome) : ""}${r.metri ? " · " + r.metri + " m" : ""}</small></span>` +
+        `<span class="tempi">${tempi}</span>` +
+        (vicini ? `<span class="attaccati">I primi due arrivano attaccati: poi c'è un'attesa più lunga.</span>` : "") + `</div>`;
+    }).join("") + `</section>`).join("");
+  $("stato").textContent = ultimo ? "aggiornato alle " + ultimo.toLocaleTimeString("it-IT", {timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit"}) : "carico…";
+}
+
+function piantina() {
+  if (!window.L) return;
+  if (!mappa) {
+    mappa = L.map("mappa", {scrollWheelZoom: false});
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 19, attribution: "© OpenStreetMap"}).addTo(mappa);
+    strato = L.layerGroup().addTo(mappa);
+  }
+  strato.clearLayers();
+  // fermate a meno di 80 m unite in un solo segno (i due lati della strada, la stessa piazza)
+  const gruppi = [];
+  righe.forEach(r => {
+    const f = dati.fermate[r.fermata];
+    if (!f) return;
+    let g = gruppi.find(g => Math.hypot((g.lat - f.lat) * 111000, (g.lon - f.lon) * 78600) < 80);
+    if (!g) gruppi.push(g = {lat: f.lat, lon: f.lon, righe: []});
+    g.righe.push(r);
+  });
+  const punti = [];
+  gruppi.forEach((g, k) => {
+    const linee = [...new Set(g.righe.map(r => r.linea))];
+    const perFermata = {};
+    g.righe.forEach(r => (perFermata[r.fermata] ||= []).push(r));
+    const dettaglio = Object.entries(perFermata).map(([codice, lista]) =>
+      `fermata ${esc(codice)}: ` + lista.map(r => `<b>${esc(r.linea)}</b> → ${esc(r.breve || r.verso)}`).join(", ")).join("<br>");
+    const m = L.circleMarker([g.lat, g.lon], {radius: 9, color: "#fff", weight: 2, fillColor: "#0f3d3e", fillOpacity: 1})
+      .bindTooltip(linee.map(esc).join(" · "), {permanent: true, direction: k % 2 ? "right" : "left", className: "et", offset: [k % 2 ? 8 : -8, 0]})
+      .bindPopup(dettaglio)
+      .on("click", () => document.getElementById("linea-" + linee[0].replace("/", "b"))?.scrollIntoView({behavior: "smooth"}));
+    strato.addLayer(m); punti.push([g.lat, g.lon]);
+  });
+  if (punti.length) mappa.fitBounds(punti, {padding: [40, 40], maxZoom: 17});
+}
+
+async function scarica() {
+  const fermate = [...new Set(righe.map(r => r.fermata).filter(Boolean))];
+  await Promise.all(fermate.map(async f => {
+    try {
+      const r = await fetch("https://gpa.madbob.org/query.php?stop=" + encodeURIComponent(f), {cache: "no-store"});
+      if (!r.ok) throw new Error(r.status);
+      arrivi[f] = await r.json(); delete errori[f];
+    } catch (e) { errori[f] = true; }
+  }));
+  ultimo = new Date();
+  disegna();
+}
+
+const chiave = () => "prossimi-bus-" + gruppo.id;
+function campi() {
+  $("campi").innerHTML = righe.map((r, i) =>
+    `<label for="f${i}">Linea ${esc(r.linea)} verso ${esc(r.verso)}<input id="f${i}" inputmode="numeric" value="${esc(r.fermata)}"></label>`).join("");
+}
+
+async function apri() {
+  gruppo = GRUPPI.find(g => "#" + g.id === location.hash) || GRUPPI[0];
+  $("gruppi").innerHTML = GRUPPI.length > 1 ? GRUPPI.map(g =>
+    `<a href="#${esc(g.id)}"${g === gruppo ? ' aria-current="page"' : ""}>${esc(g.nome)}</a>`).join("") : "";
+  dati = null; arrivi = {}; errori = {}; righe = [];
+  $("lista").innerHTML = ""; $("stato").textContent = "carico…";
+  try {
+    const r = await fetch(gruppo.id + ".json", {cache: "no-cache"});
+    dati = await r.json();
+  } catch (e) { $("stato").textContent = "fermate non trovate"; return; }
+  righe = dati.righe.map(r => ({...r}));
+  try {
+    const salvate = JSON.parse(localStorage.getItem(chiave()) || "[]");
+    righe.forEach((r, i) => { if (salvate[i] && salvate[i] !== r.fermata) Object.assign(r, {fermata: salvate[i], nome: "", metri: null}); });
+  } catch (e) {}
+  document.title = $("titolo").textContent = dati.titolo || "Prossimi bus";
+  const oggi = roma(new Date()).giorno;
+  $("info-orario").textContent = dati.giorni[oggi] ? `Orario GTT del ${dati.orario.slice(9, 17).replace(/(\d{4})(\d\d)(\d\d)/, "$3/$2/$1")}.`
+    : "L'orario programmato salvato è scaduto: i colori di ritardo e anticipo non sono disponibili.";
+  campi(); disegna(); piantina(); scarica();
+}
+
+$("campi").addEventListener("change", e => {
+  const i = Number(e.target.id.slice(1)), nuova = e.target.value.trim(), orig = dati.righe[i];
+  Object.assign(righe[i], nuova === orig.fermata ? {...orig} : {fermata: nuova, nome: "", metri: null});
+  try { localStorage.setItem(chiave(), JSON.stringify(righe.map(r => r.fermata))); } catch (err) {}
+  piantina(); scarica();
+});
+$("ripristina").addEventListener("click", () => {
+  righe = dati.righe.map(r => ({...r}));
+  try { localStorage.removeItem(chiave()); } catch (err) {}
+  campi(); piantina(); scarica();
+});
+$("aggiorna").addEventListener("click", scarica);
+addEventListener("hashchange", apri);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && dati) scarica(); });
+
+apri();
+setInterval(() => { if (!document.hidden && dati) scarica(); }, 30000);
+setInterval(disegna, 15000);
+}
+</script>
+</body>
+</html>
