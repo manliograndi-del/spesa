@@ -1,7 +1,8 @@
 """Raccoglie le posizioni dei mezzi GTT in tempo reale e le salva in un database SQLite.
 
 Ogni INTERVALLO secondi scarica il feed GTFS-Realtime delle posizioni dei mezzi.
-Ogni minuto scarica anche il feed delle corse soppresse, ogni 10 minuti gli
+Con la stessa frequenza scarica il feed delle corse (corse soppresse e, per ogni corsa
+in servizio, la prossima fermata con il ritardo previsto), ogni 10 minuti gli
 avvisi di GTT (deviazioni, lavori, manifestazioni).
 Una volta al giorno (e a ogni avvio) scarica l'orario programmato (GTFS statico) e ne conserva una
 copia per ogni versione, perche' l'analisi di un giorno va fatta con l'orario
@@ -60,6 +61,20 @@ CREATE TABLE IF NOT EXISTS corse_soppresse (
     rilevata_ts INTEGER NOT NULL,
     PRIMARY KEY (corsa, data_corsa)
 );
+
+-- dal feed delle corse: una riga ogni volta che una corsa ha una nuova "prossima fermata";
+-- la fermata precedente (seq - 1) e' stata appena raggiunta. Utile anche quando
+-- il feed delle posizioni e' vuoto.
+CREATE TABLE IF NOT EXISTS avanzamenti (
+    corsa       TEXT    NOT NULL,   -- trip_id GTFS
+    data_corsa  TEXT    NOT NULL,   -- AAAAMMGG
+    seq         INTEGER NOT NULL,   -- stop_sequence della prossima fermata
+    ts          INTEGER NOT NULL,   -- istante del dato GTT (secondi Unix)
+    letto_ts    INTEGER NOT NULL,   -- istante in cui l'abbiamo letto
+    veicolo     TEXT,
+    ritardo     INTEGER,            -- secondi di ritardo previsti alla prossima fermata
+    PRIMARY KEY (corsa, data_corsa, seq)
+) WITHOUT ROWID;
 
 CREATE TABLE IF NOT EXISTS scaricamenti (
     ts        INTEGER NOT NULL,
@@ -171,13 +186,22 @@ def salva_posizioni(db, feed):
 def salva_soppressioni(db, feed):
     ora = int(time.time())
     righe = []
+    avanzamenti = []
     for entita in feed.entity:
         if not entita.HasField("trip_update"):
             continue
         corsa = entita.trip_update.trip
         if corsa.schedule_relationship == gtfs_realtime_pb2.TripDescriptor.CANCELED and corsa.trip_id:
             righe.append((corsa.trip_id, corsa.start_date or "", ora))
+        elif corsa.trip_id and entita.trip_update.stop_time_update:
+            prossima = entita.trip_update.stop_time_update[0]
+            evento = prossima.arrival if prossima.HasField("arrival") else prossima.departure
+            avanzamenti.append((corsa.trip_id, corsa.start_date or "", prossima.stop_sequence,
+                                entita.trip_update.timestamp or ora, ora,
+                                entita.trip_update.vehicle.label or None,
+                                evento.delay if evento.HasField("delay") else None))
     db.executemany("INSERT OR IGNORE INTO corse_soppresse VALUES (?,?,?)", righe)
+    db.executemany("INSERT OR IGNORE INTO avanzamenti VALUES (?,?,?,?,?,?,?)", avanzamenti)
     return len(feed.entity)
 
 
@@ -273,7 +297,7 @@ def main():
             registra(db, "posizioni", str(errore)[:200])
             print(f"{adesso():%H:%M:%S} errore posizioni: {errore}", flush=True)
 
-        if inizio - ultime_soppressioni >= 60:
+        if inizio - ultime_soppressioni >= args.intervallo - 1:
             try:
                 n = salva_soppressioni(db, leggi_feed(scarica(URL_CORSE)))
                 registra(db, "corse", "ok", n)

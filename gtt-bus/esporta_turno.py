@@ -16,7 +16,7 @@ from pathlib import Path
 
 from raccolta import CARTELLA_ORARI, DATABASE, adesso
 
-TABELLE = ["posizioni", "corse_soppresse", "avvisi", "scaricamenti", "orari"]
+TABELLE = ["posizioni", "corse_soppresse", "avanzamenti", "avvisi", "scaricamenti", "orari"]
 
 
 def main():

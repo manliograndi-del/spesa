@@ -33,6 +33,8 @@ def unisci(altra_cartella, elabora_dopo=True):
     db.execute("INSERT OR IGNORE INTO posizioni SELECT * FROM altro.posizioni")
     db.execute("INSERT OR IGNORE INTO corse_soppresse SELECT * FROM altro.corse_soppresse")
     tabelle = {r[0] for r in db.execute("SELECT name FROM altro.sqlite_master WHERE type = 'table'")}
+    if "avanzamenti" in tabelle:
+        db.execute("INSERT OR IGNORE INTO avanzamenti SELECT * FROM altro.avanzamenti")
     if "avvisi" in tabelle:
         db.execute("""INSERT INTO avvisi SELECT * FROM altro.avvisi WHERE true
                       ON CONFLICT (id, linea) DO UPDATE SET
