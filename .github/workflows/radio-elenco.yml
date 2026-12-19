@@ -1,0 +1,60 @@
+name: Elenco delle radio di Etere
+
+# Ogni lunedì mattina riscarica l'elenco delle radio da radio-browser.info (radio/aggiorna.py)
+# e lo salva in radio/stazioni.json e radio/altre.json.
+# Prima di salvare controlla che l'elenco nuovo sia sano (radio/controlla_elenco.py):
+# se non lo è, si ferma e sul sito resta l'elenco di prima.
+# Le schede (radio/schede.json) non le tocca: quelle si rifanno a mano con radio/schede.py.
+on:
+  schedule:
+    - cron: "40 3 * * 1"
+  workflow_dispatch:
+  # solo per la prova: gira anche sul ramo di prova, senza toccare il sito
+  push:
+    branches: ["meccanico/radio-elenco"]
+    paths:
+      - ".github/workflows/radio-elenco.yml"
+      - "radio/aggiorna.py"
+      - "radio/controlla_elenco.py"
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: radio-elenco
+
+jobs:
+  elenco:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: radio
+      - name: Quante radio ci sono adesso
+        run: python3 radio/controlla_elenco.py prima "$RUNNER_TEMP/prima.json"
+      - name: Scarica l'elenco da radio-browser.info
+        run: python3 radio/aggiorna.py
+      - name: Controlla che l'elenco nuovo sia sano
+        run: python3 radio/controlla_elenco.py dopo "$RUNNER_TEMP/prima.json"
+      - name: Salva
+        id: salva
+        run: |
+          git config user.name "etere-bot"
+          git config user.email "etere-bot@users.noreply.github.com"
+          git add radio/stazioni.json radio/altre.json
+          if git diff --cached --quiet; then
+            echo "Nessuna novità nell'elenco."
+            exit 0
+          fi
+          git commit -q -m "Etere: elenco delle radio aggiornato (automatico)"
+          git pull -q --rebase origin "$GITHUB_REF_NAME"
+          git push -q origin "HEAD:$GITHUB_REF_NAME"
+          echo "salvato=si" >> "$GITHUB_OUTPUT"
+      - name: Chiedi la pubblicazione del sito
+        # i salvataggi fatti da un automatismo non fanno ripartire da soli la pubblicazione:
+        # la chiediamo noi; se non riesce, l'elenco va online al prossimo aggiornamento del sito
+        if: steps.salva.outputs.salvato == 'si' && github.ref_name == 'gh-pages'
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pubblicazione non richiesta; andrà online al prossimo aggiornamento del sito."
+        env:
+          GH_TOKEN: ${{ github.token }}
