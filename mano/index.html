@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scheletro della mano in 3D</title>
-<meta name="claude:search" content="Modello 3D interattivo dello scheletro della mano, con le 27 ossa e la pelle trasparente sopra. Si gira trascinando, si piegano le dita con i cursori, i nomi dei gruppi di ossa sono scritti accanto e toccando un osso si legge il suo nome. Sfondo scuro tipo radiografia oppure foglio bianco con i contorni, utile come modello da disegno. Anatomia della mano, hand skeleton, ossa della mano.">
+<meta name="claude:search" content="Modello 3D interattivo dello scheletro della mano, con le 27 ossa e la pelle trasparente sopra. Si gira trascinando, si piegano le dita con i cursori, si può affiancare l'altra mano, i nomi dei gruppi di ossa sono scritti accanto e toccando un osso si legge il suo nome. Sfondo scuro tipo radiografia oppure foglio bianco con i contorni, utile come modello da disegno. Anatomia della mano, hand skeleton, ossa della mano.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -138,8 +138,11 @@ input[type=range]{width:100%;accent-color:var(--accent);height:26px;margin:0}
   .stampa{display:block;text-align:center;color:#000}
   .stampa h1{font-family:var(--display);font-size:22pt;margin:0 0 4mm}
   .stampa img{max-width:100%;max-height:240mm}
+  .stampa.largo h1{font-size:17pt;margin-bottom:2mm}
+  .stampa.largo img{max-height:166mm}
 }
 </style>
+<style id="pagina-stampa"></style>
 </head>
 <body>
 <main class="app">
@@ -208,6 +211,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:26px;margin:0}
     <section class="blocco">
       <h3>Aspetto</h3>
       <div class="interruttori">
+        <label><input type="checkbox" id="c-altra" checked>Aggiungi l'altra mano</label>
         <label><input type="checkbox" id="c-nomi" checked>Scrivi i nomi accanto alle ossa</label>
         <label><input type="checkbox" id="c-gruppi">Colora carpo, metacarpo e falangi</label>
         <label><input type="checkbox" id="c-foglio">Foglio bianco con i contorni</label>
@@ -534,8 +538,10 @@ var FING = DITA.map(function (def, fi) {
   return { def: def, base: base, cmc: cmc, segs: segs, rh: rh };
 });
 
+var PRIMA = { root: root, handG: handG, H: H, FING: FING };   // la mano principale
+
 /* ───────── Pelle: unione morbida di capsule, trasformata in superficie ───────── */
-var skin = (function () {
+function makeSkin() {
   var K = 6.5, CUT = 0.72, MAXV = 150000;
   var pos = new Float32Array(MAXV * 3), nor = new Float32Array(MAXV * 3), ind = new Uint32Array(MAXV * 6);
   var geo = new T.BufferGeometry();
@@ -652,7 +658,8 @@ var skin = (function () {
     geo.setDrawRange(0, ni);
   }
   return { geo: geo, build: build };
-})();
+}
+var skin = makeSkin();
 
 var rimU = { value: 1 };
 var skinMat = new T.MeshStandardMaterial({ color: 0xa9c7e2, roughness: 0.72, metalness: 0, transparent: true, opacity: 0.3, depthWrite: false });
@@ -670,7 +677,8 @@ var rootInv = new T.Matrix4(), tmpV = new T.Vector3();
 function P(o, x, y, z) { tmpV.set(x, y, z).applyMatrix4(o.matrixWorld).applyMatrix4(rootInv); return [tmpV.x, tmpV.y, tmpV.z]; }
 function mid(a, b) { return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2]; }
 
-function collectPrims() {
+function collectPrims(rig) {
+  var root = rig.root, H = rig.H, FING = rig.FING;
   scene.updateMatrixWorld(true);
   rootInv.copy(root.matrixWorld).invert();
   var G = [[], [], [], [], [], []];
@@ -719,7 +727,7 @@ function collectPrims() {
 
 /* ───────── Pose ───────── */
 var PRESETS = {
-  disegno:   { pollice: 0.04, indice: 0.15, medio: 0.02, anulare: 0.30, mignolo: 0.42, apri: 0.55, polso: -0.12 },
+  disegno:   { pollice: 0.25, indice: 0.15, medio: 0.02, anulare: 0.30, mignolo: 0.42, apri: 0.25, polso: -0.12 },
   aperta:    { pollice: 0, indice: 0, medio: 0, anulare: 0, mignolo: 0, apri: 1, polso: 0 },
   rilassata: { pollice: 0.25, indice: 0.30, medio: 0.36, anulare: 0.42, mignolo: 0.48, apri: 0.3, polso: -0.15 },
   indica:    { pollice: 0.72, indice: 0, medio: 0.97, anulare: 1, mignolo: 1, apri: 0.2, polso: 0 },
@@ -729,7 +737,9 @@ var PRESETS = {
 var CHIAVI = ['pollice', 'indice', 'medio', 'anulare', 'mignolo', 'apri', 'polso'];
 var ABD = [null, [-5, 12], [0, 1], [5.5, -9], [11, -20]];   // [dita unite, dita larghe] in gradi
 
-function applyPose(p) {
+function applyPose(p, rig) {
+  rig = rig || PRIMA;
+  var FING = rig.FING, handG = rig.handG;
   var th = FING[0], t = p.pollice, a = p.apri;
   th.base.rotation.set(-(14 + 14 * t) * deg, -(58 + 22 * t) * deg, (16 + 30 * a - 6 * t) * deg, 'ZXY');
   th.cmc.rotation.x = -(30 * t) * deg;
@@ -744,10 +754,51 @@ function applyPose(p) {
   handG.rotation.x = -(p.polso > 0 ? p.polso * 60 : p.polso * 50) * deg;
 }
 
+/* ───────── L'altra mano ─────────
+   Nel disegno, a sinistra, spunta un dito di un'altra mano. Qui è una copia speculare della prima,
+   ferma in una sua posa, con il pollice rivolto verso la mano principale. */
+var ALTRA = null;
+var POSA_ALTRA = { pollice: 0.05, indice: 0.2, medio: 0.12, anulare: 0.24, mignolo: 0.34, apri: 0.62, polso: -0.1 };
+var DOVE_ALTRA = [-16.8, -3.6, 3.5], GIRO_ALTRA = [0, -30, 12], MEZZA_DUE = 15;
+function copia(src, map) {
+  var dst;
+  if (src.isMesh) {
+    dst = new T.Mesh(src.geometry, src.material);
+    dst.castShadow = src.castShadow; dst.receiveShadow = src.receiveShadow; dst.visible = src.visible;
+    dst.userData = src.userData;
+    if (src.material === outlineMat) contorni.push(dst); else if (src.userData.osso) pickables.push(dst);
+  } else dst = new T.Group();
+  dst.rotation.order = src.rotation.order;
+  dst.position.copy(src.position); dst.quaternion.copy(src.quaternion); dst.scale.copy(src.scale);
+  map.set(src, dst);
+  src.children.forEach(function (ch) { if (ch !== skinPre && ch !== skinMesh) dst.add(copia(ch, map)); });
+  return dst;
+}
+function creaAltra() {
+  var map = new Map(), r2 = copia(root, map);
+  scene.add(r2);
+  var rig = { root: r2, handG: map.get(handG), H: map.get(H), stale: true,
+    FING: FING.map(function (f) {
+      return { def: f.def, rh: f.rh, base: map.get(f.base), cmc: map.get(f.cmc),
+        segs: f.segs.map(function (g) { return { g: map.get(g.g), len: g.len, off: g.off, kind: g.kind }; }) };
+    }) };
+  rig.skin = makeSkin();
+  rig.pre = new T.Mesh(rig.skin.geo, preMat); rig.pre.renderOrder = 1; rig.pre.frustumCulled = false; r2.add(rig.pre);
+  rig.pelle = new T.Mesh(rig.skin.geo, skinMat); rig.pelle.renderOrder = 2; rig.pelle.frustumCulled = false; r2.add(rig.pelle);
+  applyPose(POSA_ALTRA, rig);
+  return rig;
+}
+function mettiAltra() {
+  var v = state.sinistra ? -1 : 1;   // se la prima è la destra, l'altra è la sinistra e sta dalla parte del pollice
+  ALTRA.root.scale.x = -v;
+  ALTRA.root.position.set(DOVE_ALTRA[0] * v, DOVE_ALTRA[1], DOVE_ALTRA[2]);
+  ALTRA.root.rotation.set(GIRO_ALTRA[0] * deg, GIRO_ALTRA[1] * deg * v, GIRO_ALTRA[2] * deg * v);
+}
+
 /* ───────── Stato e comandi ───────── */
 var state = {
   pose: Object.assign({}, PRESETS.disegno), preset: 'disegno', vista: 'disegno',
-  pelle: 0.34, nomi: true, gruppi: false, foglio: false, sinistra: false, gira: false
+  pelle: 0.34, altra: true, nomi: true, gruppi: false, foglio: false, sinistra: false, gira: false
 };
 var cur = Object.assign({}, state.pose);
 var RIDOTTO = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -763,7 +814,7 @@ function setPoseTarget(p, anim) {
 function syncUI() {
   CHIAVI.forEach(function (k) { $('s-' + k).value = Math.round(state.pose[k] * 100); });
   $('s-pelle').value = Math.round(state.pelle * 100);
-  $('c-nomi').checked = state.nomi; $('c-gruppi').checked = state.gruppi; $('c-foglio').checked = state.foglio; $('c-sinistra').checked = state.sinistra; $('c-gira').checked = state.gira;
+  $('c-altra').checked = state.altra; $('c-nomi').checked = state.nomi; $('c-gruppi').checked = state.gruppi; $('c-foglio').checked = state.foglio; $('c-sinistra').checked = state.sinistra; $('c-gira').checked = state.gira;
   Array.prototype.forEach.call(document.querySelectorAll('#pose button'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.posa === state.preset)); });
   Array.prototype.forEach.call(document.querySelectorAll('.viste button'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.vista === state.vista)); });
 }
@@ -794,6 +845,12 @@ function applyLook() {
   var ghost = new T.Color(f ? 0x8f7a6e : 0xa9c7e2), carne = new T.Color(0xdcae93);
   skinMat.color.copy(ghost).lerp(carne, Math.pow(p, 0.8));
   root.scale.x = state.sinistra ? -1 : 1;
+  if (state.altra && !ALTRA) ALTRA = creaAltra();
+  if (ALTRA) {
+    ALTRA.root.visible = state.altra; mettiAltra();
+    ALTRA.pelle.visible = show; ALTRA.pre.visible = show && !solid;
+    if (state.altra && show && ALTRA.stale) { ALTRA.skin.build(collectPrims(ALTRA), 0.18, TAGLIO_PELLE); ALTRA.stale = false; }
+  }
   controls.autoRotate = state.gira;
   $('legenda').hidden = !state.gruppi || state.nomi;
   $('nomi').toggleAttribute('hidden', !state.nomi); nomiScelti = 0;
@@ -858,12 +915,17 @@ function vede(m) {
 }
 /* Per ogni nome sceglie l'osso che si vede meglio e, a parità, quello più vicino al bordo dove sta la scritta.
    Se nessun osso del gruppo si vede bene, il nome non viene scritto: meglio niente che una freccia sull'osso sbagliato. */
+function latoFisso(cxn) {   // 1 = scritte tutte a destra, -1 = tutte a sinistra, 0 = da tutti e due i lati
+  if (!state.altra || !ALTRA) return 0;
+  pv.setFromMatrixPosition(ALTRA.root.matrixWorld).project(camera);
+  return pv.x * 0.5 + 0.5 < cxn ? 1 : -1;
+}
 function scegliOssa() {
-  var cx = proietta(centroMesh, 1, 1)[0];
+  var cx = proietta(centroMesh, 1, 1)[0], lf = latoFisso(cx);
   NOMI.forEach(function (n) {
     var best = null, bestV = -1e9, bestK = 0;
     n.meshes.forEach(function (m) {
-      var p = proietta(m, 1, 1), k = vede(m), v = k * 3 + (n.lato && p[0] < cx ? -p[0] : p[0]);
+      var p = proietta(m, 1, 1), k = vede(m), left = lf ? lf < 0 : (n.lato && p[0] < cx), v = k * 3 + (left ? -p[0] : p[0]);
       if (v > bestV) { bestV = v; best = m; bestK = k; }
     });
     n.scelta = best; n.visto = bestK >= 3;
@@ -872,11 +934,11 @@ function scegliOssa() {
 function disponiNomi(W, Hh, s, top) {
   var fs = (W < 460 * s ? 12 : 13) * s, lh = 24 * s, gap = 44 * s, pad = 10 * s;
   misura.font = '600 ' + fs + 'px ' + FONT_NOMI;
-  var cx = proietta(centroMesh, W, Hh)[0], L = [], R = [];
+  var cx = proietta(centroMesh, W, Hh)[0], lf = latoFisso(cx / W), L = [], R = [];
   NOMI.forEach(function (n) {
     if (!n.visto) return;
     var p = proietta(n.scelta, W, Hh), it = { n: n, t: n.t, ax: p[0], ay: p[1], w: misura.measureText(n.t).width };
-    (n.lato && p[0] < cx ? L : R).push(it);
+    ((lf ? lf < 0 : (n.lato && p[0] < cx)) ? L : R).push(it);
   });
   function colonna(list, left) {
     if (!list.length) return;
@@ -932,13 +994,22 @@ function disegnaNomi(g, W, Hh, s) {
 
 /* Viste: direzione da cui la camera guarda la mano. */
 var VISTE = { disegno: [-0.5, -0.52, 0.8], dorso: [0, 0.02, 1], palmo: [0, 0.02, -1], profilo: [-1, 0.04, 0.14] };
-function fitDist() {
+function fitDist(mezza) {
   var tv = Math.tan(camera.fov * deg / 2);
-  return Math.max(15.6 / tv, 9.2 / (tv * camera.aspect)) * 1.04;
+  return Math.max(15.6 / tv, (mezza || 9.2) / (tv * camera.aspect)) * 1.04;
+}
+var centroDue = false, BERS = new T.Vector3();
+function dueMani() { return !!(state.altra && ALTRA); }
+function bersaglio() {   // dove guarda la camera: la mano principale, oppure a metà fra le due se lo schermo è largo
+  centroDue = dueMani() && camera.aspect > 1.1;
+  BERS.copy(TARGET);
+  if (centroDue) BERS.addScaledVector(ALTRA.root.position, 0.5);
+  return BERS;
 }
 function goView(name, instant) {
   state.vista = name;
-  var d = VISTE[name], dir = new T.Vector3(d[0] * (state.sinistra ? -1 : 1), d[1], d[2]).normalize().multiplyScalar(fitDist());
+  var TARGET = bersaglio();
+  var d = VISTE[name], dir = new T.Vector3(d[0] * (state.sinistra ? -1 : 1), d[1], d[2]).normalize().multiplyScalar(fitDist(centroDue ? MEZZA_DUE : 0));
   var to = new T.Spherical().setFromVector3(dir);
   if (instant || RIDOTTO) {
     controls.target.copy(TARGET); camera.position.copy(dir).add(TARGET); camera.lookAt(TARGET); camTw = null;
@@ -958,12 +1029,13 @@ CHIAVI.forEach(function (k) {
   });
 });
 $('s-pelle').addEventListener('input', function (e) { state.pelle = e.target.value / 100; applyLook(); });
-[['c-nomi', 'nomi'], ['c-gruppi', 'gruppi'], ['c-foglio', 'foglio'], ['c-sinistra', 'sinistra'], ['c-gira', 'gira']].forEach(function (c) {
+[['c-altra', 'altra'], ['c-nomi', 'nomi'], ['c-gruppi', 'gruppi'], ['c-foglio', 'foglio'], ['c-sinistra', 'sinistra'], ['c-gira', 'gira']].forEach(function (c) {
   $(c[0]).addEventListener('change', function (e) {
     state[c[1]] = e.target.checked;
-    if (c[1] === 'sinistra') { camera.position.x = 2 * controls.target.x - camera.position.x; }
+    if (c[1] === 'sinistra') { controls.target.x = -controls.target.x; camera.position.x = -camera.position.x; }
     if (c[1] === 'gruppi') paint();
     applyLook();
+    if ((c[1] === 'altra' || c[1] === 'sinistra') && VISTE[state.vista]) goView(state.vista, false);
   });
 });
 $('pose').addEventListener('click', function (e) {
@@ -1010,7 +1082,7 @@ function resize() {
 }
 if (window.ResizeObserver) new ResizeObserver(resize).observe(palco); else window.addEventListener('resize', resize);
 
-function rebuildSkin(h) { skin.build(collectPrims(), h, TAGLIO_PELLE); skinStale = false; }
+function rebuildSkin(h) { skin.build(collectPrims(PRIMA), h, TAGLIO_PELLE); skinStale = false; }
 var sph = new T.Spherical();
 function frame(now) {
   requestAnimationFrame(frame);
@@ -1024,7 +1096,7 @@ function frame(now) {
   if (camTw) {
     s = clamp((now - camTw.t0) / camTw.dur, 0, 1); e = ease(s);
     sph.radius = lerp(camTw.from.radius, camTw.to.radius, e); sph.phi = lerp(camTw.from.phi, camTw.to.phi, e); sph.theta = camTw.from.theta + camTw.dth * e;
-    controls.target.lerpVectors(camTw.tg, TARGET, e);
+    controls.target.lerpVectors(camTw.tg, BERS, e);
     camera.position.setFromSpherical(sph).add(controls.target); camera.lookAt(controls.target);
     if (s >= 1) camTw = null;
     dirty = true;
@@ -1043,13 +1115,18 @@ function frame(now) {
   if (dirty) { renderer.render(scene, camera); aggiornaNomi(now); needRender = false; }
 }
 
-/* Immagine da stampare: stessa vista e stessa posa, su foglio bianco in piedi (3:4), con i nomi se sono accesi. */
+/* Immagine da stampare: stessa vista e stessa posa, su carta bianca, con i nomi se sono accesi.
+   Con una mano il foglio è in piedi (3:4); con due mani è sdraiato e l'inquadratura si sposta a metà fra le due. */
 function fotoPNG(lato, largo) {
-  var w = palco.clientWidth, h = palco.clientHeight, prevF = state.foglio, prevPR = renderer.getPixelRatio();
-  var Hh = lato || 2400, W = Math.round(Hh * (largo || 0.75));
-  var prevPos = camera.position.clone(), prevAsp = camera.aspect, d0 = fitDist();
+  var due = dueMani(), w = palco.clientWidth, h = palco.clientHeight, prevF = state.foglio, prevPR = renderer.getPixelRatio();
+  var forma = largo || (due ? 1.414 : 0.75), Hh = lato || (due ? 2000 : 2400), W = Math.round(Hh * forma);
+  var sposta = due && forma > 1;
+  var prevPos = camera.position.clone(), prevAsp = camera.aspect, d0 = fitDist(centroDue ? MEZZA_DUE : 0);
   camera.aspect = W / Hh; camera.updateProjectionMatrix();
-  camera.position.sub(controls.target).multiplyScalar(fitDist() / d0).add(controls.target);
+  var tg = controls.target.clone(), mezzo = ALTRA ? new T.Vector3().copy(ALTRA.root.position).multiplyScalar(0.5) : null;
+  if (sposta && !centroDue) tg.add(mezzo);
+  if (!sposta && centroDue && mezzo) tg.sub(mezzo);
+  camera.position.sub(controls.target).multiplyScalar(fitDist(sposta ? MEZZA_DUE : 0) / d0).add(tg);
   camera.updateMatrixWorld(true);
   state.foglio = true; applyLook();
   scene.background = new T.Color(0xffffff);   // carta bianca: niente fondino da stampare
@@ -1057,7 +1134,7 @@ function fotoPNG(lato, largo) {
   renderer.render(scene, camera);
   var c = document.createElement('canvas'); c.width = W; c.height = Hh;
   var g = c.getContext('2d'); g.drawImage(tela, 0, 0);
-  if (state.nomi) disegnaNomi(g, W, Hh, W / 640);
+  if (state.nomi) disegnaNomi(g, W, Hh, Hh / 853);
   state.foglio = prevF; applyLook();
   camera.aspect = prevAsp; camera.updateProjectionMatrix(); camera.position.copy(prevPos); camera.updateMatrixWorld(true);
   renderer.setPixelRatio(prevPR); renderer.setSize(w, h, false); needRender = true;
@@ -1075,7 +1152,7 @@ if (window.claude && typeof window.claude.use === 'function') {
     $('blocco-salva').hidden = false;
     $('salva').addEventListener('click', function () {
       var esito = $('esito');
-      dl.save({ filename: 'scheletro-della-mano.png', data: bytes(fotoPNG(2400)) }).then(function () {
+      dl.save({ filename: 'scheletro-della-mano.png', data: bytes(fotoPNG()) }).then(function () {
         esito.textContent = 'Immagine salvata: ora puoi stamparla.';
       }, function (err) {
         var c = err && err.code;
@@ -1090,12 +1167,14 @@ if (window.claude && typeof window.claude.use === 'function') {
   $('blocco-salva').hidden = false; $('stampa-btn').hidden = false; $('salva').classList.add('due');
   $('stampa-btn').addEventListener('click', function () {
     var img = $('stampa-img');
+    $('pagina-stampa').textContent = '@page{size:A4 ' + (dueMani() ? 'landscape' : 'portrait') + ';margin:12mm}';
+    $('stampa').classList.toggle('largo', dueMani());
     img.onload = function () { img.onload = null; window.print(); };
-    img.src = fotoPNG(2400);
+    img.src = fotoPNG();
   });
   $('salva').addEventListener('click', function () {
     var a = document.createElement('a');
-    a.href = fotoPNG(2400); a.download = 'scheletro-della-mano.png';
+    a.href = fotoPNG(); a.download = 'scheletro-della-mano.png';
     document.body.appendChild(a); a.click(); a.remove();
     $('esito').textContent = 'Immagine salvata: ora puoi stamparla.';
   });
@@ -1106,7 +1185,7 @@ function start(saved) {
     CHIAVI.forEach(function (k) { if (typeof saved.pose[k] === 'number') state.pose[k] = saved.pose[k]; });
     ['preset', 'vista'].forEach(function (k) { if (typeof saved[k] === 'string') state[k] = saved[k]; });
     if (typeof saved.pelle === 'number') state.pelle = saved.pelle;
-    ['nomi', 'gruppi', 'foglio', 'sinistra', 'gira'].forEach(function (k) { if (typeof saved[k] === 'boolean') state[k] = saved[k]; });
+    ['altra', 'nomi', 'gruppi', 'foglio', 'sinistra', 'gira'].forEach(function (k) { if (typeof saved[k] === 'boolean') state[k] = saved[k]; });
     cur = Object.assign({}, state.pose);
   }
   resize(); syncUI(); paint(); applyLook();
@@ -1121,6 +1200,12 @@ window.manoModello = {
   posa: function (p) { state.preset = ''; setPoseTarget(Object.assign({}, state.pose, p), false); syncUI(); },
   aspetto: function (a) { Object.assign(state, a); syncUI(); paint(); applyLook(); },
   vista: function (n) { goView(n, true); },
+  altra: function (dove, giro, posa, mezza) {
+    if (dove) DOVE_ALTRA = dove; if (giro) GIRO_ALTRA = giro; if (mezza) MEZZA_DUE = mezza;
+    if (posa) POSA_ALTRA = Object.assign({}, POSA_ALTRA, posa);
+    if (ALTRA) { applyPose(POSA_ALTRA, ALTRA); ALTRA.stale = true; }
+    applyLook();
+  },
   camera: function (dir, fov) { VISTE.prova = dir; if (fov) { camera.fov = fov; camera.updateProjectionMatrix(); } goView('prova', true); },
   foto: fotoPNG
 };
