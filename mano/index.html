@@ -229,13 +229,14 @@ input[type=range]{width:100%;accent-color:var(--accent);height:26px;margin:0}
       <p class="esito" id="esito" aria-live="polite"></p>
     </section>
 
-    <p class="nota">È un modello per capire e per disegnare: le ossa sono al posto giusto e con le proporzioni giuste, ma le forme sono semplificate rispetto a un osso vero.</p>
+    <p class="nota" id="nota">È un modello per capire e per disegnare: le ossa sono al posto giusto e con le proporzioni giuste, ma le forme sono semplificate rispetto a un osso vero.</p>
   </aside>
 </main>
 <div class="stampa" id="stampa" aria-hidden="true"><h1>Lo scheletro della mano</h1><img id="stampa-img" alt=""></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="ossa.js"></script>
 <script>
 (function () {
 'use strict';
@@ -247,10 +248,12 @@ if (!T || !T.OrbitControls) { document.getElementById('avviso').hidden = false; 
 /* ───────── Numeri di base (unità: centimetri) ─────────
    Assi della mano destra: +Y verso la punta delle dita, +Z verso il dorso, -X verso il pollice. */
 var deg = Math.PI / 180;
-var GAP = 0.09;          // spazio della cartilagine tra due ossa
+var GAP = 0.09;          // spazio della cartilagine tra due ossa (con le ossa vere: 0.05, vedi sotto)
 var TAGLIO_PELLE = -10.5; // dove finisce l'avambraccio
 var TAGLIO_OSSA = -10.62;
-var POLSO = [-0.2, -2.9, 0];
+if (window.OSSA_VERE) GAP = 0.05;
+var VERE = window.OSSA_VERE && window.OSSA_VERE.ossa && window.OSSA_VERE.dita ? window.OSSA_VERE : null;
+var POLSO = VERE ? [0.05, -1.7, -0.35] : [-0.2, -2.9, 0];   // perno del polso: la testa del capitato
 
 function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
 function lerp(a, b, t) { return a + (b - a) * t; }
@@ -377,6 +380,24 @@ function blob(o) {
   return g;
 }
 
+/* Osso vero: punti e triangoli scritti in ossa.js (BodyParts3D), già nel sistema della mano o dell'osso. */
+function b64bytes(t) { var b = atob(t), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+function geoVera(key) {
+  var d = VERE.ossa[key], q = new Uint16Array(b64bytes(d.v).buffer), f = new Uint16Array(b64bytes(d.f).buffer);
+  var n = q.length / 3, pos = new Float32Array(n * 3), col = new Float32Array(n * 3), i, taglio;
+  for (i = 0; i < n * 3; i++) pos[i] = d.o[i % 3] + q[i] / 65535 * d.s[i % 3];
+  for (i = 0; i < n; i++) {
+    taglio = i >= n - d.t;   // gli ultimi punti sono il tappo dove l'osso è tagliato
+    col[i * 3] = taglio ? 0.83 : 0.975; col[i * 3 + 1] = taglio ? 0.76 : 0.945; col[i * 3 + 2] = taglio ? 0.68 : 0.9;
+  }
+  var g = new T.BufferGeometry();
+  g.setAttribute('position', new T.BufferAttribute(pos, 3));
+  g.setAttribute('color', new T.BufferAttribute(col, 3));
+  g.setIndex(new T.BufferAttribute(f, 1));
+  g.computeVertexNormals();
+  return g;
+}
+
 function metacarpalGeo(len, k, thumb) {
   var wb = (thumb ? 0.76 : 0.70) * k, ws = (thumb ? 0.47 : 0.39) * k, wh = 0.64 * k;
   var db = 0.66 * k, ds = 0.39 * k, dh = 0.66 * k;
@@ -459,6 +480,11 @@ function boneMesh(geo, meta) {
 /* Avambraccio: radio (lato del pollice) e ulna (lato del mignolo). */
 (function () {
   var radio = osso('Radio', 'avambraccio', 'L\'osso dell\'avambraccio dalla parte del pollice. Su di lui si appoggia quasi tutto il polso.');
+  if (VERE) {
+    root.add(boneMesh(geoVera('radio'), radio));
+    root.add(boneMesh(geoVera('ulna'), osso('Ulna', 'avambraccio', 'L\'osso dell\'avambraccio dalla parte del mignolo. La sua testa è il bozzo che senti sul polso.')));
+    return;
+  }
   var lenR = -3.62 - TAGLIO_OSSA;
   var r = boneMesh(longBone({ len: lenR, flatBase: true, capH: 0.26, capHExp: 0.42, n: 2.7, nU: 34, nV: 40, palmFlat: 0.95, tilt: -0.3,
     w: [[0, 0.70], [0.4, 0.76], [0.66, 0.98], [0.86, 1.42], [1, 1.52]],
@@ -493,6 +519,7 @@ function boneMesh(geo, meta) {
   { nome: 'Pisiforme', p: [1.3, -2.6, -0.78], r: [0.36, 0.42, 0.34], n: 2.1, seed: 8.3, testo: 'Piccolo come un pisello, appoggiato sul piramidale verso il palmo.' }
 ].forEach(function (c) {
   var meta = osso(c.nome, 'carpo', c.testo);
+  if (VERE) { H.add(boneMesh(geoVera(c.nome.toLowerCase()), meta)); return; }
   var m = boneMesh(blob(c), meta);
   m.position.fromArray(c.p); if (c.rz) m.rotation.z = c.rz;
   H.add(m);
@@ -512,16 +539,24 @@ var NOMI_FAL = {
   mid: ['Falange media', 'La falange di mezzo, detta anche falangina. Il pollice non ce l\'ha.'],
   dist: ['Falange distale', 'L\'ultima falange, detta anche falangetta: è quella sotto l\'unghia.']
 };
+if (VERE) DITA.forEach(function (def, fi) {   // misure e attacchi presi dalle ossa vere
+  var d = VERE.dita[fi];
+  def.base = d.base; def.q = d.q; def.mc = d.mc; def.rhV = d.rh;
+  def.ph = d.ph.map(function (f) { return f.len; }); def.rr = d.ph.map(function (f) { return f.r; });
+});
 var FING = DITA.map(function (def, fi) {
-  var thumb = fi === 0, k = def.k, rh = 0.62 * k;
+  var thumb = fi === 0, k = def.k, rh = VERE ? def.rhV : 0.62 * k;
   var base = new T.Group(); base.position.fromArray(def.base); base.rotation.order = 'ZXY';
-  if (!thumb) base.rotation.set((def.rx || 0) * deg, (def.ry || 0) * deg, def.rz * deg, 'ZXY');
+  if (!thumb) {
+    if (VERE) base.quaternion.fromArray(def.q);
+    else base.rotation.set((def.rx || 0) * deg, (def.ry || 0) * deg, def.rz * deg, 'ZXY');
+  }
   H.add(base);
   var cmc = new T.Group(); base.add(cmc);
   var mcMeta = osso((fi + 1) + '° metacarpo, ' + def.di.replace(/^dell?'?\s?/, ''), 'metacarpo',
     thumb ? 'Il metacarpo del pollice è il più corto e il più mobile dei cinque.' : 'Una delle 5 ossa lunghe dentro il palmo. La sua testa rotonda è la nocca.');
   mcMeta.dito = fi;
-  cmc.add(boneMesh(metacarpalGeo(def.mc, k, thumb), mcMeta));
+  cmc.add(boneMesh(VERE ? geoVera('mc' + fi) : metacarpalGeo(def.mc, k, thumb), mcMeta));
   var segs = [], parent = cmc, pivotY = def.mc - rh, off = rh + GAP;
   def.ph.forEach(function (len, j) {
     var kind = j === def.ph.length - 1 ? 'dist' : (j === 0 ? 'prox' : 'mid');
@@ -529,10 +564,10 @@ var FING = DITA.map(function (def, fi) {
     var testo = NOMI_FAL[kind][1];
     if (thumb) testo = kind === 'prox' ? 'Il pollice ha solo due falangi: questa è la prima.' : 'La seconda e ultima falange del pollice, sotto l\'unghia.';
     var fMeta = osso(NOMI_FAL[kind][0] + ' ' + def.di, 'falange', testo); fMeta.tipo = kind; fMeta.dito = fi;
-    var mesh = boneMesh(phalanxGeo(kind, len, k), fMeta);
+    var mesh = boneMesh(VERE ? geoVera('f' + fi + '_' + j) : phalanxGeo(kind, len, k), fMeta);
     mesh.position.y = off; g.add(mesh);
     segs.push({ g: g, len: len, off: off, kind: kind });
-    var rp = (kind === 'prox' ? 0.36 : 0.28) * k;
+    var rp = VERE ? def.rr[j] : (kind === 'prox' ? 0.36 : 0.28) * k;
     pivotY = off + len - rp; off = rp + GAP * 0.85; parent = g;
   });
   return { def: def, base: base, cmc: cmc, segs: segs, rh: rh };
@@ -1179,6 +1214,9 @@ if (window.claude && typeof window.claude.use === 'function') {
     $('esito').textContent = 'Immagine salvata: ora puoi stamparla.';
   });
 }
+
+if (VERE) $('nota').textContent = 'Le forme delle ossa sono vere: vengono da BodyParts3D, © The Database Center for Life Science, ' +
+  'licenza CC Attribuzione - Condividi allo stesso modo 2.1 Giappone. Qui sono montate su un modello che si mette in posa; la pelle è una sagoma semplificata.';
 
 function start(saved) {
   if (saved && saved.pose) {
