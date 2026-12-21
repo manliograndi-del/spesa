@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scheletro della mano in 3D</title>
+<meta name="claude:search" content="Modello 3D interattivo dello scheletro della mano, con le 27 ossa e la pelle trasparente sopra. Si gira trascinando, si piegano le dita con i cursori, i nomi dei gruppi di ossa sono scritti accanto e toccando un osso si legge il suo nome. Sfondo scuro tipo radiografia oppure foglio bianco con i contorni, utile come modello da disegno. Anatomia della mano, hand skeleton, ossa della mano.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: palco 3D a tutta altezza a sinistra, comandi in colonna a destra; sul telefono palco sopra e comandi sotto. */
+  --bg:#f2efe8;
+  --surface:#fbfaf6;
+  --ink:#1c2228;
+  --muted:#59626c;
+  --line:#d8d3c7;
+  --accent:#96560a;
+  --accent-ink:#ffffff;
+  --accent-soft:#f0e1c4;
+  --display:"Bricolage Grotesque","Trebuchet MS","Segoe UI",sans-serif;
+  --body:"Figtree","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f171e; --surface:#16212a; --ink:#e8edf1; --muted:#9aa8b4; --line:#293743;
+    --accent:#f0b24c; --accent-ink:#1b1204; --accent-soft:#3a2c12;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f171e; --surface:#16212a; --ink:#e8edf1; --muted:#9aa8b4; --line:#293743;
+  --accent:#f0b24c; --accent-ink:#1b1204; --accent-soft:#3a2c12;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.app{display:grid;grid-template-columns:minmax(0,1fr) 348px;height:100%}
+
+/* Il palco ha i suoi due mondi: lastra scura o foglio bianco, uguali in tema chiaro e scuro. */
+.stage{
+  --s-bg:#0b1721; --s-ink:#eaf1f6; --s-muted:#a3b3c0; --s-chip:rgba(13,26,37,.78); --s-line:rgba(255,255,255,.18); --s-on:#f0b24c; --s-on-ink:#1b1204;
+  position:relative;min-width:0;min-height:0;overflow:hidden;background:var(--s-bg);color:var(--s-ink)
+}
+.stage.foglio{
+  --s-bg:#fbfaf6; --s-ink:#1c2228; --s-muted:#59626c; --s-chip:rgba(251,250,246,.86); --s-line:rgba(0,0,0,.18); --s-on:#96560a; --s-on-ink:#ffffff;
+}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.stage canvas.osso{cursor:pointer}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.34) 100%)}
+.stage.foglio::after{background:none}
+
+.viste{position:absolute;z-index:2;top:12px;left:12px;right:12px;display:flex;flex-wrap:wrap;gap:6px}
+.viste button{
+  border:1px solid var(--s-line);background:var(--s-chip);color:var(--s-ink);border-radius:999px;
+  padding:7px 13px;font-size:14px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)
+}
+.viste button[aria-pressed="true"]{background:var(--s-on);border-color:var(--s-on);color:var(--s-on-ink)}
+
+.scheda{
+  position:absolute;z-index:2;left:12px;bottom:12px;max-width:min(360px,calc(100% - 24px));
+  background:var(--s-chip);border:1px solid var(--s-line);border-radius:14px;padding:11px 14px 12px;backdrop-filter:blur(8px)
+}
+.scheda .gruppo{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--s-muted);display:flex;align-items:center;gap:7px}
+.scheda .gruppo i{width:10px;height:10px;border-radius:50%;background:var(--s-on);flex:none}
+.scheda h2{font-family:var(--display);font-size:21px;line-height:1.15;margin:2px 0 3px;font-weight:700;text-wrap:balance}
+.scheda p{margin:0;font-size:14.5px;color:var(--s-muted)}
+
+.nomi{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;font-size:13px;font-weight:600}
+.nomi polyline{fill:none;stroke:var(--s-ink);stroke-width:1;opacity:.62}
+.nomi circle{fill:var(--s-on);stroke:var(--s-bg);stroke-width:1.5}
+.nomi text{fill:var(--s-ink);paint-order:stroke;stroke:var(--s-bg);stroke-width:4px;stroke-linejoin:round;dominant-baseline:central}
+
+.legenda{position:absolute;z-index:2;right:12px;bottom:12px;display:flex;flex-direction:column;gap:5px;background:var(--s-chip);border:1px solid var(--s-line);border-radius:12px;padding:9px 12px;font-size:13.5px;font-weight:600;backdrop-filter:blur(8px)}
+.legenda span{display:flex;align-items:center;gap:8px}
+.legenda i{width:11px;height:11px;border-radius:50%;flex:none}
+.legenda b{font-variant-numeric:tabular-nums;color:var(--s-muted);font-weight:600;margin-left:auto;padding-left:10px}
+[hidden]{display:none !important}
+
+.avviso{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-size:17px}
+
+.pannello{overflow-y:auto;background:var(--surface);border-left:1px solid var(--line);padding:22px 20px 30px;display:flex;flex-direction:column;gap:24px}
+.testa h1{font-family:var(--display);font-size:30px;line-height:1.05;margin:0 0 8px;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+.testa p{margin:0;color:var(--muted);max-width:42ch}
+.conta{display:flex;gap:8px;margin-top:14px}
+.conta div{flex:1;border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
+.conta b{display:block;font-family:var(--display);font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
+.conta span{font-size:12.5px;color:var(--muted);line-height:1.2;display:block;margin-top:3px}
+
+.blocco{display:flex;flex-direction:column;gap:11px}
+.blocco h3{font-family:var(--display);font-size:17px;margin:0;font-weight:700}
+.pose{display:flex;flex-wrap:wrap;gap:7px}
+.pose button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 13px;font-size:14.5px;font-weight:600;cursor:pointer}
+.pose button:hover{border-color:var(--accent)}
+.pose button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+.riga{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:12px}
+.riga label{font-size:15px;font-weight:500}
+input[type=range]{width:100%;accent-color:var(--accent);height:26px;margin:0}
+.estremi{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:-6px}
+
+.interruttori{display:flex;flex-direction:column;gap:2px}
+.interruttori label{display:flex;align-items:center;gap:11px;padding:7px 0;font-size:15px;cursor:pointer}
+.interruttori input{width:20px;height:20px;accent-color:var(--accent);margin:0;flex:none}
+
+.azioni{display:flex;flex-wrap:wrap;gap:8px}
+.salva{border:0;background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:12px 16px;font-weight:700;font-size:15.5px;cursor:pointer}
+.salva.due{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.esito{margin:0;font-size:14px;color:var(--muted);min-height:1.4em}
+.nota{margin:0;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+
+@media (max-width:780px){
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(300px,57%) minmax(0,1fr)}
+  .pannello{border-left:0;border-top:1px solid var(--line);padding:18px 16px 26px;gap:20px}
+  .testa h1{font-size:25px}
+  .viste button{padding:6px 11px;font-size:13.5px}
+  .scheda{padding:9px 12px 10px}
+  .scheda h2{font-size:18px}
+  .scheda p{font-size:13.5px}
+  .scheda.vuota{padding:7px 12px}
+  .scheda.vuota h2{font-size:14.5px;margin:0;font-family:var(--body);font-weight:600}
+  .scheda.vuota p{display:none}
+  .nomi{font-size:12px}
+  .legenda{top:54px;bottom:auto;font-size:12.5px;padding:7px 10px}
+}
+
+.stampa{display:none}
+@media print{
+  @page{margin:12mm}
+  html,body{height:auto;background:#fff}
+  .app{display:none}
+  .stampa{display:block;text-align:center;color:#000}
+  .stampa h1{font-family:var(--display);font-size:22pt;margin:0 0 4mm}
+  .stampa img{max-width:100%;max-height:240mm}
+}
+</style>
+</head>
+<body>
+<main class="app">
+  <section class="stage" id="palco" aria-label="Modello 3D della mano">
+    <canvas id="tela" role="img" aria-label="Scheletro della mano in tre dimensioni. Trascina per girarlo."></canvas>
+    <div class="viste" role="group" aria-label="Da dove guardi la mano">
+      <button type="button" data-vista="disegno" aria-pressed="true">Come nel disegno</button>
+      <button type="button" data-vista="dorso" aria-pressed="false">Dorso</button>
+      <button type="button" data-vista="palmo" aria-pressed="false">Palmo</button>
+      <button type="button" data-vista="profilo" aria-pressed="false">Profilo</button>
+    </div>
+    <svg class="nomi" id="nomi" aria-hidden="true"></svg>
+    <div class="scheda vuota" id="scheda" aria-live="polite">
+      <div class="gruppo" id="scheda-gruppo" hidden><i id="scheda-punto"></i><span id="scheda-gruppo-testo"></span></div>
+      <h2 id="scheda-nome">Tocca un osso per sapere il nome</h2>
+      <p id="scheda-testo">Trascina per girare la mano, con due dita la ingrandisci.</p>
+    </div>
+    <div class="legenda" id="legenda" hidden>
+      <span><i style="background:#58bfa9"></i>Carpo<b>8</b></span>
+      <span><i style="background:#6f9fee"></i>Metacarpo<b>5</b></span>
+      <span><i style="background:#f08f78"></i>Falangi<b>14</b></span>
+    </div>
+    <div class="avviso" id="avviso" hidden>Il modello 3D non si è caricato. Controlla la connessione e ricarica la pagina.</div>
+  </section>
+
+  <aside class="pannello">
+    <header class="testa">
+      <h1>Dentro la mano</h1>
+      <p>Gira la mano, piega le dita e guarda come si muovono le ossa sotto la pelle.</p>
+      <div class="conta" aria-label="Le 27 ossa della mano">
+        <div><b>8</b><span>ossa del carpo, nel polso</span></div>
+        <div><b>5</b><span>metacarpi, nel palmo</span></div>
+        <div><b>14</b><span>falangi, nelle dita</span></div>
+      </div>
+    </header>
+
+    <section class="blocco">
+      <h3>Posa</h3>
+      <div class="pose" id="pose" role="group" aria-label="Pose pronte">
+        <button type="button" data-posa="disegno" aria-pressed="true">Posa del disegno</button>
+        <button type="button" data-posa="aperta" aria-pressed="false">Mano aperta</button>
+        <button type="button" data-posa="rilassata" aria-pressed="false">Rilassata</button>
+        <button type="button" data-posa="indica" aria-pressed="false">Indica</button>
+        <button type="button" data-posa="pizzico" aria-pressed="false">Pizzico</button>
+        <button type="button" data-posa="pugno" aria-pressed="false">Pugno</button>
+      </div>
+    </section>
+
+    <section class="blocco">
+      <h3>Piega le dita</h3>
+      <div class="riga"><label for="s-pollice">Pollice</label><input type="range" id="s-pollice" min="0" max="100" value="0"></div>
+      <div class="riga"><label for="s-indice">Indice</label><input type="range" id="s-indice" min="0" max="100" value="0"></div>
+      <div class="riga"><label for="s-medio">Medio</label><input type="range" id="s-medio" min="0" max="100" value="0"></div>
+      <div class="riga"><label for="s-anulare">Anulare</label><input type="range" id="s-anulare" min="0" max="100" value="0"></div>
+      <div class="riga"><label for="s-mignolo">Mignolo</label><input type="range" id="s-mignolo" min="0" max="100" value="0"></div>
+      <div class="riga"><label for="s-apri">Allarga</label><input type="range" id="s-apri" min="0" max="100" value="50"></div>
+      <div class="riga"><label for="s-polso">Polso</label><input type="range" id="s-polso" min="-100" max="100" value="0"></div>
+    </section>
+
+    <section class="blocco">
+      <h3>Pelle</h3>
+      <input type="range" id="s-pelle" min="0" max="100" value="34" aria-label="Quanta pelle si vede">
+      <div class="estremi"><span>solo le ossa</span><span>mano intera</span></div>
+    </section>
+
+    <section class="blocco">
+      <h3>Aspetto</h3>
+      <div class="interruttori">
+        <label><input type="checkbox" id="c-nomi" checked>Scrivi i nomi accanto alle ossa</label>
+        <label><input type="checkbox" id="c-gruppi">Colora carpo, metacarpo e falangi</label>
+        <label><input type="checkbox" id="c-foglio">Foglio bianco con i contorni</label>
+        <label><input type="checkbox" id="c-sinistra">Mano sinistra</label>
+        <label><input type="checkbox" id="c-gira">Gira da sola</label>
+      </div>
+    </section>
+
+    <section class="blocco" id="blocco-salva" hidden>
+      <h3>Su carta</h3>
+      <div class="azioni">
+        <button type="button" class="salva" id="stampa-btn" hidden>Stampa</button>
+        <button type="button" class="salva" id="salva">Salva l'immagine da stampare</button>
+      </div>
+      <p class="esito" id="esito" aria-live="polite"></p>
+    </section>
+
+    <p class="nota">È un modello per capire e per disegnare: le ossa sono al posto giusto e con le proporzioni giuste, ma le forme sono semplificate rispetto a un osso vero.</p>
+  </aside>
+</main>
+<div class="stampa" id="stampa" aria-hidden="true"><h1>Lo scheletro della mano</h1><img id="stampa-img" alt=""></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function () {
+'use strict';
+var T = window.THREE;
+var palco = document.getElementById('palco');
+var tela = document.getElementById('tela');
+if (!T || !T.OrbitControls) { document.getElementById('avviso').hidden = false; return; }
+
+/* ───────── Numeri di base (unità: centimetri) ─────────
+   Assi della mano destra: +Y verso la punta delle dita, +Z verso il dorso, -X verso il pollice. */
+var deg = Math.PI / 180;
+var GAP = 0.09;          // spazio della cartilagine tra due ossa
+var TAGLIO_PELLE = -10.5; // dove finisce l'avambraccio
+var TAGLIO_OSSA = -10.62;
+var POLSO = [-0.2, -2.9, 0];
+
+function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function sm(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
+function sgnpow(v, e) { return v < 0 ? -Math.pow(-v, e) : Math.pow(v, e); }
+function ease(s) { return s < 0.5 ? 4 * s * s * s : 1 - Math.pow(-2 * s + 2, 3) / 2; }
+
+/* Curva liscia che passa per i punti [t, valore]. */
+function track(keys) {
+  var n = keys.length, m = [];
+  for (var i = 0; i < n; i++) {
+    var a = keys[Math.max(i - 1, 0)], b = keys[Math.min(i + 1, n - 1)];
+    m.push((b[1] - a[1]) / ((b[0] - a[0]) || 1));
+  }
+  return function (t) {
+    if (t <= keys[0][0]) return keys[0][1];
+    if (t >= keys[n - 1][0]) return keys[n - 1][1];
+    var i = 0; while (t > keys[i + 1][0]) i++;
+    var h = keys[i + 1][0] - keys[i][0], s = (t - keys[i][0]) / h, s2 = s * s, s3 = s2 * s;
+    return (2 * s3 - 3 * s2 + 1) * keys[i][1] + (s3 - 2 * s2 + s) * h * m[i] +
+           (-2 * s3 + 3 * s2) * keys[i + 1][1] + (s3 - s2) * h * m[i + 1];
+  };
+}
+
+/* ───────── Forma di un osso lungo ─────────
+   Anelli lungo Y: base larga, corpo stretto, testa arrotondata. w = mezza larghezza, d = mezzo spessore. */
+function longBone(o) {
+  var nU = o.nU || 28, nV = o.nV || 34, nC = 6;
+  var w = track(o.w), d = track(o.d);
+  var xo = o.xOff ? track(o.xOff) : null;
+  var capB = o.flatBase ? 0 : o.capB, capH = o.capH, len = o.len, body = len - capB - capH;
+  var e = 2 / (o.n || 2.4), pf = o.palmFlat == null ? 1 : o.palmFlat;
+  var bow = o.bow || 0, groove = o.groove || 0, socket = o.socket || 0, tilt = o.tilt || 0;
+  var eB = o.capBExp || 0.6, eH = o.capHExp || 0.9;
+  var pos = [], col = [], idx = [], rings = [];
+
+  function tint(yn) {
+    var ew = Math.max(sm(0.3, 0.02, yn), sm(0.7, 0.98, yn));
+    col.push(lerp(0.93, 1, ew), lerp(0.885, 1, ew), lerp(0.82, 0.99, ew));
+  }
+  function ring(y, s, t, capW, isHead) {
+    var W = w(t) * s, D = d(t) * s, x0 = xo ? xo(t) : 0, yn = clamp(y / len, 0, 1);
+    var zb = bow * Math.sin(Math.PI * yn), wt = w(t) * 0.5 + 1e-6;
+    rings.push(pos.length / 3);
+    for (var u = 0; u < nU; u++) {
+      var th = 2 * Math.PI * u / nU, c = Math.cos(th), sn = Math.sin(th);
+      var x = W * sgnpow(c, e), z = D * sgnpow(sn, e);
+      if (sn < 0) z *= pf;
+      var yy = y;
+      if (capW > 0) {
+        var g = Math.exp(-2.2 * (x / wt) * (x / wt)) * capW;
+        yy += isHead ? -groove * g : socket * g;
+      }
+      if (tilt) yy += tilt * x * sm(0.7, 1, yn);
+      pos.push(x + x0, yy, z + zb);
+      tint(yn);
+    }
+  }
+  var i, a, s, poleB = -1, poleH, centre;
+  if (!o.flatBase) {
+    poleB = 0; pos.push(xo ? xo(0) : 0, socket, 0); tint(0);
+    for (i = 1; i < nC; i++) { a = i / nC * Math.PI / 2; s = Math.pow(Math.sin(a), eB); ring(capB * (1 - Math.cos(a)), s, 0, 1 - s * s, false); }
+  }
+  for (i = 0; i <= nV; i++) ring(capB + body * i / nV, 1, i / nV, 0, false);
+  for (i = 1; i < nC; i++) { a = i / nC * Math.PI / 2; s = Math.pow(Math.cos(a), eH); ring(len - capH + capH * Math.sin(a), s, 1, 1 - s * s, true); }
+  poleH = pos.length / 3; pos.push(xo ? xo(1) : 0, len - groove, bow * 0); tint(1);
+
+  var r, u, p, q, u1;
+  for (r = 0; r < rings.length - 1; r++) {
+    p = rings[r]; q = rings[r + 1];
+    for (u = 0; u < nU; u++) { u1 = (u + 1) % nU; idx.push(p + u, q + u, p + u1, p + u1, q + u, q + u1); }
+  }
+  var last = rings[rings.length - 1], first = rings[0];
+  for (u = 0; u < nU; u++) { u1 = (u + 1) % nU; idx.push(poleH, last + u1, last + u); }
+  if (poleB === 0) {
+    for (u = 0; u < nU; u++) { u1 = (u + 1) % nU; idx.push(poleB, first + u, first + u1); }
+  } else {
+    // taglio piatto: bordo duplicato, così resta uno spigolo netto
+    var start = pos.length / 3;
+    for (u = 0; u < nU; u++) { pos.push(pos[(first + u) * 3], pos[(first + u) * 3 + 1], pos[(first + u) * 3 + 2]); col.push(0.86, 0.80, 0.72); }
+    centre = pos.length / 3; pos.push(xo ? xo(0) : 0, 0, 0); col.push(0.80, 0.72, 0.64);
+    for (u = 0; u < nU; u++) { u1 = (u + 1) % nU; idx.push(centre, start + u, start + u1); }
+  }
+  var g2 = new T.BufferGeometry();
+  g2.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+  g2.setAttribute('color', new T.Float32BufferAttribute(col, 3));
+  g2.setIndex(idx);
+  g2.computeVertexNormals();
+  return g2;
+}
+
+function weldNormals(g) {
+  g.computeVertexNormals();
+  var p = g.attributes.position, n = g.attributes.normal, map = {}, i, k, e;
+  for (i = 0; i < p.count; i++) {
+    k = Math.round(p.getX(i) * 2000) + '_' + Math.round(p.getY(i) * 2000) + '_' + Math.round(p.getZ(i) * 2000);
+    e = map[k] || (map[k] = [0, 0, 0, []]);
+    e[0] += n.getX(i); e[1] += n.getY(i); e[2] += n.getZ(i); e[3].push(i);
+  }
+  for (k in map) {
+    e = map[k]; var l = Math.sqrt(e[0] * e[0] + e[1] * e[1] + e[2] * e[2]) || 1;
+    for (i = 0; i < e[3].length; i++) n.setXYZ(e[3][i], e[0] / l, e[1] / l, e[2] / l);
+  }
+}
+
+/* Osso corto e tozzo (carpo): un ciottolo squadrato con qualche gobba. */
+function blob(o) {
+  var g = new T.SphereGeometry(1, 30, 22), p = g.attributes.position;
+  var n = o.n || 2.6, s = o.seed || 1, b = o.bump == null ? 0.07 : o.bump;
+  var col = new Float32Array(p.count * 3);
+  for (var i = 0; i < p.count; i++) {
+    var x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    var q = Math.pow(Math.pow(Math.abs(x), n) + Math.pow(Math.abs(y), n) + Math.pow(Math.abs(z), n), -1 / n);
+    x *= q; y *= q; z *= q;
+    var f = 1 + b * (Math.sin(3.1 * x + s) * Math.sin(2.7 * y + 1.7 * s) + 0.6 * Math.sin(3.7 * z + 2.3 * s) * Math.cos(2.9 * x - s));
+    x *= f; y *= f; z *= f;
+    if (o.taper) { var ty = 1 + o.taper * y; x *= ty; z *= ty; }
+    if (o.bend) x += o.bend * (y * y - 0.4);
+    p.setXYZ(i, x * o.r[0], y * o.r[1], z * o.r[2]);
+    col[i * 3] = 0.98; col[i * 3 + 1] = 0.955; col[i * 3 + 2] = 0.92;
+  }
+  g.setAttribute('color', new T.BufferAttribute(col, 3));
+  weldNormals(g);
+  return g;
+}
+
+function metacarpalGeo(len, k, thumb) {
+  var wb = (thumb ? 0.76 : 0.70) * k, ws = (thumb ? 0.47 : 0.39) * k, wh = 0.64 * k;
+  var db = 0.66 * k, ds = 0.39 * k, dh = 0.66 * k;
+  return longBone({ len: len, capB: 0.16 * k, capH: 0.62 * k, capBExp: 0.5, capHExp: 0.82, n: 2.5, palmFlat: 0.92, bow: thumb ? 0.08 : 0.15, socket: 0.05,
+    w: [[0, wb], [0.08, wb * 0.98], [0.26, ws * 1.14], [0.52, ws], [0.78, ws * 1.12], [0.93, wh * 0.97], [1, wh]],
+    d: [[0, db], [0.08, db * 0.96], [0.28, ds * 1.12], [0.52, ds], [0.8, ds * 1.2], [0.94, dh * 0.98], [1, dh]] });
+}
+function phalanxGeo(kind, len, k) {
+  if (kind === 'prox') return longBone({ len: len, capB: 0.12 * k, capH: 0.30 * k, capBExp: 0.5, capHExp: 0.75, n: 2.5, palmFlat: 0.72, bow: 0.10, groove: 0.10 * k, socket: 0.06 * k,
+    w: [[0, 0.72 * k], [0.07, 0.71 * k], [0.25, 0.50 * k], [0.55, 0.42 * k], [0.8, 0.45 * k], [0.93, 0.56 * k], [1, 0.55 * k]],
+    d: [[0, 0.56 * k], [0.07, 0.54 * k], [0.25, 0.38 * k], [0.55, 0.31 * k], [0.82, 0.33 * k], [0.94, 0.40 * k], [1, 0.39 * k]] });
+  if (kind === 'mid') return longBone({ len: len, capB: 0.10 * k, capH: 0.24 * k, capBExp: 0.5, capHExp: 0.75, n: 2.5, palmFlat: 0.72, bow: 0.06, groove: 0.08 * k, socket: 0.05 * k,
+    w: [[0, 0.60 * k], [0.09, 0.59 * k], [0.3, 0.43 * k], [0.58, 0.37 * k], [0.82, 0.40 * k], [0.94, 0.49 * k], [1, 0.48 * k]],
+    d: [[0, 0.45 * k], [0.09, 0.43 * k], [0.3, 0.30 * k], [0.58, 0.25 * k], [0.84, 0.27 * k], [0.95, 0.31 * k], [1, 0.30 * k]] });
+  return longBone({ len: len, capB: 0.09 * k, capH: 0.20 * k, capBExp: 0.5, capHExp: 0.5, n: 2.4, palmFlat: 0.75, bow: 0.03, socket: 0.04 * k,
+    w: [[0, 0.52 * k], [0.1, 0.50 * k], [0.34, 0.30 * k], [0.6, 0.24 * k], [0.8, 0.33 * k], [0.93, 0.41 * k], [1, 0.38 * k]],
+    d: [[0, 0.36 * k], [0.1, 0.34 * k], [0.34, 0.22 * k], [0.6, 0.18 * k], [0.82, 0.18 * k], [1, 0.17 * k]] });
+}
+
+/* ───────── Scena ───────── */
+var renderer;
+try { renderer = new T.WebGLRenderer({ canvas: tela, antialias: true, powerPreference: 'high-performance' }); }
+catch (err) { document.getElementById('avviso').hidden = false; document.getElementById('avviso').textContent = 'Questo dispositivo non riesce a mostrare il modello 3D.'; return; }
+renderer.outputEncoding = T.sRGBEncoding;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = T.PCFSoftShadowMap;
+
+var scene = new T.Scene();
+var camera = new T.PerspectiveCamera(30, 1, 1, 400);
+scene.add(camera);
+var TARGET = new T.Vector3(0, 3.6, -0.5);
+
+var hemi = new T.HemisphereLight(0xe3ecf7, 0x3a312b, 0.46);
+scene.add(hemi);
+var key = new T.DirectionalLight(0xfff3e0, 0.74);
+key.position.set(-16, 22, 26);
+key.castShadow = true;
+key.shadow.mapSize.set(1024, 1024);
+key.shadow.camera.left = -19; key.shadow.camera.right = 19; key.shadow.camera.top = 19; key.shadow.camera.bottom = -19;
+key.shadow.camera.near = 1; key.shadow.camera.far = 220;
+key.shadow.bias = -0.0012; key.shadow.normalBias = 0.05; key.shadow.radius = 3;
+camera.add(key); camera.add(key.target);
+var fill = new T.DirectionalLight(0xbcd6ff, 0.22);
+fill.position.set(20, -6, 12);
+camera.add(fill); camera.add(fill.target);
+
+var controls = new T.OrbitControls(camera, tela);
+controls.enableDamping = true; controls.dampingFactor = 0.09;
+controls.minDistance = 14; controls.maxDistance = 130;
+controls.rotateSpeed = 0.85; controls.autoRotateSpeed = 1.6;
+controls.target.copy(TARGET);
+
+var root = new T.Group(); scene.add(root);          // si specchia per la mano sinistra
+var handG = new T.Group(); handG.position.fromArray(POLSO); root.add(handG);   // ruota al polso
+var H = new T.Group(); H.position.set(-POLSO[0], -POLSO[1], -POLSO[2]); handG.add(H);
+
+var COL = { osso: 0xe9dec6, carpo: 0x58bfa9, metacarpo: 0x6f9fee, falange: 0xf08f78, avambraccio: 0xd9cfba, scelto: 0xf0b24c };
+var GRUPPI = {
+  carpo: 'Carpo · le 8 ossa del polso',
+  metacarpo: 'Metacarpo · le 5 ossa del palmo',
+  falange: 'Falangi · le 14 ossa delle dita',
+  avambraccio: 'Avambraccio'
+};
+var pickables = [], ossa = [], contorni = [];
+var outlineMat = new T.MeshBasicMaterial({ color: 0x30343a, side: T.BackSide });
+outlineMat.onBeforeCompile = function (sh) {
+  sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed = vec3( position ) + normalize( normal ) * 0.045;');
+};
+function osso(nome, gruppo, testo) { var m = { nome: nome, gruppo: gruppo, testo: testo, meshes: [] }; ossa.push(m); return m; }
+function boneMesh(geo, meta) {
+  var mat = new T.MeshStandardMaterial({ color: COL.osso, roughness: 0.6, metalness: 0, vertexColors: true });
+  var m = new T.Mesh(geo, mat);
+  m.castShadow = true; m.receiveShadow = true;
+  m.userData.osso = meta; meta.meshes.push(m); pickables.push(m);
+  geo.computeBoundingBox(); m.userData.c = geo.boundingBox.getCenter(new T.Vector3()); m.userData.d = geo.boundingBox.getSize(new T.Vector3());
+  var c = new T.Mesh(geo, outlineMat); c.visible = false; m.add(c); contorni.push(c);
+  return m;
+}
+
+/* Avambraccio: radio (lato del pollice) e ulna (lato del mignolo). */
+(function () {
+  var radio = osso('Radio', 'avambraccio', 'L\'osso dell\'avambraccio dalla parte del pollice. Su di lui si appoggia quasi tutto il polso.');
+  var lenR = -3.62 - TAGLIO_OSSA;
+  var r = boneMesh(longBone({ len: lenR, flatBase: true, capH: 0.26, capHExp: 0.42, n: 2.7, nU: 34, nV: 40, palmFlat: 0.95, tilt: -0.3,
+    w: [[0, 0.70], [0.4, 0.76], [0.66, 0.98], [0.86, 1.42], [1, 1.52]],
+    d: [[0, 0.60], [0.45, 0.64], [0.75, 0.76], [0.92, 0.92], [1, 0.95]],
+    xOff: [[0, -0.2], [0.6, -0.08], [1, 0]] }), radio);
+  r.position.set(-1.07, TAGLIO_OSSA, -0.05);
+  root.add(r);
+
+  var ulna = osso('Ulna', 'avambraccio', 'L\'osso dell\'avambraccio dalla parte del mignolo. La sua testa è il bozzo che senti sul polso.');
+  var lenU = -3.98 - TAGLIO_OSSA;
+  var u = boneMesh(longBone({ len: lenU, flatBase: true, capH: 0.3, capHExp: 0.55, n: 2.3, palmFlat: 1,
+    w: [[0, 0.54], [0.55, 0.50], [0.84, 0.60], [0.95, 0.80], [1, 0.80]],
+    d: [[0, 0.54], [0.55, 0.50], [0.84, 0.60], [0.95, 0.78], [1, 0.78]],
+    xOff: [[0, 0.25], [0.6, 0.1], [1, 0]] }), ulna);
+  u.position.set(1.32, TAGLIO_OSSA, 0.12);
+  root.add(u);
+  var st = boneMesh(blob({ r: [0.2, 0.42, 0.22], n: 2, bump: 0.02, taper: -0.45 }), ulna);
+  st.position.set(1.9, -3.82, 0.4); st.rotation.z = -0.12;
+  root.add(st);
+})();
+
+/* Carpo: due file di quattro ossa. */
+[
+  { nome: 'Trapezio', p: [-2.34, -1.02, -0.42], r: [0.60, 0.62, 0.60], rz: -0.35, n: 2.6, seed: 1.3, testo: 'Regge il pollice: è grazie a lui se il pollice si muove in tutte le direzioni.' },
+  { nome: 'Trapezoide', p: [-1.45, -0.84, 0.05], r: [0.46, 0.50, 0.60], n: 2.8, seed: 2.1, taper: -0.12, testo: 'Il più piccolo della fila, sotto l\'indice.' },
+  { nome: 'Capitato', p: [-0.2, -1.32, 0.12], r: [0.64, 1.12, 0.68], n: 2.7, seed: 3.4, taper: 0.14, testo: 'Il più grande del carpo, proprio sotto il dito medio.' },
+  { nome: 'Uncinato', p: [1.18, -1.07, 0.0], r: [0.74, 0.86, 0.62], rz: -0.12, n: 2.6, seed: 4.2, taper: 0.36, testo: 'Ha un piccolo uncino verso il palmo. Sta sotto anulare e mignolo.',
+    extra: { p: [1.32, -0.82, -0.7], r: [0.24, 0.34, 0.36] } },
+  { nome: 'Scafoide', p: [-1.72, -2.34, -0.08], r: [0.54, 1.0, 0.52], rz: 0.78, n: 2.3, seed: 5.5, bend: 0.12, testo: 'Ha la forma di una barchetta e sta dalla parte del pollice.' },
+  { nome: 'Semilunare', p: [-0.22, -3.0, 0.06], r: [0.66, 0.52, 0.62], n: 2.4, seed: 6.1, testo: 'A mezzaluna, al centro del polso.' },
+  { nome: 'Piramidale', p: [1.0, -2.62, 0.02], r: [0.62, 0.56, 0.54], rz: -0.5, n: 2.5, seed: 7.7, taper: -0.2, testo: 'A forma di piramide, dalla parte del mignolo.' },
+  { nome: 'Pisiforme', p: [1.3, -2.6, -0.78], r: [0.36, 0.42, 0.34], n: 2.1, seed: 8.3, testo: 'Piccolo come un pisello, appoggiato sul piramidale verso il palmo.' }
+].forEach(function (c) {
+  var meta = osso(c.nome, 'carpo', c.testo);
+  var m = boneMesh(blob(c), meta);
+  m.position.fromArray(c.p); if (c.rz) m.rotation.z = c.rz;
+  H.add(m);
+  if (c.extra) { var x = boneMesh(blob({ r: c.extra.r, n: 2.1, bump: 0.03 }), meta); x.position.fromArray(c.extra.p); H.add(x); }
+});
+
+/* Dita: metacarpo + falangi, ognuna con il suo perno al centro della testa dell'osso prima. */
+var DITA = [
+  { key: 'pollice', di: 'del pollice', mc: 4.6, ph: [3.1, 2.3], k: 1.13, sk: 1, base: [-2.78, -0.78, -0.62] },
+  { key: 'indice', di: 'dell\'indice', mc: 6.8, ph: [4.0, 2.4, 1.7], k: 1.0, sk: 1.0, base: [-1.55, -0.25, 0.0], rz: 6 },
+  { key: 'medio', di: 'del medio', mc: 6.5, ph: [4.5, 2.9, 1.8], k: 1.04, sk: 1.03, base: [-0.15, 0.0, 0.08], rz: 1 },
+  { key: 'anulare', di: 'dell\'anulare', mc: 5.8, ph: [4.2, 2.7, 1.8], k: 0.96, sk: 0.96, base: [1.05, -0.05, 0.0], rz: -6.5, ry: 4 },
+  { key: 'mignolo', di: 'del mignolo', mc: 5.4, ph: [3.3, 1.9, 1.6], k: 0.83, sk: 0.85, base: [2.12, -0.15, -0.18], rz: -13, rx: -4, ry: 9 }
+];
+var NOMI_FAL = {
+  prox: ['Falange prossimale', 'La prima falange, quella attaccata alla nocca.'],
+  mid: ['Falange media', 'La falange di mezzo, detta anche falangina. Il pollice non ce l\'ha.'],
+  dist: ['Falange distale', 'L\'ultima falange, detta anche falangetta: è quella sotto l\'unghia.']
+};
+var FING = DITA.map(function (def, fi) {
+  var thumb = fi === 0, k = def.k, rh = 0.62 * k;
+  var base = new T.Group(); base.position.fromArray(def.base); base.rotation.order = 'ZXY';
+  if (!thumb) base.rotation.set((def.rx || 0) * deg, (def.ry || 0) * deg, def.rz * deg, 'ZXY');
+  H.add(base);
+  var cmc = new T.Group(); base.add(cmc);
+  var mcMeta = osso((fi + 1) + '° metacarpo, ' + def.di.replace(/^dell?'?\s?/, ''), 'metacarpo',
+    thumb ? 'Il metacarpo del pollice è il più corto e il più mobile dei cinque.' : 'Una delle 5 ossa lunghe dentro il palmo. La sua testa rotonda è la nocca.');
+  mcMeta.dito = fi;
+  cmc.add(boneMesh(metacarpalGeo(def.mc, k, thumb), mcMeta));
+  var segs = [], parent = cmc, pivotY = def.mc - rh, off = rh + GAP;
+  def.ph.forEach(function (len, j) {
+    var kind = j === def.ph.length - 1 ? 'dist' : (j === 0 ? 'prox' : 'mid');
+    var g = new T.Group(); g.position.set(0, pivotY, 0); g.rotation.order = 'ZXY'; parent.add(g);
+    var testo = NOMI_FAL[kind][1];
+    if (thumb) testo = kind === 'prox' ? 'Il pollice ha solo due falangi: questa è la prima.' : 'La seconda e ultima falange del pollice, sotto l\'unghia.';
+    var fMeta = osso(NOMI_FAL[kind][0] + ' ' + def.di, 'falange', testo); fMeta.tipo = kind; fMeta.dito = fi;
+    var mesh = boneMesh(phalanxGeo(kind, len, k), fMeta);
+    mesh.position.y = off; g.add(mesh);
+    segs.push({ g: g, len: len, off: off, kind: kind });
+    var rp = (kind === 'prox' ? 0.36 : 0.28) * k;
+    pivotY = off + len - rp; off = rp + GAP * 0.85; parent = g;
+  });
+  return { def: def, base: base, cmc: cmc, segs: segs, rh: rh };
+});
+
+/* ───────── Pelle: unione morbida di capsule, trasformata in superficie ───────── */
+var skin = (function () {
+  var K = 6.5, CUT = 0.72, MAXV = 150000;
+  var pos = new Float32Array(MAXV * 3), nor = new Float32Array(MAXV * 3), ind = new Uint32Array(MAXV * 6);
+  var geo = new T.BufferGeometry();
+  var pa = new T.BufferAttribute(pos, 3), na = new T.BufferAttribute(nor, 3), ia = new T.BufferAttribute(ind, 1);
+  pa.setUsage(T.DynamicDrawUsage); na.setUsage(T.DynamicDrawUsage); ia.setUsage(T.DynamicDrawUsage);
+  geo.setAttribute('position', pa); geo.setAttribute('normal', na); geo.setIndex(ia);
+  geo.boundingSphere = new T.Sphere(new T.Vector3(0, 4, 0), 60);
+  var cap = 0, E0, Ef, Et, D, CV;
+  var nx, ny, nz, ox, oy, oz, h, bb = [0, 0, 0, 0, 0, 0], ni = 0;
+
+  function splat(E, p) {
+    var ax = p[0], ay = p[1], az = p[2], bax = p[3] - ax, bay = p[4] - ay, baz = p[5] - az, ra = p[6], dr = p[7] - ra;
+    var l2 = bax * bax + bay * bay + baz * baz || 1e-9, R = Math.max(p[6], p[7]) + CUT;
+    var i0 = Math.max(0, Math.floor((Math.min(ax, p[3]) - R - ox) / h)), i1 = Math.min(nx - 1, Math.ceil((Math.max(ax, p[3]) + R - ox) / h));
+    var j0 = Math.max(0, Math.floor((Math.min(ay, p[4]) - R - oy) / h)), j1 = Math.min(ny - 1, Math.ceil((Math.max(ay, p[4]) + R - oy) / h));
+    var k0 = Math.max(0, Math.floor((Math.min(az, p[5]) - R - oz) / h)), k1 = Math.min(nz - 1, Math.ceil((Math.max(az, p[5]) + R - oz) / h));
+    var i, j, k, q, px, py, pz, t, dx, dy, dz, dist;
+    for (k = k0; k <= k1; k++) {
+      pz = oz + k * h - az;
+      for (j = j0; j <= j1; j++) {
+        py = oy + j * h - ay; q = i0 + nx * (j + ny * k);
+        for (i = i0; i <= i1; i++, q++) {
+          px = ox + i * h - ax;
+          t = (px * bax + py * bay + pz * baz) / l2; t = t < 0 ? 0 : t > 1 ? 1 : t;
+          dx = px - bax * t; dy = py - bay * t; dz = pz - baz * t;
+          dist = Math.sqrt(dx * dx + dy * dy + dz * dz) - (ra + dr * t);
+          if (dist < CUT) E[q] += Math.exp(-K * dist);
+        }
+      }
+    }
+    if (i0 < bb[0]) bb[0] = i0; if (i1 > bb[1]) bb[1] = i1;
+    if (j0 < bb[2]) bb[2] = j0; if (j1 > bb[3]) bb[3] = j1;
+    if (k0 < bb[4]) bb[4] = k0; if (k1 > bb[5]) bb[5] = k1;
+  }
+  function quad(a, b, c, d, inside) {
+    if (a < 0 || b < 0 || c < 0 || d < 0 || ni + 6 > ind.length) return;
+    if (inside) { ind[ni++] = a; ind[ni++] = b; ind[ni++] = c; ind[ni++] = a; ind[ni++] = c; ind[ni++] = d; }
+    else { ind[ni++] = a; ind[ni++] = c; ind[ni++] = b; ind[ni++] = a; ind[ni++] = d; ind[ni++] = c; }
+  }
+
+  function build(groups, hh, clipY) {
+    h = hh;
+    var x0 = 1e9, y0 = 1e9, z0 = 1e9, x1 = -1e9, y1 = -1e9, z1 = -1e9, g, i, j, k, p, R, q, N;
+    for (g = 0; g < groups.length; g++) for (i = 0; i < groups[g].length; i++) {
+      p = groups[g][i]; R = Math.max(p[6], p[7]) + 0.45;
+      x0 = Math.min(x0, p[0] - R, p[3] - R); x1 = Math.max(x1, p[0] + R, p[3] + R);
+      y0 = Math.min(y0, p[1] - R, p[4] - R); y1 = Math.max(y1, p[1] + R, p[4] + R);
+      z0 = Math.min(z0, p[2] - R, p[5] - R); z1 = Math.max(z1, p[2] + R, p[5] + R);
+    }
+    y0 = Math.max(y0, clipY - 3 * h);
+    ox = x0; oy = y0; oz = z0;
+    nx = Math.ceil((x1 - x0) / h) + 1; ny = Math.ceil((y1 - y0) / h) + 1; nz = Math.ceil((z1 - z0) / h) + 1;
+    N = nx * ny * nz;
+    if (N > cap) {
+      cap = Math.ceil(N * 1.25);
+      E0 = new Float32Array(cap); Ef = new Float32Array(cap); Et = new Float32Array(cap); D = new Float32Array(cap); CV = new Int32Array(cap);
+    } else { E0.fill(0, 0, N); Ef.fill(0, 0, N); }
+
+    for (i = 0; i < groups[0].length; i++) splat(E0, groups[0][i]);
+    for (g = 1; g < groups.length; g++) {
+      bb[0] = bb[2] = bb[4] = 1e9; bb[1] = bb[3] = bb[5] = -1;
+      for (i = 0; i < groups[g].length; i++) splat(Et, groups[g][i]);
+      for (k = bb[4]; k <= bb[5]; k++) for (j = bb[2]; j <= bb[3]; j++) {
+        q = bb[0] + nx * (j + ny * k);
+        for (i = bb[0]; i <= bb[1]; i++, q++) { if (Et[q] > Ef[q]) Ef[q] = Et[q]; Et[q] = 0; }
+      }
+    }
+    var s, dy, y;
+    for (k = 0, q = 0; k < nz; k++) for (j = 0; j < ny; j++) {
+      dy = clipY - (oy + j * h);
+      for (i = 0; i < nx; i++, q++) {
+        s = E0[q] + Ef[q];
+        y = s > 1e-7 ? -Math.log(s) / K : 2.5;
+        D[q] = dy > y ? dy : y;
+      }
+    }
+
+    // "surface nets": un vertice per ogni cella attraversata dalla superficie
+    var nv = 0, sy = nx, sz = nx * ny, v0, v1, v2, v3, v4, v5, v6, v7, m, cx, cy, cz, c, t, gx, gy, gz, l;
+    ni = 0;
+    for (k = 0; k < nz - 1; k++) for (j = 0; j < ny - 1; j++) {
+      q = nx * (j + ny * k);
+      for (i = 0; i < nx - 1; i++, q++) {
+        v0 = D[q]; v1 = D[q + 1]; v2 = D[q + sy]; v3 = D[q + sy + 1];
+        v4 = D[q + sz]; v5 = D[q + sz + 1]; v6 = D[q + sz + sy]; v7 = D[q + sz + sy + 1];
+        m = (v0 < 0 ? 1 : 0) | (v1 < 0 ? 2 : 0) | (v2 < 0 ? 4 : 0) | (v3 < 0 ? 8 : 0) | (v4 < 0 ? 16 : 0) | (v5 < 0 ? 32 : 0) | (v6 < 0 ? 64 : 0) | (v7 < 0 ? 128 : 0);
+        if (m === 0 || m === 255 || nv >= MAXV) { CV[q] = -1; continue; }
+        cx = cy = cz = 0; c = 0;
+        if ((v0 < 0) !== (v1 < 0)) { cx += v0 / (v0 - v1); c++; }
+        if ((v2 < 0) !== (v3 < 0)) { cx += v2 / (v2 - v3); cy += 1; c++; }
+        if ((v4 < 0) !== (v5 < 0)) { cx += v4 / (v4 - v5); cz += 1; c++; }
+        if ((v6 < 0) !== (v7 < 0)) { cx += v6 / (v6 - v7); cy += 1; cz += 1; c++; }
+        if ((v0 < 0) !== (v2 < 0)) { cy += v0 / (v0 - v2); c++; }
+        if ((v1 < 0) !== (v3 < 0)) { cy += v1 / (v1 - v3); cx += 1; c++; }
+        if ((v4 < 0) !== (v6 < 0)) { cy += v4 / (v4 - v6); cz += 1; c++; }
+        if ((v5 < 0) !== (v7 < 0)) { cy += v5 / (v5 - v7); cx += 1; cz += 1; c++; }
+        if ((v0 < 0) !== (v4 < 0)) { cz += v0 / (v0 - v4); c++; }
+        if ((v1 < 0) !== (v5 < 0)) { cz += v1 / (v1 - v5); cx += 1; c++; }
+        if ((v2 < 0) !== (v6 < 0)) { cz += v2 / (v2 - v6); cy += 1; c++; }
+        if ((v3 < 0) !== (v7 < 0)) { cz += v3 / (v3 - v7); cx += 1; cy += 1; c++; }
+        t = nv * 3;
+        pos[t] = ox + (i + cx / c) * h; pos[t + 1] = oy + (j + cy / c) * h; pos[t + 2] = oz + (k + cz / c) * h;
+        gx = (v1 + v3 + v5 + v7) - (v0 + v2 + v4 + v6); gy = (v2 + v3 + v6 + v7) - (v0 + v1 + v4 + v5); gz = (v4 + v5 + v6 + v7) - (v0 + v1 + v2 + v3);
+        l = Math.sqrt(gx * gx + gy * gy + gz * gz) || 1;
+        nor[t] = gx / l; nor[t + 1] = gy / l; nor[t + 2] = gz / l;
+        CV[q] = nv++;
+        if (j > 0 && k > 0 && (v0 < 0) !== (v1 < 0)) quad(CV[q], CV[q - sy], CV[q - sy - sz], CV[q - sz], v0 < 0);
+        if (k > 0 && i > 0 && (v0 < 0) !== (v2 < 0)) quad(CV[q], CV[q - sz], CV[q - sz - 1], CV[q - 1], v0 < 0);
+        if (i > 0 && j > 0 && (v0 < 0) !== (v4 < 0)) quad(CV[q], CV[q - 1], CV[q - 1 - sy], CV[q - sy], v0 < 0);
+      }
+    }
+    pa.updateRange.count = nv * 3; na.updateRange.count = nv * 3; ia.updateRange.count = ni;
+    pa.needsUpdate = true; na.needsUpdate = true; ia.needsUpdate = true;
+    geo.setDrawRange(0, ni);
+  }
+  return { geo: geo, build: build };
+})();
+
+var rimU = { value: 1 };
+var skinMat = new T.MeshStandardMaterial({ color: 0xa9c7e2, roughness: 0.72, metalness: 0, transparent: true, opacity: 0.3, depthWrite: false });
+skinMat.onBeforeCompile = function (sh) {
+  sh.uniforms.uRim = rimU;
+  sh.fragmentShader = sh.fragmentShader
+    .replace('void main() {', 'uniform float uRim;\nvoid main() {')
+    .replace('#include <dithering_fragment>', '#include <dithering_fragment>\n\tfloat orlo = pow( 1.0 - clamp( abs( dot( normal, normalize( vViewPosition ) ) ), 0.0, 1.0 ), 2.2 );\n\tgl_FragColor.a = mix( gl_FragColor.a, 1.0, clamp( orlo * uRim, 0.0, 1.0 ) );');
+};
+var preMat = new T.MeshBasicMaterial({ colorWrite: false, depthWrite: true, transparent: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+var skinPre = new T.Mesh(skin.geo, preMat); skinPre.renderOrder = 1; skinPre.frustumCulled = false; root.add(skinPre);
+var skinMesh = new T.Mesh(skin.geo, skinMat); skinMesh.renderOrder = 2; skinMesh.frustumCulled = false; root.add(skinMesh);
+
+var rootInv = new T.Matrix4(), tmpV = new T.Vector3();
+function P(o, x, y, z) { tmpV.set(x, y, z).applyMatrix4(o.matrixWorld).applyMatrix4(rootInv); return [tmpV.x, tmpV.y, tmpV.z]; }
+function mid(a, b) { return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2]; }
+
+function collectPrims() {
+  scene.updateMatrixWorld(true);
+  rootInv.copy(root.matrixWorld).invert();
+  var G = [[], [], [], [], [], []];
+  function capsule(g, a, b, ra, rb) { G[g].push([a[0], a[1], a[2], b[0], b[1], b[2], ra, rb]); }
+
+  // dita: una capsula per falange, spostata verso il palmo perché il polpastrello sta sotto l'osso
+  FING.forEach(function (f, fi) {
+    var sk = f.def.sk, zo = -0.22 * f.def.k, n = f.segs.length;
+    var R = fi === 0 ? [[1.0, 0.92], [0.88, 0.74]] : [[0.90, 0.82], [0.80, 0.73], [0.72, 0.61]];
+    f.segs.forEach(function (s, j) {
+      var a = P(s.g, 0, 0, zo);
+      var b = j < n - 1 ? P(f.segs[j + 1].g, 0, 0, zo) : P(s.g, 0, s.off + s.len - 0.36 * sk, zo * 0.85);
+      capsule(fi + 1, a, b, R[j][0] * sk, R[j][1] * sk);
+    });
+  });
+
+  // palmo: uno strato sul dorso lungo i metacarpi e uno sotto, verso il palmo
+  var i, a, b, La, Lb, s;
+  for (i = 1; i <= 4; i++) {
+    a = FING[i]; La = a.def.mc - a.rh; s = [1, 1, 0.97, 0.9][i - 1];
+    capsule(0, P(a.base, 0, 0.2, -0.3), P(a.base, 0, La, -0.26), 0.93 * s, 0.9 * s);
+    capsule(0, P(a.base, 0, 0.7, -1.0), P(a.base, 0, La - 0.1, -0.92), 0.92 * s, 0.84 * s);
+  }
+  for (i = 1; i < 4; i++) {
+    a = FING[i]; b = FING[i + 1]; La = a.def.mc - a.rh; Lb = b.def.mc - b.rh;
+    capsule(0, mid(P(a.base, 0, 0.3, -0.32), P(b.base, 0, 0.3, -0.32)), mid(P(a.base, 0, La * 0.94, -0.32), P(b.base, 0, Lb * 0.94, -0.32)), 0.88, 0.82);
+    capsule(0, mid(P(a.base, 0, 0.8, -1.0), P(b.base, 0, 0.8, -1.0)), mid(P(a.base, 0, La * 0.92, -0.95), P(b.base, 0, Lb * 0.92, -0.95)), 0.9, 0.8);
+    capsule(0, P(a.segs[0].g, 0, a.segs[0].len * 0.26, -0.5), P(b.segs[0].g, 0, b.segs[0].len * 0.26, -0.5), 0.5, 0.48);
+  }
+  capsule(0, P(FING[1].base, 0, FING[1].def.mc - FING[1].rh, -0.95), P(FING[4].base, 0, FING[4].def.mc - FING[4].rh, -0.85), 0.84, 0.72);
+
+  var th = FING[0], Lt = th.def.mc - th.rh;
+  capsule(0, P(th.cmc, 0, 0.1, -0.25), P(th.cmc, 0, Lt, -0.25), 1.04, 0.98);                      // attorno al 1° metacarpo
+  capsule(0, P(H, -1.35, -2.0, -1.1), P(th.cmc, 0, Lt * 0.8, -0.7), 1.22, 0.95);                 // muscoli alla base del pollice
+  capsule(0, P(th.cmc, 0, Lt * 0.5, -0.45), P(FING[1].base, 0, FING[1].def.mc * 0.5, -0.55), 0.6, 0.7); // piega tra pollice e indice
+  capsule(0, P(H, 1.45, -2.1, -1.0), P(FING[4].base, 0.15, FING[4].def.mc * 0.8, -0.85), 1.12, 0.84);   // cuscinetto del mignolo
+  capsule(0, P(H, -1.5, -0.7, -0.5), P(H, 1.7, -0.8, -0.5), 1.38, 1.32);                         // base del palmo
+  capsule(0, P(H, -1.25, -1.9, -0.4), P(H, 1.2, -2.0, -0.4), 1.62, 1.58);                        // polso
+
+  // avambraccio (fermo)
+  capsule(0, P(root, -0.95, -3.2, -0.3), P(root, -1.4, -13, -0.4), 1.7, 2.45);
+  capsule(0, P(root, 1.0, -3.2, -0.3), P(root, 1.5, -13, -0.4), 1.66, 2.35);
+  capsule(0, P(root, 0, -3.2, -0.3), P(root, 0.05, -13, -0.4), 1.72, 2.5);
+  return G;
+}
+
+/* ───────── Pose ───────── */
+var PRESETS = {
+  disegno:   { pollice: 0.04, indice: 0.15, medio: 0.02, anulare: 0.30, mignolo: 0.42, apri: 0.55, polso: -0.12 },
+  aperta:    { pollice: 0, indice: 0, medio: 0, anulare: 0, mignolo: 0, apri: 1, polso: 0 },
+  rilassata: { pollice: 0.25, indice: 0.30, medio: 0.36, anulare: 0.42, mignolo: 0.48, apri: 0.3, polso: -0.15 },
+  indica:    { pollice: 0.72, indice: 0, medio: 0.97, anulare: 1, mignolo: 1, apri: 0.2, polso: 0 },
+  pizzico:   { pollice: 0.52, indice: 0.5, medio: 0.22, anulare: 0.16, mignolo: 0.1, apri: 0.35, polso: -0.1 },
+  pugno:     { pollice: 0.8, indice: 1, medio: 1, anulare: 1, mignolo: 1, apri: 0.12, polso: -0.2 }
+};
+var CHIAVI = ['pollice', 'indice', 'medio', 'anulare', 'mignolo', 'apri', 'polso'];
+var ABD = [null, [-5, 12], [0, 1], [5.5, -9], [11, -20]];   // [dita unite, dita larghe] in gradi
+
+function applyPose(p) {
+  var th = FING[0], t = p.pollice, a = p.apri;
+  th.base.rotation.set(-(14 + 14 * t) * deg, -(58 + 22 * t) * deg, (16 + 30 * a - 6 * t) * deg, 'ZXY');
+  th.cmc.rotation.x = -(30 * t) * deg;
+  th.segs[0].g.rotation.x = -(6 + 50 * t) * deg;
+  th.segs[1].g.rotation.x = -(3 + 72 * t) * deg;
+  for (var i = 1; i < 5; i++) {
+    var f = FING[i]; t = p[f.def.key];
+    f.segs[0].g.rotation.set(-88 * Math.pow(t, 1.15) * deg, 0, lerp(ABD[i][0], ABD[i][1], a) * (1 - 0.8 * t) * deg, 'ZXY');
+    f.segs[1].g.rotation.x = -108 * t * deg;
+    f.segs[2].g.rotation.x = -72 * Math.pow(t, 1.1) * deg;
+  }
+  handG.rotation.x = -(p.polso > 0 ? p.polso * 60 : p.polso * 50) * deg;
+}
+
+/* ───────── Stato e comandi ───────── */
+var state = {
+  pose: Object.assign({}, PRESETS.disegno), preset: 'disegno', vista: 'disegno',
+  pelle: 0.34, nomi: true, gruppi: false, foglio: false, sinistra: false, gira: false
+};
+var cur = Object.assign({}, state.pose);
+var RIDOTTO = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var tw = null, camTw = null, poseDirty = true, skinStale = true, needRender = true, refineAt = 0, scelto = null;
+var $ = function (id) { return document.getElementById(id); };
+
+function setPoseTarget(p, anim) {
+  state.pose = Object.assign({}, p);
+  if (anim && !RIDOTTO) tw = { from: Object.assign({}, cur), to: state.pose, t0: performance.now(), dur: 520 };
+  else { tw = null; cur = Object.assign({}, state.pose); }
+  poseDirty = true;
+}
+function syncUI() {
+  CHIAVI.forEach(function (k) { $('s-' + k).value = Math.round(state.pose[k] * 100); });
+  $('s-pelle').value = Math.round(state.pelle * 100);
+  $('c-nomi').checked = state.nomi; $('c-gruppi').checked = state.gruppi; $('c-foglio').checked = state.foglio; $('c-sinistra').checked = state.sinistra; $('c-gira').checked = state.gira;
+  Array.prototype.forEach.call(document.querySelectorAll('#pose button'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.posa === state.preset)); });
+  Array.prototype.forEach.call(document.querySelectorAll('.viste button'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.vista === state.vista)); });
+}
+
+function hex(c) { return '#' + ('000000' + c.toString(16)).slice(-6); }
+function paint() {
+  ossa.forEach(function (o) {
+    var c = state.gruppi && o.gruppo !== 'avambraccio' ? COL[o.gruppo] : (o.gruppo === 'avambraccio' ? COL.avambraccio : COL.osso);
+    o.meshes.forEach(function (m) {
+      m.material.color.setHex(c);
+      m.material.emissive.setHex(o === scelto ? 0x9a5a00 : 0x000000);
+      if (o === scelto) m.material.color.setHex(COL.scelto);
+    });
+  });
+  needRender = true;
+}
+function applyLook() {
+  var f = state.foglio, p = state.pelle;
+  palco.classList.toggle('foglio', f);
+  scene.background = new T.Color(f ? 0xfbfaf6 : 0x0b1721);
+  hemi.intensity = f ? 0.54 : 0.46; hemi.groundColor.setHex(f ? 0x6a5f55 : 0x3a312b);
+  contorni.forEach(function (c) { c.visible = f; });
+  var show = p > 0.005, solid = p > 0.985;
+  skinMesh.visible = show; skinPre.visible = show && !solid;
+  skinMat.transparent = !solid; skinMat.depthWrite = solid;
+  skinMat.opacity = solid ? 1 : 0.05 + 0.8 * Math.pow(p, 1.5);
+  rimU.value = solid ? 0 : lerp(f ? 1.25 : 1.05, 0.25, p);
+  var ghost = new T.Color(f ? 0x8f7a6e : 0xa9c7e2), carne = new T.Color(0xdcae93);
+  skinMat.color.copy(ghost).lerp(carne, Math.pow(p, 0.8));
+  root.scale.x = state.sinistra ? -1 : 1;
+  controls.autoRotate = state.gira;
+  $('legenda').hidden = !state.gruppi || state.nomi;
+  $('nomi').toggleAttribute('hidden', !state.nomi); nomiScelti = 0;
+  if (show && skinStale) poseDirty = true;
+  needRender = true;
+}
+
+function showBone(o) {
+  scelto = o; paint();
+  var g = $('scheda-gruppo');
+  $('scheda').classList.toggle('vuota', !o);
+  if (!o) {
+    g.hidden = true; $('scheda-nome').textContent = 'Tocca un osso per sapere il nome';
+    $('scheda-testo').textContent = 'Trascina per girare la mano, con due dita la ingrandisci.';
+    return;
+  }
+  g.hidden = false; $('scheda-gruppo-testo').textContent = GRUPPI[o.gruppo];
+  $('scheda-punto').style.background = o.gruppo === 'avambraccio' ? hex(COL.avambraccio) : hex(COL[o.gruppo]);
+  $('scheda-nome').textContent = o.nome; $('scheda-testo').textContent = o.testo;
+}
+
+/* ───────── Nomi scritti accanto alle ossa ─────────
+   Ogni nome punta all'osso del suo gruppo che si vede meglio sul bordo, così le linee non attraversano la mano. */
+var NOMI = [
+  { t: 'Falangi distali', f: function (o) { return o.tipo === 'dist' && o.dito > 0; } },
+  { t: 'Falangi medie', f: function (o) { return o.tipo === 'mid'; } },
+  { t: 'Falangi prossimali', f: function (o) { return o.tipo === 'prox' && o.dito > 0; } },
+  { t: 'Metacarpi', f: function (o) { return o.gruppo === 'metacarpo' && o.dito > 0; } },
+  { t: 'Carpo', f: function (o) { return o.gruppo === 'carpo'; } },
+  { t: 'Pollice: due falangi', f: function (o) { return o.tipo === 'prox' && o.dito === 0; }, lato: true },
+  { t: 'Radio', f: function (o) { return o.nome === 'Radio'; }, lato: true },
+  { t: 'Ulna', f: function (o) { return o.nome === 'Ulna'; }, lato: true }
+];
+var SVGNS = 'http://www.w3.org/2000/svg', nomiSvg = $('nomi'), nomiScelti = 0, centroMesh = null;
+ossa.forEach(function (o) { if (o.nome === 'Capitato') centroMesh = o.meshes[0]; });
+NOMI.forEach(function (n) {
+  n.meshes = []; ossa.forEach(function (o) { if (n.f(o)) n.meshes.push(o.meshes[0]); });
+  n.scelta = n.meshes[0]; n.visto = true;
+  var g = document.createElementNS(SVGNS, 'g'); n.g = g;
+  n.l = document.createElementNS(SVGNS, 'polyline'); n.c = document.createElementNS(SVGNS, 'circle'); n.x = document.createElementNS(SVGNS, 'text');
+  n.c.setAttribute('r', 3.2); n.x.textContent = n.t;
+  g.appendChild(n.l); g.appendChild(n.c); g.appendChild(n.x); nomiSvg.appendChild(g);
+});
+var misura = document.createElement('canvas').getContext('2d'), pv = new T.Vector3(), rayN = new T.Raycaster(), ndc = new T.Vector2();
+var FONT_NOMI = 'Figtree, "Segoe UI", system-ui, sans-serif';
+function proietta(mesh, W, Hh) {
+  pv.copy(mesh.userData.c).applyMatrix4(mesh.matrixWorld).project(camera);
+  return [(pv.x * 0.5 + 0.5) * W, (-pv.y * 0.5 + 0.5) * Hh, pv.x, pv.y];
+}
+/* Quanti punti di un osso (su 5) si vedono senza altre ossa davanti; 0 se il suo centro è coperto. */
+var CAMPIONI = [[0, 0], [0, 0.24], [0, -0.24], [0.12, 0], [-0.12, 0]];
+function vede(m) {
+  var c = m.userData.c, d = m.userData.d, k = 0, hit;
+  for (var i = 0; i < CAMPIONI.length; i++) {
+    pv.set(c.x + CAMPIONI[i][0] * d.x, c.y + CAMPIONI[i][1] * d.y, c.z).applyMatrix4(m.matrixWorld).project(camera);
+    ndc.set(pv.x, pv.y); rayN.setFromCamera(ndc, camera);
+    hit = rayN.intersectObjects(pickables, false)[0];
+    if (hit && hit.object.userData.osso === m.userData.osso) k++;
+    else if (i === 0) return 0;
+  }
+  return k;
+}
+/* Per ogni nome sceglie l'osso che si vede meglio e, a parità, quello più vicino al bordo dove sta la scritta.
+   Se nessun osso del gruppo si vede bene, il nome non viene scritto: meglio niente che una freccia sull'osso sbagliato. */
+function scegliOssa() {
+  var cx = proietta(centroMesh, 1, 1)[0];
+  NOMI.forEach(function (n) {
+    var best = null, bestV = -1e9, bestK = 0;
+    n.meshes.forEach(function (m) {
+      var p = proietta(m, 1, 1), k = vede(m), v = k * 3 + (n.lato && p[0] < cx ? -p[0] : p[0]);
+      if (v > bestV) { bestV = v; best = m; bestK = k; }
+    });
+    n.scelta = best; n.visto = bestK >= 3;
+  });
+}
+function disponiNomi(W, Hh, s, top) {
+  var fs = (W < 460 * s ? 12 : 13) * s, lh = 24 * s, gap = 44 * s, pad = 10 * s;
+  misura.font = '600 ' + fs + 'px ' + FONT_NOMI;
+  var cx = proietta(centroMesh, W, Hh)[0], L = [], R = [];
+  NOMI.forEach(function (n) {
+    if (!n.visto) return;
+    var p = proietta(n.scelta, W, Hh), it = { n: n, t: n.t, ax: p[0], ay: p[1], w: misura.measureText(n.t).width };
+    (n.lato && p[0] < cx ? L : R).push(it);
+  });
+  function colonna(list, left) {
+    if (!list.length) return;
+    list.sort(function (a, b) { return a.ay - b.ay; });
+    var edge = left ? 1e9 : -1e9, wmax = 0, i;
+    list.forEach(function (it) { edge = left ? Math.min(edge, it.ax) : Math.max(edge, it.ax); wmax = Math.max(wmax, it.w); });
+    var x = left ? Math.max(pad + wmax, edge - gap) : Math.min(W - pad - wmax, edge + gap);
+    var y = top + lh / 2, bottom = Hh - pad - lh / 2;
+    list.forEach(function (it) { it.ly = Math.max(it.ay, y); y = it.ly + lh; it.lx = x; it.left = left; });
+    for (i = list.length - 1; i >= 0; i--) {
+      var maxY = i === list.length - 1 ? bottom : list[i + 1].ly - lh;
+      if (list[i].ly > maxY) list[i].ly = maxY; else break;
+    }
+  }
+  colonna(L, true); colonna(R, false);
+  return { voci: L.concat(R), fs: fs, s: s };
+}
+function gomito(it, s) {
+  var d = it.left ? 1 : -1;
+  return [[it.ax, it.ay], [it.lx + d * 20 * s, it.ly], [it.lx + d * 6 * s, it.ly]];
+}
+function aggiornaNomi(now) {
+  if (!state.nomi) return;
+  if (!nomiScelti || now - nomiScelti > 200) {
+    scegliOssa(); nomiScelti = now || 1;
+    NOMI.forEach(function (n) { n.g.style.display = n.visto ? '' : 'none'; });
+  }
+  var W = palco.clientWidth, Hh = palco.clientHeight;
+  disponiNomi(W, Hh, 1, 58).voci.forEach(function (it) {
+    var n = it.n;
+    n.l.setAttribute('points', gomito(it, 1).map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' '));
+    n.c.setAttribute('cx', it.ax.toFixed(1)); n.c.setAttribute('cy', it.ay.toFixed(1));
+    n.x.setAttribute('x', it.lx.toFixed(1)); n.x.setAttribute('y', it.ly.toFixed(1));
+    n.x.setAttribute('text-anchor', it.left ? 'end' : 'start');
+  });
+}
+function disegnaNomi(g, W, Hh, s) {
+  scegliOssa();
+  var d = disponiNomi(W, Hh, s, 12 * s);
+  g.font = '600 ' + d.fs + 'px ' + FONT_NOMI; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineCap = 'round';
+  d.voci.forEach(function (it) {
+    var q = gomito(it, s);
+    g.strokeStyle = 'rgba(28,34,40,.7)'; g.lineWidth = 1.1 * s;
+    g.beginPath(); g.moveTo(q[0][0], q[0][1]); g.lineTo(q[1][0], q[1][1]); g.lineTo(q[2][0], q[2][1]); g.stroke();
+    g.fillStyle = '#96560a'; g.strokeStyle = '#ffffff'; g.lineWidth = 1.5 * s;
+    g.beginPath(); g.arc(it.ax, it.ay, 3.4 * s, 0, 2 * Math.PI); g.fill(); g.stroke();
+    g.textAlign = it.left ? 'right' : 'left';
+    g.strokeStyle = '#ffffff'; g.lineWidth = 4.5 * s; g.strokeText(it.t, it.lx, it.ly);
+    g.fillStyle = '#1c2228'; g.fillText(it.t, it.lx, it.ly);
+  });
+  nomiScelti = 0;
+}
+
+/* Viste: direzione da cui la camera guarda la mano. */
+var VISTE = { disegno: [-0.5, -0.52, 0.8], dorso: [0, 0.02, 1], palmo: [0, 0.02, -1], profilo: [-1, 0.04, 0.14] };
+function fitDist() {
+  var tv = Math.tan(camera.fov * deg / 2);
+  return Math.max(15.6 / tv, 9.2 / (tv * camera.aspect)) * 1.04;
+}
+function goView(name, instant) {
+  state.vista = name;
+  var d = VISTE[name], dir = new T.Vector3(d[0] * (state.sinistra ? -1 : 1), d[1], d[2]).normalize().multiplyScalar(fitDist());
+  var to = new T.Spherical().setFromVector3(dir);
+  if (instant || RIDOTTO) {
+    controls.target.copy(TARGET); camera.position.copy(dir).add(TARGET); camera.lookAt(TARGET); camTw = null;
+  } else {
+    var from = new T.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
+    var dth = to.theta - from.theta; while (dth > Math.PI) dth -= 2 * Math.PI; while (dth < -Math.PI) dth += 2 * Math.PI;
+    camTw = { from: from, to: to, dth: dth, tg: controls.target.clone(), t0: performance.now(), dur: 620 };
+  }
+  syncUI(); needRender = true;
+}
+
+/* Comandi */
+CHIAVI.forEach(function (k) {
+  $('s-' + k).addEventListener('input', function (e) {
+    var p = Object.assign({}, state.pose); p[k] = e.target.value / 100;
+    state.preset = ''; setPoseTarget(p, false); refineAt = performance.now() + 170; syncUI();
+  });
+});
+$('s-pelle').addEventListener('input', function (e) { state.pelle = e.target.value / 100; applyLook(); });
+[['c-nomi', 'nomi'], ['c-gruppi', 'gruppi'], ['c-foglio', 'foglio'], ['c-sinistra', 'sinistra'], ['c-gira', 'gira']].forEach(function (c) {
+  $(c[0]).addEventListener('change', function (e) {
+    state[c[1]] = e.target.checked;
+    if (c[1] === 'sinistra') { camera.position.x = 2 * controls.target.x - camera.position.x; }
+    if (c[1] === 'gruppi') paint();
+    applyLook();
+  });
+});
+$('pose').addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  state.preset = b.dataset.posa; setPoseTarget(PRESETS[state.preset], true); syncUI();
+});
+document.querySelector('.viste').addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (b) goView(b.dataset.vista, false);
+});
+controls.addEventListener('start', function () {
+  if (camTw) camTw = null;
+  if (state.vista) { state.vista = ''; syncUI(); }
+});
+
+/* Tocco su un osso */
+var ray = new T.Raycaster(), ptr = new T.Vector2(), down = null;
+function boneAt(ev) {
+  if (state.pelle > 0.985) return null;
+  var r = tela.getBoundingClientRect();
+  ptr.set((ev.clientX - r.left) / r.width * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ptr, camera);
+  var hit = ray.intersectObjects(pickables, false)[0];
+  return hit ? hit.object.userData.osso : null;
+}
+tela.addEventListener('pointerdown', function (e) { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+tela.addEventListener('pointerup', function (e) {
+  if (!down) return;
+  var still = Math.abs(e.clientX - down.x) + Math.abs(e.clientY - down.y) < 9 && performance.now() - down.t < 500;
+  down = null;
+  if (still) showBone(boneAt(e));
+});
+tela.addEventListener('pointermove', function (e) {
+  if (e.pointerType !== 'mouse' || e.buttons) return;
+  tela.classList.toggle('osso', !!boneAt(e));
+});
+
+/* Dimensioni */
+function resize() {
+  var w = palco.clientWidth, h = palco.clientHeight; if (!w || !h) return;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+  needRender = true;
+}
+if (window.ResizeObserver) new ResizeObserver(resize).observe(palco); else window.addEventListener('resize', resize);
+
+function rebuildSkin(h) { skin.build(collectPrims(), h, TAGLIO_PELLE); skinStale = false; }
+var sph = new T.Spherical();
+function frame(now) {
+  requestAnimationFrame(frame);
+  var dirty = needRender, fast = false, k, s, e;
+  if (tw) {
+    s = clamp((now - tw.t0) / tw.dur, 0, 1); e = ease(s);
+    for (k in tw.to) cur[k] = lerp(tw.from[k], tw.to[k], e);
+    if (s >= 1) tw = null; else fast = true;
+    poseDirty = true;
+  }
+  if (camTw) {
+    s = clamp((now - camTw.t0) / camTw.dur, 0, 1); e = ease(s);
+    sph.radius = lerp(camTw.from.radius, camTw.to.radius, e); sph.phi = lerp(camTw.from.phi, camTw.to.phi, e); sph.theta = camTw.from.theta + camTw.dth * e;
+    controls.target.lerpVectors(camTw.tg, TARGET, e);
+    camera.position.setFromSpherical(sph).add(controls.target); camera.lookAt(controls.target);
+    if (s >= 1) camTw = null;
+    dirty = true;
+  }
+  if (controls.update()) dirty = true;
+  if (refineAt && now < refineAt) fast = true;
+  if (poseDirty) {
+    applyPose(cur);
+    if (state.pelle > 0.005) { rebuildSkin(fast ? 0.27 : 0.18); if (fast && !refineAt) refineAt = now + 1; }
+    else { scene.updateMatrixWorld(true); skinStale = true; }
+    poseDirty = false; dirty = true;
+  } else if (refineAt && now >= refineAt && !tw) {
+    refineAt = 0;
+    if (state.pelle > 0.005) { rebuildSkin(0.18); dirty = true; }
+  }
+  if (dirty) { renderer.render(scene, camera); aggiornaNomi(now); needRender = false; }
+}
+
+/* Immagine da stampare: stessa vista e stessa posa, su foglio bianco in piedi (3:4), con i nomi se sono accesi. */
+function fotoPNG(lato, largo) {
+  var w = palco.clientWidth, h = palco.clientHeight, prevF = state.foglio, prevPR = renderer.getPixelRatio();
+  var Hh = lato || 2400, W = Math.round(Hh * (largo || 0.75));
+  var prevPos = camera.position.clone(), prevAsp = camera.aspect, d0 = fitDist();
+  camera.aspect = W / Hh; camera.updateProjectionMatrix();
+  camera.position.sub(controls.target).multiplyScalar(fitDist() / d0).add(controls.target);
+  camera.updateMatrixWorld(true);
+  state.foglio = true; applyLook();
+  scene.background = new T.Color(0xffffff);   // carta bianca: niente fondino da stampare
+  renderer.setPixelRatio(1); renderer.setSize(W, Hh, false);
+  renderer.render(scene, camera);
+  var c = document.createElement('canvas'); c.width = W; c.height = Hh;
+  var g = c.getContext('2d'); g.drawImage(tela, 0, 0);
+  if (state.nomi) disegnaNomi(g, W, Hh, W / 640);
+  state.foglio = prevF; applyLook();
+  camera.aspect = prevAsp; camera.updateProjectionMatrix(); camera.position.copy(prevPos); camera.updateMatrixWorld(true);
+  renderer.setPixelRatio(prevPR); renderer.setSize(w, h, false); needRender = true;
+  return c.toDataURL('image/png');
+}
+function bytes(dataUrl) {
+  var b = atob(dataUrl.split(',')[1]), a = new Uint8Array(b.length);
+  for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i);
+  return a;
+}
+if (window.claude && typeof window.claude.use === 'function') {
+  // dentro Claude: il salvataggio passa da Claude, la stampa diretta non c'è
+  window.claude.use('downloads').then(function (dl) {
+    if (!dl) return;
+    $('blocco-salva').hidden = false;
+    $('salva').addEventListener('click', function () {
+      var esito = $('esito');
+      dl.save({ filename: 'scheletro-della-mano.png', data: bytes(fotoPNG(2400)) }).then(function () {
+        esito.textContent = 'Immagine salvata: ora puoi stamparla.';
+      }, function (err) {
+        var c = err && err.code;
+        esito.textContent = c === 'declined' ? 'Salvataggio annullato.' :
+          c === 'host_unavailable' ? 'Da questa app non si possono salvare file: apri la pagina nel browser.' :
+          'Non sono riuscito a salvare l\'immagine. Riprova tra un momento.';
+      });
+    });
+  }, function () {});
+} else {
+  // pagina aperta da sola nel browser: stampa e salvataggio diretti
+  $('blocco-salva').hidden = false; $('stampa-btn').hidden = false; $('salva').classList.add('due');
+  $('stampa-btn').addEventListener('click', function () {
+    var img = $('stampa-img');
+    img.onload = function () { img.onload = null; window.print(); };
+    img.src = fotoPNG(2400);
+  });
+  $('salva').addEventListener('click', function () {
+    var a = document.createElement('a');
+    a.href = fotoPNG(2400); a.download = 'scheletro-della-mano.png';
+    document.body.appendChild(a); a.click(); a.remove();
+    $('esito').textContent = 'Immagine salvata: ora puoi stamparla.';
+  });
+}
+
+function start(saved) {
+  if (saved && saved.pose) {
+    CHIAVI.forEach(function (k) { if (typeof saved.pose[k] === 'number') state.pose[k] = saved.pose[k]; });
+    ['preset', 'vista'].forEach(function (k) { if (typeof saved[k] === 'string') state[k] = saved[k]; });
+    if (typeof saved.pelle === 'number') state.pelle = saved.pelle;
+    ['nomi', 'gruppi', 'foglio', 'sinistra', 'gira'].forEach(function (k) { if (typeof saved[k] === 'boolean') state[k] = saved[k]; });
+    cur = Object.assign({}, state.pose);
+  }
+  resize(); syncUI(); paint(); applyLook();
+  goView(VISTE[state.vista] ? state.vista : 'disegno', true);
+  controls.update();
+  requestAnimationFrame(frame);
+}
+
+/* Piccola porta per chi vuole comandare il modello da fuori (prove, stampa). */
+window.manoModello = {
+  stato: state,
+  posa: function (p) { state.preset = ''; setPoseTarget(Object.assign({}, state.pose, p), false); syncUI(); },
+  aspetto: function (a) { Object.assign(state, a); syncUI(); paint(); applyLook(); },
+  vista: function (n) { goView(n, true); },
+  camera: function (dir, fov) { VISTE.prova = dir; if (fov) { camera.fov = fov; camera.updateProjectionMatrix(); } goView('prova', true); },
+  foto: fotoPNG
+};
+
+var hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(function () { return state; });
+if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
+})();
+</script>
+</body>
+</html>
