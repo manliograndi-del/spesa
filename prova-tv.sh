@@ -1,8 +1,9 @@
 #!/bin/bash
 # Accende un Android TV simulato, installa l'app e preme i tasti del telecomando; una foto dopo ogni passo.
 mkdir -p foto; export PATH=$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH
+adb start-server
 nohup emulator -avd tv -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 -cores 3 > foto/emulatore.txt 2>&1 &
-sleep 5; grep -q '^ERROR\|^FATAL' foto/emulatore.txt && { cat foto/emulatore.txt; exit 1; }
+sleep 8; kill -0 $! 2>/dev/null || { cat foto/emulatore.txt; exit 1; }
 timeout 120 adb wait-for-device || { cat foto/emulatore.txt; exit 1; }
 for i in $(seq 70); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 3; done
 sleep 15; adb shell dumpsys webviewupdate 2>/dev/null | grep -i "current webview" | tee foto/webview.txt
