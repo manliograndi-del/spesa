@@ -60,7 +60,7 @@ import java.util.regex.Pattern;
 public class MainActivity extends Activity {
     // Etere Casa: la pagina sta DENTRO l'app (cartella assets/casa), non sul sito
     static final String SITO = "https://spesato.it/casa/";
-    static final String SITO_TV = "https://spesato.it/casa/";
+    static final String SITO_TV = "https://spesato.it/casa/tv.html";
     static final String CASA = "spesato.it";
     volatile String paginaHost = CASA;
 
@@ -137,7 +137,8 @@ public class MainActivity extends Activity {
         web.setWebChromeClient(new Cromo());
         if (televisore) web.requestFocus();
 
-        if (stato != null) web.restoreState(stato);
+        // sul televisore si riparte sempre dalla schermata dei canali, mai da una pagina rimasta in memoria
+        if (stato != null && !televisore) web.restoreState(stato);
         else web.loadUrl(indirizzoIniziale(getIntent()));
     }
 
@@ -159,10 +160,32 @@ public class MainActivity extends Activity {
         web.saveState(b);
     }
 
-    /** i tasti del telecomando vanno sempre alla pagina (se qualcosa le ha tolto il fuoco, glielo ridà) */
+    /** le frecce e OK del telecomando l'app li legge lei e li passa alla pagina del televisore:
+        così funzionano qualunque cosa abbia il "fuoco" sullo schermo */
     @Override
     public boolean dispatchKeyEvent(android.view.KeyEvent e) {
-        if (schermoIntero == null && web != null && !web.hasFocus()) web.requestFocus();
+        String u = web == null ? null : web.getUrl();
+        if (schermoIntero == null && u != null && u.startsWith(SITO_TV)) {
+            String t = null;
+            switch (e.getKeyCode()) {
+                case android.view.KeyEvent.KEYCODE_DPAD_UP: t = "su"; break;
+                case android.view.KeyEvent.KEYCODE_DPAD_DOWN: t = "giu"; break;
+                case android.view.KeyEvent.KEYCODE_DPAD_LEFT: t = "sx"; break;
+                case android.view.KeyEvent.KEYCODE_DPAD_RIGHT: t = "dx"; break;
+                case android.view.KeyEvent.KEYCODE_DPAD_CENTER:
+                case android.view.KeyEvent.KEYCODE_ENTER:
+                case android.view.KeyEvent.KEYCODE_NUMPAD_ENTER: t = "ok"; break;
+                case android.view.KeyEvent.KEYCODE_CHANNEL_UP:
+                case android.view.KeyEvent.KEYCODE_PAGE_UP: t = "cpiu"; break;
+                case android.view.KeyEvent.KEYCODE_CHANNEL_DOWN:
+                case android.view.KeyEvent.KEYCODE_PAGE_DOWN: t = "cmeno"; break;
+            }
+            if (t != null) {
+                if (e.getAction() == android.view.KeyEvent.ACTION_DOWN && !(t.equals("ok") && e.getRepeatCount() > 0))
+                    web.evaluateJavascript("window.tasto&&tasto('" + t + "')", null);
+                return true;
+            }
+        }
         return super.dispatchKeyEvent(e);
     }
 
@@ -268,7 +291,7 @@ public class MainActivity extends Activity {
     static String JSONQ(String s) { return "'" + (s == null ? "" : s.replace("\\", "").replace("'", "")) + "'"; }
 
     @Override
-    protected void onResume() { super.onResume(); web.onResume(); if (televisore || schermoIntero != null) nascondiBarre(true); }
+    protected void onResume() { super.onResume(); web.onResume(); if (televisore) web.evaluateJavascript("window.riprendi&&riprendi()", null); if (televisore || schermoIntero != null) nascondiBarre(true); }
 
     void nascondiBarre(boolean via) {
         Window w = getWindow();
@@ -297,7 +320,11 @@ public class MainActivity extends Activity {
         // solo le pagine di Etere possono usare questi comandi, non i siti delle TV aperti dentro l'app
         boolean nostra() { String h = paginaHost; return h.equals(CASA) || h.endsWith("." + CASA); }
         @JavascriptInterface public boolean tv() { return televisore; }
-        @JavascriptInterface public int versione() { return 14; }
+        @JavascriptInterface public int versione() { return 15; }
+        /** il numero della versione installata: si legge in alto sullo schermo */
+        @JavascriptInterface public int build() {
+            try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; } catch (Exception e) { return 0; }
+        }
         /** la pagina chiede all'app di mostrare il video (sotto la pagina) */
         @JavascriptInterface public void video(String url) {
             if (!nostra() || url == null) return;
@@ -331,6 +358,15 @@ public class MainActivity extends Activity {
                 InputStream in = c.getResponseCode() >= 400 ? c.getErrorStream() : c.getInputStream();
                 return in == null ? "" : leggi(in);
             } catch (Exception e) { return ""; }
+        }
+        /** come scaricaCon, ma la pagina non resta ferma ad aspettare: la risposta arriva a scaricato(n, testo) */
+        @JavascriptInterface public void scaricaPoi(String n, String indirizzo, String autorizzazione) {
+            if (!nostra()) return;
+            new Thread(() -> {
+                String t = scaricaCon(indirizzo, autorizzazione);
+                allaPagina("window.scaricato&&scaricato(" + org.json.JSONObject.quote(n) + ","
+                        + org.json.JSONObject.quote(t).replace("\u2028", " ").replace("\u2029", " ") + ")");
+            }).start();
         }
         @JavascriptInterface public String diario() {
             if (!nostra()) return "";
