@@ -359,6 +359,15 @@ public class MainActivity extends Activity {
                 return in == null ? "" : leggi(in);
             } catch (Exception e) { return ""; }
         }
+        /** come scaricaCon, ma la pagina non resta ferma ad aspettare: la risposta arriva a scaricato(n, testo) */
+        @JavascriptInterface public void scaricaPoi(String n, String indirizzo, String autorizzazione) {
+            if (!nostra()) return;
+            new Thread(() -> {
+                String t = scaricaCon(indirizzo, autorizzazione);
+                allaPagina("window.scaricato&&scaricato(" + org.json.JSONObject.quote(n) + ","
+                        + org.json.JSONObject.quote(t).replace("\u2028", " ").replace("\u2029", " ") + ")");
+            }).start();
+        }
         @JavascriptInterface public String diario() {
             if (!nostra()) return "";
             synchronized (diario) { return String.join("\n", diario); }

@@ -2,8 +2,9 @@
 # Accende un Android TV simulato, installa l'app e preme i tasti del telecomando; una foto dopo ogni passo.
 mkdir -p foto; export PATH=$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH
 nohup emulator -avd tv -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 -cores 3 > foto/emulatore.txt 2>&1 &
-timeout 300 adb wait-for-device
-for i in $(seq 100); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 3; done
+sleep 5; grep -q '^ERROR\|^FATAL' foto/emulatore.txt && { cat foto/emulatore.txt; exit 1; }
+timeout 120 adb wait-for-device || { cat foto/emulatore.txt; exit 1; }
+for i in $(seq 70); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 3; done
 sleep 15; adb shell dumpsys webviewupdate 2>/dev/null | grep -i "current webview" | tee foto/webview.txt
 adb install -r $APK_DIR/*.apk | tee foto/installa.txt
 adb logcat -c; adb shell am start -n it.spesato.eterecasa/it.spesato.etere.MainActivity

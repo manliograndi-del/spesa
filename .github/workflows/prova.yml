@@ -7,7 +7,8 @@ permissions:
 jobs:
   tv:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 14
+    env: { ANDROID_AVD_HOME: /tmp/avd }
     strategy:
       fail-fast: false
       matrix: { api: [28, 30] }
@@ -27,7 +28,7 @@ jobs:
           (yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "emulator" "platform-tools" "system-images;android-${{ matrix.api }};android-tv;x86" > /tmp/sdk.log 2>&1) & S=$!
           CHIAVE_FILE=/tmp/prova.jks CHIAVE_PASSWORD=provaprova VERSIONE=9${{ github.run_number }} gradle --no-daemon :app:assembleRelease
           wait $S || tail -20 /tmp/sdk.log
-          echo no | $ANDROID_HOME/cmdline-tools/latest/bin/avdmanager create avd -n tv -k "system-images;android-${{ matrix.api }};android-tv;x86" -d tv_1080p
+          mkdir -p $ANDROID_AVD_HOME; echo no | $ANDROID_HOME/cmdline-tools/latest/bin/avdmanager create avd -n tv -k "system-images;android-${{ matrix.api }};android-tv;x86" -d tv_1080p
       - name: Prova con i tasti del telecomando
         run: bash prova-tv.sh
         env: { APK_DIR: app/build/outputs/apk/release }

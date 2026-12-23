@@ -207,7 +207,7 @@ function banda(d){
   }
   b.classList.add('su');clearTimeout(tBanda);tBanda=setTimeout(()=>{b.classList.remove('su');passo=0},d?9000:5000)}
 function rimpicciolisci(){document.body.classList.remove('pieno');$('banda').classList.remove('su');riquadro();mostra()}
-function cambia(d){if(!lista.length)return;ic=(ic+d+lista.length)%lista.length;mostra();suona(corrente());banda()}
+function cambia(d){if(!lista.length)return;ic=(ic+d+lista.length)%lista.length;mostra();anteprimaTraPoco(250);banda()}
 
 /* ---- il telecomando: l'app chiama tasto('su'|'giu'|'sx'|'dx'|'ok'|'cpiu'|'cmeno') ---- */
 function uscita(si){$('uscita').classList.toggle('su',si);esci=0;segnaUscita()}
@@ -269,20 +269,26 @@ async function guidaPluto(){
   try{
     const ids=DATI.filter(c=>c.caso==='pluto').map(c=>c.dove);await pluto(ids[0]);const ini=new Date(Date.now()-3600e3).toISOString();
     for(let i=0;i<ids.length;i+=40){
-      await new Promise(ok=>setTimeout(ok,200));
-      const j=JSON.parse(app.scaricaCon('https://service-channels.clusters.pluto.tv/v2/guide/timelines?start='+encodeURIComponent(ini)+'&channelIds='+ids.slice(i,i+40).join(',')+'&duration=720','Bearer '+plutoSess.t)||'{}');
+      const j=JSON.parse(await chiedi('https://service-channels.clusters.pluto.tv/v2/guide/timelines?start='+encodeURIComponent(ini)+'&channelIds='+ids.slice(i,i+40).join(',')+'&duration=720','Bearer '+plutoSess.t)||'{}');
       (j.data||[]).forEach(ch=>{guida['pluto-'+ch.channelId]=(ch.timelines||[]).map(x=>[Date.parse(x.start),Date.parse(x.stop),x.title||(x.episode&&x.episode.name)||''])});
     }
     aggiornaGuida();
   }catch(e){}
   setTimeout(()=>{delete chiesti.pluto},30*60e3);
 }
+/* chiede un indirizzo tramite l'app, senza fermare la pagina: le frecce rispondono anche mentre si aspetta */
+const risposte={};let nRisposta=0;
+window.scaricato=(n,t)=>{const f=risposte[n];delete risposte[n];if(f)f(t)};
+function chiedi(url,aut){
+  if(!app.scaricaPoi)return Promise.resolve(app.scaricaCon(url,aut||''));
+  return new Promise(ok=>{const n='r'+(++nRisposta);risposte[n]=ok;app.scaricaPoi(n,url,aut||'')});
+}
 /* Pluto TV: il flusso si chiede a Pluto al momento */
 let plutoSess=null;
 async function pluto(id){
   let cid=localStorage.getItem('casa.pluto');if(!cid){cid='xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,()=>(Math.random()*16|0).toString(16));localStorage.setItem('casa.pluto',cid)}
   if(!plutoSess||Date.now()>plutoSess.fino){
-    const j=JSON.parse(app.scarica('https://boot.pluto.tv/v4/start?appName=web&appVersion=9.0.0&deviceVersion=122.0.0&deviceModel=web&deviceMake=chrome&deviceType=web&clientID='+cid+'&clientModelNumber=1.0.0&channelID='+id+'&serverSideAds=false'));
+    const j=JSON.parse(await chiedi('https://boot.pluto.tv/v4/start?appName=web&appVersion=9.0.0&deviceVersion=122.0.0&deviceModel=web&deviceMake=chrome&deviceType=web&clientID='+cid+'&clientModelNumber=1.0.0&channelID='+id+'&serverSideAds=false'));
     plutoSess={s:j.servers.stitcher,p:j.stitcherParams,t:j.sessionToken,fino:Date.now()+Math.min(3600,(j.refreshInSec||3600))*900};
   }
   return plutoSess.s+'/v2/stitch/hls/channel/'+id+'/master.m3u8?'+plutoSess.p+'&jwt='+plutoSess.t+'&masterJWTPassthrough=true';
