@@ -1,0 +1,150 @@
+12-23 00:35:06.640  3326  3552 E ExoPlayerImplInternal:       at x.G.j(SourceFile:55)
+12-23 00:35:06.640  3326  3552 E ExoPlayerImplInternal:       at x.G.handleMessage(SourceFile:372)
+12-23 00:35:06.640  3326  3552 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+12-23 00:35:06.640  3326  3552 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+12-23 00:35:06.640  3326  3552 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+12-23 00:35:06.640  3326  3552 E ExoPlayerImplInternal:   Caused by: q.H: Input does not start with the #EXTM3U header. {contentIsMalformed=true, dataType=4}
+12-23 00:35:06.640  3326  3552 E ExoPlayerImplInternal:       at C.q.r(SourceFile:255)
+12-23 00:35:06.640  3326  3552 E ExoPlayerImplInternal:       at L.r.b(SourceFile:32)
+12-23 00:35:06.640  3326  3552 E ExoPlayerImplInternal:       at L.l.run(SourceFile:35)
+12-23 00:35:06.640  3326  3552 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-23 00:35:06.640  3326  3552 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-23 00:35:06.640  3326  3552 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+12-23 00:35:08.172   341   341 E Layer   : [SurfaceView - it.spesato.eterecasa/it.spesato.etere.MainActivity#0] No local sync point found
+12-23 00:35:08.632  3326  3552 E ExoPlayerImplInternal: Playback error
+12-23 00:35:08.632  3326  3552 E ExoPlayerImplInternal:   x.n: Source error
+12-23 00:35:08.632  3326  3552 E ExoPlayerImplInternal:       at x.G.j(SourceFile:55)
+12-23 00:35:08.632  3326  3552 E ExoPlayerImplInternal:       at x.G.handleMessage(SourceFile:372)
+12-23 00:35:08.632  3326  3552 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+12-23 00:35:08.632  3326  3552 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+12-23 00:35:08.632  3326  3552 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+12-23 00:35:08.632  3326  3552 E ExoPlayerImplInternal:   Caused by: q.H: Input does not start with the #EXTM3U header. {contentIsMalformed=true, dataType=4}
+12-23 00:35:08.632  3326  3552 E ExoPlayerImplInternal:       at C.q.r(SourceFile:255)
+12-23 00:35:08.632  3326  3552 E ExoPlayerImplInternal:       at L.r.b(SourceFile:32)
+12-23 00:35:08.632  3326  3552 E ExoPlayerImplInternal:       at L.l.run(SourceFile:35)
+12-23 00:35:08.632  3326  3552 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-23 00:35:08.632  3326  3552 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-23 00:35:08.632  3326  3552 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+12-23 00:35:08.655   341   341 E Layer   : [SurfaceView - it.spesato.eterecasa/it.spesato.etere.MainActivity#0] No local sync point found
+12-23 00:35:09.655  6622  6622 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:09.656  6622  6622 I AndroidRuntime: Using default boot image
+12-23 00:35:09.656  6622  6622 I AndroidRuntime: Leaving lock profiling enabled
+12-23 00:35:09.687  6622  6622 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:09.689  6622  6622 D AndroidRuntime: Shutting down VM
+12-23 00:35:10.528  6636  6636 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:10.531  6636  6636 I AndroidRuntime: Using default boot image
+12-23 00:35:10.531  6636  6636 I AndroidRuntime: Leaving lock profiling enabled
+12-23 00:35:10.562  6636  6636 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:10.564  6636  6636 D AndroidRuntime: Shutting down VM
+12-23 00:35:11.418  6650  6650 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:11.418  6650  6650 I AndroidRuntime: Using default boot image
+12-23 00:35:11.418  6650  6650 I AndroidRuntime: Leaving lock profiling enabled
+12-23 00:35:11.451  6650  6650 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:11.454  6650  6650 D AndroidRuntime: Shutting down VM
+12-23 00:35:12.292  6664  6664 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:12.295  6664  6664 I AndroidRuntime: Using default boot image
+12-23 00:35:12.295  6664  6664 I AndroidRuntime: Leaving lock profiling enabled
+12-23 00:35:12.325  6664  6664 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:12.328  6664  6664 D AndroidRuntime: Shutting down VM
+12-23 00:35:13.166  6678  6678 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:13.167  6678  6678 I AndroidRuntime: Using default boot image
+12-23 00:35:13.167  6678  6678 I AndroidRuntime: Leaving lock profiling enabled
+12-23 00:35:13.198  6678  6678 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:13.201  6678  6678 D AndroidRuntime: Shutting down VM
+12-23 00:35:14.041  6692  6692 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:14.051  6692  6692 I AndroidRuntime: Using default boot image
+12-23 00:35:14.051  6692  6692 I AndroidRuntime: Leaving lock profiling enabled
+12-23 00:35:14.083  6692  6692 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:14.085  6692  6692 D AndroidRuntime: Shutting down VM
+12-23 00:35:14.924  6706  6706 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:14.925  6706  6706 I AndroidRuntime: Using default boot image
+12-23 00:35:14.925  6706  6706 I AndroidRuntime: Leaving lock profiling enabled
+12-23 00:35:14.956  6706  6706 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:14.959  6706  6706 D AndroidRuntime: Shutting down VM
+12-23 00:35:20.833  6995  6995 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:20.847  6995  6995 I AndroidRuntime: Using default boot image
+12-23 00:35:20.847  6995  6995 I AndroidRuntime: Leaving lock profiling enabled
+12-23 00:35:20.921  6995  6995 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:20.923  6995  6995 D AndroidRuntime: Shutting down VM
+12-23 00:35:21.558   341   341 E Layer   : [SurfaceView - it.spesato.eterecasa/it.spesato.etere.MainActivity#0] No local sync point found
+12-23 00:35:21.766  7050  7050 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:21.767  7050  7050 I AndroidRuntime: Using default boot image
+12-23 00:35:21.769  7050  7050 I AndroidRuntime: Leaving lock profiling enabled
+12-23 00:35:21.805  7050  7050 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:21.808  7050  7050 D AndroidRuntime: Shutting down VM
+12-23 00:35:22.439   341   341 E Layer   : [SurfaceView - it.spesato.eterecasa/it.spesato.etere.MainActivity#0] No local sync point found
+12-23 00:35:22.649  7070  7070 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:22.649  7070  7070 I AndroidRuntime: Using default boot image
+12-23 00:35:22.650  7070  7070 I AndroidRuntime: Leaving lock profiling enabled
+12-23 00:35:22.682  7070  7070 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:22.685  7070  7070 D AndroidRuntime: Shutting down VM
+12-23 00:35:23.308   341   341 E Layer   : [SurfaceView - it.spesato.eterecasa/it.spesato.etere.MainActivity#0] No local sync point found
+12-23 00:35:23.530  7088  7088 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:23.540  7088  7088 I AndroidRuntime: Using default boot image
+12-23 00:35:23.540  7088  7088 I AndroidRuntime: Leaving lock profiling enabled
+12-23 00:35:23.571  7088  7088 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:23.575  7088  7088 D AndroidRuntime: Shutting down VM
+12-23 00:35:24.205   341   341 E Layer   : [SurfaceView - it.spesato.eterecasa/it.spesato.etere.MainActivity#0] No local sync point found
+12-23 00:35:24.416  7108  7108 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:24.416  7108  7108 I AndroidRuntime: Using default boot image
+12-23 00:35:24.417  7108  7108 I AndroidRuntime: Leaving lock profiling enabled
+12-23 00:35:24.458  7108  7108 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:24.461  7108  7108 D AndroidRuntime: Shutting down VM
+12-23 00:35:25.340  7179  7179 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:25.343  7179  7179 I AndroidRuntime: Using default boot image
+12-23 00:35:25.343  7179  7179 I AndroidRuntime: Leaving lock profiling enabled
+12-23 00:35:25.377  7179  7179 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:25.379  7179  7179 D AndroidRuntime: Shutting down VM
+12-23 00:35:26.074   341   341 E Layer   : [SurfaceView - it.spesato.eterecasa/it.spesato.etere.MainActivity#0] No local sync point found
+12-23 00:35:26.225  7235  7235 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:26.226  7235  7235 I AndroidRuntime: Using default boot image
+12-23 00:35:26.226  7235  7235 I AndroidRuntime: Leaving lock profiling enabled
+12-23 00:35:26.261  7235  7235 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:26.264  7235  7235 D AndroidRuntime: Shutting down VM
+12-23 00:35:26.943   341   341 E Layer   : [SurfaceView - it.spesato.eterecasa/it.spesato.etere.MainActivity#0] No local sync point found
+12-23 00:35:34.636  7492  7539 I Finsky  : [317] ItemStore: Not cached: it.spesato.eterecasa
+12-23 00:35:34.922  7492  7538 E Finsky  : [316] ItemStore: getItems RPC failed for item it.spesato.eterecasa
+12-23 00:35:36.148  2454  2454 I chromium: [2454:2454:INFO:debug_endpoint_manager_grpc_client.cc(365)] gRPC client channel state changed to GRPC_CHANNEL_TRANSIENT_FAILURE
+12-23 00:35:42.574  8516  8516 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:42.575  8516  8516 I AndroidRuntime: Using default boot image
+12-23 00:35:42.575  8516  8516 I AndroidRuntime: Leaving lock profiling enabled
+12-23 00:35:42.616  8516  8516 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:42.652  8516  8516 D AndroidRuntime: Shutting down VM
+12-23 00:35:43.551  8590  8590 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:43.553  8590  8590 I AndroidRuntime: Using default boot image
+12-23 00:35:43.553  8590  8590 I AndroidRuntime: Leaving lock profiling enabled
+12-23 00:35:43.609  8590  8590 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:43.619  8590  8590 D AndroidRuntime: Shutting down VM
+12-23 00:35:44.415  2454  2454 I chromium: [2454:2454:INFO:metrics_stat_logger.cc(55)] Metrics stat for the past 60 secs : total=4
+12-23 00:35:44.415  2454  2454 I chromium: [metrics_stat_logger] Cloud.Transport.Https.Register.Out=1
+12-23 00:35:44.415  2454  2454 I chromium: [metrics_stat_logger] Cloud.Transport.Https.Register.Out.Error=1
+12-23 00:35:44.415  2454  2454 I chromium: [metrics_stat_logger] Setup.eureka_info.Local=1
+12-23 00:35:44.415  2454  2454 I chromium: [metrics_stat_logger] Setup.eureka_info.Local.200=1
+12-23 00:35:44.436  2454  2542 I chromium: [2454:2542:INFO:wifi_proximity.cc(177)] Request scan.
+12-23 00:35:44.465  8630  8630 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:44.466  8630  8630 I AndroidRuntime: Using default boot image
+12-23 00:35:44.466  8630  8630 I AndroidRuntime: Leaving lock profiling enabled
+12-23 00:35:44.512  8630  8630 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:44.515  8630  8630 D AndroidRuntime: Shutting down VM
+12-23 00:35:44.789   341   341 E Layer   : [SurfaceView - it.spesato.eterecasa/it.spesato.etere.MainActivity#0] No local sync point found
+12-23 00:35:51.542  2454  2543 I chromium: [2454:2543:INFO:structure_info_from_trusted_devices.cc(311)] Getting trusted devices from HDS, num_in_flight_requests = 1
+12-23 00:35:51.542  2454  2454 W chromium: [2454:2454:WARNING:client_auth_signer.cc(168)] No private key, hence empty signature.
+12-23 00:35:51.542  2454  2454 I chromium: [2454:2454:INFO:application_identification_settings.cc(1437)] CreateJwt completed; running all done signing callbacks.
+12-23 00:35:51.542  2454  2454 I chromium: [2454:2454:INFO:application_identification_settings.cc(1442)] Missing signature, return empty JWT
+12-23 00:35:51.542  2454  2454 E chromium: [2454:2454:ERROR:ccs_transport_https.cc(1198)] CreateAndSignJwtAsync() returned invalid JWT. Not attaching to headers.
+12-23 00:35:51.542  2454  2454 E chromium: [2454:2454:ERROR:cast_auth_headers.cc(169)] Unable to update signature header
+12-23 00:35:51.542  2454  2454 I chromium: [2454:2454:INFO:metrics_recorder.cc(188)] cast event: Cloud.Transport.Https.GetTrustedDevices.Out
+12-23 00:35:51.578  2454  2454 E chromium: [2454:2454:ERROR:ccs_transport_https.cc(1846)] Received response code 401 for message_id = 420c7089-a201-4954-9475-850de78b375f - 
+12-23 00:35:51.578  2454  2454 I chromium: [2454:2454:INFO:metrics_recorder.cc(188)] cast event: Cloud.Transport.Https.GetTrustedDevices.Out.Error
+12-23 00:35:51.578  2454  2543 E chromium: [2454:2543:ERROR:structure_info_from_trusted_devices.cc(379)] Failed to get trusted devices from HDS.
+12-23 00:35:58.283  9434  9434 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:58.285  9434  9434 I AndroidRuntime: Using default boot image
+12-23 00:35:58.285  9434  9434 I AndroidRuntime: Leaving lock profiling enabled
+12-23 00:35:58.326  9434  9434 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:58.334   481   566 D InputDispatcher: Waiting to send key to Window{9406dc9 u0 it.spesato.eterecasa/it.spesato.etere.MainActivity} because there are unprocessed events that may cause focus to change
+12-23 00:35:58.340  9434  9434 D AndroidRuntime: Shutting down VM
+12-23 00:35:59.210  9542  9542 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:59.211  9542  9542 I AndroidRuntime: Using default boot image
+12-23 00:35:59.220  9542  9542 I AndroidRuntime: Leaving lock profiling enabled
+12-23 00:35:59.268  9542  9542 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:59.270  9542  9542 D AndroidRuntime: Shutting down VM
