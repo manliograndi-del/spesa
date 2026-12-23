@@ -92,7 +92,7 @@ setInterval(orologio,10000);orologio();
 if(app&&app.build)$('versione').textContent='versione '+app.build();
 
 fetch('canali.json').then(r=>r.json()).then(d=>{
-  DATI=d.canali;GENERI=GENERI.concat(d.generi.map(g=>[g[0],g[1]+' '+g[0]]));
+  DATI=d.canali;GENERI=GENERI.concat(d.generi.map(g=>[g[0],(g[0]==='Bambini'?'👶':g[1])+' '+g[0]])); // l'orsetto manca su Android 9 (si vede un quadratino)
   PAESI.forEach((p,i)=>{const b=el('div','p',p[1]);b.onclick=()=>{zona='paesi';ip=i;tasto('ok')};$('paesi').appendChild(b)});
   GENERI.forEach((g,i)=>{const b=el('div','p',g[1]);b.onclick=()=>{zona='generi';ig=i;tasto('ok')};$('generi').appendChild(b)});
   ip=Math.max(0,PAESI.findIndex(p=>p[0]===paese));ig=Math.max(0,GENERI.findIndex(g=>g[0]===genere));genere=GENERI[ig][0];

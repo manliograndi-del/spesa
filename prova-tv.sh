@@ -11,19 +11,14 @@ adb install -r $APK_DIR/*.apk | tee foto/installa.txt
 adb logcat -c; adb shell am start -n it.spesato.eterecasa/it.spesato.etere.MainActivity
 N=0; foto(){ N=$((N+1)); adb exec-out screencap -p > foto/$(printf %02d $N)-$1.png; }
 k(){ for x in "$@"; do adb shell input keyevent $x; sleep 0.4; done; }
-sleep 25; foto avvio
-k 20 20; sleep 8; foto due-volte-giu
-k 23; sleep 5; foto ok-tutto-schermo
-k 22; sleep 8; foto destra-canale-dopo
+sleep 18; foto avvio
+k 21 19 22 22 22 23; sleep 15; foto usa-anteprima
+k 23; sleep 3; foto usa-tutto-schermo
 k 20; sleep 1; foto giu-programma-dopo
-k 4; sleep 2; foto indietro
-k 21 19 19; sleep 1; foto sinistra-su-paesi
-k 21 21 21 21 21 21 22 22 22 23; sleep 15; foto usa-ok
-k 20; sleep 15; foto usa-secondo
-k 23; sleep 12; foto usa-tutto-schermo
-k 4; sleep 2; foto usa-indietro
-k 3; sleep 4; adb shell am start -n it.spesato.eterecasa/it.spesato.etere.MainActivity; sleep 12; foto torna-nell-app
-k 4; sleep 1; foto indietro-domanda
-k 21 23; sleep 3; foto uscita
+k 4; sleep 3; foto indietro-continua
+k 3; sleep 3; adb shell am start -n it.spesato.eterecasa/it.spesato.etere.MainActivity; sleep 12; foto torna-nell-app
+k 21 19 22 23; sleep 3; k 21 20 22 22 22 22 23; sleep 5; k 20 20 20 20 20 20 20; sleep 15; foto pluto-anteprima
+k 23 22 22; sleep 12; foto pluto-tutto-schermo
+k 4 4; sleep 1; foto domanda
 adb logcat -d | grep -iE "chromium|eterecasa|AndroidRuntime|ExoPlayer" | tail -150 > foto/registro.txt
 adb emu kill || true
