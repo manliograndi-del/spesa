@@ -1,0 +1,38 @@
+name: Prova Etere Casa su Android TV simulato
+on:
+  push:
+    branches: [app-casa-prova]
+permissions:
+  contents: write
+jobs:
+  tv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix: { api: [28, 30] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.14.3' }
+      - name: Accendi KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Costruisci (chiave di prova) e prepara il televisore
+        run: |
+          keytool -genkeypair -keystore /tmp/prova.jks -alias etere -storepass provaprova -keypass provaprova -keyalg RSA -validity 30 -dname CN=prova
+          (yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "emulator" "platform-tools" "system-images;android-${{ matrix.api }};android-tv;x86" > /tmp/sdk.log 2>&1) & S=$!
+          CHIAVE_FILE=/tmp/prova.jks CHIAVE_PASSWORD=provaprova VERSIONE=9${{ github.run_number }} gradle --no-daemon :app:assembleRelease
+          wait $S || tail -20 /tmp/sdk.log
+          echo no | $ANDROID_HOME/cmdline-tools/latest/bin/avdmanager create avd -n tv -k "system-images;android-${{ matrix.api }};android-tv;x86" -d tv_1080p
+      - name: Prova con i tasti del telecomando
+        run: bash prova-tv.sh
+        env: { APK_DIR: app/build/outputs/apk/release }
+      - name: Metti le foto nel ramo app-casa-prova-foto-${{ matrix.api }}
+        if: always()
+        run: |
+          mkdir -p foto && cd foto && git init -q -b f && git add . && git -c user.name=etere -c user.email=etere@users.noreply.github.com commit -qm "prova ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" f:app-casa-prova-foto-${{ matrix.api }}
