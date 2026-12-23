@@ -1,0 +1,2 @@
+Current WebView Update Service state
+  Current WebView package (name, version): (com.google.android.webview, 66.0.3359.158)

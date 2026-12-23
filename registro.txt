@@ -1,0 +1,150 @@
+12-23 00:35:10.184  5996  6025 E AndroidRuntime: Caused by: android.database.sqlite.SQLiteException: no such column: failed_reason (code 1 SQLITE_ERROR): , while compiling: SELECT _id, priority, type, input_id, channel_id, program_id, program_title, start_time_utc_millis, end_time_utc_millis, season_number, episode_number, episode_title, program_description, program_long_description, program_poster_art_uri, program_thumbnail_uri, state, failed_reason, series_recording_id FROM schedules
+12-23 00:35:10.184  5996  6025 E AndroidRuntime: 	at android.database.sqlite.SQLiteConnection.nativePrepareStatement(Native Method)
+12-23 00:35:10.184  5996  6025 E AndroidRuntime: 	at android.database.sqlite.SQLiteConnection.acquirePreparedStatement(SQLiteConnection.java:903)
+12-23 00:35:10.184  5996  6025 E AndroidRuntime: 	at android.database.sqlite.SQLiteConnection.prepare(SQLiteConnection.java:514)
+12-23 00:35:10.184  5996  6025 E AndroidRuntime: 	at android.database.sqlite.SQLiteSession.prepare(SQLiteSession.java:588)
+12-23 00:35:10.184  5996  6025 E AndroidRuntime: 	at android.database.sqlite.SQLiteProgram.<init>(SQLiteProgram.java:58)
+12-23 00:35:10.184  5996  6025 E AndroidRuntime: 	at android.database.sqlite.SQLiteQuery.<init>(SQLiteQuery.java:37)
+12-23 00:35:10.184  5996  6025 E AndroidRuntime: 	at android.database.sqlite.SQLiteDirectCursorDriver.query(SQLiteDirectCursorDriver.java:46)
+12-23 00:35:10.184  5996  6025 E AndroidRuntime: 	at android.database.sqlite.SQLiteDatabase.rawQueryWithFactory(SQLiteDatabase.java:1408)
+12-23 00:35:10.184  5996  6025 E AndroidRuntime: 	at android.database.sqlite.SQLiteQueryBuilder.query(SQLiteQueryBuilder.java:399)
+12-23 00:35:10.184  5996  6025 E AndroidRuntime: 	at android.database.sqlite.SQLiteQueryBuilder.query(SQLiteQueryBuilder.java:294)
+12-23 00:35:10.184  5996  6025 E AndroidRuntime: 	at com.android.tv.dvr.provider.DvrDatabaseHelper.query(DvrDatabaseHelper.java:276)
+12-23 00:35:10.184  5996  6025 E AndroidRuntime: 	at com.android.tv.dvr.provider.AsyncDvrDbTask$AsyncDvrQueryScheduleTask.doInDvrBackground(AsyncDvrDbTask.java:128)
+12-23 00:35:10.184  5996  6025 E AndroidRuntime: 	at com.android.tv.dvr.provider.AsyncDvrDbTask$AsyncDvrQueryScheduleTask.doInDvrBackground(AsyncDvrDbTask.java:115)
+12-23 00:35:10.184  5996  6025 E AndroidRuntime: 	at com.android.tv.dvr.provider.AsyncDvrDbTask.doInBackground(AsyncDvrDbTask.java:65)
+12-23 00:35:10.184  5996  6025 E AndroidRuntime: 	at android.os.AsyncTask$2.call(AsyncTask.java:333)
+12-23 00:35:10.184  5996  6025 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-23 00:35:10.184  5996  6025 E AndroidRuntime: 	... 3 more
+12-23 00:35:10.326  1886  2960 I ActivityManager: START u0 {flg=0x10000000 cmp=it.spesato.eterecasa/it.spesato.etere.MainActivity} from uid 2000
+12-23 00:35:10.422  1737  1737 D SurfaceFlinger: duplicate layer name: changing SurfaceView - it.spesato.eterecasa/it.spesato.etere.MainActivity to SurfaceView - it.spesato.eterecasa/it.spesato.etere.MainActivity#1
+12-23 00:35:10.423  1737  1737 D SurfaceFlinger: duplicate layer name: changing Background for -SurfaceView - it.spesato.eterecasa/it.spesato.etere.MainActivity to Background for -SurfaceView - it.spesato.eterecasa/it.spesato.etere.MainActivity#1
+12-23 00:35:14.476  6190  6225 E AndroidRuntime: FATAL EXCEPTION: AsyncDvrDbTask-0
+12-23 00:35:14.476  6190  6225 E AndroidRuntime: Process: com.android.tv, PID: 6190
+12-23 00:35:14.476  6190  6225 E AndroidRuntime: java.lang.RuntimeException: An error occurred while executing doInBackground()
+12-23 00:35:14.476  6190  6225 E AndroidRuntime: 	at android.os.AsyncTask$3.done(AsyncTask.java:354)
+12-23 00:35:14.476  6190  6225 E AndroidRuntime: 	at java.util.concurrent.FutureTask.finishCompletion(FutureTask.java:383)
+12-23 00:35:14.476  6190  6225 E AndroidRuntime: 	at java.util.concurrent.FutureTask.setException(FutureTask.java:252)
+12-23 00:35:14.476  6190  6225 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:271)
+12-23 00:35:14.476  6190  6225 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-23 00:35:14.476  6190  6225 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-23 00:35:14.476  6190  6225 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:764)
+12-23 00:35:14.476  6190  6225 E AndroidRuntime: Caused by: android.database.sqlite.SQLiteException: no such column: failed_reason (code 1 SQLITE_ERROR): , while compiling: SELECT _id, priority, type, input_id, channel_id, program_id, program_title, start_time_utc_millis, end_time_utc_millis, season_number, episode_number, episode_title, program_description, program_long_description, program_poster_art_uri, program_thumbnail_uri, state, failed_reason, series_recording_id FROM schedules
+12-23 00:35:14.476  6190  6225 E AndroidRuntime: 	at android.database.sqlite.SQLiteConnection.nativePrepareStatement(Native Method)
+12-23 00:35:14.476  6190  6225 E AndroidRuntime: 	at android.database.sqlite.SQLiteConnection.acquirePreparedStatement(SQLiteConnection.java:903)
+12-23 00:35:14.476  6190  6225 E AndroidRuntime: 	at android.database.sqlite.SQLiteConnection.prepare(SQLiteConnection.java:514)
+12-23 00:35:14.476  6190  6225 E AndroidRuntime: 	at android.database.sqlite.SQLiteSession.prepare(SQLiteSession.java:588)
+12-23 00:35:14.476  6190  6225 E AndroidRuntime: 	at android.database.sqlite.SQLiteProgram.<init>(SQLiteProgram.java:58)
+12-23 00:35:14.476  6190  6225 E AndroidRuntime: 	at android.database.sqlite.SQLiteQuery.<init>(SQLiteQuery.java:37)
+12-23 00:35:14.476  6190  6225 E AndroidRuntime: 	at android.database.sqlite.SQLiteDirectCursorDriver.query(SQLiteDirectCursorDriver.java:46)
+12-23 00:35:14.476  6190  6225 E AndroidRuntime: 	at android.database.sqlite.SQLiteDatabase.rawQueryWithFactory(SQLiteDatabase.java:1408)
+12-23 00:35:14.476  6190  6225 E AndroidRuntime: 	at android.database.sqlite.SQLiteQueryBuilder.query(SQLiteQueryBuilder.java:399)
+12-23 00:35:14.476  6190  6225 E AndroidRuntime: 	at android.database.sqlite.SQLiteQueryBuilder.query(SQLiteQueryBuilder.java:294)
+12-23 00:35:14.476  6190  6225 E AndroidRuntime: 	at com.android.tv.dvr.provider.DvrDatabaseHelper.query(DvrDatabaseHelper.java:276)
+12-23 00:35:14.476  6190  6225 E AndroidRuntime: 	at com.android.tv.dvr.provider.AsyncDvrDbTask$AsyncDvrQueryScheduleTask.doInDvrBackground(AsyncDvrDbTask.java:128)
+12-23 00:35:14.476  6190  6225 E AndroidRuntime: 	at com.android.tv.dvr.provider.AsyncDvrDbTask$AsyncDvrQueryScheduleTask.doInDvrBackground(AsyncDvrDbTask.java:115)
+12-23 00:35:14.476  6190  6225 E AndroidRuntime: 	at com.android.tv.dvr.provider.AsyncDvrDbTask.doInBackground(AsyncDvrDbTask.java:65)
+12-23 00:35:14.476  6190  6225 E AndroidRuntime: 	at android.os.AsyncTask$2.call(AsyncTask.java:333)
+12-23 00:35:14.476  6190  6225 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-23 00:35:14.476  6190  6225 E AndroidRuntime: 	... 3 more
+12-23 00:35:23.866  6684  6684 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:23.993  6684  6684 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:24.003  6684  6684 D AndroidRuntime: Shutting down VM
+12-23 00:35:24.594  6758  6758 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:24.661  6758  6758 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:24.670  6758  6758 D AndroidRuntime: Shutting down VM
+12-23 00:35:24.673  6758  6777 I AndroidRuntime: NOTE: attach of thread 'Binder:6758_2' failed
+12-23 00:35:25.187  6798  6798 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:25.254  6798  6798 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:25.267  6798  6798 D AndroidRuntime: Shutting down VM
+12-23 00:35:25.834  6840  6840 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:25.919  6840  6840 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:25.944  6840  6840 D AndroidRuntime: Shutting down VM
+12-23 00:35:27.981  3627  3716 E ExoPlayerImplInternal: Playback error
+12-23 00:35:27.981  3627  3716 E ExoPlayerImplInternal:   x.n: Source error
+12-23 00:35:27.981  3627  3716 E ExoPlayerImplInternal:       at x.G.j(SourceFile:55)
+12-23 00:35:27.981  3627  3716 E ExoPlayerImplInternal:       at x.G.handleMessage(SourceFile:372)
+12-23 00:35:27.981  3627  3716 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+12-23 00:35:27.981  3627  3716 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:193)
+12-23 00:35:27.981  3627  3716 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:65)
+12-23 00:35:27.981  3627  3716 E ExoPlayerImplInternal:   Caused by: q.H: Input does not start with the #EXTM3U header. {contentIsMalformed=true, dataType=4}
+12-23 00:35:27.981  3627  3716 E ExoPlayerImplInternal:       at C.q.r(SourceFile:255)
+12-23 00:35:27.981  3627  3716 E ExoPlayerImplInternal:       at L.r.b(SourceFile:32)
+12-23 00:35:27.981  3627  3716 E ExoPlayerImplInternal:       at L.l.run(SourceFile:35)
+12-23 00:35:27.981  3627  3716 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-23 00:35:27.981  3627  3716 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-23 00:35:27.981  3627  3716 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:764)
+12-23 00:35:29.478  6890  6890 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:29.531  6890  6890 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:29.560  6890  6890 D AndroidRuntime: Shutting down VM
+12-23 00:35:30.082  6902  6902 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:30.130  6902  6902 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:30.135  6902  6902 D AndroidRuntime: Shutting down VM
+12-23 00:35:30.339  3627  3716 E ExoPlayerImplInternal: Playback error
+12-23 00:35:30.339  3627  3716 E ExoPlayerImplInternal:   x.n: Source error
+12-23 00:35:30.339  3627  3716 E ExoPlayerImplInternal:       at x.G.j(SourceFile:55)
+12-23 00:35:30.339  3627  3716 E ExoPlayerImplInternal:       at x.G.handleMessage(SourceFile:372)
+12-23 00:35:30.339  3627  3716 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+12-23 00:35:30.339  3627  3716 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:193)
+12-23 00:35:30.339  3627  3716 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:65)
+12-23 00:35:30.339  3627  3716 E ExoPlayerImplInternal:   Caused by: q.H: Input does not start with the #EXTM3U header. {contentIsMalformed=true, dataType=4}
+12-23 00:35:30.339  3627  3716 E ExoPlayerImplInternal:       at C.q.r(SourceFile:255)
+12-23 00:35:30.339  3627  3716 E ExoPlayerImplInternal:       at L.r.b(SourceFile:32)
+12-23 00:35:30.339  3627  3716 E ExoPlayerImplInternal:       at L.l.run(SourceFile:35)
+12-23 00:35:30.339  3627  3716 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-23 00:35:30.339  3627  3716 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-23 00:35:30.339  3627  3716 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:764)
+12-23 00:35:30.611  6913  6913 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:30.645  6913  6913 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:30.649  6913  6913 D AndroidRuntime: Shutting down VM
+12-23 00:35:31.119  6923  6923 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:31.154  6923  6923 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:31.158  6923  6923 D AndroidRuntime: Shutting down VM
+12-23 00:35:31.629  6933  6933 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:31.665  6933  6933 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:31.669  6933  6933 D AndroidRuntime: Shutting down VM
+12-23 00:35:32.138  6943  6943 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:32.174  6943  6943 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:32.178  6943  6943 D AndroidRuntime: Shutting down VM
+12-23 00:35:32.643  6953  6953 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:32.674  6953  6953 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:32.677  6953  6953 D AndroidRuntime: Shutting down VM
+12-23 00:35:38.309  7202  7202 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:38.409  7202  7202 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:38.428  7202  7202 D AndroidRuntime: Shutting down VM
+12-23 00:35:39.077  7252  7252 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:39.220  7252  7252 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:39.305  7252  7252 D AndroidRuntime: Shutting down VM
+12-23 00:35:39.788  7280  7280 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:39.829  7280  7280 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:39.841  7280  7280 D AndroidRuntime: Shutting down VM
+12-23 00:35:40.357  7325  7325 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:40.532  7325  7325 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:40.731  1737  1737 D SurfaceFlinger: duplicate layer name: changing SurfaceView - it.spesato.eterecasa/it.spesato.etere.MainActivity to SurfaceView - it.spesato.eterecasa/it.spesato.etere.MainActivity#1
+12-23 00:35:40.732  1737  1737 D SurfaceFlinger: duplicate layer name: changing Background for -SurfaceView - it.spesato.eterecasa/it.spesato.etere.MainActivity to Background for -SurfaceView - it.spesato.eterecasa/it.spesato.etere.MainActivity#1
+12-23 00:35:40.757  7325  7325 D AndroidRuntime: Shutting down VM
+12-23 00:35:41.275  7364  7364 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:41.311  7364  7364 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:41.315  7364  7364 D AndroidRuntime: Shutting down VM
+12-23 00:35:41.786  7376  7376 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:41.821  7376  7376 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:41.826  7376  7376 D AndroidRuntime: Shutting down VM
+12-23 00:35:42.398  7410  7410 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:42.478  7410  7410 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:42.549  7410  7410 D AndroidRuntime: Shutting down VM
+12-23 00:35:58.895  8350  8350 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:58.959  8350  8350 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:58.972  8350  8350 D AndroidRuntime: Shutting down VM
+12-23 00:35:59.587  8398  8398 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:35:59.666  8398  8398 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:35:59.679  8398  8398 D AndroidRuntime: Shutting down VM
+12-23 00:36:00.007  1737  1737 D SurfaceFlinger: duplicate layer name: changing SurfaceView - it.spesato.eterecasa/it.spesato.etere.MainActivity to SurfaceView - it.spesato.eterecasa/it.spesato.etere.MainActivity#1
+12-23 00:36:00.223  8445  8445 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:36:00.260  8445  8445 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:36:00.264  8445  8445 D AndroidRuntime: Shutting down VM
+12-23 00:36:14.971  9301  9301 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:36:15.094  9301  9301 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:36:15.110  9301  9301 D AndroidRuntime: Shutting down VM
+12-23 00:36:15.698  9358  9358 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 00:36:15.809  9358  9358 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 00:36:15.814  9358  9358 D AndroidRuntime: Shutting down VM
